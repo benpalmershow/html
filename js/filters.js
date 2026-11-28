@@ -83,7 +83,9 @@ const createFilterBtn = (id, icon, text, isLatest = false) => {
           btn.className = `filter-btn ${id === 'all' ? 'active' : ''}`;
           btn.dataset.category = id;
           if (isLatest) btn.dataset.isLatest = 'true';
+          btn.setAttribute('aria-pressed', id === 'all' ? 'true' : 'false');
           btn.setAttribute('aria-label', `Filter by ${text}`);
+          btn.title = text;
           btn.innerHTML = `${icon}<span class="filter-text">${text}</span>`;
           return btn;
       };
@@ -108,14 +110,18 @@ const createFilterBtn = (id, icon, text, isLatest = false) => {
       buttonsContainer.appendChild(fecBtn);
 
       // Use event delegation on the buttons container
-buttonsContainer.addEventListener('click', function (e) {
+      buttonsContainer.addEventListener('click', function (e) {
           const btn = e.target.closest('.filter-btn');
           if (!btn) return;
 
-          buttonsContainer.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+          buttonsContainer.querySelectorAll('.filter-btn').forEach(b => {
+              b.classList.remove('active');
+              b.setAttribute('aria-pressed', 'false');
+          });
           btn.classList.add('active');
+          btn.setAttribute('aria-pressed', 'true');
 
-const category = btn.dataset.category;
+          const category = btn.dataset.category;
 const isLatest = btn.dataset.isLatest === 'true' || category === 'all';
 
             handleFilterClick(btn, category, isLatest);

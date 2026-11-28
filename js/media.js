@@ -136,7 +136,9 @@
         allBtn.type = 'button';
         allBtn.className = 'filter-btn active';
         allBtn.dataset.type = 'all';
+        allBtn.setAttribute('aria-pressed', 'true');
         allBtn.setAttribute('aria-label', 'Show all media');
+        allBtn.title = typeLabel['all'];
         allBtn.innerHTML = `${typeIcons['all']}<span class="filter-text">${typeLabel['all']}</span>`;
         filterButtonsContainer.appendChild(allBtn);
 
@@ -146,7 +148,9 @@
             btn.type = 'button';
             btn.className = 'filter-btn';
             btn.dataset.type = type;
+            btn.setAttribute('aria-pressed', 'false');
             btn.setAttribute('aria-label', `Filter by ${typeLabel[type] || type}`);
+            btn.title = typeLabel[type] || type;
             btn.innerHTML = `${typeIcons[type] || typeIcons['all']}<span class="filter-text">${typeLabel[type] || type}</span>`;
             filterButtonsContainer.appendChild(btn);
         });
@@ -155,8 +159,12 @@
             const btn = e.target.closest('.filter-btn');
             if (!btn) return;
 
-            filterButtonsContainer.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            filterButtonsContainer.querySelectorAll('.filter-btn').forEach(b => {
+                b.classList.remove('active');
+                b.setAttribute('aria-pressed', 'false');
+            });
             btn.classList.add('active');
+            btn.setAttribute('aria-pressed', 'true');
 
             currentMediaType = btn.dataset.type;
             filterAndSortMedia();
@@ -234,8 +242,12 @@
             // Update active button
             const activeBtn = mediaFilters?.querySelector(`[data-type="${initialFilter}"]`);
             if (activeBtn) {
-                mediaFilters.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                mediaFilters.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('active');
+                    b.setAttribute('aria-pressed', 'false');
+                });
                 activeBtn.classList.add('active');
+                activeBtn.setAttribute('aria-pressed', 'true');
             }
         }
 

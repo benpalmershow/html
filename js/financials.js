@@ -841,7 +841,8 @@ function buildEarningsExplanation(entry, latest) {
 function initializeDashboard() {
     const financialData = DashboardState.getData();
 
-    document.getElementById('lastUpdated').textContent = `Last Updated: ${formatDate(financialData.lastUpdated, 'full')}`;
+    const lastUpdatedEl = document.getElementById('lastUpdated');
+    if (lastUpdatedEl) lastUpdatedEl.textContent = `Last Updated: ${formatDate(financialData.lastUpdated, 'full')}`;
     if (typeof setupFilters === 'function') setupFilters(financialData);
     if (typeof setupFilterBarSearchToggle === 'function') setupFilterBarSearchToggle();
 

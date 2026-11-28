@@ -86,7 +86,7 @@ main {
 .search-input {
   flex: 1;
   padding: 0.62rem 0.95rem;
-  font-size: 0.85rem;
+  font-size: 1rem;
   font-family: inherit;
   color: var(--text-primary);
   background: var(--bg-secondary);
@@ -813,7 +813,7 @@ main {
 
   .search-input {
     padding: 0.5rem 0.8rem;
-    font-size: 0.8rem;
+    font-size: 1rem;
   }
 
   .load-more {

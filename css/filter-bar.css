@@ -69,10 +69,21 @@
     background: var(--bg-secondary);
     color: var(--logo-teal);
     cursor: pointer;
-    transition: all 0.2s ease;
     white-space: nowrap;
     flex-shrink: 0;
     position: relative;
+}
+
+/* Toolbar: style toggled state from the ARIA attribute so visual and
+   accessible state cannot diverge. */
+.filter-btn[aria-pressed="true"] {
+    background: var(--logo-teal);
+    color: white;
+    border-color: var(--logo-teal);
+}
+
+.filter-btn[aria-pressed="true"] .filter-text {
+    display: inline;
 }
 
 .filter-btn .filter-icon {
@@ -87,24 +98,27 @@
     display: none;
 }
 
-.filter-btn.active .filter-text {
-    display: inline;
+@media (hover: hover) {
+    .filter-btn:hover {
+        background: color-mix(in srgb, var(--logo-teal) 12%, var(--bg-secondary));
+        border-color: var(--logo-teal);
+    }
 }
 
-.filter-btn:hover {
-    background: color-mix(in srgb, var(--logo-teal) 12%, var(--bg-secondary));
-    transform: translateY(-1px);
-    border-color: var(--logo-teal);
+@media (prefers-reduced-motion: no-preference) {
+    .filter-btn {
+        transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+    .filter-btn:active {
+        transform: scale(0.97);
+    }
 }
 
-.filter-btn.active {
-    background: var(--logo-teal);
-    color: white;
-    border-color: var(--logo-teal);
+.filter-btn:focus-visible {
+    outline: 2px solid CanvasText;
+    outline-offset: 3px;
 }
-
-
-@media (max-width: 400px) {
+@media (max-width: 600px) {
   .filter-bar {
     gap: 4px;
     padding: 0.5rem 0.25rem;

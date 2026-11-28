@@ -56,6 +56,7 @@
 .filter-btn {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 0.5rem;
     padding: 0.62rem 0.95rem;
     min-height: 42px;
@@ -125,7 +126,7 @@
     height: 56px;
   }
   .filter-btn {
-    min-width: 32px;
+    min-width: 36px;
     min-height: 36px;
     padding: 0.3rem 0.4rem;
     font-size: 0;

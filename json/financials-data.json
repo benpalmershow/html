@@ -5742,33 +5742,6 @@
       },
       "CHI_win_odds": "100",
       "DET_win_odds": "0"
-    },
-    {
-      "id": "shaz-stock",
-      "2026": {
-        "january": "15.20",
-        "february": "16.45",
-        "march": "17.10",
-        "april": "16.80",
-        "may": "18.25",
-        "june": "17.90",
-        "july": "16.50",
-        "august": "17.30",
-        "september": "16.75",
-        "october": "15.90",
-        "november": "17.01"
-      },
-      "category": "Prediction Markets",
-      "color": "#9b59b6",
-      "agency": "13F Holdings",
-      "name": "SHAZ",
-      "lastUpdated": "2026-11-29T00:00:00Z",
-      "releaseDay": 0,
-      "url": "https://www.perplexity.ai/finance/SHAZ",
-      "change": "",
-      "explanation": "SharonAI Holdings (SHAZ) stock price tracking. Major 13F holding of Situational Awareness LP (8.07M shares, 27.9% portfolio weight). Price data reflects monthly closing levels.",
-      "releaseTimeISO": "2026-11-29T00:00:00Z",
-      "releaseTimeZone": "America/New_York"
     }
   ]
 }

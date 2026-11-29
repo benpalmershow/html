@@ -8,8 +8,6 @@ tags: ["13f", "dip buys", "shaz", "situational awareness"]
 
 ### Dip Buys on 13F Insight
 
-Tracking institutional 13F filings.
-Smart money adding on weakness.
 Situational Awareness LP holding 8.07M shares of SHAZ (SharonAI Holdings).
 At a 27.9% portfolio weight — a conviction position worth $440 million
 

@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-11-29T08:00:19.057934Z",
+  "lastUpdated": "2026-11-29T19:52:37.020078Z",
   "indices": [
     {
       "id": "fomc-rate-decision-december-2026",
@@ -4768,7 +4768,7 @@
       "game_time": "Nov 29, 2026 6:00 PM ET",
       "game_time_iso": "2026-11-29T18:00:00Z",
       "url": "https://polymarket.com/sports/nfl/nfl-atl-min-2026-11-29",
-      "lastUpdated": "2026-11-29T07:57:33.547547Z",
+      "lastUpdated": "2026-11-29T19:48:38.777734Z",
       "week": 12,
       "probabilities": {
         "2026-11-10": {
@@ -4832,12 +4832,12 @@
           "MIN_win_odds": "74"
         },
         "2026-11-29": {
-          "ATL_win_odds": "26",
-          "MIN_win_odds": "74"
+          "ATL_win_odds": "32",
+          "MIN_win_odds": "68"
         }
       },
-      "ATL_win_odds": "26",
-      "MIN_win_odds": "74"
+      "ATL_win_odds": "32",
+      "MIN_win_odds": "68"
     },
     {
       "id": "nfl-bal-hou-2026-11-29",
@@ -4848,7 +4848,7 @@
       "game_time": "Nov 29, 2026 6:00 PM ET",
       "game_time_iso": "2026-11-29T18:00:00Z",
       "url": "https://polymarket.com/sports/nfl/nfl-bal-hou-2026-11-29",
-      "lastUpdated": "2026-11-29T07:55:32.232006Z",
+      "lastUpdated": "2026-11-29T19:51:35.460726Z",
       "week": 12,
       "probabilities": {
         "2026-11-10": {
@@ -4912,12 +4912,12 @@
           "HOU_win_odds": "74"
         },
         "2026-11-29": {
-          "BAL_win_odds": "28",
-          "HOU_win_odds": "72"
+          "BAL_win_odds": "76",
+          "HOU_win_odds": "24"
         }
       },
-      "BAL_win_odds": "28",
-      "HOU_win_odds": "72"
+      "BAL_win_odds": "76",
+      "HOU_win_odds": "24"
     },
     {
       "id": "nfl-lv-cle-2026-11-29",
@@ -4928,7 +4928,7 @@
       "game_time": "Nov 29, 2026 6:00 PM ET",
       "game_time_iso": "2026-11-29T18:00:00Z",
       "url": "https://polymarket.com/sports/nfl/nfl-lv-cle-2026-11-29",
-      "lastUpdated": "2026-11-29T07:57:33.547547Z",
+      "lastUpdated": "2026-11-29T19:51:35.460726Z",
       "week": 12,
       "probabilities": {
         "2026-11-10": {
@@ -5008,7 +5008,7 @@
       "game_time": "Nov 29, 2026 6:00 PM ET",
       "game_time_iso": "2026-11-29T18:00:00Z",
       "url": "https://polymarket.com/sports/nfl/nfl-no-cin-2026-11-29",
-      "lastUpdated": "2026-11-29T07:55:32.232006Z",
+      "lastUpdated": "2026-11-29T19:50:40.855427Z",
       "week": 12,
       "probabilities": {
         "2026-11-10": {
@@ -5072,12 +5072,12 @@
           "CIN_win_odds": "82"
         },
         "2026-11-29": {
-          "NO_win_odds": "18",
-          "CIN_win_odds": "82"
+          "NO_win_odds": "12",
+          "CIN_win_odds": "88"
         }
       },
-      "NO_win_odds": "18",
-      "CIN_win_odds": "82"
+      "NO_win_odds": "12",
+      "CIN_win_odds": "88"
     },
     {
       "id": "nfl-nyg-ind-2026-11-29",
@@ -5088,7 +5088,7 @@
       "game_time": "Nov 29, 2026 6:00 PM ET",
       "game_time_iso": "2026-11-29T18:00:00Z",
       "url": "https://polymarket.com/sports/nfl/nfl-nyg-ind-2026-11-29",
-      "lastUpdated": "2026-11-29T07:57:33.547547Z",
+      "lastUpdated": "2026-11-29T19:51:11.348561Z",
       "week": 12,
       "probabilities": {
         "2026-11-10": {
@@ -5152,12 +5152,12 @@
           "IND_win_odds": "30"
         },
         "2026-11-29": {
-          "NYG_win_odds": "70",
-          "IND_win_odds": "30"
+          "NYG_win_odds": "46",
+          "IND_win_odds": "54"
         }
       },
-      "NYG_win_odds": "70",
-      "IND_win_odds": "30"
+      "NYG_win_odds": "46",
+      "IND_win_odds": "54"
     },
     {
       "id": "nfl-nyj-mia-2026-11-29",
@@ -5168,7 +5168,7 @@
       "game_time": "Nov 29, 2026 6:00 PM ET",
       "game_time_iso": "2026-11-29T18:00:00Z",
       "url": "https://polymarket.com/sports/nfl/nfl-nyj-mia-2026-11-29",
-      "lastUpdated": "2026-11-29T07:55:32.232006Z",
+      "lastUpdated": "2026-11-29T19:51:35.460726Z",
       "week": 12,
       "probabilities": {
         "2026-11-10": {
@@ -5232,12 +5232,12 @@
           "MIA_win_odds": "32"
         },
         "2026-11-29": {
-          "NYJ_win_odds": "70",
-          "MIA_win_odds": "30"
+          "NYJ_win_odds": "96",
+          "MIA_win_odds": "4"
         }
       },
-      "NYJ_win_odds": "70",
-      "MIA_win_odds": "30"
+      "NYJ_win_odds": "96",
+      "MIA_win_odds": "4"
     },
     {
       "id": "nfl-ten-jax-2026-11-29",
@@ -5248,7 +5248,7 @@
       "game_time": "Nov 29, 2026 9:05 PM ET",
       "game_time_iso": "2026-11-29T21:05:00Z",
       "url": "https://polymarket.com/sports/nfl/nfl-ten-jax-2026-11-29",
-      "lastUpdated": "2026-11-29T07:57:33.547547Z",
+      "lastUpdated": "2026-11-29T19:51:57.206202Z",
       "week": 12,
       "probabilities": {
         "2026-11-10": {
@@ -5312,12 +5312,12 @@
           "JAX_win_odds": "88"
         },
         "2026-11-29": {
-          "TEN_win_odds": "12",
-          "JAX_win_odds": "88"
+          "TEN_win_odds": "1",
+          "JAX_win_odds": "99"
         }
       },
-      "TEN_win_odds": "12",
-      "JAX_win_odds": "88"
+      "TEN_win_odds": "1",
+      "JAX_win_odds": "99"
     },
     {
       "id": "nfl-sea-sf-2026-11-29",
@@ -5328,7 +5328,7 @@
       "game_time": "Nov 29, 2026 9:25 PM ET",
       "game_time_iso": "2026-11-29T21:25:00Z",
       "url": "https://polymarket.com/sports/nfl/nfl-sea-sf-2026-11-29",
-      "lastUpdated": "2026-11-29T07:57:33.547547Z",
+      "lastUpdated": "2026-11-29T19:47:33.520541Z",
       "week": 12,
       "probabilities": {
         "2026-11-10": {
@@ -5392,12 +5392,12 @@
           "SF_win_odds": "48"
         },
         "2026-11-29": {
-          "SEA_win_odds": "52",
-          "SF_win_odds": "48"
+          "SEA_win_odds": "54",
+          "SF_win_odds": "46"
         }
       },
-      "SEA_win_odds": "52",
-      "SF_win_odds": "48"
+      "SEA_win_odds": "54",
+      "SF_win_odds": "46"
     },
     {
       "id": "nfl-was-ari-2026-11-29",
@@ -5408,7 +5408,7 @@
       "game_time": "Nov 29, 2026 9:25 PM ET",
       "game_time_iso": "2026-11-29T21:25:00Z",
       "url": "https://polymarket.com/sports/nfl/nfl-was-ari-2026-11-29",
-      "lastUpdated": "2026-11-29T07:59:32.094299Z",
+      "lastUpdated": "2026-11-29T19:49:33.561116Z",
       "week": 12,
       "probabilities": {
         "2026-11-10": {
@@ -5488,7 +5488,7 @@
       "game_time": "Nov 30, 2026 1:20 AM ET",
       "game_time_iso": "2026-11-30T01:20:00Z",
       "url": "https://polymarket.com/sports/nfl/nfl-ne-lac-2026-11-30",
-      "lastUpdated": "2026-11-29T07:57:33.547547Z",
+      "lastUpdated": "2026-11-29T19:47:33.520541Z",
       "week": 12,
       "probabilities": {
         "2026-11-10": {
@@ -5568,7 +5568,7 @@
       "game_time": "Dec 01, 2026 12:00 AM ET",
       "game_time_iso": "2026-12-01T00:00:00Z",
       "url": "https://polymarket.com/sports/nfl/nfl-car-tb-2026-12-01",
-      "lastUpdated": "2026-11-29T07:55:32.232006Z",
+      "lastUpdated": "2026-11-29T19:47:33.520541Z",
       "week": 12,
       "probabilities": {
         "2026-11-25": {

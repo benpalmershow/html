@@ -17,4 +17,5 @@ Key insight: when a concentrated fund like Situational Awareness maintains or ad
 For SHAZ specifically, the 8.07M share position at the 17.01 level implies a cost basis near current prices — suggesting recent accumulation rather than legacy holding. This aligns with the dip-buy framework: identify high-conviction 13F positions trading at or near institutional entry points.
 
 Monitoring 13F changes for position increases in concentrated portfolios provides a systematic edge for dip-buy candidates. The signal is strongest when multiple funds converge on the same name across independent filings.
-Go Fuck Yourself. 
+
+[Explore the interactive Latest 13F Filings dashboard →](../financials.html#latest-13f-filings-anchor) 

@@ -1751,7 +1751,7 @@ games:
   polymarket_slug: nfl-atl-min-2026-11-29
   ATL_win_odds: 25.5¢
   MIN_win_odds: 74.5¢
-  lastUpdated: '2026-11-29T00:45:34.974727Z'
+  lastUpdated: '2026-11-29T00:51:33.102067Z'
   odds_history:
   - timestamp: '2026-11-10T02:08:26.40387Z'
     ATL_win_odds: 38.5¢
@@ -1825,6 +1825,9 @@ games:
   - timestamp: '2026-11-29T00:45:34.974727Z'
     ATL_win_odds: 25.5¢
     MIN_win_odds: 74.5¢
+  - timestamp: '2026-11-29T00:51:33.102067Z'
+    ATL_win_odds: 25.5¢
+    MIN_win_odds: 74.5¢
 - id: nfl-bal-hou-2026-11-29
   week: 12
   away: BAL
@@ -1839,7 +1842,7 @@ games:
   polymarket_slug: nfl-bal-hou-2026-11-29
   BAL_win_odds: 26.5¢
   HOU_win_odds: 73.5¢
-  lastUpdated: '2026-11-29T00:43:34.405679Z'
+  lastUpdated: '2026-11-29T00:49:33.272631Z'
   odds_history:
   - timestamp: '2026-11-10T02:08:26.40387Z'
     BAL_win_odds: 26.5¢
@@ -1913,6 +1916,9 @@ games:
   - timestamp: '2026-11-29T00:43:34.405679Z'
     BAL_win_odds: 26.5¢
     HOU_win_odds: 73.5¢
+  - timestamp: '2026-11-29T00:49:33.272631Z'
+    BAL_win_odds: 26.5¢
+    HOU_win_odds: 73.5¢
 - id: nfl-lv-cle-2026-11-29
   week: 12
   away: LV
@@ -1927,7 +1933,7 @@ games:
   polymarket_slug: nfl-lv-cle-2026-11-29
   LV_win_odds: 30.5¢
   CLE_win_odds: 69.5¢
-  lastUpdated: '2026-11-29T00:45:34.974727Z'
+  lastUpdated: '2026-11-29T00:49:33.272631Z'
   odds_history:
   - timestamp: '2026-11-10T02:08:26.40387Z'
     LV_win_odds: 46.5¢
@@ -2001,6 +2007,9 @@ games:
   - timestamp: '2026-11-29T00:45:34.974727Z'
     LV_win_odds: 30.5¢
     CLE_win_odds: 69.5¢
+  - timestamp: '2026-11-29T00:49:33.272631Z'
+    LV_win_odds: 30.5¢
+    CLE_win_odds: 69.5¢
 - id: nfl-no-cin-2026-11-29
   week: 12
   away: 'NO'
@@ -2015,7 +2024,7 @@ games:
   polymarket_slug: nfl-no-cin-2026-11-29
   NO_win_odds: 17.5¢
   CIN_win_odds: 82.5¢
-  lastUpdated: '2026-11-29T00:43:34.405679Z'
+  lastUpdated: '2026-11-29T00:47:32.856806Z'
   odds_history:
   - timestamp: '2026-11-10T02:08:26.40387Z'
     NO_win_odds: 23.5¢
@@ -2089,6 +2098,9 @@ games:
   - timestamp: '2026-11-29T00:43:34.405679Z'
     NO_win_odds: 17.5¢
     CIN_win_odds: 82.5¢
+  - timestamp: '2026-11-29T00:47:32.856806Z'
+    NO_win_odds: 17.5¢
+    CIN_win_odds: 82.5¢
 - id: nfl-nyg-ind-2026-11-29
   week: 12
   away: NYG
@@ -2103,7 +2115,7 @@ games:
   polymarket_slug: nfl-nyg-ind-2026-11-29
   NYG_win_odds: 70.5¢
   IND_win_odds: 29.5¢
-  lastUpdated: '2026-11-29T00:43:34.405679Z'
+  lastUpdated: '2026-11-29T00:49:33.272631Z'
   odds_history:
   - timestamp: '2026-11-10T02:08:26.40387Z'
     NYG_win_odds: 46.5¢
@@ -2175,6 +2187,9 @@ games:
     NYG_win_odds: 70.5¢
     IND_win_odds: 29.5¢
   - timestamp: '2026-11-29T00:43:34.405679Z'
+    NYG_win_odds: 70.5¢
+    IND_win_odds: 29.5¢
+  - timestamp: '2026-11-29T00:49:33.272631Z'
     NYG_win_odds: 70.5¢
     IND_win_odds: 29.5¢
 - id: nfl-nyj-mia-2026-11-29
@@ -2367,7 +2382,7 @@ games:
   polymarket_slug: nfl-sea-sf-2026-11-29
   SEA_win_odds: 52.5¢
   SF_win_odds: 47.5¢
-  lastUpdated: '2026-11-29T00:45:34.974727Z'
+  lastUpdated: '2026-11-29T00:51:33.102067Z'
   odds_history:
   - timestamp: '2026-11-10T02:08:26.40387Z'
     SEA_win_odds: 52.5¢
@@ -2441,6 +2456,9 @@ games:
   - timestamp: '2026-11-29T00:45:34.974727Z'
     SEA_win_odds: 52.5¢
     SF_win_odds: 47.5¢
+  - timestamp: '2026-11-29T00:51:33.102067Z'
+    SEA_win_odds: 52.5¢
+    SF_win_odds: 47.5¢
 - id: nfl-was-ari-2026-11-29
   week: 12
   away: WAS
@@ -2455,7 +2473,7 @@ games:
   polymarket_slug: nfl-was-ari-2026-11-29
   WAS_win_odds: 74.5¢
   ARI_win_odds: 25.5¢
-  lastUpdated: '2026-11-29T00:45:34.974727Z'
+  lastUpdated: '2026-11-29T00:47:32.856806Z'
   odds_history:
   - timestamp: '2026-11-10T02:08:26.40387Z'
     WAS_win_odds: 54.5¢
@@ -2526,6 +2544,9 @@ games:
   - timestamp: '2026-11-29T00:45:34.974727Z'
     WAS_win_odds: 74.5¢
     ARI_win_odds: 25.5¢
+  - timestamp: '2026-11-29T00:47:32.856806Z'
+    WAS_win_odds: 74.5¢
+    ARI_win_odds: 25.5¢
 - id: nfl-ne-lac-2026-11-30
   week: 12
   away: NE
@@ -2540,7 +2561,7 @@ games:
   polymarket_slug: nfl-ne-lac-2026-11-30
   NE_win_odds: 61.5¢
   LAC_win_odds: 38.5¢
-  lastUpdated: '2026-11-29T00:43:34.405679Z'
+  lastUpdated: '2026-11-29T00:49:33.272631Z'
   odds_history:
   - timestamp: '2026-11-10T02:08:26.40387Z'
     NE_win_odds: 68.5¢
@@ -2611,6 +2632,9 @@ games:
   - timestamp: '2026-11-29T00:43:34.405679Z'
     NE_win_odds: 61.5¢
     LAC_win_odds: 38.5¢
+  - timestamp: '2026-11-29T00:49:33.272631Z'
+    NE_win_odds: 61.5¢
+    LAC_win_odds: 38.5¢
 - id: car-tb-2026-12-01
   week: 12
   away: CAR
@@ -2625,7 +2649,7 @@ games:
   polymarket_slug: nfl-car-tb-2026-12-01
   CAR_win_odds: 39.5¢
   TB_win_odds: 60.5¢
-  lastUpdated: '2026-11-29T00:45:34.974727Z'
+  lastUpdated: '2026-11-29T00:47:32.856806Z'
   odds_history:
   - timestamp: '2026-11-25T22:37:45.707983Z'
     CAR_win_odds: 40.5¢
@@ -2649,6 +2673,9 @@ games:
     CAR_win_odds: 39.5¢
     TB_win_odds: 60.5¢
   - timestamp: '2026-11-29T00:45:34.974727Z'
+    CAR_win_odds: 39.5¢
+    TB_win_odds: 60.5¢
+  - timestamp: '2026-11-29T00:47:32.856806Z'
     CAR_win_odds: 39.5¢
     TB_win_odds: 60.5¢
 - id: cin-cle-2026-12-06

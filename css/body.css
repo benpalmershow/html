@@ -183,6 +183,48 @@ h1.page-title {
   color: var(--text-secondary);
 }
 
+.skeleton-filter-btn {
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+}
+
+.skeleton-filter-xs { width: 42px; }
+.skeleton-filter-sm { width: 72px; }
+.skeleton-filter-md { width: 84px; }
+.skeleton-filter-lg { width: 90px; }
+.skeleton-filter-xl { width: 110px; }
+.skeleton-filter-60 { width: 60px; }
+.skeleton-filter-70 { width: 70px; }
+
+.error-toast {
+  position: fixed;
+  inset-block-start: 20px;
+  inset-inline-end: 20px;
+  z-index: 1000;
+  max-inline-size: 300px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: rgba(var(--color-white-rgb), 0.96);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+  color: var(--text-primary);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.error-toast-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: var(--color-secondary);
+}
+
 .article-noscript,
 .journal-load-error {
   padding: 12px;

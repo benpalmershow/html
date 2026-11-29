@@ -1110,6 +1110,10 @@ MEDIA LINKS ORDER
     box-sizing: border-box;
 }
 
+.art-lightbox[hidden] {
+    display: none;
+}
+
 .art-lightbox-img {
     max-width: 90vw;
     max-height: 90vh;

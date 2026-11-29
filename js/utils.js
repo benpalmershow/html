@@ -15,21 +15,6 @@ function formatYAxisTick(value) {
     return value.toLocaleString();
 }
 
-function formatDate(dateString, formatType = 'full') {
-    let date;
-    if (/^\d{4}-\d{2}-\d{2}$/.test(dateString)) {
-        const [y, m, d] = dateString.split('-').map(Number);
-        date = new Date(y, m - 1, d);
-    } else {
-        date = new Date(dateString);
-    }
-    if (formatType === 'short') {
-        return date.toLocaleDateString('en-US', { month: 'numeric', day: 'numeric' });
-    } else {
-        return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' });
-    }
-}
-
 function formatChangeIndicator(percentChange) {
     if (percentChange === null || percentChange === undefined || Math.abs(percentChange) < 0.05) {
         return { formatted: '—', cssClass: 'change-neutral', direction: 0 };

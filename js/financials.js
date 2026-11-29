@@ -842,7 +842,7 @@ function initializeDashboard() {
     const financialData = DashboardState.getData();
 
     const lastUpdatedEl = document.getElementById('lastUpdated');
-    if (lastUpdatedEl) lastUpdatedEl.textContent = `Last Updated: ${formatDate(financialData.lastUpdated, 'full')}`;
+    if (lastUpdatedEl) lastUpdatedEl.textContent = `Last Updated: ${HtmlUtils.formatDate(financialData.lastUpdated, 'full')}`;
     if (typeof setupFilters === 'function') setupFilters(financialData);
     if (typeof setupFilterBarSearchToggle === 'function') setupFilterBarSearchToggle();
 

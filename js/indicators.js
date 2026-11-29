@@ -7,19 +7,6 @@ const IndicatorRenderers = (function () {
 
     // --- Shared data extraction helpers (SRP) ---
 
-    function formatDateShort(date) {
-        // Handle both YYYY-MM-DD and ISO timestamp formats
-        const dateStr = date.includes('T') ? date : date + 'T00:00:00Z';
-        const d = new Date(dateStr);
-        // For today's entries, show time instead of date
-        const now = new Date();
-        const isToday = d.toDateString() === now.toDateString();
-        if (isToday) {
-            return d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'UTC' }) + ' UTC';
-        }
-        return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
-    }
-
     // Sort timestamp for a probabilities key. Date-only keys parse as midnight,
     // which would rank a same-day snapshot below an earlier ISO-timestamped one.
     // For today's date-only key, lastUpdated is the best available snapshot time.
@@ -235,7 +222,7 @@ const IndicatorRenderers = (function () {
             if (sortedProbabilities && sortedProbabilities.length > 1) {
                 hasHistory = true;
                 historyDataHtml = sortedProbabilities.slice(1).map(([date, probs]) => {
-                    const dateLabel = formatDateShort(date);
+                    const dateLabel = HtmlUtils.formatDateShort(date);
                     const hold = probs.rate_hold_odds || '—', cut = probs.rate_cut_odds || '—', hike = probs.rate_hike_odds || '—';
                     return `<div class="prediction-history-row prediction-history-row-inline"><span class="prediction-history-date prediction-history-date-inline">${dateLabel}</span><div class="prediction-history-content"><div class="prediction-history-item"><span class="prediction-hold-value">${hold}</span></div><div class="prediction-history-item"><span class="prediction-hike-value">${hike}</span></div><div class="prediction-history-item"><span class="prediction-cut-value">${cut}</span></div></div></div>`;
                 }).join('');
@@ -277,7 +264,7 @@ const IndicatorRenderers = (function () {
         if (pairs.length > 1) {
             hasHistory = true;
             historyDataHtml = pairs.slice(1).map(([date, pair]) => {
-                const dateLabel = formatDateShort(date);
+                const dateLabel = HtmlUtils.formatDateShort(date);
                 return `<div class="prediction-history-row prediction-history-row-inline"><span class="prediction-history-date prediction-history-date-inline">${dateLabel}</span><div class="prediction-history-content"><div class="prediction-history-item"><span class="prediction-yes-value">${pair.yes}</span></div><div class="prediction-history-item"><span class="prediction-no-value">${pair.no}</span></div></div></div>`;
             }).join('');
         }
@@ -364,7 +351,7 @@ const IndicatorRenderers = (function () {
         if (sortedProbabilities.length > 1) {
             hasHistory = true;
             historyDataHtml = sortedProbabilities.slice(1).map(([date, probs]) => {
-                const dateLabel = formatDateShort(date);
+                const dateLabel = HtmlUtils.formatDateShort(date);
                 const entries = Object.entries(probs);
                 const historyItems = entries.map(([label, value]) => {
                     return `<div class="prediction-history-item"><span class="prediction-history-label">${label}</span><span class="prediction-history-value">${value}</span></div>`;
@@ -425,7 +412,7 @@ latestDataHtml = `
             if (sortedProbabilities.length > 1) {
                 hasHistory = true;
                 historyDataHtml = sortedProbabilities.slice(1).map(([date, probs]) => {
-                    const dateLabel = formatDateShort(date);
+                    const dateLabel = HtmlUtils.formatDateShort(date);
                     const entries = Object.entries(probs).filter(([k]) => k.endsWith('_win_odds'));
                     const historyItems = entries.map(([key, val]) => {
                         const teamAbbr = key.replace('_win_odds', '');
@@ -503,7 +490,7 @@ latestDataHtml = `
                 const candidates = Object.entries(latestProbs);
                 if (candidates.length === 2) {
                     const [candidate1Name, candidate1Prob] = candidates[0], [candidate2Name, candidate2Prob] = candidates[1];
-                    const dateLabel = formatDateShort(latestDate);
+                    const dateLabel = HtmlUtils.formatDateShort(latestDate);
                     latestDataHtml = `<div class="poll-table-container"><div class="poll-table-header"><span class="poll-date">${dateLabel}</span></div><div class="poll-table-row"><span class="poll-candidate">${candidate1Name}</span><span class="poll-prob">${candidate1Prob}</span></div><div class="poll-table-row"><span class="poll-candidate">${candidate2Name}</span><span class="poll-prob">${candidate2Prob}</span></div></div>`;
                 }
             }
@@ -513,7 +500,7 @@ latestDataHtml = `
                     const candidates = Object.entries(probs);
                     if (candidates.length !== 2) return '';
                     const [candidate1Name, candidate1Prob] = candidates[0], [candidate2Name, candidate2Prob] = candidates[1];
-                    const dateLabel = formatDateShort(date);
+                    const dateLabel = HtmlUtils.formatDateShort(date);
                     return `<div class="poll-history-row"><span class="poll-history-date">${dateLabel}</span><span class="poll-history-prob">${candidate1Prob}</span><span class="poll-history-prob">${candidate2Prob}</span></div>`;
                 }).join('');
             }

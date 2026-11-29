@@ -111,7 +111,7 @@
         });
 
         if (emptyState) {
-          emptyState.style.display = 'none';
+          emptyState.hidden = true;
         }
         announceResults(0, '');
         return;
@@ -143,9 +143,9 @@
       if (emptyState) {
         if (totalMatches === 0) {
           emptyState.textContent = 'No updates found matching "' + rawQuery.trim() + '".';
-          emptyState.style.display = 'block';
+          emptyState.hidden = false;
         } else {
-          emptyState.style.display = 'none';
+          emptyState.hidden = true;
         }
       }
 
@@ -210,9 +210,9 @@
       if (!emptyState) return;
       if (visibleCategoriesCount === 0 && query) {
         emptyState.textContent = 'No indicators found matching "' + query + '".';
-        emptyState.style.display = 'block';
+        emptyState.hidden = false;
       } else {
-        emptyState.style.display = 'none';
+        emptyState.hidden = true;
       }
     }
 

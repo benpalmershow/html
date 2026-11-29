@@ -115,7 +115,13 @@
   }
 
   function formatDate(dateString, formatType = 'full') {
-    const date = new Date(dateString);
+    let date;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(dateString)) {
+      const [year, month, day] = dateString.split('-').map(Number);
+      date = new Date(year, month - 1, day);
+    } else {
+      date = new Date(dateString);
+    }
     if (formatType === 'short') {
       return date.toLocaleDateString('en-US', { month: 'numeric', day: 'numeric' });
     }
@@ -123,6 +129,16 @@
       year: 'numeric', month: 'long', day: 'numeric',
       hour: '2-digit', minute: '2-digit'
     });
+  }
+
+  function formatDateShort(date) {
+    const dateStr = date.includes('T') ? date : date + 'T00:00:00Z';
+    const parsedDate = new Date(dateStr);
+    const now = new Date();
+    if (parsedDate.toDateString() === now.toDateString()) {
+      return parsedDate.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'UTC' }) + ' UTC';
+    }
+    return parsedDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
   }
 
   function parseNumericValue(value) {
@@ -269,6 +285,7 @@
     ensureHtmlSanitizer,
     titleCaseCategory,
     formatDate,
+    formatDateShort,
     parseNumericValue,
     getBinaryPair,
     getBinaryProbabilityEntries,

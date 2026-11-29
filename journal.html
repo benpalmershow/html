@@ -65,7 +65,6 @@
   <link rel="stylesheet" href="css/components/utilities.css?v=20260614">
 
   <link rel="stylesheet" href="css/components/footer.css?v=20260614">
-  <link rel="stylesheet" href="css/components/home.css?v=20260614">
   <!-- Force a style resolution so the @view-transition opt-in is set before first paint (avoids aborted-transition console errors) -->
   <script>getComputedStyle(document.documentElement).color</script>
 
@@ -122,13 +121,13 @@
 <main id="main-content" tabindex="-1">
   <div class="filter-bar" id="journal-filters" role="toolbar" aria-label="Filter journal entries">
       <div class="filters" id="filter-buttons">
-        <div class="skeleton-filter-btn" style="width: 42px; height: 42px;"></div>
-        <div class="skeleton-filter-btn" style="width: 72px; height: 42px;"></div>
-        <div class="skeleton-filter-btn" style="width: 72px; height: 42px;"></div>
-        <div class="skeleton-filter-btn" style="width: 84px; height: 42px;"></div>
-        <div class="skeleton-filter-btn" style="width: 72px; height: 42px;"></div>
-        <div class="skeleton-filter-btn" style="width: 72px; height: 42px;"></div>
-        <div class="skeleton-filter-btn" style="width: 42px; height: 42px;"></div>
+        <div class="skeleton-filter-btn skeleton-filter-xs"></div>
+        <div class="skeleton-filter-btn skeleton-filter-sm"></div>
+        <div class="skeleton-filter-btn skeleton-filter-sm"></div>
+        <div class="skeleton-filter-btn skeleton-filter-md"></div>
+        <div class="skeleton-filter-btn skeleton-filter-sm"></div>
+        <div class="skeleton-filter-btn skeleton-filter-sm"></div>
+        <div class="skeleton-filter-btn skeleton-filter-xs"></div>
       </div>
       <search class="search-bar" id="searchBar" hidden>
         <input type="search" id="searchInput" class="search-input" placeholder="Search..." aria-label="Search journal entries" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search">

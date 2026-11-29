@@ -834,7 +834,7 @@
 
         img.src = src;
         img.alt = alt || '';
-        lightbox.style.display = 'flex';
+        lightbox.hidden = false;
         document.body.style.overflow = 'hidden';
 
         closeBtn.focus();
@@ -846,7 +846,7 @@
 
         if (!lightbox || !img) return;
 
-        lightbox.style.display = 'none';
+        lightbox.hidden = true;
         img.src = '';
         document.body.style.overflow = '';
     }
@@ -868,7 +868,7 @@
         });
 
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && lightbox.style.display === 'flex') {
+            if (e.key === 'Escape' && !lightbox.hidden) {
                 closeArtLightbox();
             }
         });

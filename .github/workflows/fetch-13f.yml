@@ -57,7 +57,7 @@ jobs:
         uses: ./.github/actions/commit-changes
         with:
           message: "chore: refresh 13F holdings from SEC EDGAR [skip ci]"
-          files: json/13f-holdings.json json/13f-ticker-map.json
+          files: json/13f-holdings.json json/13f-ticker-map.json json/fetch-status.json
 
       - name: Upload logs on failure
         if: failure()

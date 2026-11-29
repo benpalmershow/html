@@ -60,4 +60,4 @@ jobs:
         uses: ./.github/actions/commit-changes
         with:
           message: "chore: update FEC campaign finance data [skip ci]"
-          files: json/fec-data.json
+          files: json/fec-data.json json/fetch-status.json

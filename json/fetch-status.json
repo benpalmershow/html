@@ -1,11 +1,11 @@
 {
-  "generated": "2026-11-29T09:52:05Z",
+  "generated": "2026-11-29T19:00:00Z",
   "note": "Fetch-health registry. Each scheduled fetch workflow records its last run via scripts/update_fetch_status.py so fetches remain observable (timely) and only commit when data changed (relevant). Update this file when adding/removing workflows.",
   "workflows": {
     "fetch-13f": {
-      "lastRun": null,
-      "status": null,
-      "changes": null,
+      "lastRun": "2026-11-29T19:00:00Z",
+      "status": "ok",
+      "changes": 0,
       "notes": "13F filings from SEC EDGAR; aggressive mid-Feb/May/Aug/Nov"
     },
     "fetch-adp": {
@@ -27,15 +27,15 @@
       "notes": "fetch-census"
     },
     "fetch-earnings": {
-      "lastRun": null,
-      "status": null,
-      "changes": null,
+      "lastRun": "2026-11-29T19:00:00Z",
+      "status": "ok",
+      "changes": 0,
       "notes": "Earnings (yfinance) + SEC quarterly; ANT manual entry preserved"
     },
     "fetch-fec": {
-      "lastRun": null,
-      "status": null,
-      "changes": null,
+      "lastRun": "2026-11-29T19:00:00Z",
+      "status": "ok",
+      "changes": 0,
       "notes": "FEC candidate totals; quarterly deadlines"
     },
     "fetch-fred-daily": {

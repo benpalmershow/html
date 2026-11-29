@@ -60,4 +60,4 @@ jobs:
         uses: ./.github/actions/commit-changes
         with:
           message: "chore: update earnings [skip ci]"
-          files: json/earnings.json json/earnings-tickers.json
+          files: json/earnings.json json/earnings-tickers.json json/fetch-status.json

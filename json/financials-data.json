@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-11-29T00:52:30.814467Z",
+  "lastUpdated": "2026-11-29T01:05:07Z",
   "indices": [
     {
       "id": "fomc-rate-decision-december-2026",
@@ -7,7 +7,7 @@
       "color": "#e74c3c",
       "agency": "Polymarket",
       "name": "FOMC Rate Decision - December",
-      "lastUpdated": "2026-11-28T03:07:38.160006Z",
+      "lastUpdated": "2026-11-29T01:01:35.140707Z",
       "meeting_date": "Dec 8-9, 2026",
       "announcement_time": "2:00 PM ET",
       "announcement_time_iso": "2026-12-09T14:00:00-05:00",
@@ -174,6 +174,13 @@
           "rate_hike_50_bps_odds": "2¢"
         },
         "2026-11-28": {
+          "rate_cut_50_bps_odds": "0¢",
+          "rate_cut_odds": "0¢",
+          "rate_hold_odds": "4¢",
+          "rate_hike_odds": "94¢",
+          "rate_hike_50_bps_odds": "2¢"
+        },
+        "2026-11-29": {
           "rate_cut_50_bps_odds": "0¢",
           "rate_cut_odds": "0¢",
           "rate_hold_odds": "4¢",

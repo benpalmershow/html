@@ -86,10 +86,10 @@
     });
 
     if (labels.length) {
-      const pointsInOneYear = isQuarterly ? 4 : 12;
+      const pointsInFiveYears = isQuarterly ? 20 : 60;
       return {
-        labels: labels.slice(-pointsInOneYear),
-        values: values.slice(-pointsInOneYear)
+        labels: labels.slice(-pointsInFiveYears),
+        values: values.slice(-pointsInFiveYears)
       };
     }
 
@@ -130,37 +130,69 @@
     const status = container.querySelector('.journal-chart-status');
     if (status) status.remove();
 
+    const trumpStartIndex = labels.findIndex(l => l.startsWith('2025 '));
+
+    const bidenData = trumpStartIndex >= 0 
+      ? [...values.slice(0, trumpStartIndex), ...Array(labels.length - trumpStartIndex).fill(null)]
+      : values;
+    const trumpData = trumpStartIndex >= 0
+      ? [...Array(trumpStartIndex).fill(null), ...values.slice(trumpStartIndex)]
+      : Array(labels.length).fill(null);
+
+    const datasets = [];
+    if (values.some(v => v !== null)) {
+      datasets.push({
+        label: 'Biden',
+        data: bidenData,
+        borderColor: '#3b82f6',
+        backgroundColor: 'rgba(59, 130, 246, 0.1)',
+        borderWidth: 2,
+        tension: 0.35,
+        fill: true,
+        pointBackgroundColor: '#3b82f6',
+        pointBorderColor: '#fff',
+        pointBorderWidth: 1.5,
+        pointRadius: 2,
+        pointHoverRadius: 5,
+        spanGaps: true
+      });
+    }
+    if (trumpStartIndex >= 0 && values.slice(trumpStartIndex).some(v => v !== null)) {
+      datasets.push({
+        label: 'Trump',
+        data: trumpData,
+        borderColor: '#ef4444',
+        backgroundColor: 'rgba(239, 68, 68, 0.1)',
+        borderWidth: 2,
+        tension: 0.35,
+        fill: true,
+        pointBackgroundColor: '#ef4444',
+        pointBorderColor: '#fff',
+        pointBorderWidth: 1.5,
+        pointRadius: 2,
+        pointHoverRadius: 5,
+        spanGaps: true
+      });
+    }
+
     new window.Chart(canvas.getContext('2d'), {
       type: 'line',
       data: {
-        labels,
-        datasets: [{
-          label: indicatorName,
-          data: values,
-          borderColor: '#2c5f5a',
-          backgroundColor: 'rgba(44, 95, 90, 0.1)',
-          borderWidth: 2,
-          tension: 0.35,
-          fill: true,
-          pointBackgroundColor: '#2c5f5a',
-          pointBorderColor: '#fff',
-          pointBorderWidth: 1.5,
-          pointRadius: 2,
-          pointHoverRadius: 5
-        }]
+        labels: labels,
+        datasets
       },
       options: {
         responsive: true,
         maintainAspectRatio: false,
         animation: { duration: 250 },
         plugins: {
-          legend: { display: false },
+          legend: { display: true, position: 'top', labels: { usePointStyle: true, pointStyle: 'circle', font: { size: 11 } } },
           tooltip: { mode: 'index', intersect: false }
         },
         scales: {
           x: {
             grid: { display: false },
-            ticks: { maxTicksLimit: 8, maxRotation: 0 }
+            ticks: { maxTicksLimit: 10, maxRotation: 0 }
           },
           y: {
             grid: { color: 'rgba(44, 95, 90, 0.1)' },

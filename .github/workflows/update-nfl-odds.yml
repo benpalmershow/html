@@ -8,7 +8,7 @@ on:
     - cron: '*/5 0-5,12-23 * * *'
     # Post-game immediate polling: every 30 min for 4 hours after typical game end times
     # Covers all game days/end times so odds settle immediately on completion
-    - cron: '*/30 0-6 * * *'
+    - cron: '*/30 0-8 * * *'
     - cron: '*/30 20-23 * * *'
     # Post-game cleanup (Fri/Mon/Tue UTC)
     - cron: '30 3-5 * * 5'
@@ -81,7 +81,9 @@ jobs:
         continue-on-error: true
 
       - name: Fetch post-game odds (immediate refresh after games end)
-        run: python3 scripts/fetch-nfl-odds.py --week ${{ steps.week.outputs.week }} --mode post-game
+        # Sweep every listed game: the current-week selector can advance to
+        # next week before the final game's post-game odds have settled.
+        run: python3 scripts/fetch-nfl-odds.py --mode post-game
         continue-on-error: true
 
       - name: Validate odds markets exist

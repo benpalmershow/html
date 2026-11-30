@@ -95,7 +95,9 @@ jobs:
           fi
 
       - name: Apply NFL YAML to financials-data.json
-        run: python3 scripts/apply-nfl-yml.py --week ${{ steps.week.outputs.week }}
+        # Merge every recorded week so completed games remain available in the
+        # Sports week selector after the current-week odds refresh.
+        run: python3 scripts/apply-nfl-yml.py
 
       - name: Validate merged data (JSON/YAML + targeted NFL/site checks)
         run: |

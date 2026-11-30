@@ -162,6 +162,69 @@
     border-color: color-mix(in srgb, var(--category-accent, var(--logo-teal)) 50%, transparent);
 }
 
+.sports-week-filter {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-block-end: 0.625rem;
+    padding-block: 0.125rem;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: thin;
+}
+
+.sports-week-filter-label {
+    flex: none;
+    color: var(--text-secondary);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.sports-week-filter-buttons {
+    display: flex;
+    gap: 0.25rem;
+    min-inline-size: max-content;
+}
+
+.game-week-filter {
+    display: grid;
+    place-items: center;
+    min-inline-size: 2rem;
+    min-block-size: 2rem;
+    padding: 0;
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    background: var(--bg-primary);
+    color: var(--text-secondary);
+    font: inherit;
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+}
+
+.game-week-filter.is-selected {
+    border-color: var(--text-primary);
+    background: var(--text-primary);
+    color: var(--bg-primary);
+    font-weight: 700;
+}
+
+.game-week-filter:disabled {
+    opacity: 0.38;
+    cursor: not-allowed;
+}
+
+@media (pointer: coarse) {
+    .game-week-filter {
+        min-inline-size: 44px;
+        min-block-size: 44px;
+    }
+}
+
+.indicator.nfl-card .sports-team-label { color: var(--text-primary); }
+
 /* Earnings cards get special hover treatment */
 .category[data-category="Earnings"] .indicator:hover {
     border-color: var(--border-color);
@@ -199,7 +262,7 @@
 /* Accent rail removed */
 
 /* Badge sits in its own row for earnings cards, inline for others. */
-.new-badge, .week-badge, .latest-month-badge, .game-final-badge {
+.new-badge, .week-badge, .latest-month-badge {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -214,7 +277,7 @@
     line-height: 1.1;
 }
 .new-badge, .week-badge { background: var(--color-secondary); }
-.latest-month-badge, .game-final-badge { background: color-mix(in oklab, var(--color-primary), white 30%); }
+.latest-month-badge { background: color-mix(in oklab, var(--color-primary), white 30%); }
 
 .badge-link { cursor: pointer; text-decoration: none; color: inherit; }
 .badge-link:hover { opacity: 0.85; }

@@ -10,6 +10,7 @@ const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 
 const MONTH_LABELS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 const ENABLE_EARNINGS = true;
+let selectedSportsWeek = null;
 
 // Source of truth for the tickers shown in the Earnings section. The same file
 // drives scripts/fetch_earnings.py and scripts/fetch_sec_quarterly.py.
@@ -52,6 +53,52 @@ const DashboardState = (function () {
         mark13FLoaded: () => { has13FLoaded = true; }
     };
 })();
+
+function buildSportsWeekFilter(sportsIndicators) {
+    const availableWeeks = new Set(
+        sportsIndicators
+            .map(indicator => Number(indicator.week))
+            .filter(week => Number.isInteger(week) && week >= 1 && week <= 18)
+    );
+
+    if (availableWeeks.size === 0) {
+        selectedSportsWeek = null;
+        return '';
+    }
+
+    if (!availableWeeks.has(selectedSportsWeek)) {
+        selectedSportsWeek = Math.max(...availableWeeks);
+    }
+
+    const weekButtons = Array.from({ length: 18 }, (_, index) => {
+        const week = index + 1;
+        const isSelected = week === selectedSportsWeek;
+        const isAvailable = availableWeeks.has(week);
+        return `<button type="button" class="game-week-filter${isSelected ? ' is-selected' : ''}" data-week="${week}" aria-label="Week ${week}" aria-pressed="${isSelected}"${isAvailable ? '' : ' disabled'}>${week}</button>`;
+    }).join('');
+
+    return `<div class="sports-week-filter" role="region" aria-label="NFL regular-season week filter" tabindex="0"><span class="sports-week-filter-label">Week</span><div class="sports-week-filter-buttons" role="group" aria-label="Select a week">${weekButtons}</div></div>`;
+}
+
+function setupSportsWeekFilter() {
+    const container = document.getElementById('indicator-categories');
+    if (!container) return;
+
+    container.addEventListener('click', event => {
+        const button = event.target instanceof Element
+            ? event.target.closest('.game-week-filter')
+            : null;
+        if (!button || button.disabled) return;
+
+        const week = Number(button.dataset.week);
+        const sportsCategory = button.closest('.category[data-category="sports"]');
+        if (!Number.isInteger(week) || !sportsCategory) return;
+
+        selectedSportsWeek = week;
+        renderDashboard('Sports');
+        container.querySelector(`.game-week-filter[data-week="${week}"]`)?.focus();
+    });
+}
 
 /* =========================================
    Dashboard Renderer (SRP: rendering only)
@@ -261,6 +308,10 @@ function renderDashboard(filterCategory = 'all', sortByLatest = false, forceLate
         const sportsIndicators = financialData.indices.filter(
             ind => ind.category === 'Prediction Markets' && ind.game_time_iso
         );
+        const weekFilterHtml = buildSportsWeekFilter(sportsIndicators);
+        const visibleSportsIndicators = selectedSportsWeek === null
+            ? sportsIndicators
+            : sportsIndicators.filter(indicator => Number(indicator.week) === selectedSportsWeek);
         // Sports always orders by kickoff: upcoming games first (earliest
         // kickoff on top), then completed games (most recent first). A
         // title-click "reset" keeps this ordering so tonight's game stays first.
@@ -279,12 +330,15 @@ function renderDashboard(filterCategory = 'all', sortByLatest = false, forceLate
                     <span class="category-icon"><i data-lucide="trophy"></i></span>
                     <button type="button" class="category-name category-sort-btn" data-category="Sports" title="Reset sort for Sports">Sports</button>
                 </h2>
+                ${weekFilterHtml}
                 <div class="indicators-grid">
-                    ${sportsIndicators.map(indicator => createIndicatorCard(indicator, MONTHS, MONTH_LABELS, DATA_ATTRS)).join('')}
+                    ${visibleSportsIndicators.map(indicator => createIndicatorCard(indicator, MONTHS, MONTH_LABELS, DATA_ATTRS)).join('')}
                 </div>
             </div>
         `;
         indicatorContainer.innerHTML = html;
+        indicatorContainer.querySelector('.game-week-filter.is-selected')
+            ?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
         if (typeof lucide !== 'undefined') lucide.createIcons();
         setupChartIconHandlers(SELECTORS, DATA_ATTRS);
         setupCategoryFilterHandlers(SELECTORS);
@@ -869,6 +923,7 @@ function initializeDashboard() {
     setupCategoryFilterHandlers(SELECTORS);
     setupExpandHandlers(SELECTORS);
     setupCategorySortHandlers();
+    setupSportsWeekFilter();
 
     if (typeof setupIndicatorSearch === 'function') setupIndicatorSearch();
     if (typeof setupStickyObserver === 'function') setupStickyObserver();

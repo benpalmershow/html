@@ -2967,7 +2967,10 @@
         "april": "83,387",
         "may": "97,006",
         "june": "45,849",
-        "july": "33,429"
+        "july": "33,429",
+        "october": "43,994",
+        "september": "43,281",
+        "august": "52,881"
       },
       "2025": {
         "january": "49,795",
@@ -2987,13 +2990,14 @@
       "color": "#34495e",
       "agency": "Challenger Gray & Christmas",
       "name": "Job Cuts Report",
-      "lastUpdated": "2026-08-06T14:00:00Z",
+      "lastUpdated": "2026-11-05T04:30:15Z",
       "releaseDay": 6,
       "url": "https://www.challengergray.com/blog/category/job-cuts-report/",
       "change": "",
       "explanation": "The Challenger Job Cuts Report tracks monthly announcements of job cuts by U.S.-based employers. It provides insights into corporate restructuring, economic conditions, and labor market trends. The report includes reasons for layoffs and year-over-year comparisons, serving as an early indicator of labor market challenges.",
-      "releaseTimeISO": "2026-08-06T12:00:00Z",
-      "releaseTimeZone": "America/New_York"
+      "releaseTimeISO": "2026-11-05T04:30:15Z",
+      "releaseTimeZone": "America/New_York",
+      "newMonth": true
     },
     {
       "id": "jobless-claims",

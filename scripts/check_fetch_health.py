@@ -29,6 +29,7 @@ EXPECTED = {
     "fetch-fred-monthly": 960,
     "fetch-adp": 960,
     "fetch-bls": 960,
+    "fetch-challenger": 960,
     "fetch-census": 960,
     "fetch-treasury": 26,
     "fetch-usda": 500,

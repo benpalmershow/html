@@ -370,7 +370,7 @@ SOURCE_REGISTRY = {
         "source": "challenger",
         "api_id": None,
         "implemented": False,
-        "note": "Challenger Job Cuts Report is a monthly press release; no clean public API identified.",
+        "note": "Now covered by fetch-all.yml / scripts/fetch_challenger.py (Challenger Gray WordPress REST API).",
     },
     "manufacturing-pmi": {
         "agency": "ISM",

@@ -338,7 +338,7 @@ function renderDashboard(filterCategory = 'all', sortByLatest = false, forceLate
         `;
         indicatorContainer.innerHTML = html;
         indicatorContainer.querySelector('.game-week-filter.is-selected')
-            ?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+            ?.scrollIntoView({ block: 'nearest', inline: 'center' });
         if (typeof lucide !== 'undefined') lucide.createIcons();
         setupChartIconHandlers(SELECTORS, DATA_ATTRS);
         setupCategoryFilterHandlers(SELECTORS);

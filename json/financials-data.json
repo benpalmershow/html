@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-11-30T01:34:41.530752Z",
+  "lastUpdated": "2026-11-30T02:52:07Z",
   "indices": [
     {
       "id": "fomc-rate-decision-december-2026",
@@ -1286,7 +1286,8 @@
         "june": "12,904",
         "july": "12,732",
         "august": "12,246",
-        "september": "11,964"
+        "september": "11,964",
+        "october": "11,443"
       },
       "2025": {
         "march": "11,011",
@@ -1298,19 +1299,41 @@
         "september": "11,647",
         "october": "11,703",
         "november": "10,960",
-        "december": "9,992"
+        "december": "9,992",
+        "february": "11,710",
+        "january": "61,445"
       },
       "category": "Government",
       "color": "#3498db",
       "agency": "CBP",
       "name": "Southern Border Encounters",
-      "lastUpdated": "2026-11-15T21:40:00Z",
+      "lastUpdated": "2026-11-30T02:52:07Z",
       "releaseDay": 0,
       "url": "https://www.cbp.gov/newsroom/stats/southwest-land-border-encounters",
       "change": "",
       "explanation": "The number of individuals encountered by U.S. Customs and Border Protection (CBP) between ports of entry along the Southwest border. This metric includes both apprehensions (individuals taken into custody) and inadmissibles (individuals presenting at ports of entry without proper documentation). The data is reported by CBP and can vary due to seasonal migration patterns, economic conditions in home countries, and changes in U.S. immigration policies. The numbers represent unique encounters and may include multiple encounters with the same individual. This indicator is often used to analyze migration trends and border security effectiveness, though it does not represent total illegal entries, as it doesn't account for those who evade detection.",
-      "releaseTimeISO": "2026-08-15T15:00:00Z",
-      "releaseTimeZone": "America/New_York"
+      "releaseTimeISO": "2026-11-30T02:52:07Z",
+      "releaseTimeZone": "America/New_York",
+      "2023": {
+        "december": "301,981",
+        "november": "242,399",
+        "october": "240,927"
+      },
+      "2024": {
+        "april": "179,737",
+        "august": "107,473",
+        "december": "96,033",
+        "february": "189,913",
+        "january": "176,195",
+        "july": "104,100",
+        "june": "130,415",
+        "march": "189,359",
+        "may": "170,716",
+        "november": "94,183",
+        "october": "106,316",
+        "september": "101,790"
+      },
+      "newMonth": true
     },
     {
       "id": "trade-deficit",

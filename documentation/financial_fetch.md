@@ -263,40 +263,26 @@ stale value.
   FRED series was removed by the source); it is excluded from `INDICATOR_MAP`.
 - The `url` field points to the Conference Board data page, not FRED.
 
-#### Step 0c: Southern Border Encounters (CBP) — Manual Update Required
-The CBP Southwest Land Border Encounters series is **not** auto-fetched. It is
-published only inside a Tableau dashboard, which offers no data export (the
-Download menu is limited to Image/PDF/PowerPoint) and blocks the Tableau JS API
-(`getSummaryDataAsync` / `getSelectedMarksAsync` return `403
-PermissionDeniedException`). Do not waste time trying to pull it via API.
+#### Step 0c: Southern Border Encounters (CBP)
+The CBP Southwest Land Border Encounters series is automatically fetched by
+`scripts/fetch_cbp_encounters.py`, which discovers the current CSV on the
+[CBP Public Data Portal](https://www.cbp.gov/newsroom/stats/cbp-public-data-portal)
+and runs as part of the serialized `fetch-all.yml` workflow. Its existing
+schedule polls multiple times per day, so newly posted monthly files are
+incorporated on the next run without a separate writer or cron workflow.
 
-**Source:** https://www.cbp.gov/newsroom/stats/southwest-land-border-encounters
-(dashboard: `publicstats.cbp.gov/.../CBPSBOEnforcementActionsDashboardsSEPFY26/SBOEncounters9552`).
+The fetcher aggregates CSV detail rows by fiscal-year month, updates every
+available month to capture CBP revisions, and maps fiscal years into
+calendar-year JSON buckets. FY2027 October 2026, for example, is stored in the
+`"2026"` bucket as `"october"`. It preserves older history when CBP's rolling
+CSV omits it.
 
-**Fastest reliable extraction (one filter + one sweep):**
-1. Open the "SBO Encounters" view and let it finish rendering.
-2. Open the **FY** quick filter (bottom of the filter rail). Uncheck every year
-   except the target fiscal year, then click **Apply**. Isolating a single year
-   removes the line overlap (consecutive FYs sit on top of each other near zero)
-   and rescales the y-axis so every month is readable.
-3. Hover each of the 12 month ticks (OCT, NOV, DEC, JAN ... SEP) top-to-bottom and
-   read the tooltip value ("MON FY20XX 12,345 Enforcement Encounters"). With one
-   FY selected there is no ambiguity.
+**Source dashboard:** https://www.cbp.gov/newsroom/stats/southwest-land-border-encounters
 
-**CRITICAL - fiscal vs calendar year:** the dashboard is **fiscal year**
-(Oct -> Sep) but `financials-data.json` is **calendar year**. Map FY N's Oct/Nov/Dec
-into the *previous* calendar year block:
-- FY2026 Oct-Dec (2025) -> `"2025"` block (october/november/december)
-- FY2026 Jan-Sep (2026) -> `"2026"` block (january..september)
+**Download dataset:** https://www.cbp.gov/document/stats/southwest-land-border-encounters
 
-**CRITICAL - always check for revisions:** CBP revises prior months. Compare
-*every* month against the existing JSON and update any that moved, not just the
-newest one. (Last pass: April 2026 was a stale duplicate of April 2025 at 12,023;
-the correct value was 12,859.)
-
-Bump `lastUpdated` to an ISO timestamp after writing. The dashboard footer shows
-the data-currency date (e.g. "current as of 10/15/2026") - use it in `lastUpdated`
-if you want to record the source date rather than the write time.
+Preview changes without writing using `python3 scripts/fetch_cbp_encounters.py
+--dry-run`.
 
 #### Step 1: Data Sources
 **Primary Sources by Indicator:**

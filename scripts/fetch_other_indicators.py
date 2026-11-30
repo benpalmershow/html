@@ -307,7 +307,7 @@ SOURCE_REGISTRY = {
         "source": "cbp",
         "api_id": None,
         "implemented": False,
-        "note": "CBP southern border encounters needs source URL + parse logic.",
+        "note": "Now covered by fetch-all.yml / scripts/fetch_cbp_encounters.py (CBP public data portal CSV).",
     },
     "used-vehicle-value-index": {
         "agency": "Manheim",

@@ -33,6 +33,7 @@ EXPECTED = {
     "fetch-treasury": 26,
     "fetch-usda": 500,
     "fetch-other-indicators": 26,
+    "fetch-cbp-encounters": 26,
     "fetch-manheim": 960,
     "fetch-housing-sentiment": 960,
     "fetch-earnings": 240,

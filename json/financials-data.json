@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-11-30T01:09:10.052898Z",
+  "lastUpdated": "2026-11-30T01:34:41.530752Z",
   "indices": [
     {
       "id": "fomc-rate-decision-december-2026",
@@ -7500,6 +7500,1834 @@
       },
       "CIN_win_odds": "84",
       "WAS_win_odds": "16"
+    },
+    {
+      "id": "bal-cle-2026-10-18",
+      "category": "Prediction Markets",
+      "agency": "Polymarket",
+      "name": "BAL @ CLE",
+      "game_title": "Baltimore Ravens @ Cleveland Browns",
+      "game_time": "Oct 18, 2026 1:00 PM ET",
+      "game_time_iso": "2026-10-18T17:00:00Z",
+      "url": "https://polymarket.com/sports/nfl/nfl-bal-cle-2026-10-18",
+      "lastUpdated": "2026-10-19T20:19:09.422656Z",
+      "week": 6,
+      "winner": "CLE",
+      "result": "Final",
+      "probabilities": {
+        "2026-10-17": {
+          "BAL_win_odds": "62",
+          "CLE_win_odds": "38"
+        },
+        "2026-10-19": {
+          "BAL_win_odds": "0",
+          "CLE_win_odds": "100"
+        },
+        "2026-10-11": {
+          "BAL_win_odds": "64",
+          "CLE_win_odds": "36"
+        },
+        "2026-10-13": {
+          "BAL_win_odds": "60",
+          "CLE_win_odds": "40"
+        },
+        "2026-10-15": {
+          "BAL_win_odds": "64",
+          "CLE_win_odds": "36"
+        },
+        "2026-10-16": {
+          "BAL_win_odds": "60",
+          "CLE_win_odds": "40"
+        },
+        "2026-10-18": {
+          "BAL_win_odds": "62",
+          "CLE_win_odds": "38"
+        }
+      },
+      "BAL_win_odds": "0",
+      "CLE_win_odds": "100"
+    },
+    {
+      "id": "car-phi-2026-10-18",
+      "category": "Prediction Markets",
+      "agency": "Polymarket",
+      "name": "CAR @ PHI",
+      "game_title": "Carolina Panthers @ Philadelphia Eagles",
+      "game_time": "Oct 18, 2026 1:00 PM ET",
+      "game_time_iso": "2026-10-18T17:00:00Z",
+      "url": "https://polymarket.com/sports/nfl/nfl-car-phi-2026-10-18",
+      "lastUpdated": "2026-10-19T20:53:07.259198Z",
+      "week": 6,
+      "winner": "CAR",
+      "result": "Final",
+      "probabilities": {
+        "2026-10-17": {
+          "CAR_win_odds": "62",
+          "PHI_win_odds": "38"
+        },
+        "2026-10-19": {
+          "CAR_win_odds": "100",
+          "PHI_win_odds": "0"
+        },
+        "2026-10-11": {
+          "CAR_win_odds": "64",
+          "PHI_win_odds": "36"
+        },
+        "2026-10-13": {
+          "CAR_win_odds": "60",
+          "PHI_win_odds": "40"
+        },
+        "2026-10-15": {
+          "CAR_win_odds": "64",
+          "PHI_win_odds": "36"
+        },
+        "2026-10-16": {
+          "CAR_win_odds": "60",
+          "PHI_win_odds": "40"
+        },
+        "2026-10-18": {
+          "CAR_win_odds": "62",
+          "PHI_win_odds": "38"
+        }
+      },
+      "CAR_win_odds": "100",
+      "PHI_win_odds": "0"
+    },
+    {
+      "id": "chi-atl-2026-10-18",
+      "category": "Prediction Markets",
+      "agency": "Polymarket",
+      "name": "CHI @ ATL",
+      "game_title": "Chicago Bears @ Atlanta Falcons",
+      "game_time": "Oct 18, 2026 1:00 PM ET",
+      "game_time_iso": "2026-10-18T17:00:00Z",
+      "url": "https://polymarket.com/sports/nfl/nfl-chi-atl-2026-10-18",
+      "lastUpdated": "2026-10-19T20:53:07.259198Z",
+      "week": 6,
+      "winner": "CHI",
+      "result": "Final",
+      "probabilities": {
+        "2026-10-17": {
+          "CHI_win_odds": "50",
+          "ATL_win_odds": "50"
+        },
+        "2026-10-19": {
+          "CHI_win_odds": "100",
+          "ATL_win_odds": "0"
+        },
+        "2026-10-11": {
+          "CHI_win_odds": "54",
+          "ATL_win_odds": "46"
+        },
+        "2026-10-13": {
+          "CHI_win_odds": "48",
+          "ATL_win_odds": "52"
+        },
+        "2026-10-15": {
+          "CHI_win_odds": "52",
+          "ATL_win_odds": "48"
+        },
+        "2026-10-16": {
+          "CHI_win_odds": "50",
+          "ATL_win_odds": "50"
+        },
+        "2026-10-18": {
+          "CHI_win_odds": "50",
+          "ATL_win_odds": "50"
+        }
+      },
+      "CHI_win_odds": "100",
+      "ATL_win_odds": "0"
+    },
+    {
+      "id": "no-nyg-2026-10-18",
+      "category": "Prediction Markets",
+      "agency": "Polymarket",
+      "name": "NO @ NYG",
+      "game_title": "New Orleans Saints @ New York Giants",
+      "game_time": "Oct 18, 2026 1:00 PM ET",
+      "game_time_iso": "2026-10-18T17:00:00Z",
+      "url": "https://polymarket.com/sports/nfl/nfl-no-nyg-2026-10-18",
+      "lastUpdated": "2026-10-19T20:53:07.259198Z",
+      "week": 6,
+      "winner": "NO",
+      "result": "Final",
+      "probabilities": {
+        "2026-10-17": {
+          "NO_win_odds": "50",
+          "NYG_win_odds": "50"
+        },
+        "2026-10-19": {
+          "NO_win_odds": "100",
+          "NYG_win_odds": "0"
+        },
+        "2026-10-11": {
+          "NO_win_odds": "54",
+          "NYG_win_odds": "46"
+        },
+        "2026-10-13": {
+          "NO_win_odds": "48",
+          "NYG_win_odds": "52"
+        },
+        "2026-10-15": {
+          "NO_win_odds": "52",
+          "NYG_win_odds": "48"
+        },
+        "2026-10-16": {
+          "NO_win_odds": "50",
+          "NYG_win_odds": "50"
+        },
+        "2026-10-18": {
+          "NO_win_odds": "50",
+          "NYG_win_odds": "50"
+        }
+      },
+      "NO_win_odds": "100",
+      "NYG_win_odds": "0"
+    },
+    {
+      "id": "nyj-ne-2026-10-18",
+      "category": "Prediction Markets",
+      "agency": "Polymarket",
+      "name": "NYJ @ NE",
+      "game_title": "New York Jets @ New England Patriots",
+      "game_time": "Oct 18, 2026 1:00 PM ET",
+      "game_time_iso": "2026-10-18T17:00:00Z",
+      "url": "https://polymarket.com/sports/nfl/nfl-nyj-ne-2026-10-18",
+      "lastUpdated": "2026-10-19T20:37:08.079137Z",
+      "week": 6,
+      "winner": "NE",
+      "result": "Final",
+      "probabilities": {
+        "2026-10-17": {
+          "NYJ_win_odds": "24",
+          "NE_win_odds": "76"
+        },
+        "2026-10-19": {
+          "NYJ_win_odds": "0",
+          "NE_win_odds": "100"
+        },
+        "2026-10-11": {
+          "NYJ_win_odds": "28",
+          "NE_win_odds": "72"
+        },
+        "2026-10-13": {
+          "NYJ_win_odds": "22",
+          "NE_win_odds": "78"
+        },
+        "2026-10-15": {
+          "NYJ_win_odds": "26",
+          "NE_win_odds": "74"
+        },
+        "2026-10-16": {
+          "NYJ_win_odds": "24",
+          "NE_win_odds": "76"
+        },
+        "2026-10-18": {
+          "NYJ_win_odds": "24",
+          "NE_win_odds": "76"
+        }
+      },
+      "NYJ_win_odds": "0",
+      "NE_win_odds": "100"
+    },
+    {
+      "id": "pit-tb-2026-10-18",
+      "category": "Prediction Markets",
+      "agency": "Polymarket",
+      "name": "PIT @ TB",
+      "game_title": "Pittsburgh Steelers @ Tampa Bay Buccaneers",
+      "game_time": "Oct 18, 2026 1:00 PM ET",
+      "game_time_iso": "2026-10-18T17:00:00Z",
+      "url": "https://polymarket.com/sports/nfl/nfl-pit-tb-2026-10-18",
+      "lastUpdated": "2026-10-21T03:21:42.017741Z",
+      "week": 6,
+      "winner": "PIT",
+      "result": "Final",
+      "probabilities": {
+        "2026-10-17": {
+          "PIT_win_odds": "56",
+          "TB_win_odds": "44"
+        },
+        "2026-10-19": {
+          "PIT_win_odds": "100",
+          "TB_win_odds": "0"
+        },
+        "2026-10-21": {
+          "PIT_win_odds": "100",
+          "TB_win_odds": "0"
+        },
+        "2026-10-11": {
+          "PIT_win_odds": "58",
+          "TB_win_odds": "42"
+        },
+        "2026-10-13": {
+          "PIT_win_odds": "54",
+          "TB_win_odds": "46"
+        },
+        "2026-10-15": {
+          "PIT_win_odds": "58",
+          "TB_win_odds": "42"
+        },
+        "2026-10-16": {
+          "PIT_win_odds": "54",
+          "TB_win_odds": "46"
+        },
+        "2026-10-18": {
+          "PIT_win_odds": "56",
+          "TB_win_odds": "44"
+        }
+      },
+      "PIT_win_odds": "100",
+      "TB_win_odds": "0"
+    },
+    {
+      "id": "ten-ind-2026-10-18",
+      "category": "Prediction Markets",
+      "agency": "Polymarket",
+      "name": "TEN @ IND",
+      "game_title": "Tennessee Titans @ Indianapolis Colts",
+      "game_time": "Oct 18, 2026 1:00 PM ET",
+      "game_time_iso": "2026-10-18T17:00:00Z",
+      "url": "https://polymarket.com/sports/nfl/nfl-ten-ind-2026-10-18",
+      "lastUpdated": "2026-10-19T20:47:06.720989Z",
+      "week": 6,
+      "winner": "TEN",
+      "result": "Final",
+      "probabilities": {
+        "2026-10-17": {
+          "TEN_win_odds": "26",
+          "IND_win_odds": "74"
+        },
+        "2026-10-19": {
+          "TEN_win_odds": "100",
+          "IND_win_odds": "0"
+        },
+        "2026-10-11": {
+          "TEN_win_odds": "28",
+          "IND_win_odds": "72"
+        },
+        "2026-10-13": {
+          "TEN_win_odds": "24",
+          "IND_win_odds": "76"
+        },
+        "2026-10-15": {
+          "TEN_win_odds": "28",
+          "IND_win_odds": "72"
+        },
+        "2026-10-16": {
+          "TEN_win_odds": "24",
+          "IND_win_odds": "76"
+        },
+        "2026-10-18": {
+          "TEN_win_odds": "26",
+          "IND_win_odds": "74"
+        }
+      },
+      "TEN_win_odds": "100",
+      "IND_win_odds": "0"
+    },
+    {
+      "id": "hou-jax-2026-10-18",
+      "category": "Prediction Markets",
+      "agency": "Polymarket",
+      "name": "HOU @ JAX",
+      "game_title": "Houston Texans @ Jacksonville Jaguars",
+      "game_time": "Oct 18, 2026 1:30 PM ET",
+      "game_time_iso": "2026-10-18T17:30:00Z",
+      "url": "https://polymarket.com/sports/nfl/nfl-hou-jax-2026-10-18",
+      "lastUpdated": "2026-10-19T17:27:08.537289Z",
+      "week": 6,
+      "winner": "HOU",
+      "result": "Final",
+      "probabilities": {
+        "2026-10-19": {
+          "HOU_win_odds": "100",
+          "JAX_win_odds": "0"
+        },
+        "2026-10-11": {
+          "HOU_win_odds": "46",
+          "JAX_win_odds": "54"
+        },
+        "2026-10-13": {
+          "HOU_win_odds": "42",
+          "JAX_win_odds": "58"
+        },
+        "2026-10-15": {
+          "HOU_win_odds": "46",
+          "JAX_win_odds": "54"
+        },
+        "2026-10-16": {
+          "HOU_win_odds": "42",
+          "JAX_win_odds": "58"
+        },
+        "2026-10-17": {
+          "HOU_win_odds": "44",
+          "JAX_win_odds": "56"
+        },
+        "2026-10-18": {
+          "HOU_win_odds": "44",
+          "JAX_win_odds": "56"
+        }
+      },
+      "HOU_win_odds": "100",
+      "JAX_win_odds": "0"
+    },
+    {
+      "id": "ari-lar-2026-10-18",
+      "category": "Prediction Markets",
+      "agency": "Polymarket",
+      "name": "ARI @ LAR",
+      "game_title": "Arizona Cardinals @ Los Angeles Rams",
+      "game_time": "Oct 18, 2026 4:05 PM ET",
+      "game_time_iso": "2026-10-18T20:05:00Z",
+      "url": "https://polymarket.com/sports/nfl/nfl-ari-la-2026-10-18",
+      "lastUpdated": "2026-10-19T23:23:09.997836Z",
+      "week": 6,
+      "winner": "ARI",
+      "result": "Final",
+      "probabilities": {
+        "2026-10-19": {
+          "ARI_win_odds": "100",
+          "LAR_win_odds": "0"
+        },
+        "2026-10-11": {
+          "ARI_win_odds": "95",
+          "LAR_win_odds": "5"
+        },
+        "2026-10-13": {
+          "ARI_win_odds": "95",
+          "LAR_win_odds": "5"
+        },
+        "2026-10-15": {
+          "ARI_win_odds": "95",
+          "LAR_win_odds": "5"
+        },
+        "2026-10-16": {
+          "ARI_win_odds": "95",
+          "LAR_win_odds": "5"
+        },
+        "2026-10-17": {
+          "ARI_win_odds": "95",
+          "LAR_win_odds": "5"
+        },
+        "2026-10-18": {
+          "ARI_win_odds": "95",
+          "LAR_win_odds": "5"
+        }
+      },
+      "ARI_win_odds": "100",
+      "LAR_win_odds": "0"
+    },
+    {
+      "id": "buf-lv-2026-10-18",
+      "category": "Prediction Markets",
+      "agency": "Polymarket",
+      "name": "BUF @ LV",
+      "game_title": "Buffalo Bills @ Las Vegas Raiders",
+      "game_time": "Oct 18, 2026 4:25 PM ET",
+      "game_time_iso": "2026-10-18T20:25:00Z",
+      "url": "https://polymarket.com/sports/nfl/nfl-buf-lv-2026-10-18",
+      "lastUpdated": "2026-10-19T23:53:09.120163Z",
+      "week": 6,
+      "winner": "BUF",
+      "result": "Final",
+      "probabilities": {
+        "2026-10-17": {
+          "BUF_win_odds": "68",
+          "LV_win_odds": "32"
+        },
+        "2026-10-19": {
+          "BUF_win_odds": "100",
+          "LV_win_odds": "0"
+        },
+        "2026-10-11": {
+          "BUF_win_odds": "70",
+          "LV_win_odds": "30"
+        },
+        "2026-10-13": {
+          "BUF_win_odds": "66",
+          "LV_win_odds": "34"
+        },
+        "2026-10-15": {
+          "BUF_win_odds": "70",
+          "LV_win_odds": "30"
+        },
+        "2026-10-16": {
+          "BUF_win_odds": "66",
+          "LV_win_odds": "34"
+        },
+        "2026-10-18": {
+          "BUF_win_odds": "68",
+          "LV_win_odds": "32"
+        }
+      },
+      "BUF_win_odds": "100",
+      "LV_win_odds": "0"
+    },
+    {
+      "id": "lac-kc-2026-10-18",
+      "category": "Prediction Markets",
+      "agency": "Polymarket",
+      "name": "LAC @ KC",
+      "game_title": "Los Angeles Chargers @ Kansas City Chiefs",
+      "game_time": "Oct 18, 2026 4:25 PM ET",
+      "game_time_iso": "2026-10-18T20:25:00Z",
+      "url": "https://polymarket.com/sports/nfl/nfl-lac-kc-2026-10-18",
+      "lastUpdated": "2026-10-19T23:47:06.883683Z",
+      "week": 6,
+      "winner": "KC",
+      "result": "Final",
+      "probabilities": {
+        "2026-10-17": {
+          "LAC_win_odds": "22",
+          "KC_win_odds": "78"
+        },
+        "2026-10-19": {
+          "LAC_win_odds": "0",
+          "KC_win_odds": "100"
+        },
+        "2026-10-11": {
+          "LAC_win_odds": "24",
+          "KC_win_odds": "76"
+        },
+        "2026-10-13": {
+          "LAC_win_odds": "20",
+          "KC_win_odds": "80"
+        },
+        "2026-10-15": {
+          "LAC_win_odds": "24",
+          "KC_win_odds": "76"
+        },
+        "2026-10-16": {
+          "LAC_win_odds": "20",
+          "KC_win_odds": "80"
+        },
+        "2026-10-18": {
+          "LAC_win_odds": "22",
+          "KC_win_odds": "78"
+        }
+      },
+      "LAC_win_odds": "0",
+      "KC_win_odds": "100"
+    },
+    {
+      "id": "dal-gb-2026-10-18",
+      "category": "Prediction Markets",
+      "agency": "Polymarket",
+      "name": "DAL @ GB",
+      "game_title": "Dallas Cowboys @ Green Bay Packers",
+      "game_time": "Oct 18, 2026 8:20 PM ET",
+      "game_time_iso": "2026-10-19T00:20:00Z",
+      "url": "https://polymarket.com/sports/nfl/nfl-dal-gb-2026-10-19",
+      "lastUpdated": "2026-10-20T04:13:03.745227Z",
+      "week": 6,
+      "winner": "GB",
+      "result": "Final",
+      "probabilities": {
+        "2026-10-19": {
+          "DAL_win_odds": "0",
+          "GB_win_odds": "100"
+        },
+        "2026-10-20": {
+          "DAL_win_odds": "0",
+          "GB_win_odds": "100"
+        },
+        "2026-10-12": {
+          "DAL_win_odds": "5",
+          "GB_win_odds": "95"
+        },
+        "2026-10-14": {
+          "DAL_win_odds": "5",
+          "GB_win_odds": "95"
+        },
+        "2026-10-16": {
+          "DAL_win_odds": "5",
+          "GB_win_odds": "95"
+        },
+        "2026-10-17": {
+          "DAL_win_odds": "5",
+          "GB_win_odds": "95"
+        },
+        "2026-10-18": {
+          "DAL_win_odds": "5",
+          "GB_win_odds": "95"
+        }
+      },
+      "DAL_win_odds": "0",
+      "GB_win_odds": "100"
+    },
+    {
+      "id": "was-sf-2026-10-19",
+      "category": "Prediction Markets",
+      "agency": "Polymarket",
+      "name": "WAS @ SF",
+      "game_title": "Washington Commanders @ San Francisco 49ers",
+      "game_time": "Oct 19, 2026 8:15 PM ET",
+      "game_time_iso": "2026-10-20T00:15:00Z",
+      "url": "https://polymarket.com/sports/nfl/nfl-was-sf-2026-10-20",
+      "lastUpdated": "2026-10-21T03:41:17.520984Z",
+      "week": 6,
+      "winner": "SF",
+      "result": "Final",
+      "probabilities": {
+        "2026-10-19": {
+          "WAS_win_odds": "22",
+          "SF_win_odds": "78"
+        },
+        "2026-10-21": {
+          "WAS_win_odds": "0",
+          "SF_win_odds": "100"
+        },
+        "2026-10-13": {
+          "WAS_win_odds": "24",
+          "SF_win_odds": "76"
+        },
+        "2026-10-15": {
+          "WAS_win_odds": "20",
+          "SF_win_odds": "80"
+        },
+        "2026-10-17": {
+          "WAS_win_odds": "24",
+          "SF_win_odds": "76"
+        },
+        "2026-10-18": {
+          "WAS_win_odds": "20",
+          "SF_win_odds": "80"
+        },
+        "2026-10-20": {
+          "WAS_win_odds": "22",
+          "SF_win_odds": "78"
+        }
+      },
+      "WAS_win_odds": "0",
+      "SF_win_odds": "100"
+    },
+    {
+      "id": "ne-chi-2026-10-22",
+      "category": "Prediction Markets",
+      "agency": "Polymarket",
+      "name": "NE @ CHI",
+      "game_title": "New England Patriots @ Chicago Bears",
+      "game_time": "Oct 22, 2026 8:15 PM ET",
+      "game_time_iso": "2026-10-23T00:15:00Z",
+      "url": "https://polymarket.com/sports/nfl/nfl-ne-chi-2026-10-23",
+      "lastUpdated": "2026-10-24T03:43:02.124963Z",
+      "week": 7,
+      "winner": "CHI",
+      "result": "Final",
+      "probabilities": {
+        "2026-10-19": {
+          "NE_win_odds": "40",
+          "CHI_win_odds": "60"
+        },
+        "2026-10-20": {
+          "NE_win_odds": "40",
+          "CHI_win_odds": "60"
+        },
+        "2026-10-21": {
+          "NE_win_odds": "40",
+          "CHI_win_odds": "60"
+        },
+        "2026-10-22": {
+          "NE_win_odds": "40",
+          "CHI_win_odds": "60"
+        },
+        "2026-10-23": {
+          "NE_win_odds": "0",
+          "CHI_win_odds": "100"
+        },
+        "2026-10-24": {
+          "NE_win_odds": "0",
+          "CHI_win_odds": "100"
+        }
+      },
+      "NE_win_odds": "0",
+      "CHI_win_odds": "100"
+    },
+    {
+      "id": "cin-bal-2026-10-25",
+      "category": "Prediction Markets",
+      "agency": "Polymarket",
+      "name": "CIN @ BAL",
+      "game_title": "Cincinnati Bengals @ Baltimore Ravens",
+      "game_time": "Oct 25, 2026 1:00 PM ET",
+      "game_time_iso": "2026-10-25T17:00:00Z",
+      "url": "https://polymarket.com/sports/nfl/nfl-cin-bal-2026-10-25",
+      "lastUpdated": "2026-10-26T20:19:01.237668Z",
+      "week": 7,
+      "winner": "CIN",
+      "result": "Final",
+      "probabilities": {
+        "2026-10-17": {
+          "CIN_win_odds": "38",
+          "BAL_win_odds": "62"
+        },
+        "2026-10-19": {
+          "CIN_win_odds": "44",
+          "BAL_win_odds": "56"
+        },
+        "2026-10-20": {
+          "CIN_win_odds": "42",
+          "BAL_win_odds": "58"
+        },
+        "2026-10-21": {
+          "CIN_win_odds": "52",
+          "BAL_win_odds": "48"
+        },
+        "2026-10-22": {
+          "CIN_win_odds": "48",
+          "BAL_win_odds": "52"
+        },
+        "2026-10-23": {
+          "CIN_win_odds": "48",
+          "BAL_win_odds": "52"
+        },
+        "2026-10-24": {
+          "CIN_win_odds": "52",
+          "BAL_win_odds": "48"
+        },
+        "2026-10-25": {
+          "CIN_win_odds": "100",
+          "BAL_win_odds": "0"
+        },
+        "2026-10-26": {
+          "CIN_win_odds": "100",
+          "BAL_win_odds": "0"
+        }
+      },
+      "CIN_win_odds": "100",
+      "BAL_win_odds": "0"
+    },
+    {
+      "id": "cle-ten-2026-10-25",
+      "category": "Prediction Markets",
+      "agency": "Polymarket",
+      "name": "CLE @ TEN",
+      "game_title": "Cleveland Browns @ Tennessee Titans",
+      "game_time": "Oct 25, 2026 1:00 PM ET",
+      "game_time_iso": "2026-10-25T17:00:00Z",
+      "url": "https://polymarket.com/sports/nfl/nfl-cle-ten-2026-10-25",
+      "lastUpdated": "2026-10-26T20:27:03.606277Z",
+      "week": 7,
+      "winner": "CLE",
+      "result": "Final",
+      "probabilities": {
+        "2026-10-17": {
+          "CLE_win_odds": "52",
+          "TEN_win_odds": "48"
+        },
+        "2026-10-19": {
+          "CLE_win_odds": "54",
+          "TEN_win_odds": "46"
+        },
+        "2026-10-20": {
+          "CLE_win_odds": "54",
+          "TEN_win_odds": "46"
+        },
+        "2026-10-21": {
+          "CLE_win_odds": "54",
+          "TEN_win_odds": "46"
+        },
+        "2026-10-22": {
+          "CLE_win_odds": "54",
+          "TEN_win_odds": "46"
+        },
+        "2026-10-23": {
+          "CLE_win_odds": "54",
+          "TEN_win_odds": "46"
+        },
+        "2026-10-24": {
+          "CLE_win_odds": "54",
+          "TEN_win_odds": "46"
+        },
+        "2026-10-25": {
+          "CLE_win_odds": "100",
+          "TEN_win_odds": "0"
+        },
+        "2026-10-26": {
+          "CLE_win_odds": "100",
+          "TEN_win_odds": "0"
+        }
+      },
+      "CLE_win_odds": "100",
+      "TEN_win_odds": "0"
+    },
+    {
+      "id": "den-ari-2026-10-25",
+      "category": "Prediction Markets",
+      "agency": "Polymarket",
+      "name": "DEN @ ARI",
+      "game_title": "Denver Broncos @ Arizona Cardinals",
+      "game_time": "Oct 25, 2026 1:00 PM ET",
+      "game_time_iso": "2026-10-25T17:00:00Z",
+      "url": "https://polymarket.com/sports/nfl/nfl-den-ari-2026-10-25",
+      "lastUpdated": "2026-10-26T23:47:01.986315Z",
+      "week": 7,
+      "winner": "DEN",
+      "result": "Final",
+      "probabilities": {
+        "2026-10-17": {
+          "DEN_win_odds": "70",
+          "ARI_win_odds": "30"
+        },
+        "2026-10-19": {
+          "DEN_win_odds": "68",
+          "ARI_win_odds": "32"
+        },
+        "2026-10-20": {
+          "DEN_win_odds": "68",
+          "ARI_win_odds": "32"
+        },
+        "2026-10-21": {
+          "DEN_win_odds": "66",
+          "ARI_win_odds": "34"
+        },
+        "2026-10-22": {
+          "DEN_win_odds": "66",
+          "ARI_win_odds": "34"
+        },
+        "2026-10-23": {
+          "DEN_win_odds": "66",
+          "ARI_win_odds": "34"
+        },
+        "2026-10-24": {
+          "DEN_win_odds": "68",
+          "ARI_win_odds": "32"
+        },
+        "2026-10-25": {
+          "DEN_win_odds": "68",
+          "ARI_win_odds": "32"
+        },
+        "2026-10-26": {
+          "DEN_win_odds": "100",
+          "ARI_win_odds": "0"
+        }
+      },
+      "DEN_win_odds": "100",
+      "ARI_win_odds": "0"
+    },
+    {
+      "id": "gb-det-2026-10-25",
+      "category": "Prediction Markets",
+      "agency": "Polymarket",
+      "name": "GB @ DET",
+      "game_title": "Green Bay Packers @ Detroit Lions",
+      "game_time": "Oct 25, 2026 1:00 PM ET",
+      "game_time_iso": "2026-10-25T17:00:00Z",
+      "url": "https://polymarket.com/sports/nfl/nfl-gb-det-2026-10-25",
+      "lastUpdated": "2026-10-26T23:49:01.901483Z",
+      "week": 7,
+      "winner": "DET",
+      "result": "Final",
+      "probabilities": {
+        "2026-10-17": {
+          "GB_win_odds": "38",
+          "DET_win_odds": "62"
+        },
+        "2026-10-19": {
+          "GB_win_odds": "40",
+          "DET_win_odds": "60"
+        },
+        "2026-10-20": {
+          "GB_win_odds": "39",
+          "DET_win_odds": "61"
+        },
+        "2026-10-21": {
+          "GB_win_odds": "38",
+          "DET_win_odds": "62"
+        },
+        "2026-10-22": {
+          "GB_win_odds": "38",
+          "DET_win_odds": "62"
+        },
+        "2026-10-23": {
+          "GB_win_odds": "38",
+          "DET_win_odds": "62"
+        },
+        "2026-10-24": {
+          "GB_win_odds": "38",
+          "DET_win_odds": "62"
+        },
+        "2026-10-25": {
+          "GB_win_odds": "34",
+          "DET_win_odds": "66"
+        },
+        "2026-10-26": {
+          "GB_win_odds": "0",
+          "DET_win_odds": "100"
+        }
+      },
+      "GB_win_odds": "0",
+      "DET_win_odds": "100"
+    },
+    {
+      "id": "ind-min-2026-10-25",
+      "category": "Prediction Markets",
+      "agency": "Polymarket",
+      "name": "IND @ MIN",
+      "game_title": "Indianapolis Colts @ Minnesota Vikings",
+      "game_time": "Oct 25, 2026 1:00 PM ET",
+      "game_time_iso": "2026-10-25T17:00:00Z",
+      "url": "https://polymarket.com/sports/nfl/nfl-ind-min-2026-10-25",
+      "lastUpdated": "2026-10-26T20:07:02.251983Z",
+      "week": 7,
+      "winner": "MIN",
+      "result": "Final",
+      "probabilities": {
+        "2026-10-17": {
+          "IND_win_odds": "34",
+          "MIN_win_odds": "66"
+        },
+        "2026-10-19": {
+          "IND_win_odds": "30",
+          "MIN_win_odds": "70"
+        },
+        "2026-10-20": {
+          "IND_win_odds": "29",
+          "MIN_win_odds": "71"
+        },
+        "2026-10-21": {
+          "IND_win_odds": "28",
+          "MIN_win_odds": "72"
+        },
+        "2026-10-22": {
+          "IND_win_odds": "28",
+          "MIN_win_odds": "72"
+        },
+        "2026-10-23": {
+          "IND_win_odds": "28",
+          "MIN_win_odds": "72"
+        },
+        "2026-10-24": {
+          "IND_win_odds": "28",
+          "MIN_win_odds": "72"
+        },
+        "2026-10-25": {
+          "IND_win_odds": "0",
+          "MIN_win_odds": "100"
+        },
+        "2026-10-26": {
+          "IND_win_odds": "0",
+          "MIN_win_odds": "100"
+        }
+      },
+      "IND_win_odds": "0",
+      "MIN_win_odds": "100"
+    },
+    {
+      "id": "mia-nyj-2026-10-25",
+      "category": "Prediction Markets",
+      "agency": "Polymarket",
+      "name": "MIA @ NYJ",
+      "game_title": "Miami Dolphins @ New York Jets",
+      "game_time": "Oct 25, 2026 1:00 PM ET",
+      "game_time_iso": "2026-10-25T17:00:00Z",
+      "url": "https://polymarket.com/sports/nfl/nfl-mia-nyj-2026-10-25",
+      "lastUpdated": "2026-10-26T20:15:00.552945Z",
+      "week": 7,
+      "winner": "MIA",
+      "result": "Final",
+      "probabilities": {
+        "2026-10-17": {
+          "MIA_win_odds": "33",
+          "NYJ_win_odds": "67"
+        },
+        "2026-10-19": {
+          "MIA_win_odds": "32",
+          "NYJ_win_odds": "68"
+        },
+        "2026-10-20": {
+          "MIA_win_odds": "32",
+          "NYJ_win_odds": "68"
+        },
+        "2026-10-21": {
+          "MIA_win_odds": "32",
+          "NYJ_win_odds": "68"
+        },
+        "2026-10-22": {
+          "MIA_win_odds": "34",
+          "NYJ_win_odds": "66"
+        },
+        "2026-10-23": {
+          "MIA_win_odds": "34",
+          "NYJ_win_odds": "66"
+        },
+        "2026-10-24": {
+          "MIA_win_odds": "34",
+          "NYJ_win_odds": "66"
+        },
+        "2026-10-25": {
+          "MIA_win_odds": "100",
+          "NYJ_win_odds": "0"
+        },
+        "2026-10-26": {
+          "MIA_win_odds": "100",
+          "NYJ_win_odds": "0"
+        }
+      },
+      "MIA_win_odds": "100",
+      "NYJ_win_odds": "0"
+    },
+    {
+      "id": "nyg-hou-2026-10-25",
+      "category": "Prediction Markets",
+      "agency": "Polymarket",
+      "name": "NYG @ HOU",
+      "game_title": "New York Giants @ Houston Texans",
+      "game_time": "Oct 25, 2026 1:00 PM ET",
+      "game_time_iso": "2026-10-25T17:00:00Z",
+      "url": "https://polymarket.com/sports/nfl/nfl-nyg-hou-2026-10-25",
+      "lastUpdated": "2026-10-26T21:01:05.314059Z",
+      "week": 7,
+      "winner": "NYG",
+      "result": "Final",
+      "probabilities": {
+        "2026-10-17": {
+          "NYG_win_odds": "24",
+          "HOU_win_odds": "76"
+        },
+        "2026-10-19": {
+          "NYG_win_odds": "22",
+          "HOU_win_odds": "78"
+        },
+        "2026-10-20": {
+          "NYG_win_odds": "22",
+          "HOU_win_odds": "78"
+        },
+        "2026-10-21": {
+          "NYG_win_odds": "20",
+          "HOU_win_odds": "80"
+        },
+        "2026-10-22": {
+          "NYG_win_odds": "20",
+          "HOU_win_odds": "80"
+        },
+        "2026-10-23": {
+          "NYG_win_odds": "20",
+          "HOU_win_odds": "80"
+        },
+        "2026-10-24": {
+          "NYG_win_odds": "20",
+          "HOU_win_odds": "80"
+        },
+        "2026-10-25": {
+          "NYG_win_odds": "100",
+          "HOU_win_odds": "0"
+        },
+        "2026-10-26": {
+          "NYG_win_odds": "100",
+          "HOU_win_odds": "0"
+        }
+      },
+      "NYG_win_odds": "100",
+      "HOU_win_odds": "0"
+    },
+    {
+      "id": "pit-no-2026-10-25",
+      "category": "Prediction Markets",
+      "agency": "Polymarket",
+      "name": "PIT @ NO",
+      "game_title": "Pittsburgh Steelers @ New Orleans Saints",
+      "game_time": "Oct 25, 2026 1:00 PM ET",
+      "game_time_iso": "2026-10-25T17:00:00Z",
+      "url": "https://polymarket.com/sports/nfl/nfl-pit-no-2026-10-25",
+      "lastUpdated": "2026-10-26T17:01:04.528252Z",
+      "week": 7,
+      "winner": "PIT",
+      "result": "Final",
+      "probabilities": {
+        "2026-10-17": {
+          "PIT_win_odds": "56",
+          "NO_win_odds": "44"
+        },
+        "2026-10-19": {
+          "PIT_win_odds": "60",
+          "NO_win_odds": "40"
+        },
+        "2026-10-20": {
+          "PIT_win_odds": "64",
+          "NO_win_odds": "36"
+        },
+        "2026-10-21": {
+          "PIT_win_odds": "62",
+          "NO_win_odds": "38"
+        },
+        "2026-10-22": {
+          "PIT_win_odds": "62",
+          "NO_win_odds": "38"
+        },
+        "2026-10-23": {
+          "PIT_win_odds": "62",
+          "NO_win_odds": "38"
+        },
+        "2026-10-24": {
+          "PIT_win_odds": "60",
+          "NO_win_odds": "40"
+        },
+        "2026-10-25": {
+          "PIT_win_odds": "100",
+          "NO_win_odds": "0"
+        },
+        "2026-10-26": {
+          "PIT_win_odds": "100",
+          "NO_win_odds": "0"
+        }
+      },
+      "PIT_win_odds": "100",
+      "NO_win_odds": "0"
+    },
+    {
+      "id": "sf-atl-2026-10-25",
+      "category": "Prediction Markets",
+      "agency": "Polymarket",
+      "name": "SF @ ATL",
+      "game_title": "San Francisco 49ers @ Atlanta Falcons",
+      "game_time": "Oct 25, 2026 1:00 PM ET",
+      "game_time_iso": "2026-10-25T17:00:00Z",
+      "url": "https://polymarket.com/sports/nfl/nfl-sf-atl-2026-10-25",
+      "lastUpdated": "2026-10-26T20:29:02.24058Z",
+      "week": 7,
+      "winner": "ATL",
+      "result": "Final",
+      "probabilities": {
+        "2026-10-17": {
+          "SF_win_odds": "66",
+          "ATL_win_odds": "34"
+        },
+        "2026-10-19": {
+          "SF_win_odds": "68",
+          "ATL_win_odds": "32"
+        },
+        "2026-10-20": {
+          "SF_win_odds": "66",
+          "ATL_win_odds": "34"
+        },
+        "2026-10-21": {
+          "SF_win_odds": "58",
+          "ATL_win_odds": "42"
+        },
+        "2026-10-22": {
+          "SF_win_odds": "58",
+          "ATL_win_odds": "42"
+        },
+        "2026-10-23": {
+          "SF_win_odds": "58",
+          "ATL_win_odds": "42"
+        },
+        "2026-10-24": {
+          "SF_win_odds": "58",
+          "ATL_win_odds": "42"
+        },
+        "2026-10-25": {
+          "SF_win_odds": "0",
+          "ATL_win_odds": "100"
+        },
+        "2026-10-26": {
+          "SF_win_odds": "0",
+          "ATL_win_odds": "100"
+        }
+      },
+      "SF_win_odds": "0",
+      "ATL_win_odds": "100"
+    },
+    {
+      "id": "tb-car-2026-10-25",
+      "category": "Prediction Markets",
+      "agency": "Polymarket",
+      "name": "TB @ CAR",
+      "game_title": "Tampa Bay Buccaneers @ Carolina Panthers",
+      "game_time": "Oct 25, 2026 1:00 PM ET",
+      "game_time_iso": "2026-10-25T17:00:00Z",
+      "url": "https://polymarket.com/sports/nfl/nfl-tb-car-2026-10-25",
+      "lastUpdated": "2026-10-26T20:07:02.251983Z",
+      "week": 7,
+      "winner": "TB",
+      "result": "Final",
+      "probabilities": {
+        "2026-10-17": {
+          "TB_win_odds": "43",
+          "CAR_win_odds": "57"
+        },
+        "2026-10-19": {
+          "TB_win_odds": "38",
+          "CAR_win_odds": "62"
+        },
+        "2026-10-20": {
+          "TB_win_odds": "39",
+          "CAR_win_odds": "61"
+        },
+        "2026-10-21": {
+          "TB_win_odds": "40",
+          "CAR_win_odds": "60"
+        },
+        "2026-10-22": {
+          "TB_win_odds": "42",
+          "CAR_win_odds": "58"
+        },
+        "2026-10-23": {
+          "TB_win_odds": "42",
+          "CAR_win_odds": "58"
+        },
+        "2026-10-24": {
+          "TB_win_odds": "42",
+          "CAR_win_odds": "58"
+        },
+        "2026-10-25": {
+          "TB_win_odds": "100",
+          "CAR_win_odds": "0"
+        },
+        "2026-10-26": {
+          "TB_win_odds": "100",
+          "CAR_win_odds": "0"
+        }
+      },
+      "TB_win_odds": "100",
+      "CAR_win_odds": "0"
+    },
+    {
+      "id": "lar-lv-2026-10-25",
+      "category": "Prediction Markets",
+      "agency": "Polymarket",
+      "name": "LAR @ LV",
+      "game_title": "Los Angeles Rams @ Las Vegas Raiders",
+      "game_time": "Oct 25, 2026 4:25 PM ET",
+      "game_time_iso": "2026-10-25T20:25:00Z",
+      "url": "https://polymarket.com/sports/nfl/nfl-la-lv-2026-10-25",
+      "lastUpdated": "2026-10-26T23:51:02.533519Z",
+      "week": 7,
+      "winner": "LAR",
+      "result": "Final",
+      "probabilities": {
+        "2026-10-19": {
+          "LAR_win_odds": "67",
+          "LV_win_odds": "33"
+        },
+        "2026-10-20": {
+          "LAR_win_odds": "66",
+          "LV_win_odds": "34"
+        },
+        "2026-10-21": {
+          "LAR_win_odds": "66",
+          "LV_win_odds": "34"
+        },
+        "2026-10-22": {
+          "LAR_win_odds": "66",
+          "LV_win_odds": "34"
+        },
+        "2026-10-23": {
+          "LAR_win_odds": "64",
+          "LV_win_odds": "36"
+        },
+        "2026-10-24": {
+          "LAR_win_odds": "62",
+          "LV_win_odds": "38"
+        },
+        "2026-10-25": {
+          "LAR_win_odds": "97",
+          "LV_win_odds": "3"
+        },
+        "2026-10-26": {
+          "LAR_win_odds": "100",
+          "LV_win_odds": "0"
+        }
+      },
+      "LAR_win_odds": "100",
+      "LV_win_odds": "0"
+    },
+    {
+      "id": "kc-sea-2026-10-25",
+      "category": "Prediction Markets",
+      "agency": "Polymarket",
+      "name": "KC @ SEA",
+      "game_title": "Kansas City Chiefs @ Seattle Seahawks",
+      "game_time": "Oct 25, 2026 8:20 PM ET",
+      "game_time_iso": "2026-10-26T00:20:00Z",
+      "url": "https://polymarket.com/sports/nfl/nfl-kc-sea-2026-10-26",
+      "lastUpdated": "2026-10-27T03:37:00.476631Z",
+      "week": 7,
+      "winner": "SEA",
+      "result": "Final",
+      "probabilities": {
+        "2026-10-19": {
+          "KC_win_odds": "46",
+          "SEA_win_odds": "54"
+        },
+        "2026-10-20": {
+          "KC_win_odds": "46",
+          "SEA_win_odds": "54"
+        },
+        "2026-10-21": {
+          "KC_win_odds": "42",
+          "SEA_win_odds": "58"
+        },
+        "2026-10-22": {
+          "KC_win_odds": "42",
+          "SEA_win_odds": "58"
+        },
+        "2026-10-24": {
+          "KC_win_odds": "42",
+          "SEA_win_odds": "58"
+        },
+        "2026-10-25": {
+          "KC_win_odds": "42",
+          "SEA_win_odds": "58"
+        },
+        "2026-10-26": {
+          "KC_win_odds": "0",
+          "SEA_win_odds": "100"
+        },
+        "2026-10-27": {
+          "KC_win_odds": "0",
+          "SEA_win_odds": "100"
+        }
+      },
+      "KC_win_odds": "0",
+      "SEA_win_odds": "100"
+    },
+    {
+      "id": "dal-phi-2026-10-26",
+      "category": "Prediction Markets",
+      "agency": "Polymarket",
+      "name": "DAL @ PHI",
+      "game_title": "Dallas Cowboys @ Philadelphia Eagles",
+      "game_time": "Oct 26, 2026 8:15 PM ET",
+      "game_time_iso": "2026-10-27T00:15:00Z",
+      "url": "https://polymarket.com/sports/nfl/nfl-dal-phi-2026-10-27",
+      "lastUpdated": "2026-10-28T03:40:22.27181Z",
+      "week": 7,
+      "winner": "DAL",
+      "result": "Final",
+      "probabilities": {
+        "2026-10-19": {
+          "DAL_win_odds": "66",
+          "PHI_win_odds": "34"
+        },
+        "2026-10-20": {
+          "DAL_win_odds": "66",
+          "PHI_win_odds": "34"
+        },
+        "2026-10-21": {
+          "DAL_win_odds": "66",
+          "PHI_win_odds": "34"
+        },
+        "2026-10-22": {
+          "DAL_win_odds": "64",
+          "PHI_win_odds": "36"
+        },
+        "2026-10-23": {
+          "DAL_win_odds": "64",
+          "PHI_win_odds": "36"
+        },
+        "2026-10-24": {
+          "DAL_win_odds": "66",
+          "PHI_win_odds": "34"
+        },
+        "2026-10-25": {
+          "DAL_win_odds": "68",
+          "PHI_win_odds": "32"
+        },
+        "2026-10-26": {
+          "DAL_win_odds": "66",
+          "PHI_win_odds": "34"
+        },
+        "2026-10-27": {
+          "DAL_win_odds": "100",
+          "PHI_win_odds": "0"
+        },
+        "2026-10-28": {
+          "DAL_win_odds": "100",
+          "PHI_win_odds": "0"
+        }
+      },
+      "DAL_win_odds": "100",
+      "PHI_win_odds": "0"
+    },
+    {
+      "id": "car-gb-2026-10-29",
+      "category": "Prediction Markets",
+      "agency": "Polymarket",
+      "name": "CAR @ GB",
+      "game_title": "Carolina Panthers @ Green Bay Packers",
+      "game_time": "Oct 29, 2026 8:15 PM ET",
+      "game_time_iso": "2026-10-30T00:15:00Z",
+      "url": "https://polymarket.com/sports/nfl/nfl-car-gb-2026-10-30",
+      "lastUpdated": "2026-10-31T03:44:41.593335Z",
+      "week": 8,
+      "winner": "GB",
+      "result": "Final",
+      "probabilities": {
+        "2026-10-30": {
+          "CAR_win_odds": "0",
+          "GB_win_odds": "100"
+        },
+        "2026-10-31": {
+          "CAR_win_odds": "0",
+          "GB_win_odds": "100"
+        },
+        "2026-10-23": {
+          "CAR_win_odds": "18",
+          "GB_win_odds": "82"
+        },
+        "2026-10-25": {
+          "CAR_win_odds": "14",
+          "GB_win_odds": "86"
+        },
+        "2026-10-27": {
+          "CAR_win_odds": "18",
+          "GB_win_odds": "82"
+        },
+        "2026-10-28": {
+          "CAR_win_odds": "14",
+          "GB_win_odds": "86"
+        },
+        "2026-10-29": {
+          "CAR_win_odds": "16",
+          "GB_win_odds": "84"
+        }
+      },
+      "CAR_win_odds": "0",
+      "GB_win_odds": "100"
+    },
+    {
+      "id": "ari-dal-2026-11-01",
+      "category": "Prediction Markets",
+      "agency": "Polymarket",
+      "name": "ARI @ DAL",
+      "game_title": "Arizona Cardinals @ Dallas Cowboys",
+      "game_time": "Nov 1, 2026 1:00 PM ET",
+      "game_time_iso": "2026-11-01T17:00:00Z",
+      "url": "https://polymarket.com/sports/nfl/nfl-ari-dal-2026-11-01",
+      "lastUpdated": "2026-11-02T22:07:43.289368Z",
+      "week": 8,
+      "winner": "ARI",
+      "result": "Final",
+      "probabilities": {
+        "2026-10-30": {
+          "ARI_win_odds": "26",
+          "DAL_win_odds": "74"
+        },
+        "2026-10-31": {
+          "ARI_win_odds": "26",
+          "DAL_win_odds": "74"
+        },
+        "2026-11-01": {
+          "ARI_win_odds": "24",
+          "DAL_win_odds": "76"
+        },
+        "2026-11-02": {
+          "ARI_win_odds": "100",
+          "DAL_win_odds": "0"
+        },
+        "2026-10-25": {
+          "ARI_win_odds": "28",
+          "DAL_win_odds": "72"
+        },
+        "2026-10-27": {
+          "ARI_win_odds": "22",
+          "DAL_win_odds": "78"
+        },
+        "2026-10-29": {
+          "ARI_win_odds": "26",
+          "DAL_win_odds": "74"
+        }
+      },
+      "ARI_win_odds": "100",
+      "DAL_win_odds": "0"
+    },
+    {
+      "id": "atl-tb-2026-11-01",
+      "category": "Prediction Markets",
+      "agency": "Polymarket",
+      "name": "ATL @ TB",
+      "game_title": "Atlanta Falcons @ Tampa Bay Buccaneers",
+      "game_time": "Nov 1, 2026 1:00 PM ET",
+      "game_time_iso": "2026-11-01T17:00:00Z",
+      "url": "https://polymarket.com/sports/nfl/nfl-atl-tb-2026-11-01",
+      "lastUpdated": "2026-11-02T21:11:44.252721Z",
+      "week": 8,
+      "winner": "TB",
+      "result": "Final",
+      "probabilities": {
+        "2026-10-30": {
+          "ATL_win_odds": "44",
+          "TB_win_odds": "56"
+        },
+        "2026-10-31": {
+          "ATL_win_odds": "44",
+          "TB_win_odds": "56"
+        },
+        "2026-11-01": {
+          "ATL_win_odds": "46",
+          "TB_win_odds": "54"
+        },
+        "2026-11-02": {
+          "ATL_win_odds": "0",
+          "TB_win_odds": "100"
+        },
+        "2026-10-25": {
+          "ATL_win_odds": "48",
+          "TB_win_odds": "52"
+        },
+        "2026-10-27": {
+          "ATL_win_odds": "44",
+          "TB_win_odds": "56"
+        },
+        "2026-10-29": {
+          "ATL_win_odds": "48",
+          "TB_win_odds": "52"
+        }
+      },
+      "ATL_win_odds": "0",
+      "TB_win_odds": "100"
+    },
+    {
+      "id": "bal-buf-2026-11-01",
+      "category": "Prediction Markets",
+      "agency": "Polymarket",
+      "name": "BAL @ BUF",
+      "game_title": "Baltimore Ravens @ Buffalo Bills",
+      "game_time": "Nov 1, 2026 1:00 PM ET",
+      "game_time_iso": "2026-11-01T17:00:00Z",
+      "url": "https://polymarket.com/sports/nfl/nfl-bal-buf-2026-11-01",
+      "lastUpdated": "2026-11-02T22:01:46.204936Z",
+      "week": 8,
+      "winner": "BUF",
+      "result": "Final",
+      "probabilities": {
+        "2026-10-30": {
+          "BAL_win_odds": "38",
+          "BUF_win_odds": "62"
+        },
+        "2026-10-31": {
+          "BAL_win_odds": "38",
+          "BUF_win_odds": "62"
+        },
+        "2026-11-01": {
+          "BAL_win_odds": "38",
+          "BUF_win_odds": "62"
+        },
+        "2026-11-02": {
+          "BAL_win_odds": "0",
+          "BUF_win_odds": "100"
+        },
+        "2026-10-25": {
+          "BAL_win_odds": "42",
+          "BUF_win_odds": "58"
+        },
+        "2026-10-27": {
+          "BAL_win_odds": "36",
+          "BUF_win_odds": "64"
+        },
+        "2026-10-29": {
+          "BAL_win_odds": "40",
+          "BUF_win_odds": "60"
+        }
+      },
+      "BAL_win_odds": "0",
+      "BUF_win_odds": "100"
+    },
+    {
+      "id": "cle-pit-2026-11-01",
+      "category": "Prediction Markets",
+      "agency": "Polymarket",
+      "name": "CLE @ PIT",
+      "game_title": "Cleveland Browns @ Pittsburgh Steelers",
+      "game_time": "Nov 1, 2026 1:00 PM ET",
+      "game_time_iso": "2026-11-01T17:00:00Z",
+      "url": "https://polymarket.com/sports/nfl/nfl-cle-pit-2026-11-01",
+      "lastUpdated": "2026-11-02T21:25:39.979152Z",
+      "week": 8,
+      "winner": "PIT",
+      "result": "Final",
+      "probabilities": {
+        "2026-10-30": {
+          "CLE_win_odds": "36",
+          "PIT_win_odds": "64"
+        },
+        "2026-10-31": {
+          "CLE_win_odds": "36",
+          "PIT_win_odds": "64"
+        },
+        "2026-11-01": {
+          "CLE_win_odds": "34",
+          "PIT_win_odds": "66"
+        },
+        "2026-11-02": {
+          "CLE_win_odds": "0",
+          "PIT_win_odds": "100"
+        },
+        "2026-10-25": {
+          "CLE_win_odds": "38",
+          "PIT_win_odds": "62"
+        },
+        "2026-10-27": {
+          "CLE_win_odds": "32",
+          "PIT_win_odds": "68"
+        },
+        "2026-10-29": {
+          "CLE_win_odds": "36",
+          "PIT_win_odds": "64"
+        }
+      },
+      "CLE_win_odds": "0",
+      "PIT_win_odds": "100"
+    },
+    {
+      "id": "ind-jax-2026-11-01",
+      "category": "Prediction Markets",
+      "agency": "Polymarket",
+      "name": "IND @ JAX",
+      "game_title": "Indianapolis Colts @ Jacksonville Jaguars",
+      "game_time": "Nov 1, 2026 1:00 PM ET",
+      "game_time_iso": "2026-11-01T17:00:00Z",
+      "url": "https://polymarket.com/sports/nfl/nfl-ind-jax-2026-11-01",
+      "lastUpdated": "2026-11-02T21:25:39.979152Z",
+      "week": 8,
+      "winner": "JAX",
+      "result": "Final",
+      "probabilities": {
+        "2026-10-30": {
+          "IND_win_odds": "20",
+          "JAX_win_odds": "80"
+        },
+        "2026-10-31": {
+          "IND_win_odds": "20",
+          "JAX_win_odds": "80"
+        },
+        "2026-11-01": {
+          "IND_win_odds": "18",
+          "JAX_win_odds": "82"
+        },
+        "2026-11-02": {
+          "IND_win_odds": "0",
+          "JAX_win_odds": "100"
+        },
+        "2026-10-25": {
+          "IND_win_odds": "22",
+          "JAX_win_odds": "78"
+        },
+        "2026-10-27": {
+          "IND_win_odds": "16",
+          "JAX_win_odds": "84"
+        },
+        "2026-10-29": {
+          "IND_win_odds": "20",
+          "JAX_win_odds": "80"
+        }
+      },
+      "IND_win_odds": "0",
+      "JAX_win_odds": "100"
+    },
+    {
+      "id": "min-det-2026-11-01",
+      "category": "Prediction Markets",
+      "agency": "Polymarket",
+      "name": "MIN @ DET",
+      "game_title": "Minnesota Vikings @ Detroit Lions",
+      "game_time": "Nov 1, 2026 1:00 PM ET",
+      "game_time_iso": "2026-11-01T17:00:00Z",
+      "url": "https://polymarket.com/sports/nfl/nfl-min-det-2026-11-01",
+      "lastUpdated": "2026-11-02T21:27:40.130447Z",
+      "week": 8,
+      "winner": "DET",
+      "result": "Final",
+      "probabilities": {
+        "2026-10-30": {
+          "MIN_win_odds": "38",
+          "DET_win_odds": "62"
+        },
+        "2026-10-31": {
+          "MIN_win_odds": "38",
+          "DET_win_odds": "62"
+        },
+        "2026-11-01": {
+          "MIN_win_odds": "38",
+          "DET_win_odds": "62"
+        },
+        "2026-11-02": {
+          "MIN_win_odds": "0",
+          "DET_win_odds": "100"
+        },
+        "2026-10-25": {
+          "MIN_win_odds": "40",
+          "DET_win_odds": "60"
+        },
+        "2026-10-27": {
+          "MIN_win_odds": "36",
+          "DET_win_odds": "64"
+        },
+        "2026-10-29": {
+          "MIN_win_odds": "40",
+          "DET_win_odds": "60"
+        }
+      },
+      "MIN_win_odds": "0",
+      "DET_win_odds": "100"
+    },
+    {
+      "id": "ten-cin-2026-11-01",
+      "category": "Prediction Markets",
+      "agency": "Polymarket",
+      "name": "TEN @ CIN",
+      "game_title": "Tennessee Titans @ Cincinnati Bengals",
+      "game_time": "Nov 1, 2026 1:00 PM ET",
+      "game_time_iso": "2026-11-01T17:00:00Z",
+      "url": "https://polymarket.com/sports/nfl/nfl-ten-cin-2026-11-01",
+      "lastUpdated": "2026-11-02T22:07:43.289368Z",
+      "week": 8,
+      "winner": "CIN",
+      "result": "Final",
+      "probabilities": {
+        "2026-10-30": {
+          "TEN_win_odds": "14",
+          "CIN_win_odds": "86"
+        },
+        "2026-10-31": {
+          "TEN_win_odds": "14",
+          "CIN_win_odds": "86"
+        },
+        "2026-11-01": {
+          "TEN_win_odds": "12",
+          "CIN_win_odds": "88"
+        },
+        "2026-11-02": {
+          "TEN_win_odds": "0",
+          "CIN_win_odds": "100"
+        },
+        "2026-10-25": {
+          "TEN_win_odds": "14",
+          "CIN_win_odds": "86"
+        },
+        "2026-10-27": {
+          "TEN_win_odds": "10",
+          "CIN_win_odds": "90"
+        },
+        "2026-10-29": {
+          "TEN_win_odds": "14",
+          "CIN_win_odds": "86"
+        }
+      },
+      "TEN_win_odds": "0",
+      "CIN_win_odds": "100"
+    },
+    {
+      "id": "lac-lar-2026-11-01",
+      "category": "Prediction Markets",
+      "agency": "Polymarket",
+      "name": "LAC @ LAR",
+      "game_title": "Los Angeles Chargers @ Los Angeles Rams",
+      "game_time": "Nov 1, 2026 4:05 PM ET",
+      "game_time_iso": "2026-11-01T20:05:00Z",
+      "url": "https://polymarket.com/sports/nfl/nfl-lac-la-2026-11-01",
+      "lastUpdated": "2026-11-03T00:12:19.603915Z",
+      "week": 8,
+      "winner": "LAR",
+      "result": "Final",
+      "probabilities": {
+        "2026-10-30": {
+          "LAC_win_odds": "26",
+          "LAR_win_odds": "74"
+        },
+        "2026-10-31": {
+          "LAC_win_odds": "26",
+          "LAR_win_odds": "74"
+        },
+        "2026-11-01": {
+          "LAC_win_odds": "26",
+          "LAR_win_odds": "74"
+        },
+        "2026-11-02": {
+          "LAC_win_odds": "0",
+          "LAR_win_odds": "100"
+        },
+        "2026-11-03": {
+          "LAC_win_odds": "0",
+          "LAR_win_odds": "100"
+        }
+      },
+      "LAC_win_odds": "0",
+      "LAR_win_odds": "100"
+    },
+    {
+      "id": "kc-den-2026-11-01",
+      "category": "Prediction Markets",
+      "agency": "Polymarket",
+      "name": "KC @ DEN",
+      "game_title": "Kansas City Chiefs @ Denver Broncos",
+      "game_time": "Nov 1, 2026 4:25 PM ET",
+      "game_time_iso": "2026-11-01T20:25:00Z",
+      "url": "https://polymarket.com/sports/nfl/nfl-kc-den-2026-11-01",
+      "lastUpdated": "2026-11-03T00:56:21.912004Z",
+      "week": 8,
+      "winner": "DEN",
+      "result": "Final",
+      "probabilities": {
+        "2026-10-30": {
+          "KC_win_odds": "52",
+          "DEN_win_odds": "48"
+        },
+        "2026-10-31": {
+          "KC_win_odds": "52",
+          "DEN_win_odds": "48"
+        },
+        "2026-11-01": {
+          "KC_win_odds": "50",
+          "DEN_win_odds": "50"
+        },
+        "2026-11-02": {
+          "KC_win_odds": "0",
+          "DEN_win_odds": "100"
+        },
+        "2026-11-03": {
+          "KC_win_odds": "0",
+          "DEN_win_odds": "100"
+        }
+      },
+      "KC_win_odds": "0",
+      "DEN_win_odds": "100"
+    },
+    {
+      "id": "chi-sea-2026-11-02",
+      "category": "Prediction Markets",
+      "agency": "Polymarket",
+      "name": "CHI @ SEA",
+      "game_title": "Chicago Bears @ Seattle Seahawks",
+      "game_time": "Nov 2, 2026 8:15 PM ET",
+      "game_time_iso": "2026-11-03T01:15:00Z",
+      "url": "https://polymarket.com/sports/nfl/nfl-chi-sea-2026-11-03",
+      "lastUpdated": "2026-11-04T04:44:18.326756Z",
+      "week": 8,
+      "winner": "CHI",
+      "result": "Final",
+      "probabilities": {
+        "2026-10-30": {
+          "CHI_win_odds": "38",
+          "SEA_win_odds": "62"
+        },
+        "2026-10-31": {
+          "CHI_win_odds": "38",
+          "SEA_win_odds": "62"
+        },
+        "2026-11-01": {
+          "CHI_win_odds": "38",
+          "SEA_win_odds": "62"
+        },
+        "2026-11-02": {
+          "CHI_win_odds": "38",
+          "SEA_win_odds": "62"
+        },
+        "2026-11-03": {
+          "CHI_win_odds": "100",
+          "SEA_win_odds": "0"
+        },
+        "2026-11-04": {
+          "CHI_win_odds": "100",
+          "SEA_win_odds": "0"
+        }
+      },
+      "CHI_win_odds": "100",
+      "SEA_win_odds": "0"
     }
   ]
 }

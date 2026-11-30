@@ -77,7 +77,7 @@ function buildSportsWeekFilter(sportsIndicators) {
         return `<button type="button" class="game-week-filter${isSelected ? ' is-selected' : ''}" data-week="${week}" aria-label="Week ${week}" aria-pressed="${isSelected}"${isAvailable ? '' : ' disabled'}>${week}</button>`;
     }).join('');
 
-    return `<div class="sports-week-filter" role="region" aria-label="NFL regular-season week filter" tabindex="0"><span class="sports-week-filter-label">Week</span><div class="sports-week-filter-buttons" role="group" aria-label="Select a week">${weekButtons}</div></div>`;
+    return `<div class="sports-week-filter"><span class="sports-week-filter-label">Week</span><div class="sports-week-filter-scroll" role="region" aria-label="NFL regular-season weeks" tabindex="0"><div class="sports-week-filter-buttons" role="group" aria-label="Select a week">${weekButtons}</div></div></div>`;
 }
 
 function setupSportsWeekFilter() {

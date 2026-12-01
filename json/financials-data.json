@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-01T01:24:59Z",
+  "lastUpdated": "2026-12-01T04:34:28.671966Z",
   "indices": [
     {
       "id": "fomc-rate-decision-december-2026",
@@ -5677,8 +5677,10 @@
       "game_time": "Dec 01, 2026 12:00 AM ET",
       "game_time_iso": "2026-12-01T00:00:00Z",
       "url": "https://polymarket.com/sports/nfl/nfl-car-tb-2026-12-01",
-      "lastUpdated": "2026-11-30T17:31:14.192887Z",
+      "lastUpdated": "2026-12-01T04:33:11.631606Z",
       "week": 12,
+      "winner": "CAR",
+      "result": "Final",
       "probabilities": {
         "2026-11-25": {
           "CAR_win_odds": "40",
@@ -5703,10 +5705,18 @@
         "2026-11-30": {
           "CAR_win_odds": "36",
           "TB_win_odds": "64"
+        },
+        "2026-12-01": {
+          "CAR_win_odds": "100",
+          "TB_win_odds": "0"
+        },
+        "2026-12-02": {
+          "CAR_win_odds": "100",
+          "TB_win_odds": "0"
         }
       },
-      "CAR_win_odds": "36",
-      "TB_win_odds": "64"
+      "CAR_win_odds": "100",
+      "TB_win_odds": "0"
     },
     {
       "id": "nfl-gb-la-2026-11-26",
@@ -9394,13 +9404,13 @@
       "lastUpdated": "2026-12-01T00:49:11.5847Z",
       "week": 13,
       "probabilities": {
-        "2026-12-01": {
-          "CIN_win_odds": "76",
-          "CLE_win_odds": "24"
-        },
         "2026-11-29": {
           "CIN_win_odds": "79",
           "CLE_win_odds": "21"
+        },
+        "2026-12-01": {
+          "CIN_win_odds": "74",
+          "CLE_win_odds": "26"
         },
         "2026-12-03": {
           "CIN_win_odds": "78",
@@ -9434,13 +9444,13 @@
       "lastUpdated": "2026-12-01T00:51:12.73448Z",
       "week": 13,
       "probabilities": {
-        "2026-12-01": {
-          "DET_win_odds": "70",
-          "ATL_win_odds": "30"
-        },
         "2026-11-29": {
           "DET_win_odds": "73",
           "ATL_win_odds": "27"
+        },
+        "2026-12-01": {
+          "DET_win_odds": "68",
+          "ATL_win_odds": "32"
         },
         "2026-12-03": {
           "DET_win_odds": "72",
@@ -9514,13 +9524,13 @@
       "lastUpdated": "2026-12-01T00:49:11.5847Z",
       "week": 13,
       "probabilities": {
-        "2026-12-01": {
-          "JAX_win_odds": "36",
-          "CHI_win_odds": "64"
-        },
         "2026-11-29": {
           "JAX_win_odds": "39",
           "CHI_win_odds": "61"
+        },
+        "2026-12-01": {
+          "JAX_win_odds": "34",
+          "CHI_win_odds": "66"
         },
         "2026-12-03": {
           "JAX_win_odds": "38",
@@ -9554,13 +9564,13 @@
       "lastUpdated": "2026-12-01T00:51:12.73448Z",
       "week": 13,
       "probabilities": {
-        "2026-12-01": {
-          "LAC_win_odds": "24",
-          "TB_win_odds": "76"
-        },
         "2026-11-29": {
           "LAC_win_odds": "27",
           "TB_win_odds": "73"
+        },
+        "2026-12-01": {
+          "LAC_win_odds": "22",
+          "TB_win_odds": "78"
         },
         "2026-12-03": {
           "LAC_win_odds": "26",
@@ -9594,13 +9604,13 @@
       "lastUpdated": "2026-12-01T00:49:11.5847Z",
       "week": 13,
       "probabilities": {
-        "2026-12-01": {
-          "SF_win_odds": "70",
-          "NYG_win_odds": "30"
-        },
         "2026-11-29": {
           "SF_win_odds": "73",
           "NYG_win_odds": "27"
+        },
+        "2026-12-01": {
+          "SF_win_odds": "68",
+          "NYG_win_odds": "32"
         },
         "2026-12-03": {
           "SF_win_odds": "72",

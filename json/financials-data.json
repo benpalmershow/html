@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-01T16:56:56.026446Z",
+  "lastUpdated": "2026-12-01T18:41:04Z",
   "indices": [
     {
       "id": "fomc-rate-decision-december-2026",
@@ -7,14 +7,14 @@
       "color": "#e74c3c",
       "agency": "Polymarket",
       "name": "FOMC Rate Decision - December",
-      "lastUpdated": "2026-12-01T01:21:11.149528Z",
+      "lastUpdated": "2026-12-01T18:38:19.833764Z",
       "meeting_date": "Dec 8-9, 2026",
       "announcement_time": "2:00 PM ET",
       "announcement_time_iso": "2026-12-09T14:00:00-05:00",
       "url": "https://polymarket.com/event/fed-decision-in-december-20260729232808632",
       "kalshi_url": "https://kalshi.com/markets/kxfeddecision/fed-meeting/kxfeddecision-26dec",
       "polymarket_url": "https://polymarket.com/event/fed-decision-in-december-20260729232808632",
-      "rate_hold_odds": "2¢",
+      "rate_hold_odds": "1¢",
       "rate_cut_odds": "0¢",
       "rate_hike_odds": "95¢",
       "change": "",
@@ -197,9 +197,9 @@
         "2026-12-01": {
           "rate_cut_50_bps_odds": "0¢",
           "rate_cut_odds": "0¢",
-          "rate_hold_odds": "2¢",
+          "rate_hold_odds": "1¢",
           "rate_hike_odds": "95¢",
-          "rate_hike_50_bps_odds": "2¢"
+          "rate_hike_50_bps_odds": "4¢"
         }
       },
       "explanation": "Polymarket prediction on the December 8-9, 2026 FOMC rate decision. Market-implied odds assign 78% to a 25 bps increase, 20% to no change, and <1% to 25 bps decrease / 50+ bps increase. Current federal funds target range 3.75%-4.00%. Volume: $14.9M.",
@@ -207,7 +207,7 @@
       "releaseTimeZone": "America/New_York",
       "newMonth": true,
       "rate_cut_50_bps_odds": "0¢",
-      "rate_hike_50_bps_odds": "2¢"
+      "rate_hike_50_bps_odds": "4¢"
     },
     {
       "id": "trump-impeachment",
@@ -2324,8 +2324,9 @@
         "may": "$2,168.4B",
         "june": "$2,187.3B",
         "july": "$2,184.0B",
-        "august": "$2,227.4B",
-        "september": "$2,186.1B"
+        "august": "$2,207.0B",
+        "september": "$2,179.7B",
+        "october": "$2,215.7B"
       },
       "2025": {
         "march": "$2,162B",
@@ -2343,7 +2344,7 @@
       "color": "#e67e22",
       "agency": "Commerce",
       "name": "Construction Spending",
-      "lastUpdated": "2026-11-05T15:36:37Z",
+      "lastUpdated": "2026-12-01T18:40:45Z",
       "releaseDay": 2,
       "url": "https://www.census.gov/construction/c30/current/index.html",
       "change": "",

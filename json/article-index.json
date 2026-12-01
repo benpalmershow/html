@@ -1,5 +1,21 @@
 [
   {
+    "id": "2026-12-01-spaghett",
+    "url": "/article.html?slug=2026-12-01-spaghett",
+    "source": "article/posts/2026-12-01-spaghett.md",
+    "title": "Spaghett",
+    "date": "2026-12-01",
+    "dateTime": "2026-12-01T00:00:00Z",
+    "category": "journal",
+    "tags": [
+      "cocktails",
+      "food"
+    ],
+    "wordCount": 283,
+    "readingMinutes": 1,
+    "journalSlug": "spaghett"
+  },
+  {
     "id": "2026-12-01-tyranny-of-the-fall",
     "url": "/article.html?slug=2026-12-01-tyranny-of-the-fall",
     "source": "article/posts/2026-12-01-tyranny-of-the-fall.md",
@@ -1237,9 +1253,7 @@
     "date": "2026-06-14",
     "dateTime": "2026-06-14T20:27:00Z",
     "category": "poem",
-    "tags": [
-      "poetry"
-    ],
+    "tags": [],
     "wordCount": 1089,
     "readingMinutes": 5,
     "journalSlug": "expert-fake"

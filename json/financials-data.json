@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-01T04:34:28.671966Z",
+  "lastUpdated": "2026-12-01T19:26:15Z",
   "indices": [
     {
       "id": "fomc-rate-decision-december-2026",
@@ -605,7 +605,10 @@
         "may": "4.32",
         "june": "4.19",
         "july": "4.09",
-        "august": "4.10"
+        "august": "4.10",
+        "september": "4.13",
+        "october": "4.14",
+        "november": "4.16"
       },
       "2025": {
         "september": "4.35",
@@ -617,12 +620,12 @@
       "color": "#34495e",
       "agency": "Chicago Fed",
       "name": "Real-Time Unemployment Rate Forecast",
-      "lastUpdated": "2026-08-28T14:00:00Z",
+      "lastUpdated": "2026-11-24T14:00:00Z",
       "releaseDay": 0,
       "url": "https://www.chicagofed.org/research/data/chicago-fed-labor-market-indicators/latest-release",
       "change": "",
       "explanation": "The Chicago Fed's Real-Time Unemployment Rate Forecast provides an estimate of the current unemployment rate using high-frequency data from sources like payroll processing, job search websites, and government filings. It aims to provide a more timely indicator of labor market conditions than the official unemployment rate, which is released with a lag. The forecast is updated weekly and can signal changes in employment trends before they appear in official statistics.",
-      "releaseTimeISO": "2026-08-15T12:00:00Z",
+      "releaseTimeISO": "2026-11-24T14:00:00Z",
       "releaseTimeZone": "America/New_York"
     },
     {
@@ -873,7 +876,9 @@
         "june": "6.35",
         "july": "6.285",
         "august": "6.6870",
-        "september": "6.7110"
+        "september": "6.7110",
+        "october": "6.48",
+        "november": "5.60"
       },
       "2025": {
         "march": "4.56",
@@ -891,12 +896,12 @@
       "color": "#f39c12",
       "agency": "CME",
       "name": "Copper Futures",
-      "lastUpdated": "2026-10-09T14:00:00Z",
+      "lastUpdated": "2026-11-30T15:00:00Z",
       "releaseDay": 0,
       "url": "https://www.cmegroup.com/markets/metals/base/copper.quotes.html",
       "change": "",
       "explanation": "The price of high-grade copper futures contracts traded on the COMEX division of the Chicago Mercantile Exchange (CME). Copper is often called 'Dr. Copper' for its ability to predict economic trends due to its widespread use in construction, electronics, and manufacturing. Prices are quoted in US dollars per pound. Copper demand is closely tied to global industrial activity, particularly in emerging markets like China. The metal is also seen as a barometer of global economic health, with rising prices often indicating strong manufacturing activity and economic growth. Copper is highly sensitive to changes in global supply (from mining) and demand (from industrial usage), as well as inventory levels at major exchanges like the London Metal Exchange (LME).",
-      "releaseTimeISO": "2026-10-15T15:00:00Z",
+      "releaseTimeISO": "2026-11-30T15:00:00Z",
       "releaseTimeZone": "America/New_York"
     },
     {
@@ -2128,7 +2133,8 @@
         "july": "+10.5",
         "august": "+5",
         "september": "-4",
-        "october": "+6"
+        "october": "+10.3",
+        "november": "+17.1"
       },
       "2025": {
         "may": "2.50",
@@ -2144,14 +2150,14 @@
       "color": "#2ecc71",
       "agency": "Chicago Fed",
       "name": "Chicago Fed Survey of Economic Conditions",
-      "lastUpdated": "2026-10-22T15:00:00Z",
+      "lastUpdated": "2026-11-23T15:00:00Z",
       "releaseDay": 22,
       "url": "https://www.chicagofed.org/research/data/cfsec/current-data",
       "change": "",
       "explanation": "The Chicago Fed Survey of Economic Conditions (CFSEC) Activity Index measures changes in overall business activity in the Seventh Federal Reserve District, which includes Illinois, Indiana, Iowa, Michigan, and Wisconsin. The index is based on a survey of organizations and is a diffusion index where positive values indicate above-average growth and negative values indicate below-average growth. It's released monthly and serves as an early indicator of regional economic conditions.",
-      "releaseTimeISO": "2026-10-22T15:00:00Z",
+      "releaseTimeISO": "2026-11-23T15:00:00Z",
       "releaseTimeZone": "America/New_York",
-      "newMonth": false
+      "newMonth": true
     },
     {
       "id": "monthly-retail-sales",

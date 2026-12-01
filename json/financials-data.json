@@ -7,14 +7,14 @@
       "color": "#e74c3c",
       "agency": "Polymarket",
       "name": "FOMC Rate Decision - December",
-      "lastUpdated": "2026-12-01T01:21:11.149528Z",
+      "lastUpdated": "2026-12-01T18:38:19.833764Z",
       "meeting_date": "Dec 8-9, 2026",
       "announcement_time": "2:00 PM ET",
       "announcement_time_iso": "2026-12-09T14:00:00-05:00",
       "url": "https://polymarket.com/event/fed-decision-in-december-20260729232808632",
       "kalshi_url": "https://kalshi.com/markets/kxfeddecision/fed-meeting/kxfeddecision-26dec",
       "polymarket_url": "https://polymarket.com/event/fed-decision-in-december-20260729232808632",
-      "rate_hold_odds": "2¢",
+      "rate_hold_odds": "1¢",
       "rate_cut_odds": "0¢",
       "rate_hike_odds": "95¢",
       "change": "",
@@ -197,9 +197,9 @@
         "2026-12-01": {
           "rate_cut_50_bps_odds": "0¢",
           "rate_cut_odds": "0¢",
-          "rate_hold_odds": "2¢",
+          "rate_hold_odds": "1¢",
           "rate_hike_odds": "95¢",
-          "rate_hike_50_bps_odds": "2¢"
+          "rate_hike_50_bps_odds": "4¢"
         }
       },
       "explanation": "Polymarket prediction on the December 8-9, 2026 FOMC rate decision. Market-implied odds assign 78% to a 25 bps increase, 20% to no change, and <1% to 25 bps decrease / 50+ bps increase. Current federal funds target range 3.75%-4.00%. Volume: $14.9M.",
@@ -207,7 +207,7 @@
       "releaseTimeZone": "America/New_York",
       "newMonth": true,
       "rate_cut_50_bps_odds": "0¢",
-      "rate_hike_50_bps_odds": "2¢"
+      "rate_hike_50_bps_odds": "4¢"
     },
     {
       "id": "trump-impeachment",
@@ -2324,8 +2324,9 @@
         "may": "$2,168.4B",
         "june": "$2,187.3B",
         "july": "$2,184.0B",
-        "august": "$2,227.4B",
-        "september": "$2,186.1B"
+        "august": "$2,207.0B",
+        "september": "$2,179.7B",
+        "october": "$2,215.7B"
       },
       "2025": {
         "march": "$2,162B",
@@ -2343,7 +2344,7 @@
       "color": "#e67e22",
       "agency": "Commerce",
       "name": "Construction Spending",
-      "lastUpdated": "2026-11-05T15:36:37Z",
+      "lastUpdated": "2026-12-01T18:40:45Z",
       "releaseDay": 2,
       "url": "https://www.census.gov/construction/c30/current/index.html",
       "change": "",
@@ -9401,7 +9402,7 @@
       "game_time": "Dec 06, 2026 12:00 AM ET",
       "game_time_iso": "2026-12-06T00:00:00Z",
       "url": "https://polymarket.com/sports/nfl/nfl-cin-cle-2026-12-06",
-      "lastUpdated": "2026-12-01T00:49:11.5847Z",
+      "lastUpdated": "2026-12-01T16:54:19.444586Z",
       "week": 13,
       "probabilities": {
         "2026-11-29": {
@@ -9441,7 +9442,7 @@
       "game_time": "Dec 06, 2026 12:00 AM ET",
       "game_time_iso": "2026-12-06T00:00:00Z",
       "url": "https://polymarket.com/sports/nfl/nfl-det-atl-2026-12-06",
-      "lastUpdated": "2026-12-01T00:51:12.73448Z",
+      "lastUpdated": "2026-12-01T16:52:19.552071Z",
       "week": 13,
       "probabilities": {
         "2026-11-29": {
@@ -9481,7 +9482,7 @@
       "game_time": "Dec 06, 2026 12:00 AM ET",
       "game_time_iso": "2026-12-06T00:00:00Z",
       "url": "https://polymarket.com/sports/nfl/nfl-gb-no-2026-12-06",
-      "lastUpdated": "2026-12-01T00:53:11.778111Z",
+      "lastUpdated": "2026-12-01T16:52:19.552071Z",
       "week": 13,
       "probabilities": {
         "2026-12-01": {
@@ -9521,7 +9522,7 @@
       "game_time": "Dec 06, 2026 12:00 AM ET",
       "game_time_iso": "2026-12-06T00:00:00Z",
       "url": "https://polymarket.com/sports/nfl/nfl-jax-chi-2026-12-06",
-      "lastUpdated": "2026-12-01T00:49:11.5847Z",
+      "lastUpdated": "2026-12-01T16:54:19.444586Z",
       "week": 13,
       "probabilities": {
         "2026-11-29": {
@@ -9533,24 +9534,24 @@
           "CHI_win_odds": "66"
         },
         "2026-12-03": {
-          "JAX_win_odds": "38",
-          "CHI_win_odds": "62"
+          "JAX_win_odds": "40",
+          "CHI_win_odds": "60"
         },
         "2026-12-04": {
-          "JAX_win_odds": "35",
-          "CHI_win_odds": "65"
-        },
-        "2026-12-05": {
           "JAX_win_odds": "37",
           "CHI_win_odds": "63"
         },
+        "2026-12-05": {
+          "JAX_win_odds": "39",
+          "CHI_win_odds": "61"
+        },
         "2026-12-06": {
-          "JAX_win_odds": "36",
-          "CHI_win_odds": "64"
+          "JAX_win_odds": "38",
+          "CHI_win_odds": "62"
         }
       },
-      "JAX_win_odds": "36",
-      "CHI_win_odds": "64"
+      "JAX_win_odds": "38",
+      "CHI_win_odds": "62"
     },
     {
       "id": "lac-tb-2026-12-06",
@@ -9561,7 +9562,7 @@
       "game_time": "Dec 06, 2026 12:00 AM ET",
       "game_time_iso": "2026-12-06T00:00:00Z",
       "url": "https://polymarket.com/sports/nfl/nfl-lac-tb-2026-12-06",
-      "lastUpdated": "2026-12-01T00:51:12.73448Z",
+      "lastUpdated": "2026-12-01T16:50:20.643827Z",
       "week": 13,
       "probabilities": {
         "2026-11-29": {
@@ -9601,7 +9602,7 @@
       "game_time": "Dec 06, 2026 12:00 AM ET",
       "game_time_iso": "2026-12-06T00:00:00Z",
       "url": "https://polymarket.com/sports/nfl/nfl-sf-nyg-2026-12-06",
-      "lastUpdated": "2026-12-01T00:49:11.5847Z",
+      "lastUpdated": "2026-12-01T16:50:20.643827Z",
       "week": 13,
       "probabilities": {
         "2026-11-29": {
@@ -9641,7 +9642,7 @@
       "game_time": "Dec 04, 2026 12:00 AM ET",
       "game_time_iso": "2026-12-04T00:00:00Z",
       "url": "https://polymarket.com/sports/nfl/nfl-kc-la-2026-12-04",
-      "lastUpdated": "2026-12-01T00:53:11.778111Z",
+      "lastUpdated": "2026-12-01T16:52:19.552071Z",
       "week": 13,
       "probabilities": {
         "2026-12-01": {

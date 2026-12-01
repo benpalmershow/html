@@ -146,13 +146,34 @@ function calculateYoYChange(indicator, MONTHS = DEFAULT_MONTHS) {
     const latest = getLatestDataPoint(indicator, MONTHS);
     if (!latest) return null;
 
-    const previousYearData = indicator[latest.year - 1];
-    const yearBackValue = (previousYearData && previousYearData[latest.month] !== undefined) ? previousYearData[latest.month] : indicator[latest.month];
-    const yearBackNumeric = extractNumericValue(yearBackValue);
-    if (!isValidData(yearBackValue) || yearBackNumeric === null || yearBackNumeric === 0) return null;
+    // Try the latest month first, then fall back to previous months until we find one with valid YoY
+    for (let offset = 0; offset < MONTHS.length; offset++) {
+        const monthIndex = (latest.monthIndex - offset + MONTHS.length) % MONTHS.length;
+        const checkMonth = MONTHS[monthIndex];
+        
+        // Find the year for this month (could be current year or previous year depending on month)
+        let checkYear = latest.year;
+        if (monthIndex > latest.monthIndex) {
+            checkYear = latest.year - 1;
+        }
+        
+        const value = indicator[checkYear]?.[checkMonth];
+        if (!isValidData(value)) continue;
+        const currentNumeric = extractNumericValue(value);
+        if (currentNumeric === null) continue;
+        
+        const previousYearData = indicator[checkYear - 1];
+        const yearBackValue = (previousYearData && previousYearData[checkMonth] !== undefined) ? previousYearData[checkMonth] : indicator[checkMonth];
+        const yearBackNumeric = extractNumericValue(yearBackValue);
+        if (!isValidData(yearBackValue) || yearBackNumeric === null || yearBackNumeric === 0) continue;
 
-    const changeResult = calculatePercentChange(latest.numeric, yearBackNumeric);
-    return changeResult ? { percentChange: changeResult.percentChange, numberChange: changeResult.numberChange, currentRawValue: latest.value } : null;
+        const changeResult = calculatePercentChange(currentNumeric, yearBackNumeric);
+        if (changeResult) {
+            return { percentChange: changeResult.percentChange, numberChange: changeResult.numberChange, currentRawValue: value };
+        }
+    }
+
+    return null;
 }
 
 function calculateAllMonthlyChanges(indicator, MONTHS = DEFAULT_MONTHS) {

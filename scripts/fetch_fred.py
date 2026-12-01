@@ -101,9 +101,10 @@ INDICATOR_MAP = {
     "U.S. Petroleum Exports": "PAUELS",  # weekly
     "Oil (Brent)": "DCOILBRENTEU",  # spot; not SA
     "Personal Consumption Expenditures (PCE)": "PCE",  # SA in level? PCE is nominal; check - but keep existing series; values stored as formatted
-"GDP": "A191RL1Q225SBEA",  # Real GDP, percent change from preceding period, SAAR quarterly, BEA via FRED
+    "GDP": "A191RL1Q225SBEA",  # Real GDP, percent change from preceding period, SAAR quarterly, BEA via FRED
     "Dollar Value Index": "DTWEXBGS",  # daily index, not SA
     "Lumber (PPI)": "WPU081",  # PPI by Commodity: Lumber
+    "Chicago Fed Survey of Economic Conditions": "CFSBCACTIVITY",  # NSA, monthly
 }
 
 # Consumer Confidence (Conference Board) is NOT auto-fetched here.
@@ -141,6 +142,7 @@ DEFAULT_DECIMALS = {
     "Case-Shiller National Home Price Index": 1,
     "PPI": 3,
     "Lumber (PPI)": 3,
+    "Chicago Fed Survey of Economic Conditions": 1,
 }
 
 # Per-indicator forced decimal precision, overriding existing_value detection.

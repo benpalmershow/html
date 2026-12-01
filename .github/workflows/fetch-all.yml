@@ -68,6 +68,7 @@ jobs:
           run fetch-treasury python3 scripts/fetch_treasury.py
           run fetch-usda python3 scripts/fetch_usda.py
           run fetch-other-indicators python3 scripts/fetch_other_indicators.py
+          run fetch-crack-spread python3 scripts/fetch_crack_spread.py
           run fetch-cbp-encounters python3 scripts/fetch_cbp_encounters.py
           run fetch-manheim python3 scripts/fetch_manheim.py
           run fetch-housing-sentiment python3 scripts/fetch_housing_sentiment.py

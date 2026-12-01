@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-01T00:54:48.000602Z",
+  "lastUpdated": "2026-12-01T01:24:59Z",
   "indices": [
     {
       "id": "fomc-rate-decision-december-2026",
@@ -7,16 +7,16 @@
       "color": "#e74c3c",
       "agency": "Polymarket",
       "name": "FOMC Rate Decision - December",
-      "lastUpdated": "2026-11-30T11:03:32.20448Z",
+      "lastUpdated": "2026-12-01T01:21:11.149528Z",
       "meeting_date": "Dec 8-9, 2026",
       "announcement_time": "2:00 PM ET",
       "announcement_time_iso": "2026-12-09T14:00:00-05:00",
       "url": "https://polymarket.com/event/fed-decision-in-december-20260729232808632",
       "kalshi_url": "https://kalshi.com/markets/kxfeddecision/fed-meeting/kxfeddecision-26dec",
       "polymarket_url": "https://polymarket.com/event/fed-decision-in-december-20260729232808632",
-      "rate_hold_odds": "3¢",
+      "rate_hold_odds": "2¢",
       "rate_cut_odds": "0¢",
-      "rate_hike_odds": "96¢",
+      "rate_hike_odds": "95¢",
       "change": "",
       "probabilities": {
         "2026-11-06": {
@@ -193,6 +193,13 @@
           "rate_hold_odds": "3¢",
           "rate_hike_odds": "96¢",
           "rate_hike_50_bps_odds": "2¢"
+        },
+        "2026-12-01": {
+          "rate_cut_50_bps_odds": "0¢",
+          "rate_cut_odds": "0¢",
+          "rate_hold_odds": "2¢",
+          "rate_hike_odds": "95¢",
+          "rate_hike_50_bps_odds": "2¢"
         }
       },
       "explanation": "Polymarket prediction on the December 8-9, 2026 FOMC rate decision. Market-implied odds assign 78% to a 25 bps increase, 20% to no change, and <1% to 25 bps decrease / 50+ bps increase. Current federal funds target range 3.75%-4.00%. Volume: $14.9M.",
@@ -288,7 +295,7 @@
         "august": "4.75",
         "september": "5.29",
         "october": "4.94",
-        "november": "4.8"
+        "november": "4.9"
       },
       "2025": {
         "march": "4.28",
@@ -306,7 +313,7 @@
       "color": "#2ecc71",
       "agency": "FRED",
       "name": "10-yr Treasury Yield",
-      "lastUpdated": "2026-11-28T03:09:21Z",
+      "lastUpdated": "2026-12-01T01:24:27Z",
       "releaseDay": 0,
       "url": "https://fred.stlouisfed.org/series/DGS10",
       "change": "",
@@ -743,7 +750,8 @@
         "june": "5.70",
         "july": "6.06",
         "august": "6.23",
-        "september": "6.30"
+        "september": "6.30",
+        "october": "6.04"
       },
       "2025": {
         "january": "5.52",
@@ -763,7 +771,7 @@
       "color": "#f39c12",
       "agency": "USDA NASS",
       "name": "Wheat",
-      "lastUpdated": "2026-11-12T02:25:27Z",
+      "lastUpdated": "2026-12-01T01:24:57Z",
       "releaseDay": 0,
       "url": "https://quickstats.nass.usda.gov/",
       "change": "",
@@ -783,7 +791,8 @@
         "june": "11.30",
         "july": "11.60",
         "august": "12.10",
-        "september": "12.20"
+        "september": "12.20",
+        "october": "11.80"
       },
       "2025": {
         "january": "10.00",
@@ -803,7 +812,7 @@
       "color": "#f39c12",
       "agency": "USDA NASS",
       "name": "Soybeans",
-      "lastUpdated": "2026-11-12T02:25:26Z",
+      "lastUpdated": "2026-12-01T01:24:56Z",
       "releaseDay": 0,
       "url": "https://quickstats.nass.usda.gov/",
       "change": "",
@@ -823,7 +832,8 @@
         "june": "254.00",
         "july": "246.00",
         "august": "231.00",
-        "september": "223.00"
+        "september": "223.00",
+        "october": "224.00"
       },
       "2025": {
         "january": "199.00",
@@ -843,7 +853,7 @@
       "color": "#f39c12",
       "agency": "USDA NASS",
       "name": "Beef",
-      "lastUpdated": "2026-11-12T02:25:28Z",
+      "lastUpdated": "2026-12-01T01:24:58Z",
       "releaseDay": 0,
       "url": "https://quickstats.nass.usda.gov/",
       "change": "",
@@ -1212,7 +1222,8 @@
         "july": "$39,771,617,162,466.97",
         "august": "$40,175,641,071,634.14",
         "september": "$40,171,825,101,340.31",
-        "october": "$40,524,510,013,062.41"
+        "october": "$40,524,510,013,062.41",
+        "november": "$40,822,875,319,521.59"
       },
       "2025": {
         "march": "$36,216,627,186,278.78",
@@ -1230,7 +1241,7 @@
       "color": "#3498db",
       "agency": "Treasury",
       "name": "Treasury Debt Level",
-      "lastUpdated": "2026-11-03T16:42:53Z",
+      "lastUpdated": "2026-12-01T01:24:53Z",
       "releaseDay": 0,
       "url": "https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/debt-to-the-penny",
       "change": "",

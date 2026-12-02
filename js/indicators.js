@@ -562,6 +562,21 @@ latestDataHtml = `
         return { latestDataHtml, historyDataHtml, hasHistory: true };
     }
 
+    function renderMonthValueHtml(valueHtml) {
+        const text = String(valueHtml ?? '');
+        const match = text.match(/^([+-]?)(\$?)([\d,]+(?:\.\d+)?)([KMBT])?(\s*\([^)]*\))?$/i);
+        if (!match) return text;
+        const mult = { K: 1e3, M: 1e6, B: 1e9, T: 1e12 }[(match[4] || '').toUpperCase()] || 1;
+        const num = parseFloat(match[3].replace(/,/g, '')) * mult;
+        const abs = Math.abs(num);
+        if (!Number.isFinite(num) || abs < 1_000_000) return text;
+        const [div, suffix] = abs >= 1e12 ? [1e12, 'T'] : abs >= 1e9 ? [1e9, 'B'] : [1e6, 'M'];
+        const compact = (num / div).toFixed(1).replace(/\.0$/, '');
+        const compactText = `${match[1]}${match[2]}${compact}${suffix}${match[5] || ''}`;
+        if (abs >= 1e12) return `<span class="mv-compact mv-compact-forced">${compactText}</span>`;
+        return `<span class="mv-full" title="${text}">${text}</span><span class="mv-compact">${compactText}</span>`;
+    }
+
     function renderInterestOnDebt(indicator, MONTHS, MONTH_LABELS) {
         const availableData = collectMonthlyData(indicator, MONTHS, MONTH_LABELS);
         let latestDataHtml = '', historyDataHtml = '', hasHistory = false;
@@ -597,18 +612,18 @@ latestDataHtml = `
             const latest = availableData[0];
             const extraHtml = buildExtraHtml(indicator, latest, MONTHS);
             const latestTooltip = buildLabelTooltip(indicator, latest, MONTHS);
-            latestDataHtml = `<div class="latest-data-row"><span class="month-label" title="${latestTooltip}">${latest.label}:</span><span class="month-value">${latest.value}${extraHtml}</span></div>`;
+            latestDataHtml = `<div class="latest-data-row"><span class="month-label" title="${latestTooltip}">${latest.label}:</span><span class="month-value">${renderMonthValueHtml(latest.value)}${extraHtml}</span></div>`;
             if (availableData.length > 1) {
                 const second = availableData[1];
                 const secondExtraHtml = buildExtraHtml(indicator, second, MONTHS);
                 const secondTooltip = buildLabelTooltip(indicator, second, MONTHS);
-                latestDataHtml += `<div class="latest-data-row"><span class="month-label" title="${secondTooltip}">${second.label}:</span><span class="month-value">${second.value}${secondExtraHtml}</span></div>`;
+                latestDataHtml += `<div class="latest-data-row"><span class="month-label" title="${secondTooltip}">${second.label}:</span><span class="month-value">${renderMonthValueHtml(second.value)}${secondExtraHtml}</span></div>`;
                 hasHistory = availableData.length > 2;
                 for (let i = 2; i < availableData.length; i++) {
                     const item = availableData[i];
                     const historyExtraHtml = buildExtraHtml(indicator, item, MONTHS);
                     const historyTooltip = buildLabelTooltip(indicator, item, MONTHS);
-                    historyDataHtml += `<div class="data-row"><span class="month-label" title="${historyTooltip}">${item.label}:</span><span class="month-value">${item.value}${historyExtraHtml}</span></div>`;
+                    historyDataHtml += `<div class="data-row"><span class="month-label" title="${historyTooltip}">${item.label}:</span><span class="month-value">${renderMonthValueHtml(item.value)}${historyExtraHtml}</span></div>`;
                 }
             }
         } else {
@@ -687,13 +702,13 @@ latestDataHtml = `
             const latest = availableData[0];
             const extraHtml = buildExtraHtml(indicator, latest, MONTHS);
             const latestTooltip = buildLabelTooltip(indicator, latest, MONTHS);
-            latestDataHtml = `<div class="latest-data-row"><span class="month-label" title="${latestTooltip}">${latest.label}:</span><span class="month-value">${renderValue(latest.value)}${extraHtml}</span></div>`;
+            latestDataHtml = `<div class="latest-data-row"><span class="month-label" title="${latestTooltip}">${latest.label}:</span><span class="month-value">${renderMonthValueHtml(renderValue(latest.value))}${extraHtml}</span></div>`;
             hasHistory = availableData.length > 1;
             for (let i = 1; i < availableData.length; i++) {
                 const item = availableData[i];
                 const historyExtraHtml = buildExtraHtml(indicator, item, MONTHS);
                 const historyTooltip = buildLabelTooltip(indicator, item, MONTHS);
-                historyDataHtml += `<div class="data-row"><span class="month-label" title="${historyTooltip}">${item.label}:</span><span class="month-value">${renderValue(item.value)}${historyExtraHtml}</span></div>`;
+                historyDataHtml += `<div class="data-row"><span class="month-label" title="${historyTooltip}">${item.label}:</span><span class="month-value">${renderMonthValueHtml(renderValue(item.value))}${historyExtraHtml}</span></div>`;
             }
         } else {
             latestDataHtml = `<div class="latest-data-row"><span class="month-label">Status:</span><span class="month-value">No Data</span></div>`;

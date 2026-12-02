@@ -149,6 +149,7 @@
     gap: 0.35rem;
     overflow: clip;
     contain: layout style;
+    container: indicator / inline-size;
     content-visibility: auto;
     contain-intrinsic-size: 220px 220px;
     min-inline-size: 0;
@@ -356,6 +357,9 @@
 .month-label[title] { text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 2px; }
 
 .month-value { font-weight: 600; color: var(--text-primary); text-align: right; font-size: 0.75rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; align-items: center; gap: 4px; font-variant-numeric: tabular-nums; }
+
+.month-value .mv-compact { display: none; }
+.month-value .mv-compact-forced { display: inline; }
 
 /* Matchup titles are long (e.g. "New England Patriots @ Seattle Seahawks");
    render on ONE line instead of wrapping or truncating. The indicators-grid
@@ -943,7 +947,7 @@
 .month-change, .job-change-inline { font-size: 0.85rem; opacity: 0.8; font-weight: 600; }
 
 /* Keep metric chips on one row; narrow cards can scroll rather than clip or wrap. */
-.change-indicators { margin: 8px 0 10px; padding-bottom: 10px; display: flex; flex-wrap: nowrap; gap: 10px; justify-content: flex-start; align-items: center; border-bottom: 1px solid rgba(var(--border-color-rgb), 0.55); overflow-x: auto; overflow-y: hidden; min-inline-size: 0; position: relative; z-index: 1; }
+.change-indicators { margin: 8px 0 10px; padding: 4px 6px 10px; display: flex; flex-wrap: nowrap; gap: 10px; justify-content: flex-start; align-items: center; border-bottom: 1px solid rgba(var(--border-color-rgb), 0.55); overflow-x: auto; overflow-y: hidden; min-inline-size: 0; position: relative; z-index: 1; scrollbar-width: thin; }
 
 .change-metric-block { display: flex; justify-content: center; align-items: center; padding: 0; flex-shrink: 0; }
 
@@ -953,7 +957,7 @@
 
 .change-metric-title-icon i { width: 8px; height: 8px; stroke-width: 2.1px; }
 
-.change-metric-btn { flex: 0 1 auto; inline-size: fit-content; min-inline-size: 58px; max-inline-size: 100%; border: 1px solid var(--border-color); border-radius: 8px; min-block-size: 40px; margin: 0; padding: 6px 9px; display: inline-flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 3px; white-space: nowrap; overflow: visible; box-sizing: border-box; position: relative; color: var(--text-secondary); font-family: inherit; font-weight: 600; font-size: 0.7rem; letter-spacing: 0; cursor: default; transition: background-color var(--transition-fast), border-color var(--transition-fast); }
+.change-metric-btn { flex: 0 0 auto; inline-size: fit-content; min-inline-size: 58px; max-inline-size: none; border: 1px solid var(--border-color); border-radius: 8px; min-block-size: 40px; margin: 0; padding: 6px 9px; display: inline-flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 3px; white-space: nowrap; overflow: visible; box-sizing: border-box; position: relative; color: var(--text-secondary); font-family: inherit; font-weight: 600; font-size: 0.7rem; letter-spacing: 0; cursor: default; transition: background-color var(--transition-fast), border-color var(--transition-fast); }
 
 .change-metric-btn:focus-visible { outline: 2px solid var(--logo-teal); outline-offset: 1px; }
 
@@ -1289,6 +1293,15 @@
     grid-template-columns: repeat(2, minmax(min(100%, 130px), 1fr));
     gap: 0.7rem;
   }
+}
+
+@container indicator (inline-size < 260px) {
+  .month-value .mv-full { display: none; }
+  .month-value .mv-compact { display: inline; }
+  .month-value { flex-wrap: wrap; row-gap: 0; white-space: normal; overflow-wrap: anywhere; }
+  .month-value .month-change-inline { margin-inline-start: 4px; }
+  .latest-data-row .month-value, .last-data-row .month-value { font-size: 0.85rem; }
+  .latest-data-row.long-value .month-value, .last-data-row.long-value .month-value { font-size: 0.75rem; }
 }
 
 @container category (inline-size >= 560px) {

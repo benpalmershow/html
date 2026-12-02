@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-02T15:51:21.516411Z",
+  "lastUpdated": "2026-12-02T16:38:15Z",
   "indices": [
     {
       "id": "fomc-rate-decision-december-2026",
@@ -2924,7 +2924,8 @@
         "july": "132,763,000",
         "august": "132,799,000",
         "september": "132,885,000",
-        "october": "132,971,000"
+        "october": "132,952,000",
+        "november": "133,028,000"
       },
       "2025": {
         "march": "131,962,000",
@@ -2942,51 +2943,55 @@
       "color": "#34495e",
       "agency": "ADP",
       "name": "Private Employment",
-      "lastUpdated": "2026-11-07T01:07:56Z",
+      "lastUpdated": "2026-12-02T16:38:16Z",
       "releaseDay": 0,
       "url": "https://www.adpresearch.com",
       "change": "",
       "explanation": "The total level of private sector employment, excluding government jobs, as reported by the ADP National Employment Report. This survey of approximately 400,000 U.S. businesses provides an early indicator of labor market conditions, typically released two days before the BLS employment report. The data is seasonally adjusted and broken down by business size (small: 1-49 employees, medium: 50-499 employees, large: 500+ employees) and industry. While the ADP report can be volatile month-to-month, it provides valuable insights into private sector hiring trends and often influences market expectations for the official employment report. The data is based on actual payroll data from ADP clients.",
-      "releaseTimeISO": "2026-11-07T01:07:56Z",
+      "releaseTimeISO": "2026-12-02T16:38:16Z",
       "releaseTimeZone": "America/New_York"
     },
     {
       "id": "job-openings",
       "2026": {
-        "january": "7,240,000",
-        "february": "6,922,000",
-        "march": "6,887,000",
-        "april": "7,585,000",
-        "may": "7,537,000",
-        "june": "7,182,000",
-        "july": "7,335,000",
+        "october": "7,739,000",
+        "september": "7,525,000",
         "august": "7,190,000",
-        "september": "7,523,000"
+        "july": "7,335,000",
+        "june": "7,182,000",
+        "may": "7,537,000",
+        "april": "7,585,000",
+        "march": "6,887,000",
+        "february": "6,922,000",
+        "january": "7,240,000"
       },
       "2025": {
-        "march": "6,952,000",
-        "april": "7,098,000",
-        "may": "7,310,000",
-        "june": "7,204,000",
-        "july": "7,089,000",
-        "august": "6,919,000",
-        "september": "7,169,000",
-        "october": "7,170,000",
+        "december": "6,550,000",
         "november": "6,846,000",
-        "december": "6,550,000"
+        "october": "7,170,000",
+        "september": "7,169,000",
+        "august": "6,919,000",
+        "july": "7,089,000",
+        "june": "7,204,000",
+        "may": "7,310,000",
+        "april": "7,098,000",
+        "march": "6,952,000",
+        "february": "7,242,000",
+        "january": "7,431,000"
       },
       "category": "Employment Indicators",
       "color": "#34495e",
       "agency": "BLS",
       "name": "Job Openings",
-      "lastUpdated": "2026-11-03T15:00:00Z",
+      "lastUpdated": "2026-12-02T16:38:15Z",
       "releaseDay": 0,
       "url": "https://www.bls.gov/jlt/data.htm",
       "change": "",
-      "explanation": "The total number of job openings on the last business day of the month, as measured by the Job Openings and Labor Turnover Survey (JOLTS) from the BLS. This figure represents all positions that are open (not filled) on the last business day of the month. The job openings rate is calculated by dividing the number of job openings by the sum of employment and job openings, then multiplying by 100. This metric helps gauge labor market tightness, with higher numbers indicating more job opportunities relative to the number of unemployed workers. The ratio of unemployed persons per job opening is a key measure of labor market efficiency.",
+      "explanation": "Job Openings and Labor Turnover Survey (JOLTS): Job Openings, Total Nonfarm, level. Sourced from the BLS JOLTS release (series JTSJOL).",
       "releaseTimeISO": "2026-11-03T15:00:00Z",
       "releaseTimeZone": "America/New_York",
-      "newMonth": false
+      "newMonth": false,
+      "source_url": "https://www.bls.gov/jlt/"
     },
     {
       "id": "job-cuts-report",

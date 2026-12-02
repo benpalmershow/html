@@ -41,7 +41,10 @@ if not BLS_API_KEY:
 # adjusted) via scripts/fetch_fred.py. BLS WPUFD4 carries a different vintage
 # (preliminary) value than FRED PPIFIS, so the BLS workflow must not clobber it.
 INDICATOR_MAP = {
-    "Job Openings": "JTSJOL",  # JOLTS Job Openings: Total Nonfarm, level in thousands
+    # JOLTS is not exposed under the short FRED-style IDs in the public API;
+    # use the flat-file series ID for Job Openings: Total Nonfarm (SA, level
+    # in thousands). The same series is JTSJOL on FRED.
+    "Job Openings": "JTS000000000000000JOL",
 }
 
 # Indicators whose BLS values are reported in thousands and need *1000 to match

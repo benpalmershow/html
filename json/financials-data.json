@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-02T00:32:58.943764Z",
+  "lastUpdated": "2026-12-02T10:23:15Z",
   "indices": [
     {
       "id": "fomc-rate-decision-december-2026",
@@ -7,7 +7,7 @@
       "color": "#e74c3c",
       "agency": "Polymarket",
       "name": "FOMC Rate Decision - December",
-      "lastUpdated": "2026-12-01T18:38:19.833764Z",
+      "lastUpdated": "2026-12-02T10:18:21.85374Z",
       "meeting_date": "Dec 8-9, 2026",
       "announcement_time": "2:00 PM ET",
       "announcement_time_iso": "2026-12-09T14:00:00-05:00",
@@ -16,7 +16,7 @@
       "polymarket_url": "https://polymarket.com/event/fed-decision-in-december-20260729232808632",
       "rate_hold_odds": "1¢",
       "rate_cut_odds": "0¢",
-      "rate_hike_odds": "95¢",
+      "rate_hike_odds": "94¢",
       "change": "",
       "probabilities": {
         "2026-11-06": {
@@ -199,6 +199,13 @@
           "rate_cut_odds": "0¢",
           "rate_hold_odds": "1¢",
           "rate_hike_odds": "95¢",
+          "rate_hike_50_bps_odds": "4¢"
+        },
+        "2026-12-02": {
+          "rate_cut_50_bps_odds": "0¢",
+          "rate_cut_odds": "0¢",
+          "rate_hold_odds": "1¢",
+          "rate_hike_odds": "94¢",
           "rate_hike_50_bps_odds": "4¢"
         }
       },
@@ -1229,7 +1236,7 @@
         "august": "$40,175,641,071,634.14",
         "september": "$40,171,825,101,340.31",
         "october": "$40,524,510,013,062.41",
-        "november": "$40,822,875,319,521.59"
+        "november": "$40,906,043,927,527.08"
       },
       "2025": {
         "march": "$36,216,627,186,278.78",
@@ -1247,7 +1254,7 @@
       "color": "#3498db",
       "agency": "Treasury",
       "name": "Treasury Debt Level",
-      "lastUpdated": "2026-12-01T01:24:53Z",
+      "lastUpdated": "2026-12-02T10:23:08Z",
       "releaseDay": 0,
       "url": "https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/debt-to-the-penny",
       "change": "",
@@ -2162,7 +2169,7 @@
       "explanation": "The Chicago Fed Survey of Economic Conditions (CFSEC) Activity Index measures changes in overall business activity in the Seventh Federal Reserve District, which includes Illinois, Indiana, Iowa, Michigan, and Wisconsin. The index is based on a survey of organizations and is a diffusion index where positive values indicate above-average growth and negative values indicate below-average growth. It's released monthly and serves as an early indicator of regional economic conditions.",
       "releaseTimeISO": "2026-11-23T15:00:00Z",
       "releaseTimeZone": "America/New_York",
-      "newMonth": true
+      "newMonth": false
     },
     {
       "id": "monthly-retail-sales",

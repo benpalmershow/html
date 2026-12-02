@@ -128,6 +128,11 @@ def update_financials():
         for idx in data.get("indices", []):
             if idx.get("name") == indicator_name:
                 before = {k: v for k, v in idx.items() if k.isdigit() or k in MONTH_MAP.values()}
+                had_new_month = any(
+                    month not in (idx.get(year) or {})
+                    for year, months in by_year.items()
+                    for month in months
+                )
                 # Drop any stale flat month keys (march, april, ...) and
                 # replace monthly storage with consistent nested year objects.
                 for k in list(idx.keys()):
@@ -147,7 +152,7 @@ def update_financials():
                 found = True
                 if before != after:
                     idx["lastUpdated"] = now_iso
-                    idx["newMonth"] = False
+                    idx["newMonth"] = had_new_month
                     updates.append(
                         f"{indicator_name}: updated from BLS ({series_id})"
                     )

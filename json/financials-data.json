@@ -2990,7 +2990,7 @@
       "explanation": "Job Openings and Labor Turnover Survey (JOLTS): Job Openings, Total Nonfarm, level. Sourced from the BLS JOLTS release (series JTSJOL).",
       "releaseTimeISO": "2026-11-03T15:00:00Z",
       "releaseTimeZone": "America/New_York",
-      "newMonth": false,
+      "newMonth": true,
       "source_url": "https://www.bls.gov/jlt/"
     },
     {

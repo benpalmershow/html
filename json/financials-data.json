@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-02T23:54:59Z",
+  "lastUpdated": "2026-12-03T05:44:28.543507Z",
   "indices": [
     {
       "id": "fomc-rate-decision-december-2026",
@@ -9429,7 +9429,7 @@
       "game_time": "Dec 06, 2026 12:00 AM ET",
       "game_time_iso": "2026-12-06T00:00:00Z",
       "url": "https://polymarket.com/sports/nfl/nfl-cin-cle-2026-12-06",
-      "lastUpdated": "2026-12-02T19:48:24.614625Z",
+      "lastUpdated": "2026-12-03T05:39:59.380478Z",
       "week": 13,
       "probabilities": {
         "2026-12-01": {
@@ -9440,13 +9440,13 @@
           "CIN_win_odds": "74",
           "CLE_win_odds": "26"
         },
+        "2026-12-03": {
+          "CIN_win_odds": "74",
+          "CLE_win_odds": "26"
+        },
         "2026-11-29": {
           "CIN_win_odds": "77",
           "CLE_win_odds": "23"
-        },
-        "2026-12-03": {
-          "CIN_win_odds": "76",
-          "CLE_win_odds": "24"
         },
         "2026-12-04": {
           "CIN_win_odds": "73",
@@ -9473,7 +9473,7 @@
       "game_time": "Dec 06, 2026 12:00 AM ET",
       "game_time_iso": "2026-12-06T00:00:00Z",
       "url": "https://polymarket.com/sports/nfl/nfl-det-atl-2026-12-06",
-      "lastUpdated": "2026-12-02T19:48:24.614625Z",
+      "lastUpdated": "2026-12-03T05:39:59.380478Z",
       "week": 13,
       "probabilities": {
         "2026-12-01": {
@@ -9484,29 +9484,29 @@
           "DET_win_odds": "70",
           "ATL_win_odds": "30"
         },
-        "2026-11-29": {
-          "DET_win_odds": "73",
-          "ATL_win_odds": "27"
-        },
         "2026-12-03": {
-          "DET_win_odds": "72",
-          "ATL_win_odds": "28"
+          "DET_win_odds": "68",
+          "ATL_win_odds": "32"
         },
-        "2026-12-04": {
-          "DET_win_odds": "69",
-          "ATL_win_odds": "31"
-        },
-        "2026-12-05": {
+        "2026-11-29": {
           "DET_win_odds": "71",
           "ATL_win_odds": "29"
         },
+        "2026-12-04": {
+          "DET_win_odds": "67",
+          "ATL_win_odds": "33"
+        },
+        "2026-12-05": {
+          "DET_win_odds": "69",
+          "ATL_win_odds": "31"
+        },
         "2026-12-06": {
-          "DET_win_odds": "70",
-          "ATL_win_odds": "30"
+          "DET_win_odds": "68",
+          "ATL_win_odds": "32"
         }
       },
-      "DET_win_odds": "70",
-      "ATL_win_odds": "30"
+      "DET_win_odds": "68",
+      "ATL_win_odds": "32"
     },
     {
       "id": "gb-no-2026-12-06",
@@ -9517,7 +9517,7 @@
       "game_time": "Dec 06, 2026 12:00 AM ET",
       "game_time_iso": "2026-12-06T00:00:00Z",
       "url": "https://polymarket.com/sports/nfl/nfl-gb-no-2026-12-06",
-      "lastUpdated": "2026-12-02T19:46:25.123295Z",
+      "lastUpdated": "2026-12-03T05:37:59.271297Z",
       "week": 13,
       "probabilities": {
         "2026-12-01": {
@@ -9528,29 +9528,29 @@
           "GB_win_odds": "74",
           "NO_win_odds": "26"
         },
-        "2026-11-29": {
-          "GB_win_odds": "77",
-          "NO_win_odds": "23"
-        },
         "2026-12-03": {
-          "GB_win_odds": "76",
-          "NO_win_odds": "24"
+          "GB_win_odds": "72",
+          "NO_win_odds": "28"
         },
-        "2026-12-04": {
-          "GB_win_odds": "73",
-          "NO_win_odds": "27"
-        },
-        "2026-12-05": {
+        "2026-11-29": {
           "GB_win_odds": "75",
           "NO_win_odds": "25"
         },
+        "2026-12-04": {
+          "GB_win_odds": "71",
+          "NO_win_odds": "29"
+        },
+        "2026-12-05": {
+          "GB_win_odds": "73",
+          "NO_win_odds": "27"
+        },
         "2026-12-06": {
-          "GB_win_odds": "74",
-          "NO_win_odds": "26"
+          "GB_win_odds": "72",
+          "NO_win_odds": "28"
         }
       },
-      "GB_win_odds": "74",
-      "NO_win_odds": "26"
+      "GB_win_odds": "72",
+      "NO_win_odds": "28"
     },
     {
       "id": "jax-chi-2026-12-06",
@@ -9561,7 +9561,7 @@
       "game_time": "Dec 06, 2026 12:00 AM ET",
       "game_time_iso": "2026-12-06T00:00:00Z",
       "url": "https://polymarket.com/sports/nfl/nfl-jax-chi-2026-12-06",
-      "lastUpdated": "2026-12-02T19:46:25.123295Z",
+      "lastUpdated": "2026-12-03T05:39:59.380478Z",
       "week": 13,
       "probabilities": {
         "2026-12-01": {
@@ -9572,29 +9572,29 @@
           "JAX_win_odds": "38",
           "CHI_win_odds": "62"
         },
-        "2026-11-29": {
-          "JAX_win_odds": "41",
-          "CHI_win_odds": "59"
-        },
         "2026-12-03": {
           "JAX_win_odds": "40",
           "CHI_win_odds": "60"
         },
-        "2026-12-04": {
-          "JAX_win_odds": "37",
-          "CHI_win_odds": "63"
+        "2026-11-29": {
+          "JAX_win_odds": "43",
+          "CHI_win_odds": "57"
         },
-        "2026-12-05": {
+        "2026-12-04": {
           "JAX_win_odds": "39",
           "CHI_win_odds": "61"
         },
+        "2026-12-05": {
+          "JAX_win_odds": "41",
+          "CHI_win_odds": "59"
+        },
         "2026-12-06": {
-          "JAX_win_odds": "38",
-          "CHI_win_odds": "62"
+          "JAX_win_odds": "40",
+          "CHI_win_odds": "60"
         }
       },
-      "JAX_win_odds": "38",
-      "CHI_win_odds": "62"
+      "JAX_win_odds": "40",
+      "CHI_win_odds": "60"
     },
     {
       "id": "lac-tb-2026-12-06",
@@ -9605,7 +9605,7 @@
       "game_time": "Dec 06, 2026 12:00 AM ET",
       "game_time_iso": "2026-12-06T00:00:00Z",
       "url": "https://polymarket.com/sports/nfl/nfl-lac-tb-2026-12-06",
-      "lastUpdated": "2026-12-02T19:48:24.614625Z",
+      "lastUpdated": "2026-12-03T05:39:59.380478Z",
       "week": 13,
       "probabilities": {
         "2026-12-01": {
@@ -9616,13 +9616,13 @@
           "LAC_win_odds": "26",
           "TB_win_odds": "74"
         },
+        "2026-12-03": {
+          "LAC_win_odds": "26",
+          "TB_win_odds": "74"
+        },
         "2026-11-29": {
           "LAC_win_odds": "29",
           "TB_win_odds": "71"
-        },
-        "2026-12-03": {
-          "LAC_win_odds": "28",
-          "TB_win_odds": "72"
         },
         "2026-12-04": {
           "LAC_win_odds": "25",
@@ -9649,7 +9649,7 @@
       "game_time": "Dec 06, 2026 12:00 AM ET",
       "game_time_iso": "2026-12-06T00:00:00Z",
       "url": "https://polymarket.com/sports/nfl/nfl-sf-nyg-2026-12-06",
-      "lastUpdated": "2026-12-02T19:48:24.614625Z",
+      "lastUpdated": "2026-12-03T05:39:59.380478Z",
       "week": 13,
       "probabilities": {
         "2026-12-01": {
@@ -9660,13 +9660,13 @@
           "SF_win_odds": "72",
           "NYG_win_odds": "28"
         },
+        "2026-12-03": {
+          "SF_win_odds": "72",
+          "NYG_win_odds": "28"
+        },
         "2026-11-29": {
           "SF_win_odds": "75",
           "NYG_win_odds": "25"
-        },
-        "2026-12-03": {
-          "SF_win_odds": "74",
-          "NYG_win_odds": "26"
         },
         "2026-12-04": {
           "SF_win_odds": "71",
@@ -9693,7 +9693,7 @@
       "game_time": "Dec 04, 2026 12:00 AM ET",
       "game_time_iso": "2026-12-04T00:00:00Z",
       "url": "https://polymarket.com/sports/nfl/nfl-kc-la-2026-12-04",
-      "lastUpdated": "2026-12-02T19:48:24.614625Z",
+      "lastUpdated": "2026-12-03T05:41:59.330692Z",
       "week": 13,
       "probabilities": {
         "2026-12-01": {
@@ -9704,6 +9704,10 @@
           "KC_win_odds": "54",
           "LAR_win_odds": "46"
         },
+        "2026-12-03": {
+          "KC_win_odds": "54",
+          "LAR_win_odds": "46"
+        },
         "2026-11-27": {
           "KC_win_odds": "57",
           "LAR_win_odds": "43"
@@ -9711,10 +9715,6 @@
         "2026-11-29": {
           "KC_win_odds": "52",
           "LAR_win_odds": "48"
-        },
-        "2026-12-03": {
-          "KC_win_odds": "55",
-          "LAR_win_odds": "45"
         },
         "2026-12-04": {
           "KC_win_odds": "54",

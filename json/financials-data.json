@@ -9731,6 +9731,139 @@
       },
       "KC_win_odds": "54",
       "LAR_win_odds": "46"
+    },
+    {
+      "id": "workers-pay-gdi",
+      "category": "Employment Indicators",
+      "color": "#1abc9c",
+      "agency": "FRED",
+      "name": "Workers Pay % of Gross Domestic Income",
+      "2025": {
+        "january": "49.6"
+      },
+      "lastUpdated": "2026-12-03T14:43:36Z",
+      "url": "https://fred.stlouisfed.org/series/A4002E1A156NBEA",
+      "source_url": "https://apps.bea.gov/iTable/index.cfm",
+      "change": "",
+      "explanation": "Compensation of employees (wages, salaries, and supplements) as a share of gross domestic income, published by the Bureau of Economic Analysis (U.S. Department of Commerce) and distributed via FRED. Tracks how much of national income goes to workers versus capital, taxes, and profits.",
+      "newMonth": true,
+      "2024": {
+        "january": "51.4"
+      },
+      "2023": {
+        "january": "51.5"
+      },
+      "2022": {
+        "january": "51.7"
+      },
+      "2021": {
+        "january": "53.0"
+      },
+      "2020": {
+        "january": "54.6"
+      },
+      "2019": {
+        "january": "53.3"
+      },
+      "2018": {
+        "january": "53.3"
+      },
+      "2017": {
+        "january": "53.4"
+      },
+      "2016": {
+        "january": "53.2"
+      },
+      "2015": {
+        "january": "52.8"
+      },
+      "2014": {
+        "january": "52.2"
+      },
+      "2013": {
+        "january": "52.3"
+      },
+      "2012": {
+        "january": "52.3"
+      },
+      "2011": {
+        "january": "52.7"
+      },
+      "2010": {
+        "january": "53.0"
+      },
+      "2009": {
+        "january": "54.4"
+      },
+      "2008": {
+        "january": "55.3"
+      },
+      "2007": {
+        "january": "54.6"
+      },
+      "2006": {
+        "january": "53.4"
+      },
+      "2005": {
+        "january": "54.0"
+      },
+      "2004": {
+        "january": "55.0"
+      },
+      "2003": {
+        "january": "55.4"
+      },
+      "2002": {
+        "january": "55.8"
+      },
+      "2001": {
+        "january": "56.5"
+      },
+      "2000": {
+        "january": "56.6"
+      },
+      "1999": {
+        "january": "56.0"
+      },
+      "1998": {
+        "january": "55.7"
+      },
+      "1997": {
+        "january": "55.0"
+      },
+      "1996": {
+        "january": "55.2"
+      },
+      "1995": {
+        "january": "55.7"
+      },
+      "1994": {
+        "january": "56.1"
+      },
+      "1993": {
+        "january": "57.0"
+      },
+      "1992": {
+        "january": "57.3"
+      },
+      "1991": {
+        "january": "56.9"
+      },
+      "1990": {
+        "january": "57.0"
+      },
+      "1989": {
+        "january": "56.4"
+      },
+      "1988": {
+        "january": "56.3"
+      },
+      "1987": {
+        "january": "56.6"
+      },
+      "1986": {
+        "january": "56.5"
+      }
     }
   ]
 }

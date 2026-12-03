@@ -132,6 +132,24 @@ function formatShares(shares) {
     return String(shares);
 }
 
+function linkifyText(text) {
+    if (!text) return text;
+    return text.replace(
+        /(https?:\/\/[^\s<>"'()]+)/g,
+        (url) => `<a href="${HtmlUtils.escapeHtml(url)}" target="_blank" rel="noopener noreferrer" style="color:var(--category-accent); text-decoration:underline;">${HtmlUtils.escapeHtml(url)}</a>`
+    );
+}
+
+function closeAllOwnershipExplanations() {
+    document.querySelectorAll('.explanation-text-ownership').forEach(el => {
+        el.style.display = 'none';
+    });
+    document.querySelectorAll('.info-btn-ownership.active').forEach(btn => {
+        btn.classList.remove('active');
+        btn.setAttribute('aria-expanded', 'false');
+    });
+}
+
 // Quarter-over-quarter change for a single position.
 function holdingChange(holding, priorSnapshot) {
     if (!priorSnapshot) return null;
@@ -216,6 +234,13 @@ function createFirmCardHTML(firmIdx, firmName, totalValue, firmHoldings, descrip
         ? `<div class="indicator-agency">Updated <span class="indicator-date">${formatUpdatedDate(lastUpdated)}</span></div>`
         : '';
 
+    const ownershipInfoBtn = `<button class="info-btn info-btn-ownership" data-firm="${firmIdx}" title="How institutional ownership is reported" aria-label="Show institutional ownership details" aria-expanded="false"><i data-lucide="info" class="info-icon"></i></button>`;
+    const ownershipExplanation = `<div class="explanation-text explanation-text-ownership" data-firm="${firmIdx}" style="display:none;">
+        ${description ? `<div class="explanation-body"><div class="explanation-header">About ${HtmlUtils.escapeHtml(firmName)}</div>${HtmlUtils.sanitizeHtml(linkifyText(description))}</div>` : ''}
+        <div class="explanation-header">How institutional ownership is reported</div>
+        <div class="explanation-body">Traditional institutional ownership tables generally report shares of <em>common stock</em> held by investment managers. A fund can have substantial bullish exposure to a company without directly owning its common shares: call options provide exposure to the underlying stock but do not represent actual ownership of those shares. Certain options positions are reported separately from common stock positions on SEC Form 13F and should not be added to common-share ownership totals. Databases such as Perplexity Finance may display common-share holders without including funds whose exposure is exclusively through options; their absence from a shareholder list does not necessarily mean they have no economic exposure. For example, Situational Awareness LP's September 30, 2026 SEC Form 13F filing shows 0 shares of NBIS common stock, even though the fund may retain bullish exposure via options.</div>
+    </div>`;
+
     const firmDetails = `
         <div style="padding-bottom: 4px;">
             <div style="display: flex; justify-content: space-between; gap: 12px; margin-bottom: 0;">
@@ -238,12 +263,14 @@ function createFirmCardHTML(firmIdx, firmName, totalValue, firmHoldings, descrip
         <div class="indicator-header">
             <h3 class="firm-card-title">${HtmlUtils.escapeHtml(firmName)}</h3>
             <div class="indicator-actions">
+                ${ownershipInfoBtn}
                 <button class="firm-sort-toggle" aria-label="Sort holdings: currently sorted by percentage" title="Sort: percentage" data-firm="${firmIdx}"><i data-lucide="arrow-up-down"></i></button>
                 <button class="expand-toggle" aria-label="Toggle firm details" aria-expanded="false"><i data-lucide="chevron-down"></i></button>
             </div>
         </div>
         ${updatedHtml}
         <div class="indicator-content">
+            ${ownershipExplanation}
             <div class="data-rows-container">
                 <div class="firm-chart-container">
                     <div class="firm-filter-buttons" role="group" aria-label="Filter holdings by asset type">
@@ -275,7 +302,6 @@ function createFirmCardHTML(firmIdx, firmName, totalValue, firmHoldings, descrip
             <div class="indicator-explanation-header">Firm details</div>
             <div class="indicator-explanation-body">
                 ${firmDetails}
-                ${description ? `<div class="firm-description">${HtmlUtils.sanitizeHtml(description)}</div>` : ''}
             </div>
         </div>
     `;
@@ -311,6 +337,23 @@ function initializeFirmCards() {
         card.setAttribute('data-indicator-name', firmShortNames[firmIdx]);
         card.innerHTML = createFirmCardHTML(firmIdx, firmShortNames[firmIdx], totalValue, firmHoldings, description);
         container.appendChild(card);
+
+        // Per-card info button toggle for institutional ownership explanation
+        const infoBtn = card.querySelector(`.info-btn-ownership[data-firm="${firmIdx}"]`);
+        const infoExp = card.querySelector(`.explanation-text-ownership[data-firm="${firmIdx}"]`);
+        if (infoBtn && infoExp) {
+            infoBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                const isVisible = infoExp.style.display === 'block';
+                closeAllOwnershipExplanations();
+                if (!isVisible) {
+                    infoExp.style.display = 'block';
+                    infoBtn.classList.add('active');
+                    infoBtn.setAttribute('aria-expanded', 'true');
+                }
+            });
+        }
 
         // Store state for this firm
         const firmState = {
@@ -467,6 +510,20 @@ function initializeFirmCards() {
         setTimeout(() => lucide.createIcons(), 100);
     }
 }
+
+// Escape key closes open ownership explanations
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+        closeAllOwnershipExplanations();
+    }
+});
+
+// Click outside an open ownership explanation closes it
+document.addEventListener('click', (e) => {
+    if (e.target.closest('.info-btn-ownership') || e.target.closest('.explanation-text-ownership')) return;
+    const open = document.querySelector('.explanation-text-ownership[style*="display: block"]');
+    if (open) closeAllOwnershipExplanations();
+});
 
 // Note: load13FData is triggered lazily by financials.js (ensureLoad13F)
 // when the 13F section scrolls into view. No auto-init needed here.

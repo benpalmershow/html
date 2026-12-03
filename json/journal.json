@@ -17,7 +17,7 @@
       },
       {
         "title": "💼 Workers Pay % of Gross Domestic Income",
-        "content": "Added a new Numbers indicator tracking compensation of employees (wages, salaries, and supplements) as a share of gross domestic income - how much of U.S. national income goes to workers versus capital, taxes, and profits. The series is published by the Bureau of Economic Analysis (U.S. Dept. of Commerce) and distributed via FRED (A4002E1A156NBEA), updated annually.\n\n<br><br><a href=\"financials.html?indicator=Workers Pay % of Gross Domestic Income\" target=\"_blank\" rel=\"noopener noreferrer\">View indicator</a>",
+        "content": "Added a new Numbers indicator tracking compensation of employees (wages, salaries, and supplements) as a share of gross domestic income - how much of U.S. national income goes to workers versus capital, taxes, and profits. The series is published by the Bureau of Economic Analysis (U.S. Dept. of Commerce) and distributed via FRED (A4002E1A156NBEA), updated annually.\n\n{{chart:Workers Pay % of Gross Domestic Income}}\n\n<br><br><a href=\"financials.html?filter=latest\" target=\"_blank\" rel=\"noopener noreferrer\">Source</a>",
         "tags": [
           "indicators",
           "employment",

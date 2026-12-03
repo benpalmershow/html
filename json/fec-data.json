@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-11-18T16:56:20.061225Z",
+  "lastUpdated": "2026-12-03T09:49:39.708282Z",
   "source": "OpenFEC API",
   "source_url": "https://api.open.fec.gov/developers/",
   "cycle": 2026,
@@ -101,10 +101,10 @@
           "incumbent": true,
           "source_url": "https://www.fec.gov/data/candidate/S6OH00304/",
           "source": "OpenFEC API",
-          "receipts": 19894785.94,
-          "disbursements": 15655689.37,
-          "cash_on_hand_end_period": "4239096.57",
-          "coverage_end_date": "2026-10-22"
+          "receipts": 21314581.85,
+          "disbursements": 19941093.86,
+          "cash_on_hand_end_period": "1373487.99",
+          "coverage_end_date": "2026-11-23"
         },
         {
           "candidate_id": "S6OH00163",

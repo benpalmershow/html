@@ -892,11 +892,30 @@ function buildEarningsExplanation(entry, latest) {
    Dashboard Initialization (SRP: orchestrates setup)
    ========================================= */
 
+function getLatestFinancialUpdate(financialData) {
+    const updates = [
+        financialData.lastUpdated,
+        ...(Array.isArray(financialData.indices)
+            ? financialData.indices.map(indicator => indicator.lastUpdated)
+            : [])
+    ];
+
+    const latest = updates.reduce((current, value) => {
+        if (typeof value !== 'string') return current;
+
+        const timestamp = Date.parse(value);
+        if (!Number.isFinite(timestamp) || (current && timestamp <= current.timestamp)) return current;
+        return { value, timestamp };
+    }, null);
+
+    return latest ? latest.value : financialData.lastUpdated;
+}
+
 function initializeDashboard() {
     const financialData = DashboardState.getData();
 
     const lastUpdatedEl = document.getElementById('lastUpdated');
-    if (lastUpdatedEl) lastUpdatedEl.textContent = `Last Updated: ${HtmlUtils.formatDate(financialData.lastUpdated, 'full')}`;
+    if (lastUpdatedEl) lastUpdatedEl.textContent = `Last Updated: ${HtmlUtils.formatDate(getLatestFinancialUpdate(financialData), 'full')}`;
     if (typeof setupFilters === 'function') setupFilters(financialData);
     if (typeof setupFilterBarSearchToggle === 'function') setupFilterBarSearchToggle();
 

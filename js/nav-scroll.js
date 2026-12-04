@@ -2,7 +2,8 @@
   'use strict';
 
   const navbars = document.querySelectorAll('.page-header, #main-nav');
-  if (!navbars.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const filterBars = document.querySelectorAll('.filter-bar');
+  const stickyHeader = document.querySelector('.page-header, #main-nav');
 
   const TOP_THRESHOLD = 80;
   const DIRECTION_THRESHOLD = 8;
@@ -11,8 +12,37 @@
   let directionDistance = 0;
   let frameScheduled = false;
 
+  function syncFilterBarOffset() {
+    if (!stickyHeader || !filterBars.length) return;
+
+    const headerIsVisible = !stickyHeader.classList.contains('is-hidden')
+      || stickyHeader.matches(':focus-within');
+    const offset = headerIsVisible ? `${stickyHeader.getBoundingClientRect().height}px` : '0px';
+
+    filterBars.forEach(filterBar => {
+      if (filterBar.style.getPropertyValue('--filter-bar-sticky-top') !== offset) {
+        filterBar.style.setProperty('--filter-bar-sticky-top', offset);
+      }
+    });
+  }
+
+  if (stickyHeader && filterBars.length) {
+    syncFilterBarOffset();
+    stickyHeader.addEventListener('focusin', syncFilterBarOffset);
+    stickyHeader.addEventListener('focusout', syncFilterBarOffset);
+
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(syncFilterBarOffset).observe(stickyHeader);
+    } else {
+      window.addEventListener('resize', syncFilterBarOffset, { passive: true });
+    }
+  }
+
+  if (!navbars.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
   function setHidden(hidden) {
     navbars.forEach(navbar => navbar.classList.toggle('is-hidden', hidden));
+    syncFilterBarOffset();
   }
 
   function updateOnScroll() {

@@ -4,7 +4,7 @@
 
 .filter-bar {
     position: sticky;
-    top: 0;
+    top: var(--filter-bar-sticky-top, 0px);
     z-index: 100;
     background: var(--bg-primary);
     padding: 0.75rem var(--content-padding);
@@ -20,6 +20,7 @@
     box-shadow: none;
     height: 72px;
     scrollbar-gutter: stable;
+    transition: top 220ms ease;
 }
 
 .filter-bar::-webkit-scrollbar {
@@ -112,6 +113,12 @@
     }
     .filter-btn:active {
         transform: scale(0.97);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .filter-bar {
+        transition: none;
     }
 }
 

@@ -262,7 +262,7 @@
         const hasFile = !!entry.file;
         const hasContent = !!entry.content;
         const hasLink = !!entry.link;
-        const hasToggle = hasFile || (hasContent && entry.collapsed);
+        const hasToggle = hasFile || hasContent;
         const tags = getEntryTags(entry);
         const div = document.createElement('div');
         div.className = 'entry';
@@ -289,10 +289,13 @@
         headEl.className = 'entry-head' + (hasToggle ? ' has-toggle' : '');
         const titleEl = document.createElement('span');
         titleEl.className = 'entry-title';
-        titleEl.innerHTML = renderTitle(entry.title, null);
+        const titleText = document.createElement('span');
+        titleText.className = 'entry-title-text';
+        titleText.innerHTML = renderTitle(entry.title, null);
+        titleEl.appendChild(titleText);
         const titleVideoUrl = videoUrlFromHtml(entry.title);
         if (titleVideoUrl) {
-          titleEl.textContent = titleEl.textContent || entry.title || '';
+          titleText.textContent = titleText.textContent || entry.title || '';
         }
         const metaEl = document.createElement('span');
         metaEl.className = 'entry-meta';
@@ -520,7 +523,7 @@
 
       function renderMore(keepHash) {
         if (filteredMode) return;
-        const next = activeDays.slice(renderIndex, renderIndex + 30);
+        const next = activeDays.slice(renderIndex, renderIndex + 60);
         const fragment = document.createDocumentFragment();
         next.forEach((day, idx) => fragment.appendChild(buildDay(day, renderIndex + idx)));
         feed.appendChild(fragment);

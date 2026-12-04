@@ -52,20 +52,45 @@ function parseFrontmatter(raw) {
   const match = String(raw || '').match(/^---\s*\n([\s\S]*?)\n---\s*\n([\s\S]*)$/);
   if (!match) return { meta, body: String(raw || '').trim() };
 
-  match[1].split('\n').forEach(line => {
-    const kv = line.match(/^([A-Za-z0-9_-]+):\s*(.*)$/);
-    if (!kv) return;
+  const lines = match[1].split('\n');
+  let i = 0;
+  while (i < lines.length) {
+    const kv = lines[i].match(/^([A-Za-z0-9_-]+):\s*(.*)$/);
+    if (!kv) { i++; continue; }
+    const key = kv[1].trim();
     let value = kv[2].trim();
     if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) {
       value = value.slice(1, -1);
     }
-    meta[kv[1].trim()] = value;
-  });
+    // Handle YAML block sequence (key:\n  - item)
+    if (value === '') {
+      const items = [];
+      let j = i + 1;
+      while (j < lines.length && /^\s*-\s+/.test(lines[j])) {
+        let item = lines[j].replace(/^\s*-\s+/, '').trim();
+        if ((item.startsWith('"') && item.endsWith('"')) || (item.startsWith("'") && item.endsWith("'"))) {
+          item = item.slice(1, -1);
+        }
+        items.push(item);
+        j++;
+      }
+      if (items.length) {
+        meta[key] = items;
+        i = j;
+        continue;
+      }
+    }
+    meta[key] = value;
+    i++;
+  }
 
   return { meta, body: match[2].trim() };
 }
 
 function parseTags(raw) {
+  if (Array.isArray(raw)) {
+    return raw.map(v => String(v).trim().replace(/^["']|["']$/g, '').trim()).filter(Boolean);
+  }
   const text = String(raw || '').trim();
   if (!text) return [];
 

@@ -141,8 +141,8 @@ main {
 
 /* ── Entry ───────────────────────────────────────────────── */
 .entry {
-  padding: 0.9rem 0;
-  border-bottom: 1px solid var(--border-color);
+  padding: 0.2rem 0;
+  border-bottom: 0;
 }
 
 .entry:last-child {
@@ -172,14 +172,38 @@ main {
   font-size: 0.95rem;
   font-weight: 600;
   line-height: 1.7;
-  word-break: break-word;
-  text-wrap: pretty;
+  white-space: nowrap;
+  overflow: visible;
+  text-overflow: ellipsis;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  max-width: 100%;
+}
+
+.entry-title-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+}
+
+.entry-title .entry-tags {
+  flex-shrink: 0;
+  overflow: visible;
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
 }
 
 .entry-title .entry-tags {
   font-size: 0.6rem;
   font-weight: 400;
   line-height: 1.4;
+  white-space: nowrap;
+  flex-shrink: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .entry-title a {
@@ -645,7 +669,8 @@ main {
   display: inline-flex;
   align-items: center;
   gap: 0.22rem;
-  min-height: 1.5rem;
+  min-height: 1.4rem;
+  margin: 0.15rem 0;
   padding: 0.04rem 0.3rem;
   color: var(--tag);
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -778,7 +803,7 @@ main {
   }
 
   .entry {
-    padding: 1rem 0;
+    padding: 0.2rem 0;
   }
 
   .entry-head {

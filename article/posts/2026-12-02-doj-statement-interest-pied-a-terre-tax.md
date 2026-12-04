@@ -1,9 +1,12 @@
 ---
 date: 2026-12-02T17:00:00Z
 category: government
+tags: ["doj", "nyc", "tax", "policy"]
 ---
 
 ### <i data-lucide="scale"></i> **DOJ Statement of Interest: NYC Pied-à-Terre Tax Violates Dormant Commerce Clause**
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/_RXie4MshUo" title="Mamdani defends rollout of new luxury second home tax" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 The United States Department of Justice filed a Statement of Interest in *Ross v. State of New York* and *Friedman v. State of New York* (Suffolk County Supreme Court, Index Nos. 628629/2026, 628919/2026), arguing that New York's new "Pied-à-Terre Tax" (PAT Tax) violates the dormant Commerce Clause of the U.S. Constitution.
 

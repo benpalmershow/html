@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-04T02:52:17Z",
+  "lastUpdated": "2026-12-04T06:27:18.076475Z",
   "indices": [
     {
       "id": "fomc-rate-decision-december-2026",
@@ -9446,7 +9446,7 @@
       "game_time": "Dec 06, 2026 12:00 AM ET",
       "game_time_iso": "2026-12-06T00:00:00Z",
       "url": "https://polymarket.com/sports/nfl/nfl-cin-cle-2026-12-06",
-      "lastUpdated": "2026-12-04T01:38:02.642771Z",
+      "lastUpdated": "2026-12-04T06:21:58.514854Z",
       "week": 13,
       "probabilities": {
         "2026-12-01": {
@@ -9490,7 +9490,7 @@
       "game_time": "Dec 06, 2026 12:00 AM ET",
       "game_time_iso": "2026-12-06T00:00:00Z",
       "url": "https://polymarket.com/sports/nfl/nfl-det-atl-2026-12-06",
-      "lastUpdated": "2026-12-04T01:38:02.642771Z",
+      "lastUpdated": "2026-12-04T06:21:58.514854Z",
       "week": 13,
       "probabilities": {
         "2026-12-01": {
@@ -9534,7 +9534,7 @@
       "game_time": "Dec 06, 2026 12:00 AM ET",
       "game_time_iso": "2026-12-06T00:00:00Z",
       "url": "https://polymarket.com/sports/nfl/nfl-gb-no-2026-12-06",
-      "lastUpdated": "2026-12-04T01:38:02.642771Z",
+      "lastUpdated": "2026-12-04T06:21:58.514854Z",
       "week": 13,
       "probabilities": {
         "2026-12-01": {
@@ -9578,7 +9578,7 @@
       "game_time": "Dec 06, 2026 12:00 AM ET",
       "game_time_iso": "2026-12-06T00:00:00Z",
       "url": "https://polymarket.com/sports/nfl/nfl-jax-chi-2026-12-06",
-      "lastUpdated": "2026-12-04T01:38:02.642771Z",
+      "lastUpdated": "2026-12-04T06:23:59.302811Z",
       "week": 13,
       "probabilities": {
         "2026-12-01": {
@@ -9622,7 +9622,7 @@
       "game_time": "Dec 06, 2026 12:00 AM ET",
       "game_time_iso": "2026-12-06T00:00:00Z",
       "url": "https://polymarket.com/sports/nfl/nfl-lac-tb-2026-12-06",
-      "lastUpdated": "2026-12-04T01:42:00.029185Z",
+      "lastUpdated": "2026-12-04T06:21:58.514854Z",
       "week": 13,
       "probabilities": {
         "2026-12-01": {
@@ -9666,7 +9666,7 @@
       "game_time": "Dec 06, 2026 12:00 AM ET",
       "game_time_iso": "2026-12-06T00:00:00Z",
       "url": "https://polymarket.com/sports/nfl/nfl-sf-nyg-2026-12-06",
-      "lastUpdated": "2026-12-04T01:38:02.642771Z",
+      "lastUpdated": "2026-12-04T06:21:58.514854Z",
       "week": 13,
       "probabilities": {
         "2026-12-01": {
@@ -9710,8 +9710,10 @@
       "game_time": "Dec 04, 2026 12:00 AM ET",
       "game_time_iso": "2026-12-04T00:00:00Z",
       "url": "https://polymarket.com/sports/nfl/nfl-kc-la-2026-12-04",
-      "lastUpdated": "2026-12-04T01:39:08.27175Z",
+      "lastUpdated": "2026-12-04T06:24:06.722785Z",
       "week": 13,
+      "winner": "KC",
+      "result": "Final",
       "probabilities": {
         "2026-12-01": {
           "KC_win_odds": "56",
@@ -9725,21 +9727,25 @@
           "KC_win_odds": "50",
           "LAR_win_odds": "50"
         },
+        "2026-12-04": {
+          "KC_win_odds": "100",
+          "LAR_win_odds": "0"
+        },
         "2026-11-27": {
-          "KC_win_odds": "49",
-          "LAR_win_odds": "51"
+          "KC_win_odds": "50",
+          "LAR_win_odds": "50"
         },
         "2026-11-29": {
           "KC_win_odds": "44",
           "LAR_win_odds": "56"
         },
-        "2026-12-04": {
-          "KC_win_odds": "46",
-          "LAR_win_odds": "54"
+        "2026-12-05": {
+          "KC_win_odds": "100",
+          "LAR_win_odds": "0"
         }
       },
-      "KC_win_odds": "46",
-      "LAR_win_odds": "54"
+      "KC_win_odds": "100",
+      "LAR_win_odds": "0"
     },
     {
       "id": "workers-pay-gdi",
@@ -9892,7 +9898,7 @@
       "game_time": "Dec 06, 2026 12:00 AM ET",
       "game_time_iso": "2026-12-06T00:00:00Z",
       "url": "https://polymarket.com/sports/nfl/nfl-buf-ne-2026-12-06",
-      "lastUpdated": "2026-12-04T01:40:00.055285Z",
+      "lastUpdated": "2026-12-04T06:21:58.514854Z",
       "week": 13,
       "probabilities": {
         "2026-12-04": {
@@ -9932,7 +9938,7 @@
       "game_time": "Dec 06, 2026 12:00 AM ET",
       "game_time_iso": "2026-12-06T00:00:00Z",
       "url": "https://polymarket.com/sports/nfl/nfl-car-min-2026-12-06",
-      "lastUpdated": "2026-12-04T01:40:00.055285Z",
+      "lastUpdated": "2026-12-04T06:21:58.514854Z",
       "week": 13,
       "probabilities": {
         "2026-12-04": {
@@ -9972,7 +9978,7 @@
       "game_time": "Dec 08, 2026 12:00 AM ET",
       "game_time_iso": "2026-12-08T00:00:00Z",
       "url": "https://polymarket.com/sports/nfl/nfl-dal-sea-2026-12-08",
-      "lastUpdated": "2026-12-04T01:40:00.055285Z",
+      "lastUpdated": "2026-12-04T06:23:59.302811Z",
       "week": 13,
       "probabilities": {
         "2026-12-04": {
@@ -10016,7 +10022,7 @@
       "game_time": "Dec 07, 2026 12:00 AM ET",
       "game_time_iso": "2026-12-07T00:00:00Z",
       "url": "https://polymarket.com/sports/nfl/nfl-hou-pit-2026-12-07",
-      "lastUpdated": "2026-12-04T01:40:00.055285Z",
+      "lastUpdated": "2026-12-04T06:23:59.302811Z",
       "week": 13,
       "probabilities": {
         "2026-12-04": {
@@ -10056,7 +10062,7 @@
       "game_time": "Dec 06, 2026 12:00 AM ET",
       "game_time_iso": "2026-12-06T00:00:00Z",
       "url": "https://polymarket.com/sports/nfl/nfl-mia-den-2026-12-06",
-      "lastUpdated": "2026-12-04T01:38:02.642771Z",
+      "lastUpdated": "2026-12-04T06:23:59.302811Z",
       "week": 13,
       "probabilities": {
         "2026-12-04": {
@@ -10096,7 +10102,7 @@
       "game_time": "Dec 06, 2026 12:00 AM ET",
       "game_time_iso": "2026-12-06T00:00:00Z",
       "url": "https://polymarket.com/sports/nfl/nfl-phi-ari-2026-12-06",
-      "lastUpdated": "2026-12-04T01:38:02.642771Z",
+      "lastUpdated": "2026-12-04T06:23:59.302811Z",
       "week": 13,
       "probabilities": {
         "2026-12-04": {
@@ -10136,7 +10142,7 @@
       "game_time": "Dec 06, 2026 12:00 AM ET",
       "game_time_iso": "2026-12-06T00:00:00Z",
       "url": "https://polymarket.com/sports/nfl/nfl-was-ten-2026-12-06",
-      "lastUpdated": "2026-12-04T01:42:00.029185Z",
+      "lastUpdated": "2026-12-04T06:21:58.514854Z",
       "week": 13,
       "probabilities": {
         "2026-12-04": {

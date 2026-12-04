@@ -45,11 +45,44 @@ INDICATOR_MAP = {
     # use the flat-file series ID for Job Openings: Total Nonfarm (SA, level
     # in thousands). The same series is JTSJOL on FRED.
     "Job Openings": "JTS000000000000000JOL",
+    # Employment Situation (released first Friday 8:30 AM ET)
+    # Unemployment Rate, SA (LNS14000000)
+    "Unemployment Rate": "LNS14000000",
+    # Nonfarm Payrolls / Total Nonfarm Employment, SA (CES0000000001) - in thousands
+    "Jobs": "CES0000000001",
+    # Average Hourly Earnings, SA (CES0500000003) - in dollars
+    "Average Hourly Earnings": "CES0500000003",
 }
 
 # Indicators whose BLS values are reported in thousands and need *1000 to match
-# the stored units (e.g. Job Openings stored as "7,240,000").
-THOUSANDS_INDICATORS = {"Job Openings"}
+# the stored units (e.g. Job Openings stored as "7,240,000", Jobs stored as "159,293,000").
+THOUSANDS_INDICATORS = {"Job Openings", "Jobs"}
+
+# Per-indicator decimal precision for BLS values (overrides generic .3f default)
+BLS_DECIMALS = {
+    "Unemployment Rate": 1,
+    "Average Hourly Earnings": 2,
+}
+
+# Per-indicator metadata for source URLs and explanations
+INDICATOR_META = {
+    "Job Openings": {
+        "source_url": "https://www.bls.gov/jlt/",
+        "explanation": "Job Openings and Labor Turnover Survey (JOLTS): Job Openings, Total Nonfarm, level. Sourced from the BLS JOLTS release (series JTSJOL).",
+    },
+    "Unemployment Rate": {
+        "source_url": "https://www.bls.gov/cps/",
+        "explanation": "The official unemployment rate (U-3) from the Current Population Survey (CPS), seasonally adjusted. Published monthly in the BLS Employment Situation report. Represents the percentage of the labor force that is jobless and actively seeking work.",
+    },
+    "Jobs": {
+        "source_url": "https://www.bls.gov/ces/",
+        "explanation": "Total nonfarm payroll employment from the Current Employment Statistics (CES) survey, seasonally adjusted. Published monthly in the BLS Employment Situation report. The key measure of net job creation in the U.S. economy.",
+    },
+    "Average Hourly Earnings": {
+        "source_url": "https://www.bls.gov/ces/",
+        "explanation": "Average hourly earnings of all employees on private nonfarm payrolls, seasonally adjusted. Published monthly in the BLS Employment Situation report. A key indicator of wage growth and labor market tightness.",
+    },
+}
 
 MONTH_MAP = {
     "01": "january", "02": "february", "03": "march", "04": "april",
@@ -122,7 +155,8 @@ def update_financials():
                 fval = fval * 1000.0
                 by_year.setdefault(year, {})[month] = f"{int(round(fval)):,}"
             else:
-                by_year.setdefault(year, {})[month] = f"{fval:.3f}"
+                decimals = BLS_DECIMALS.get(indicator_name, 3)
+                by_year.setdefault(year, {})[month] = f"{fval:.{decimals}f}"
 
         found = False
         for idx in data.get("indices", []):
@@ -141,13 +175,10 @@ def update_financials():
                 idx.update(by_year)
                 after = {k: v for k, v in idx.items() if k.isdigit()}
 
+                meta = INDICATOR_META.get(indicator_name, {})
                 idx["agency"] = "BLS"
-                idx["source_url"] = "https://www.bls.gov/jlt/"
-                idx["explanation"] = (
-                    "Job Openings and Labor Turnover Survey (JOLTS): Job Openings, "
-                    "Total Nonfarm, level. Sourced from the BLS JOLTS release "
-                    "(series JTSJOL)."
-                )
+                idx["source_url"] = meta.get("source_url", "https://www.bls.gov/")
+                idx["explanation"] = meta.get("explanation", "")
                 idx["change"] = ""
                 found = True
                 if before != after:

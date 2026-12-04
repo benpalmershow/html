@@ -400,6 +400,13 @@ SOURCE_REGISTRY = {
         "implemented": False,
         "note": "Waymo trips per week from Robotaxi Tracker; no public API identified.",
     },
+    "us-autonomous-rides": {
+        "agency": "Morgan Stanley",
+        "source": "morgan_stanley",
+        "api_id": None,
+        "implemented": False,
+        "note": "Morgan Stanley autonomous rides forecast (15M in 2025, 36M in 2026, 750M by 2030) is a one-time report with no public API; data entered manually in financials-data.json.",
+    },
     "urea-price": {
         "agency": "USDA",
         "source": "usda",

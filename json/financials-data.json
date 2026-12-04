@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-03T23:26:10.347334Z",
+  "lastUpdated": "2026-12-04T01:43:56.713969Z",
   "indices": [
     {
       "id": "fomc-rate-decision-december-2026",
@@ -9437,7 +9437,7 @@
       "game_time": "Dec 06, 2026 12:00 AM ET",
       "game_time_iso": "2026-12-06T00:00:00Z",
       "url": "https://polymarket.com/sports/nfl/nfl-cin-cle-2026-12-06",
-      "lastUpdated": "2026-12-03T23:24:02.185835Z",
+      "lastUpdated": "2026-12-04T01:38:02.642771Z",
       "week": 13,
       "probabilities": {
         "2026-12-01": {
@@ -9452,13 +9452,13 @@
           "CIN_win_odds": "76",
           "CLE_win_odds": "24"
         },
+        "2026-12-04": {
+          "CIN_win_odds": "76",
+          "CLE_win_odds": "24"
+        },
         "2026-11-29": {
           "CIN_win_odds": "79",
           "CLE_win_odds": "21"
-        },
-        "2026-12-04": {
-          "CIN_win_odds": "75",
-          "CLE_win_odds": "25"
         },
         "2026-12-05": {
           "CIN_win_odds": "77",
@@ -9481,7 +9481,7 @@
       "game_time": "Dec 06, 2026 12:00 AM ET",
       "game_time_iso": "2026-12-06T00:00:00Z",
       "url": "https://polymarket.com/sports/nfl/nfl-det-atl-2026-12-06",
-      "lastUpdated": "2026-12-03T23:22:01.260086Z",
+      "lastUpdated": "2026-12-04T01:38:02.642771Z",
       "week": 13,
       "probabilities": {
         "2026-12-01": {
@@ -9496,25 +9496,25 @@
           "DET_win_odds": "70",
           "ATL_win_odds": "30"
         },
-        "2026-11-29": {
-          "DET_win_odds": "73",
-          "ATL_win_odds": "27"
-        },
         "2026-12-04": {
-          "DET_win_odds": "69",
-          "ATL_win_odds": "31"
+          "DET_win_odds": "68",
+          "ATL_win_odds": "32"
         },
-        "2026-12-05": {
+        "2026-11-29": {
           "DET_win_odds": "71",
           "ATL_win_odds": "29"
         },
+        "2026-12-05": {
+          "DET_win_odds": "69",
+          "ATL_win_odds": "31"
+        },
         "2026-12-06": {
-          "DET_win_odds": "70",
-          "ATL_win_odds": "30"
+          "DET_win_odds": "68",
+          "ATL_win_odds": "32"
         }
       },
-      "DET_win_odds": "70",
-      "ATL_win_odds": "30"
+      "DET_win_odds": "68",
+      "ATL_win_odds": "32"
     },
     {
       "id": "gb-no-2026-12-06",
@@ -9525,7 +9525,7 @@
       "game_time": "Dec 06, 2026 12:00 AM ET",
       "game_time_iso": "2026-12-06T00:00:00Z",
       "url": "https://polymarket.com/sports/nfl/nfl-gb-no-2026-12-06",
-      "lastUpdated": "2026-12-03T23:24:02.185835Z",
+      "lastUpdated": "2026-12-04T01:38:02.642771Z",
       "week": 13,
       "probabilities": {
         "2026-12-01": {
@@ -9540,13 +9540,13 @@
           "GB_win_odds": "72",
           "NO_win_odds": "28"
         },
+        "2026-12-04": {
+          "GB_win_odds": "72",
+          "NO_win_odds": "28"
+        },
         "2026-11-29": {
           "GB_win_odds": "75",
           "NO_win_odds": "25"
-        },
-        "2026-12-04": {
-          "GB_win_odds": "71",
-          "NO_win_odds": "29"
         },
         "2026-12-05": {
           "GB_win_odds": "73",
@@ -9569,7 +9569,7 @@
       "game_time": "Dec 06, 2026 12:00 AM ET",
       "game_time_iso": "2026-12-06T00:00:00Z",
       "url": "https://polymarket.com/sports/nfl/nfl-jax-chi-2026-12-06",
-      "lastUpdated": "2026-12-03T23:24:02.185835Z",
+      "lastUpdated": "2026-12-04T01:38:02.642771Z",
       "week": 13,
       "probabilities": {
         "2026-12-01": {
@@ -9584,13 +9584,13 @@
           "JAX_win_odds": "40",
           "CHI_win_odds": "60"
         },
+        "2026-12-04": {
+          "JAX_win_odds": "40",
+          "CHI_win_odds": "60"
+        },
         "2026-11-29": {
           "JAX_win_odds": "43",
           "CHI_win_odds": "57"
-        },
-        "2026-12-04": {
-          "JAX_win_odds": "39",
-          "CHI_win_odds": "61"
         },
         "2026-12-05": {
           "JAX_win_odds": "41",
@@ -9613,7 +9613,7 @@
       "game_time": "Dec 06, 2026 12:00 AM ET",
       "game_time_iso": "2026-12-06T00:00:00Z",
       "url": "https://polymarket.com/sports/nfl/nfl-lac-tb-2026-12-06",
-      "lastUpdated": "2026-12-03T23:24:02.185835Z",
+      "lastUpdated": "2026-12-04T01:42:00.029185Z",
       "week": 13,
       "probabilities": {
         "2026-12-01": {
@@ -9628,13 +9628,13 @@
           "LAC_win_odds": "28",
           "TB_win_odds": "72"
         },
+        "2026-12-04": {
+          "LAC_win_odds": "28",
+          "TB_win_odds": "72"
+        },
         "2026-11-29": {
           "LAC_win_odds": "31",
           "TB_win_odds": "69"
-        },
-        "2026-12-04": {
-          "LAC_win_odds": "27",
-          "TB_win_odds": "73"
         },
         "2026-12-05": {
           "LAC_win_odds": "29",
@@ -9657,7 +9657,7 @@
       "game_time": "Dec 06, 2026 12:00 AM ET",
       "game_time_iso": "2026-12-06T00:00:00Z",
       "url": "https://polymarket.com/sports/nfl/nfl-sf-nyg-2026-12-06",
-      "lastUpdated": "2026-12-03T23:24:02.185835Z",
+      "lastUpdated": "2026-12-04T01:38:02.642771Z",
       "week": 13,
       "probabilities": {
         "2026-12-01": {
@@ -9672,13 +9672,13 @@
           "SF_win_odds": "72",
           "NYG_win_odds": "28"
         },
+        "2026-12-04": {
+          "SF_win_odds": "72",
+          "NYG_win_odds": "28"
+        },
         "2026-11-29": {
           "SF_win_odds": "75",
           "NYG_win_odds": "25"
-        },
-        "2026-12-04": {
-          "SF_win_odds": "71",
-          "NYG_win_odds": "29"
         },
         "2026-12-05": {
           "SF_win_odds": "73",
@@ -9701,7 +9701,7 @@
       "game_time": "Dec 04, 2026 12:00 AM ET",
       "game_time_iso": "2026-12-04T00:00:00Z",
       "url": "https://polymarket.com/sports/nfl/nfl-kc-la-2026-12-04",
-      "lastUpdated": "2026-12-03T23:22:01.260086Z",
+      "lastUpdated": "2026-12-04T01:39:08.27175Z",
       "week": 13,
       "probabilities": {
         "2026-12-01": {
@@ -9717,20 +9717,20 @@
           "LAR_win_odds": "50"
         },
         "2026-11-27": {
-          "KC_win_odds": "53",
-          "LAR_win_odds": "47"
+          "KC_win_odds": "49",
+          "LAR_win_odds": "51"
         },
         "2026-11-29": {
-          "KC_win_odds": "48",
-          "LAR_win_odds": "52"
+          "KC_win_odds": "44",
+          "LAR_win_odds": "56"
         },
         "2026-12-04": {
-          "KC_win_odds": "50",
-          "LAR_win_odds": "50"
+          "KC_win_odds": "46",
+          "LAR_win_odds": "54"
         }
       },
-      "KC_win_odds": "50",
-      "LAR_win_odds": "50"
+      "KC_win_odds": "46",
+      "LAR_win_odds": "54"
     },
     {
       "id": "workers-pay-gdi",
@@ -9864,6 +9864,290 @@
       "1986": {
         "january": "56.5"
       }
+    },
+    {
+      "id": "buf-ne-2026-12-06",
+      "category": "Prediction Markets",
+      "agency": "Polymarket",
+      "name": "BUF @ NE",
+      "game_title": "Buffalo Bills @ New England Patriots",
+      "game_time": "Dec 06, 2026 12:00 AM ET",
+      "game_time_iso": "2026-12-06T00:00:00Z",
+      "url": "https://polymarket.com/sports/nfl/nfl-buf-ne-2026-12-06",
+      "lastUpdated": "2026-12-04T01:40:00.055285Z",
+      "week": 13,
+      "probabilities": {
+        "2026-12-04": {
+          "BUF_win_odds": "80",
+          "NE_win_odds": "20"
+        },
+        "2026-11-29": {
+          "BUF_win_odds": "83",
+          "NE_win_odds": "17"
+        },
+        "2026-12-01": {
+          "BUF_win_odds": "78",
+          "NE_win_odds": "22"
+        },
+        "2026-12-03": {
+          "BUF_win_odds": "82",
+          "NE_win_odds": "18"
+        },
+        "2026-12-05": {
+          "BUF_win_odds": "81",
+          "NE_win_odds": "19"
+        },
+        "2026-12-06": {
+          "BUF_win_odds": "80",
+          "NE_win_odds": "20"
+        }
+      },
+      "BUF_win_odds": "80",
+      "NE_win_odds": "20"
+    },
+    {
+      "id": "car-min-2026-12-06",
+      "category": "Prediction Markets",
+      "agency": "Polymarket",
+      "name": "CAR @ MIN",
+      "game_title": "Carolina Panthers @ Minnesota Vikings",
+      "game_time": "Dec 06, 2026 12:00 AM ET",
+      "game_time_iso": "2026-12-06T00:00:00Z",
+      "url": "https://polymarket.com/sports/nfl/nfl-car-min-2026-12-06",
+      "lastUpdated": "2026-12-04T01:40:00.055285Z",
+      "week": 13,
+      "probabilities": {
+        "2026-12-04": {
+          "CAR_win_odds": "26",
+          "MIN_win_odds": "74"
+        },
+        "2026-11-29": {
+          "CAR_win_odds": "29",
+          "MIN_win_odds": "71"
+        },
+        "2026-12-01": {
+          "CAR_win_odds": "24",
+          "MIN_win_odds": "76"
+        },
+        "2026-12-03": {
+          "CAR_win_odds": "28",
+          "MIN_win_odds": "72"
+        },
+        "2026-12-05": {
+          "CAR_win_odds": "27",
+          "MIN_win_odds": "73"
+        },
+        "2026-12-06": {
+          "CAR_win_odds": "26",
+          "MIN_win_odds": "74"
+        }
+      },
+      "CAR_win_odds": "26",
+      "MIN_win_odds": "74"
+    },
+    {
+      "id": "dal-sea-2026-12-08",
+      "category": "Prediction Markets",
+      "agency": "Polymarket",
+      "name": "DAL @ SEA",
+      "game_title": "Dallas Cowboys @ Seattle Seahawks",
+      "game_time": "Dec 08, 2026 12:00 AM ET",
+      "game_time_iso": "2026-12-08T00:00:00Z",
+      "url": "https://polymarket.com/sports/nfl/nfl-dal-sea-2026-12-08",
+      "lastUpdated": "2026-12-04T01:40:00.055285Z",
+      "week": 13,
+      "probabilities": {
+        "2026-12-04": {
+          "DAL_win_odds": "28",
+          "SEA_win_odds": "72"
+        },
+        "2026-12-01": {
+          "DAL_win_odds": "31",
+          "SEA_win_odds": "69"
+        },
+        "2026-12-03": {
+          "DAL_win_odds": "26",
+          "SEA_win_odds": "74"
+        },
+        "2026-12-05": {
+          "DAL_win_odds": "30",
+          "SEA_win_odds": "70"
+        },
+        "2026-12-06": {
+          "DAL_win_odds": "27",
+          "SEA_win_odds": "73"
+        },
+        "2026-12-07": {
+          "DAL_win_odds": "29",
+          "SEA_win_odds": "71"
+        },
+        "2026-12-08": {
+          "DAL_win_odds": "28",
+          "SEA_win_odds": "72"
+        }
+      },
+      "DAL_win_odds": "28",
+      "SEA_win_odds": "72"
+    },
+    {
+      "id": "hou-pit-2026-12-07",
+      "category": "Prediction Markets",
+      "agency": "Polymarket",
+      "name": "HOU @ PIT",
+      "game_title": "Houston Texans @ Pittsburgh Steelers",
+      "game_time": "Dec 07, 2026 12:00 AM ET",
+      "game_time_iso": "2026-12-07T00:00:00Z",
+      "url": "https://polymarket.com/sports/nfl/nfl-hou-pit-2026-12-07",
+      "lastUpdated": "2026-12-04T01:40:00.055285Z",
+      "week": 13,
+      "probabilities": {
+        "2026-12-04": {
+          "HOU_win_odds": "54",
+          "PIT_win_odds": "46"
+        },
+        "2026-11-30": {
+          "HOU_win_odds": "57",
+          "PIT_win_odds": "43"
+        },
+        "2026-12-02": {
+          "HOU_win_odds": "52",
+          "PIT_win_odds": "48"
+        },
+        "2026-12-05": {
+          "HOU_win_odds": "53",
+          "PIT_win_odds": "47"
+        },
+        "2026-12-06": {
+          "HOU_win_odds": "55",
+          "PIT_win_odds": "45"
+        },
+        "2026-12-07": {
+          "HOU_win_odds": "54",
+          "PIT_win_odds": "46"
+        }
+      },
+      "HOU_win_odds": "54",
+      "PIT_win_odds": "46"
+    },
+    {
+      "id": "mia-den-2026-12-06",
+      "category": "Prediction Markets",
+      "agency": "Polymarket",
+      "name": "MIA @ DEN",
+      "game_title": "Miami Dolphins @ Denver Broncos",
+      "game_time": "Dec 06, 2026 12:00 AM ET",
+      "game_time_iso": "2026-12-06T00:00:00Z",
+      "url": "https://polymarket.com/sports/nfl/nfl-mia-den-2026-12-06",
+      "lastUpdated": "2026-12-04T01:38:02.642771Z",
+      "week": 13,
+      "probabilities": {
+        "2026-12-04": {
+          "MIA_win_odds": "8",
+          "DEN_win_odds": "92"
+        },
+        "2026-11-29": {
+          "MIA_win_odds": "11",
+          "DEN_win_odds": "89"
+        },
+        "2026-12-01": {
+          "MIA_win_odds": "6",
+          "DEN_win_odds": "94"
+        },
+        "2026-12-03": {
+          "MIA_win_odds": "10",
+          "DEN_win_odds": "90"
+        },
+        "2026-12-05": {
+          "MIA_win_odds": "9",
+          "DEN_win_odds": "91"
+        },
+        "2026-12-06": {
+          "MIA_win_odds": "8",
+          "DEN_win_odds": "92"
+        }
+      },
+      "MIA_win_odds": "8",
+      "DEN_win_odds": "92"
+    },
+    {
+      "id": "phi-ari-2026-12-06",
+      "category": "Prediction Markets",
+      "agency": "Polymarket",
+      "name": "PHI @ ARI",
+      "game_title": "Philadelphia Eagles @ Arizona Cardinals",
+      "game_time": "Dec 06, 2026 12:00 AM ET",
+      "game_time_iso": "2026-12-06T00:00:00Z",
+      "url": "https://polymarket.com/sports/nfl/nfl-phi-ari-2026-12-06",
+      "lastUpdated": "2026-12-04T01:38:02.642771Z",
+      "week": 13,
+      "probabilities": {
+        "2026-12-04": {
+          "PHI_win_odds": "66",
+          "ARI_win_odds": "34"
+        },
+        "2026-11-29": {
+          "PHI_win_odds": "69",
+          "ARI_win_odds": "31"
+        },
+        "2026-12-01": {
+          "PHI_win_odds": "64",
+          "ARI_win_odds": "36"
+        },
+        "2026-12-03": {
+          "PHI_win_odds": "68",
+          "ARI_win_odds": "32"
+        },
+        "2026-12-05": {
+          "PHI_win_odds": "67",
+          "ARI_win_odds": "33"
+        },
+        "2026-12-06": {
+          "PHI_win_odds": "66",
+          "ARI_win_odds": "34"
+        }
+      },
+      "PHI_win_odds": "66",
+      "ARI_win_odds": "34"
+    },
+    {
+      "id": "was-ten-2026-12-06",
+      "category": "Prediction Markets",
+      "agency": "Polymarket",
+      "name": "WAS @ TEN",
+      "game_title": "Washington Commanders @ Tennessee Titans",
+      "game_time": "Dec 06, 2026 12:00 AM ET",
+      "game_time_iso": "2026-12-06T00:00:00Z",
+      "url": "https://polymarket.com/sports/nfl/nfl-was-ten-2026-12-06",
+      "lastUpdated": "2026-12-04T01:42:00.029185Z",
+      "week": 13,
+      "probabilities": {
+        "2026-12-04": {
+          "WAS_win_odds": "66",
+          "TEN_win_odds": "34"
+        },
+        "2026-11-29": {
+          "WAS_win_odds": "69",
+          "TEN_win_odds": "31"
+        },
+        "2026-12-01": {
+          "WAS_win_odds": "64",
+          "TEN_win_odds": "36"
+        },
+        "2026-12-03": {
+          "WAS_win_odds": "68",
+          "TEN_win_odds": "32"
+        },
+        "2026-12-05": {
+          "WAS_win_odds": "67",
+          "TEN_win_odds": "33"
+        },
+        "2026-12-06": {
+          "WAS_win_odds": "66",
+          "TEN_win_odds": "34"
+        }
+      },
+      "WAS_win_odds": "66",
+      "TEN_win_odds": "34"
     }
   ]
 }

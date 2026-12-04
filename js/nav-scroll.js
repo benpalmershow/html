@@ -38,7 +38,7 @@
     }
   }
 
-  if (!navbars.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!navbars.length) return;
 
   function setHidden(hidden) {
     navbars.forEach(navbar => navbar.classList.toggle('is-hidden', hidden));

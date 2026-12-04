@@ -183,7 +183,7 @@
     return out;
   }
 
-  function parseMarkdown(markdown) {
+  function parseMarkdown(markdown, options = {}) {
     const lines = stripFrontmatter(markdown).replace(/\r\n/g, '\n').split('\n');
     let html = '';
     let paragraph = [];
@@ -193,6 +193,7 @@
     let inTable = false;
     let tableRows = [];
     const footnotes = {};
+    let headingSkipped = false;
     function flushParagraph() {
       if (!paragraph.length) return;
       const joined = paragraph.join(' ').replace(/@@BR@@ ?/g, '<br>');
@@ -245,6 +246,10 @@
       if (heading) {
         flushParagraph();
         closeList();
+        if (!headingSkipped && options.skipFirstHeading) {
+          headingSkipped = true;
+          return;
+        }
         const level = Math.min(heading[1].length, 3);
         const slug = slugify(heading[2]);
         html += '<h' + level + ' id="' + escapeAttr(slug) + '">' + parseInline(heading[2], true) + '</h' + level + '>';

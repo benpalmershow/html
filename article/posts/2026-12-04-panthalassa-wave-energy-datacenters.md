@@ -1,7 +1,6 @@
 ---
 date: 2026-12-04T15:45:00Z
 category: technology
-tags: ["energy", "ai"]
 ---
 
 Panthalassa (formerly Ocean Energy) is building the first solid-state wave generators capable of producing up to 1MW of power each, with integrated datacenters that float offshore. The system uses a spherical piston driven by wave motion to create high-pressure water jets that spin turbines—no moving parts in the generator itself, just water moving through a tube.

@@ -3,6 +3,60 @@
    Loaded after theme.css, body.css, nav.css and filter-bar.css.
    ============================================================ */
 
+/* ── Touch Target System ─────────────────────────────────── */
+/* WCAG 2.5.8: 24×24 minimum, 44×44 on touch (pointer: coarse) */
+:root {
+  --target-size: 24px;
+}
+
+@media (pointer: coarse) {
+  :root {
+    --target-size: 44px;
+  }
+}
+
+/* Apply minimum touch targets to all interactive elements */
+:where(
+  button,
+  select,
+  textarea,
+  input:not([type="checkbox"], [type="radio"]),
+  [role="button"],
+  nav a,
+  label:has(input[type="checkbox"], input[type="radio"]),
+  .entry-head,
+  .entry-tag-chip,
+  .sub-filter-btn,
+  .filter-btn,
+  .clear-search-btn,
+  .load-more,
+  .active-tag-chip button,
+  .entry-permalink,
+  .entry-source-link,
+  .video-placeholder,
+  .chevron
+) {
+  min-block-size: var(--target-size);
+  min-inline-size: var(--target-size);
+}
+
+:where(
+  [role="button"],
+  nav a,
+  label:has(input[type="checkbox"], input[type="radio"]),
+  .entry-head,
+  .entry-tag-chip,
+  .sub-filter-btn,
+  .filter-btn,
+  .clear-search-btn,
+  .load-more,
+  .active-tag-chip button,
+  .video-placeholder
+) {
+  display: inline-flex;
+  align-items: center;
+}
+
 /* ── Main Layout ─────────────────────────────────────────── */
 main {
   flex: 1;
@@ -17,12 +71,14 @@ main {
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
+  text-wrap: balance;
 }
 
 .content {
   width: min(100%, var(--content-narrow));
   margin: 0 auto;
   padding: 0 var(--content-padding) 5rem;
+  container: journal-content / inline-size;
 }
 
 /* ── Day Group ───────────────────────────────────────────── */
@@ -36,7 +92,8 @@ main {
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  text-wrap: nowrap;
+  text-wrap: balance;
+  white-space: nowrap;
 }
 
 .day-header::after {
@@ -57,7 +114,7 @@ main {
 
 .day,
 .entry {
-  scroll-margin-top: 5rem;
+  scroll-margin-top: calc(5rem + env(safe-area-inset-top, 0px));
 }
 
 /* ── Search Bar ──────────────────────────────────────────── */
@@ -85,6 +142,7 @@ main {
 
 .search-input {
   flex: 1;
+  min-inline-size: 0;
   padding: 0.62rem 0.95rem;
   font-size: 1rem;
   font-family: inherit;
@@ -125,6 +183,20 @@ main {
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
+/* Extend hit area for small icon button */
+.clear-search-btn::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+}
+
+@media (pointer: coarse) {
+  .clear-search-btn {
+    width: var(--target-size);
+    height: var(--target-size);
+  }
+}
+
 .clear-search-btn:hover {
   color: var(--text-primary);
   background: var(--bg-tertiary);
@@ -153,27 +225,45 @@ main {
   display: flex;
   align-items: flex-start;
   gap: 0.55rem;
+  min-block-size: var(--target-size);
+  min-width: 0;
+  min-inline-size: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.entry-head::-webkit-scrollbar {
+  display: none;
 }
 
 .entry-head.has-toggle {
   cursor: pointer;
 }
 
-.entry-head:focus-visible {
+@media (hover: hover) {
+  .entry-head.has-toggle:hover {
+    background: color-mix(in srgb, var(--logo-teal) 6%, transparent);
+    border-radius: var(--radius-sm);
+  }
+}
+
+.entry-head.has-toggle:focus-visible {
   outline: 2px solid var(--accent-primary);
   outline-offset: 4px;
   border-radius: var(--radius-md);
 }
 
 .entry-title {
-  flex: 1;
+  flex: 1 0 auto;
   min-width: 0;
+  min-inline-size: 0;
   color: var(--text-primary);
-  font-size: 0.95rem;
+  font-size: clamp(0.75rem, 0.85rem + 0.5cqi, 0.95rem);
   font-weight: 600;
-  line-height: 1.7;
+  line-height: 1.5;
   white-space: nowrap;
-  overflow: visible;
+  overflow: hidden;
   text-overflow: ellipsis;
   display: inline-flex;
   align-items: center;
@@ -182,28 +272,22 @@ main {
 }
 
 .entry-title-text {
-  min-width: 0;
+  min-width: max-content;
+  min-inline-size: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   flex: 1;
 }
 
-.entry-title .entry-tags {
+/* Tags wrap to next line if no space on title line */
+.entry-head .entry-tags {
   flex-shrink: 0;
-  overflow: visible;
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
-  vertical-align: middle;
-}
-
-.entry-title .entry-tags {
-  font-size: 0.6rem;
-  font-weight: 400;
-  line-height: 1.4;
-  white-space: nowrap;
-  flex-shrink: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  gap: 0.25rem;
+  margin-inline-start: 0.3rem;
+  min-width: 0;
 }
 
 .entry-title a {
@@ -232,18 +316,23 @@ main {
   white-space: nowrap;
 }
 
-/* ── Chevron ─────────────────────────────────────────────── */
-.chevron {
-  width: 13px;
-  height: 13px;
-  flex-shrink: 0;
-  margin-top: 3px;
-  color: var(--text-muted);
-  transition: transform 0.18s ease;
+/* ── Entry Head Clickable Area ───────────────────────────── */
+/* Entire .entry-head is clickable for accordion entries — no separate chevron. */
+.entry-head.has-toggle {
+  cursor: pointer;
 }
 
-.entry-head[aria-expanded="true"] .chevron {
-  transform: rotate(90deg);
+@media (hover: hover) {
+  .entry-head.has-toggle:hover {
+    background: color-mix(in srgb, var(--logo-teal) 6%, transparent);
+    border-radius: var(--radius-sm);
+  }
+}
+
+.entry-head.has-toggle:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 4px;
+  border-radius: var(--radius-md);
 }
 
 /* ── Entry Content ───────────────────────────────────────── */
@@ -252,6 +341,7 @@ main {
   color: var(--text-secondary);
   font-size: 0.85rem;
   line-height: 1.65;
+  text-wrap: pretty;
 }
 
 .entry-content a,
@@ -272,7 +362,9 @@ main {
 .entry-content img,
 .accordion-inner img {
   max-width: 100%;
+  max-inline-size: 100%;
   height: auto;
+  block-size: auto;
   margin: 0.75rem 0;
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
@@ -299,6 +391,7 @@ main {
   color: var(--text-primary);
   font-size: 1rem;
   font-weight: 800;
+  text-wrap: balance;
 }
 
 .accordion-inner p {
@@ -310,6 +403,7 @@ main {
   display: block;
   position: relative;
   width: 100%;
+  inline-size: 100%;
   height: clamp(180px, 30vw, 260px);
   margin: 14px 0;
   padding: 10px 12px;
@@ -321,7 +415,9 @@ main {
 
 .journal-chart canvas {
   width: 100% !important;
+  inline-size: 100% !important;
   height: 100% !important;
+  block-size: 100% !important;
 }
 
 .journal-chart-status {
@@ -348,11 +444,11 @@ main {
   /* Indent lists well past the left edge of the content column. The browser
      default ul padding is 20px, so a value equal to it renders flush; use a
      larger indent so bullets never sit on the left border. */
-  padding-left: 2rem;
+  padding-inline-start: 2rem;
 }
 
 .accordion-inner ol {
-  padding-left: 2.5rem;
+  padding-inline-start: 2.5rem;
   list-style-position: inside;
 }
 
@@ -362,9 +458,9 @@ main {
 
 .accordion-inner blockquote {
   margin: 0.85em 0;
-  padding-left: 0.85rem;
+  padding-inline-start: 0.85rem;
   color: var(--text-muted);
-  border-left: 3px solid var(--border-color);
+  border-inline-start: 3px solid var(--border-color);
 }
 
 .accordion-inner code {
@@ -416,6 +512,7 @@ main {
   justify-content: center;
   box-sizing: border-box;
   width: 100%;
+  inline-size: 100%;
   min-height: 220px;
   margin: 0.75rem 0;
   padding: 1rem;
@@ -426,6 +523,8 @@ main {
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
   cursor: pointer;
+  min-block-size: var(--target-size);
+  min-inline-size: var(--target-size);
 }
 
 .video-placeholder:focus-visible {
@@ -444,19 +543,22 @@ main {
 .embedded-video {
   display: block;
   width: 100%;
+  inline-size: 100%;
   aspect-ratio: 16 / 9;
   border: 0;
   border-radius: var(--radius-lg);
 }
 
-.video-placeholder iframe { height: auto; }
+.video-placeholder iframe { height: auto; block-size: auto; }
 .embedded-video { margin: 0.75rem 0; }
 
 /* ── Load More & Empty State ─────────────────────────────── */
 .load-more {
   display: none;
   width: 100%;
+  inline-size: 100%;
   min-height: 48px;
+  min-block-size: var(--target-size);
   margin: 1rem 0 0;
   color: var(--text-primary);
   font-weight: 800;
@@ -489,6 +591,7 @@ main {
   color: var(--text-muted);
   font-size: 0.9rem;
   text-align: center;
+  text-wrap: balance;
 }
 
 /* ── Loading States ──────────────────────────────────────── */
@@ -539,6 +642,8 @@ main {
   padding: 0 var(--content-padding, 1rem);
   overflow-x: auto;
   scrollbar-width: none;
+  scrollbar-gutter: stable;
+  container: sub-filter-bar / inline-size;
 }
 
 .sub-filter-bar::-webkit-scrollbar {
@@ -549,14 +654,24 @@ main {
   display: flex;
   align-items: center;
   gap: 6px;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
+  flex-wrap: balance;
   padding: 2px 0;
+}
+
+@container sub-filter-bar (inline-size > 400px) {
+  .sub-filters {
+    flex-wrap: nowrap;
+  }
 }
 
 .sub-filter-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   padding: 0.35rem 0.75rem;
+  min-block-size: var(--target-size);
+  min-inline-size: var(--target-size);
   color: var(--text-secondary);
   font-size: 0.7rem;
   font-weight: 600;
@@ -605,8 +720,11 @@ main {
 .active-tag-chip {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.45rem;
   padding: 0.32rem 0.75rem;
+  min-block-size: var(--target-size);
+  min-inline-size: var(--target-size);
   color: var(--logo-orange);
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.75rem;
@@ -628,6 +746,8 @@ main {
   border: none;
   cursor: pointer;
   transition: opacity 0.15s ease;
+  min-block-size: var(--target-size);
+  min-inline-size: var(--target-size);
 }
 
 .active-tag-chip button:hover {
@@ -644,16 +764,19 @@ main {
 .entry-tags {
   display: inline-flex;
   flex-wrap: wrap;
+  flex-wrap: balance;
   align-items: center;
   gap: 0.25rem;
-  margin-left: 0.3rem;
+  margin-inline-start: 0.3rem;
   vertical-align: middle;
 }
 
 .entry-subcat-pill {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   padding: 0.1rem 0.4rem;
+  min-block-size: var(--target-size);
   color: var(--logo-teal);
   font-size: 0.68rem;
   font-weight: 800;
@@ -668,8 +791,10 @@ main {
   --tag: var(--text-muted);
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.22rem;
   min-height: 1.4rem;
+  min-block-size: var(--target-size);
   margin: 0.15rem 0;
   padding: 0.04rem 0.3rem;
   color: var(--tag);
@@ -754,6 +879,11 @@ main {
 .entry-source-link {
   flex-shrink: 0;
   margin: 0;
+  min-block-size: var(--target-size);
+  min-inline-size: var(--target-size);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   color: var(--text-muted);
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.62rem;
@@ -797,6 +927,8 @@ main {
 }
 
 /* ── Responsive ──────────────────────────────────────────── */
+/* Container queries handle component-level responsiveness.
+   Viewport media queries remain for global page layout and user preferences. */
 @media (max-width: 640px) {
   .content {
     padding: 0 0.85rem 4rem;
@@ -814,7 +946,15 @@ main {
     font-size: 0.92rem;
   }
 
-  /* Larger touch targets for mobile. */
+  /* Hide tags on mobile until entry is expanded (for accordion entries) */
+  .entry-head.has-toggle:not([aria-expanded="true"]) .entry-tags {
+    display: none;
+  }
+  .entry-head.has-toggle[aria-expanded="true"] .entry-tags {
+    display: inline-flex;
+  }
+
+  /* Larger touch targets for mobile - handled by --target-size via @media (pointer: coarse) */
   .entry-tag-chip {
     min-height: 1.5rem;
     padding: 0.1rem 0.3rem;
@@ -868,5 +1008,29 @@ main {
 
   .loading-spinner {
     animation-duration: 2.4s;
+  }
+}
+
+/* ── Scroll Padding for Sticky Filter Bar ────────────────── */
+/* Prevents focused elements from being obscured by the sticky filter bar */
+html {
+  scroll-padding-top: calc(72px + env(safe-area-inset-top, 0px));
+}
+
+@media (max-width: 600px) {
+  html {
+    scroll-padding-top: calc(56px + env(safe-area-inset-top, 0px));
+  }
+}
+
+/* ── Safe Area Insets for Edge-to-Edge Layout ────────────── */
+/* When using viewport-fit=cover, ensure fixed/sticky elements respect safe areas */
+.filter-bar {
+  padding-top: max(0.75rem, env(safe-area-inset-top, 0px));
+}
+
+@media (max-width: 600px) {
+  .filter-bar {
+    padding-top: max(0.5rem, env(safe-area-inset-top, 0px));
   }
 }

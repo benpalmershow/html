@@ -310,17 +310,9 @@
 
         let accordionEl = null;
         if (hasToggle) {
-          const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-          svg.setAttribute('class', 'chevron');
-          svg.setAttribute('viewBox', '0 0 14 14');
-          svg.setAttribute('fill', 'none');
-          svg.setAttribute('stroke', 'currentColor');
-          svg.setAttribute('stroke-width', '1.5');
-          svg.setAttribute('stroke-linecap', 'round');
-          svg.setAttribute('stroke-linejoin', 'round');
-          svg.setAttribute('aria-hidden', 'true');
-          svg.innerHTML = '<polyline points="4,2 9,7 4,12"/>';
-          headEl.insertBefore(svg, titleEl);
+          // .entry-head.has-toggle gets cursor:pointer + focus styles via CSS
+          // Click/Enter/Space on entire header toggles the accordion
+          headEl.classList.add('has-toggle');
 
           accordionEl = document.createElement('div');
           accordionEl.className = 'accordion';

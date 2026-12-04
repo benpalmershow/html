@@ -12,6 +12,9 @@ This file provides guidance to WARP (warp.dev) when working with code in this re
 - Primary validation gate:
   - `npm run validate`
   - (runs `node scripts/validate-site.js`: JSON validity, content index references, local asset references, sitemap/feed presence)
+- Journal validation (tags, videos, duplicate titles):
+  - `npm run validate:journal`
+  - (runs `python3 scripts/validate-journal.py`)
 - Regenerate the article index, feed, and sitemaps after any content change:
   - `npm run generate:content`
   - (runs `node scripts/build-article-index.js` then `node scripts/generate-rss.js`)

@@ -227,6 +227,7 @@ function main() {
   if (!noValidate) {
     console.log('\nRunning validation...');
     runCommand('npm run validate');
+    runCommand('npm run validate:journal');
   }
   
   if (!noRss && filePath) {

@@ -456,6 +456,7 @@
           contentEl = document.createElement('div');
           contentEl.className = 'entry-content';
           contentEl.innerHTML = normalizeContent(parseInline(entry.content, true));
+          window.ChartRenderer.render(contentEl);
           div.appendChild(contentEl);
         }
         if (accordionEl) div.appendChild(accordionEl);

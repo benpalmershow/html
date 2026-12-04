@@ -49,7 +49,14 @@
     return Number.isFinite(number) ? number : null;
   }
 
-  function extractSeries(indicator) {
+  function hexToRgba(hex, alpha) {
+    const match = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(String(hex));
+    if (!match) return `rgba(44, 95, 90, ${alpha})`;
+    return `rgba(${parseInt(match[1], 16)}, ${parseInt(match[2], 16)}, ${parseInt(match[3], 16)}, ${alpha})`;
+  }
+
+  function extractSeries(indicator, range) {
+    const fullRange = range === 'all';
     const years = Object.keys(indicator)
       .filter(key => /^\d{4}$/.test(key))
       .map(Number)
@@ -88,10 +95,12 @@
     });
 
     if (labels.length) {
-      const pointsInFiveYears = isQuarterly ? 20 : 60;
+      // Default matches the financials page 1Y range (last 12 data points);
+      // `range="all"` opts into the full history.
+      if (fullRange) return { labels, values };
       return {
-        labels: labels.slice(-pointsInFiveYears),
-        values: values.slice(-pointsInFiveYears)
+        labels: labels.slice(-12),
+        values: values.slice(-12)
       };
     }
 
@@ -132,50 +141,24 @@
     const status = container.querySelector('.journal-chart-status');
     if (status) status.remove();
 
-    const trumpStartIndex = labels.findIndex(l => l.startsWith('2025 '));
-
-    const bidenData = trumpStartIndex >= 0 
-      ? [...values.slice(0, trumpStartIndex), ...Array(labels.length - trumpStartIndex).fill(null)]
-      : values;
-    const trumpData = trumpStartIndex >= 0
-      ? [...Array(trumpStartIndex).fill(null), ...values.slice(trumpStartIndex)]
-      : Array(labels.length).fill(null);
-
-    const datasets = [];
-    if (values.some(v => v !== null)) {
-      datasets.push({
-        label: 'Biden',
-        data: bidenData,
-        borderColor: '#3b82f6',
-        backgroundColor: 'rgba(59, 130, 246, 0.1)',
-        borderWidth: 2,
-        tension: 0.35,
-        fill: true,
-        pointBackgroundColor: '#3b82f6',
-        pointBorderColor: '#fff',
-        pointBorderWidth: 1.5,
-        pointRadius: 2,
-        pointHoverRadius: 5,
-        spanGaps: true
-      });
-    }
-    if (trumpStartIndex >= 0 && values.slice(trumpStartIndex).some(v => v !== null)) {
-      datasets.push({
-        label: 'Trump',
-        data: trumpData,
-        borderColor: '#ef4444',
-        backgroundColor: 'rgba(239, 68, 68, 0.1)',
-        borderWidth: 2,
-        tension: 0.35,
-        fill: true,
-        pointBackgroundColor: '#ef4444',
-        pointBorderColor: '#fff',
-        pointBorderWidth: 1.5,
-        pointRadius: 2,
-        pointHoverRadius: 5,
-        spanGaps: true
-      });
-    }
+    const color = indicator.color || '#2C5F5A';
+    const datasets = values.some(v => v !== null)
+      ? [{
+          label: indicatorName,
+          data: values,
+          borderColor: color,
+          backgroundColor: hexToRgba(color, 0.1),
+          borderWidth: 2,
+          tension: 0.35,
+          fill: true,
+          pointBackgroundColor: color,
+          pointBorderColor: '#fff',
+          pointBorderWidth: 1.5,
+          pointRadius: 2,
+          pointHoverRadius: 5,
+          spanGaps: true
+        }]
+      : [];
 
     new window.Chart(canvas.getContext('2d'), {
       type: 'line',

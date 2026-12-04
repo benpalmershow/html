@@ -116,7 +116,8 @@
     const charts = [];
     const source = String(text).replace(/(`[^`]+`)|\{\{chart:([^}]+)\}\}/gi, (match, code, indicatorName) => {
       if (code) return code;
-      charts.push(indicatorName.trim());
+      const parts = indicatorName.split('|');
+      charts.push({ name: parts[0].trim(), range: (parts[1] || '').trim() });
       return '@@CHART' + (charts.length - 1) + '@@';
     });
     let out = source.replace(/<[^>]*>/g, match => {
@@ -170,10 +171,11 @@
     out = out.replace(/@@LINK(\d+)@@/g, (_, i) => links[Number(i)] || '');
     out = out.replace(/@@IMAGE(\d+)@@/g, (_, i) => images[Number(i)] || '');
     out = out.replace(/@@CHART(\d+)@@/g, (_, i) => {
-      const name = charts[Number(i)];
-      if (!name) return '';
-      return '<span class="journal-chart" data-chart-indicator="' + escapeAttr(name) +
-        '" role="img" aria-label="Chart showing ' + escapeAttr(name) + ' over time">' +
+      const chart = charts[Number(i)];
+      if (!chart || !chart.name) return '';
+      const rangeAttr = chart.range ? ' data-chart-range="' + escapeAttr(chart.range) + '"' : '';
+      return '<span class="journal-chart" data-chart-indicator="' + escapeAttr(chart.name) + '"' + rangeAttr +
+        ' role="img" aria-label="Chart showing ' + escapeAttr(chart.name) + ' over time">' +
         '<span class="journal-chart-status" aria-hidden="true">Loading chart...</span>' +
         '<canvas aria-hidden="true"></canvas></span>';
     });

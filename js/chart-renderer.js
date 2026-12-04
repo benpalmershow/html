@@ -112,6 +112,7 @@
       values.push(number);
     });
     const pointsInOneYear = isQuarterly ? 4 : 12;
+    if (fullRange) return { labels, values };
     return {
       labels: labels.slice(-pointsInOneYear),
       values: values.slice(-pointsInOneYear)
@@ -131,7 +132,7 @@
     );
     if (!indicator) throw new Error(`No financial indicator found for "${indicatorName}"`);
 
-    const { labels, values } = extractSeries(indicator);
+    const { labels, values } = extractSeries(indicator, container.dataset.chartRange);
     if (!labels.length) throw new Error(`No historical chart data found for "${indicatorName}"`);
 
     const canvas = container.querySelector('canvas');

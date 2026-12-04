@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-04T06:27:18Z",
+  "generated": "2026-12-04T08:44:14Z",
   "note": "Fetch-health registry. Each scheduled fetch workflow records its last run via scripts/update_fetch_status.py so fetches remain observable (timely) and only commit when data changed (relevant). Update this file when adding/removing workflows.",
   "workflows": {
     "fetch-13f": {
@@ -9,19 +9,19 @@
       "notes": "13F holdings from SEC EDGAR"
     },
     "fetch-adp": {
-      "lastRun": "2026-12-04T02:51:57Z",
+      "lastRun": "2026-12-04T08:43:55Z",
       "status": "ok",
       "changes": 0,
       "notes": "fetch-adp"
     },
     "fetch-bls": {
-      "lastRun": "2026-12-04T02:51:59Z",
+      "lastRun": "2026-12-04T08:43:56Z",
       "status": "ok",
       "changes": 0,
       "notes": "fetch-bls"
     },
     "fetch-census": {
-      "lastRun": "2026-12-04T02:52:08Z",
+      "lastRun": "2026-12-04T08:44:05Z",
       "status": "ok",
       "changes": 0,
       "notes": "fetch-census"
@@ -39,37 +39,37 @@
       "notes": "FEC candidate totals"
     },
     "fetch-fred-daily": {
-      "lastRun": "2026-12-04T02:51:49Z",
+      "lastRun": "2026-12-04T08:43:49Z",
       "status": "ok",
       "changes": 0,
       "notes": "fetch-fred-daily"
     },
     "fetch-fred-monthly": {
-      "lastRun": "2026-12-04T02:51:56Z",
+      "lastRun": "2026-12-04T08:43:55Z",
       "status": "ok",
       "changes": 0,
       "notes": "fetch-fred-monthly"
     },
     "fetch-fred-weekly": {
-      "lastRun": "2026-12-04T02:51:50Z",
+      "lastRun": "2026-12-04T08:43:50Z",
       "status": "ok",
       "changes": 0,
       "notes": "fetch-fred-weekly"
     },
     "fetch-other-indicators": {
-      "lastRun": "2026-12-04T02:52:17Z",
+      "lastRun": "2026-12-04T08:44:10Z",
       "status": "ok",
       "changes": 0,
       "notes": "fetch-other-indicators"
     },
     "fetch-treasury": {
-      "lastRun": "2026-12-04T02:52:10Z",
+      "lastRun": "2026-12-04T08:44:07Z",
       "status": "ok",
       "changes": 0,
       "notes": "fetch-treasury"
     },
     "fetch-usda": {
-      "lastRun": "2026-12-04T02:52:16Z",
+      "lastRun": "2026-12-04T08:44:10Z",
       "status": "ok",
       "changes": 0,
       "notes": "fetch-usda"
@@ -93,31 +93,31 @@
       "notes": "modern-web-guidance skill update; weekly Mondays"
     },
     "fetch-manheim": {
-      "lastRun": "2026-12-04T02:52:20Z",
+      "lastRun": "2026-12-04T08:44:12Z",
       "status": "ok",
       "changes": 0,
       "notes": "fetch-manheim"
     },
     "fetch-housing-sentiment": {
-      "lastRun": "2026-12-04T02:52:22Z",
+      "lastRun": "2026-12-04T08:44:14Z",
       "status": "ok",
       "changes": 0,
       "notes": "fetch-housing-sentiment"
     },
     "fetch-challenger": {
-      "lastRun": "2026-12-04T02:51:58Z",
+      "lastRun": "2026-12-04T08:43:55Z",
       "status": "ok",
       "changes": 0,
       "notes": "fetch-challenger"
     },
     "fetch-cbp-encounters": {
-      "lastRun": "2026-12-04T02:52:18Z",
+      "lastRun": "2026-12-04T08:44:11Z",
       "status": "ok",
       "changes": 0,
       "notes": "fetch-cbp-encounters"
     },
     "fetch-crack-spread": {
-      "lastRun": "2026-12-04T02:52:17Z",
+      "lastRun": "2026-12-04T08:44:11Z",
       "status": "failed",
       "changes": 0,
       "notes": "fetch-crack-spread"

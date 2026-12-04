@@ -201,7 +201,8 @@
         parseInline,
         parseMarkdown,
         normalizeContent,
-        videoEmbedUrl
+        videoEmbedUrl,
+        withEmbedClientParams
       } = window.MarkdownUtils;
 
       function appendPermalink(container, href, label) {
@@ -609,7 +610,7 @@
         if (!target || target.dataset.loaded === 'true') return;
         target.dataset.loaded = 'true';
         const iframe = document.createElement('iframe');
-        iframe.src = target.dataset.videoSrc;
+        iframe.src = withEmbedClientParams(target.dataset.videoSrc);
         iframe.title = 'Embedded video';
         iframe.loading = 'lazy';
         iframe.referrerPolicy = 'strict-origin-when-cross-origin';

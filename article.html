@@ -149,7 +149,7 @@
       const bodyEl = document.getElementById('article-body');
       const tagsEl = document.getElementById('article-tags');
       const permalinkEl = document.getElementById('article-permalink');
-      const { escapeHtml, escapeAttr, parseMarkdown, normalizeContent, rewriteLinks } = window.MarkdownUtils;
+      const { escapeHtml, escapeAttr, parseMarkdown, normalizeContent, rewriteLinks, withEmbedClientParams } = window.MarkdownUtils;
 
       let index = [];
       let slugs = [];
@@ -325,7 +325,7 @@
         if (!target || target.dataset.loaded === 'true') return;
         target.dataset.loaded = 'true';
         const iframe = document.createElement('iframe');
-        iframe.src = target.dataset.videoSrc;
+        iframe.src = withEmbedClientParams(target.dataset.videoSrc);
         iframe.title = 'Embedded video';
         iframe.loading = 'lazy';
         iframe.referrerPolicy = 'strict-origin-when-cross-origin';

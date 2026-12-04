@@ -30,6 +30,23 @@
     return m ? 'https://www.youtube.com/embed/' + m[1] : '';
   }
 
+  function withEmbedClientParams(src, origin) {
+    if (!src) return src;
+    try {
+      const url = new URL(src);
+      const host = url.hostname.toLowerCase();
+      const isYouTube = host === 'youtube.com' || host.endsWith('.youtube.com')
+        || host === 'youtube-nocookie.com' || host.endsWith('.youtube-nocookie.com');
+      if (!isYouTube || !url.pathname.startsWith('/embed/')) return src;
+      if (!url.searchParams.has('enablejsapi')) url.searchParams.set('enablejsapi', '1');
+      const clientOrigin = origin || (typeof window !== 'undefined' ? window.location.origin : '');
+      if (clientOrigin && !url.searchParams.has('origin')) url.searchParams.set('origin', clientOrigin);
+      return url.toString();
+    } catch (error) {
+      return src;
+    }
+  }
+
   function escapeHtml(value) {
     return String(value ?? '')
       .replace(/&/g, '&amp;')
@@ -428,6 +445,7 @@
     normalizeIframes,
     normalizeVideoLinks,
     videoEmbedUrl,
+    withEmbedClientParams,
     normalizeContent,
     rewriteLinks
   };

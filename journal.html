@@ -57,6 +57,7 @@
   <link rel="stylesheet" href="css/theme.css?v=20261128">
   <link rel="stylesheet" href="css/body.css?v=20261128">
   <link rel="stylesheet" href="css/nav.css?v=20261128-icons">
+  <script src="js/nav-scroll.js?v=20261204" defer></script>
   <link rel="stylesheet" href="css/filter-bar.css?v=20260614">
   <link rel="stylesheet" href="css/journal.css?v=20261204">
   <link rel="stylesheet" href="css/components/cards.css?v=20260614">
@@ -166,6 +167,7 @@
       const emptyEl = document.getElementById('empty');
       const loadMore = document.getElementById('load-more');
       const mdCache = {};
+      const monthLabels = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
       let allDays = [];
       let renderIndex = 0;
       let searchIndex = null;
@@ -486,7 +488,23 @@
         section.id = day.date;
         const header = document.createElement('div');
         header.className = 'day-header';
-        header.textContent = day.date;
+        const dateParts = /^(\d{2})\/(\d{2})\/(\d{2})$/.exec(day.date);
+        if (dateParts) {
+          const [, month, dayOfMonth, shortYear] = dateParts;
+          const previousDateParts = index > 0
+            ? /^(\d{2})\/(\d{2})\/(\d{2})$/.exec(activeDays[index - 1]?.date || '')
+            : null;
+          const year = 2000 + Number(shortYear);
+          const dateLabel = document.createElement('time');
+          dateLabel.className = 'day-date';
+          dateLabel.dateTime = `${year}-${month}-${dayOfMonth}`;
+          const monthLabel = monthLabels[Number(month) - 1] || month;
+          const yearLabel = !previousDateParts || previousDateParts[3] !== shortYear ? `, ${year}` : '';
+          dateLabel.textContent = `${monthLabel} ${Number(dayOfMonth)}${yearLabel}`;
+          header.appendChild(dateLabel);
+        } else {
+          header.textContent = day.date;
+        }
         section.appendChild(header);
         (day.entries || []).forEach(entry => section.appendChild(buildEntry(entry)));
         return section;

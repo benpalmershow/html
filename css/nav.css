@@ -30,6 +30,17 @@
   backdrop-filter: blur(12px);
 }
 
+.page-header,
+#main-nav {
+  transition: transform 220ms ease;
+}
+
+.page-header.is-hidden:not(:focus-within),
+#main-nav.is-hidden:not(:focus-within) {
+  transform: translateY(-100%);
+  pointer-events: none;
+}
+
 /* ── Logo ── */
 .header-home {
   grid-area: brand;
@@ -243,6 +254,11 @@ html.dark-mode .dark-mode-toggle-icon .moon-icon { opacity: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .page-header,
+  #main-nav {
+    transition: none;
+  }
+
   .header-home img,
   .header-nav-link,
   .dark-mode-toggle-icon,

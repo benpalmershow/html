@@ -9,7 +9,7 @@
   --target-size: 24px;
   --journal-gap: 14px;
   --journal-accent: var(--accent-primary);
-  --journal-sticky-space: 8.5rem;
+  --journal-sticky-space: 4.25rem;
 }
 
 @media (pointer: coarse) {
@@ -104,6 +104,20 @@ main {
   white-space: nowrap;
 }
 
+.day-date {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.day-header::before {
+  content: "";
+  flex: 0 0 5px;
+  inline-size: 5px;
+  block-size: 5px;
+  border-radius: 50%;
+  background: var(--journal-accent);
+}
+
 .day-header::after {
   content: "";
   flex: 1;
@@ -149,15 +163,9 @@ main {
 }
 
 .filter-bar {
-  top: calc(4.25rem + env(safe-area-inset-top, 0px));
   gap: var(--journal-gap);
-  min-height: 56px;
+  min-block-size: 72px;
   height: auto;
-  padding-block: 6px;
-  background: color-mix(in srgb, var(--bg-primary) 94%, transparent);
-  border-bottom: 1px solid var(--border-color);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
 }
 
 .search-input {
@@ -957,10 +965,7 @@ main {
   }
 
   .filter-bar {
-    top: calc(3.75rem + env(safe-area-inset-top, 0px));
-    min-height: 56px;
-    gap: 8px;
-    padding-block: 6px;
+    min-block-size: 56px;
   }
 
   .entry-head {
@@ -1038,26 +1043,13 @@ main {
   }
 }
 
-/* ── Scroll Padding for Sticky Filter Bar ────────────────── */
-/* Prevents focused elements from being obscured by the sticky filter bar */
+/* ── Scroll Padding for Sticky Page Header ──────────────── */
 html {
   scroll-padding-top: calc(var(--journal-sticky-space) + env(safe-area-inset-top, 0px));
 }
 
 @media (max-width: 640px) {
   :root {
-    --journal-sticky-space: 7.25rem;
-  }
-}
-
-/* ── Safe Area Insets for Edge-to-Edge Layout ────────────── */
-/* When using viewport-fit=cover, ensure fixed/sticky elements respect safe areas */
-.filter-bar {
-  padding-top: max(0.75rem, env(safe-area-inset-top, 0px));
-}
-
-@media (max-width: 600px) {
-  .filter-bar {
-    padding-top: max(0.5rem, env(safe-area-inset-top, 0px));
+    --journal-sticky-space: 3.75rem;
   }
 }

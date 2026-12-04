@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-04T15:49:44Z",
+  "lastUpdated": "2026-12-04T01:43:56.713969Z",
   "indices": [
     {
       "id": "fomc-rate-decision-december-2026",
@@ -7,7 +7,7 @@
       "color": "#e74c3c",
       "agency": "Polymarket",
       "name": "FOMC Rate Decision - December",
-      "lastUpdated": "2026-12-03T14:38:01.572937Z",
+      "lastUpdated": "2026-12-04T08:41:59.249521Z",
       "meeting_date": "Dec 8-9, 2026",
       "announcement_time": "2:00 PM ET",
       "announcement_time_iso": "2026-12-09T14:00:00-05:00",
@@ -16,7 +16,7 @@
       "polymarket_url": "https://polymarket.com/event/fed-decision-in-december-20260729232808632",
       "rate_hold_odds": "1¢",
       "rate_cut_odds": "0¢",
-      "rate_hike_odds": "95¢",
+      "rate_hike_odds": "94¢",
       "change": "",
       "probabilities": {
         "2026-11-06": {
@@ -214,6 +214,13 @@
           "rate_hold_odds": "1¢",
           "rate_hike_odds": "95¢",
           "rate_hike_50_bps_odds": "3¢"
+        },
+        "2026-12-04": {
+          "rate_cut_50_bps_odds": "0¢",
+          "rate_cut_odds": "0¢",
+          "rate_hold_odds": "1¢",
+          "rate_hike_odds": "94¢",
+          "rate_hike_50_bps_odds": "4¢"
         }
       },
       "explanation": "Polymarket prediction on the December 8-9, 2026 FOMC rate decision. Market-implied odds assign 78% to a 25 bps increase, 20% to no change, and <1% to 25 bps decrease / 50+ bps increase. Current federal funds target range 3.75%-4.00%. Volume: $14.9M.",
@@ -221,7 +228,7 @@
       "releaseTimeZone": "America/New_York",
       "newMonth": true,
       "rate_cut_50_bps_odds": "0¢",
-      "rate_hike_50_bps_odds": "3¢"
+      "rate_hike_50_bps_odds": "4¢"
     },
     {
       "id": "trump-impeachment",
@@ -1511,7 +1518,8 @@
         "june": "$657.8B",
         "july": "$662.8B",
         "august": "$665.0B",
-        "september": "$677.2B"
+        "september": "$678.6B",
+        "october": "$685.4B"
       },
       "2025": {
         "march": "$617.4B",
@@ -1529,12 +1537,12 @@
       "color": "#2ecc71",
       "agency": "Commerce",
       "name": "New Orders for Manufactured Goods",
-      "lastUpdated": "2026-11-05T15:36:37Z",
+      "lastUpdated": "2026-12-04T02:51:59Z",
       "releaseDay": 3,
       "url": "https://www.census.gov/economic-indicators/",
       "change": "",
       "explanation": "The New Orders indicator measures the value of new orders placed with domestic manufacturers for both durable and non-durable goods. It's a leading indicator of manufacturing activity and future production. The data, published by the U.S. Census Bureau, is adjusted for seasonal variation and trading day differences. A rising trend in new orders typically signals increased production and employment in the manufacturing sector, while declining orders may indicate an economic slowdown. The report breaks down orders by industry and includes data on unfilled orders and inventories, providing insights into supply chain conditions and future manufacturing activity.",
-      "newMonth": false,
+      "newMonth": true,
       "releaseTimeISO": "2026-10-03T15:00:00Z",
       "releaseTimeZone": "America/New_York"
     },
@@ -2594,18 +2602,19 @@
         "august": "6.66",
         "september": "7.03",
         "october": "7.2",
-        "november": "7.2"
+        "november": "7.2",
+        "december": "7.2"
       },
       "category": "Housing Market",
       "color": "#e67e22",
       "agency": "FRED",
       "name": "30-yr Mortgage Rate",
-      "lastUpdated": "2026-11-26T21:06:03Z",
+      "lastUpdated": "2026-12-04T02:51:49Z",
       "releaseDay": 0,
       "url": "https://fred.stlouisfed.org/series/MORTGAGE30US",
       "change": "",
       "explanation": "The average interest rate on a 30-year fixed-rate mortgage, a key benchmark for U.S. home loans. This rate is based on a weekly survey of about 125 lenders by Freddie Mac and represents the interest rate a borrower would pay on a 30-year fixed mortgage with an 80% loan-to-value ratio. Mortgage rates are influenced by the 10-year Treasury yield, Federal Reserve monetary policy, inflation expectations, and overall economic conditions. Lower rates improve housing affordability and can stimulate home buying and refinancing activity, while higher rates can cool housing demand. The 30-year fixed mortgage is the most popular home loan product in the U.S., making this rate a critical indicator for the housing market and broader economy.",
-      "newMonth": false,
+      "newMonth": true,
       "releaseTimeISO": "2026-10-15T15:00:00Z",
       "releaseTimeZone": "America/New_York",
       "2024": {
@@ -3059,7 +3068,7 @@
         "august": "206,000",
         "september": "200,500",
         "october": "195,800",
-        "november": "197,667"
+        "november": "194,000"
       },
       "2025": {
         "march": "223,000",
@@ -3079,7 +3088,7 @@
       "color": "#34495e",
       "agency": "FRED",
       "name": "Jobless Claims",
-      "lastUpdated": "2026-11-25T17:00:12Z",
+      "lastUpdated": "2026-12-04T02:51:49Z",
       "releaseDay": 0,
       "url": "https://fred.stlouisfed.org/series/ICSA",
       "change": "",
@@ -3876,9 +3885,15 @@
     },
     {
       "id": "us-autonomous-rides",
-      "2025": "15M",
-      "2026": "36M",
-      "2030": "750M",
+      "2025": {
+        "january": "15M"
+      },
+      "2026": {
+        "january": "36M"
+      },
+      "2030": {
+        "january": "750M"
+      },
       "category": "Business Indicators",
       "color": "#8e44ad",
       "agency": "Morgan Stanley",
@@ -3887,7 +3902,7 @@
       "releaseDay": 0,
       "url": "https://www.newsbytesapp.com/news/auto/us-robotaxis-set-to-expand-morgan-stanley-forecasts-750-million-rides/tldr",
       "change": "",
-      "explanation": "Morgan Stanley's forecast for annual autonomous (robotaxi) rides in the United States. Ride volume is projected to rise rapidly from 15 million in 2025 to 36 million in 2026 and reach 750 million by 2030, as driverless taxi services expand across more U.S. cities. This is a long-range forecast, not a regularly updated official statistic.",
+      "explanation": "Morgan Stanley's forecast for annual autonomous (robotaxi) rides in the United States. Ride volume is projected to rise rapidly from 15 million in 2025 to 36 million in 2026 and reach 750 million by 2030, as driverless taxi services expand across more U.S. cities. These are calendar-year forecast totals, not monthly readings. This is a long-range forecast, not a regularly updated official statistic.",
       "releaseTimeISO": "2026-05-01T12:00:00Z",
       "releaseTimeZone": "America/New_York",
       "newMonth": false
@@ -9462,7 +9477,7 @@
       "game_time": "Dec 06, 2026 12:00 AM ET",
       "game_time_iso": "2026-12-06T00:00:00Z",
       "url": "https://polymarket.com/sports/nfl/nfl-cin-cle-2026-12-06",
-      "lastUpdated": "2026-12-04T01:38:02.642771Z",
+      "lastUpdated": "2026-12-04T13:45:58.905974Z",
       "week": 13,
       "probabilities": {
         "2026-12-01": {
@@ -9506,7 +9521,7 @@
       "game_time": "Dec 06, 2026 12:00 AM ET",
       "game_time_iso": "2026-12-06T00:00:00Z",
       "url": "https://polymarket.com/sports/nfl/nfl-det-atl-2026-12-06",
-      "lastUpdated": "2026-12-04T01:38:02.642771Z",
+      "lastUpdated": "2026-12-04T13:45:58.905974Z",
       "week": 13,
       "probabilities": {
         "2026-12-01": {
@@ -9522,24 +9537,24 @@
           "ATL_win_odds": "30"
         },
         "2026-12-04": {
-          "DET_win_odds": "68",
-          "ATL_win_odds": "32"
+          "DET_win_odds": "70",
+          "ATL_win_odds": "30"
         },
         "2026-11-29": {
+          "DET_win_odds": "73",
+          "ATL_win_odds": "27"
+        },
+        "2026-12-05": {
           "DET_win_odds": "71",
           "ATL_win_odds": "29"
         },
-        "2026-12-05": {
-          "DET_win_odds": "69",
-          "ATL_win_odds": "31"
-        },
         "2026-12-06": {
-          "DET_win_odds": "68",
-          "ATL_win_odds": "32"
+          "DET_win_odds": "70",
+          "ATL_win_odds": "30"
         }
       },
-      "DET_win_odds": "68",
-      "ATL_win_odds": "32"
+      "DET_win_odds": "70",
+      "ATL_win_odds": "30"
     },
     {
       "id": "gb-no-2026-12-06",
@@ -9550,7 +9565,7 @@
       "game_time": "Dec 06, 2026 12:00 AM ET",
       "game_time_iso": "2026-12-06T00:00:00Z",
       "url": "https://polymarket.com/sports/nfl/nfl-gb-no-2026-12-06",
-      "lastUpdated": "2026-12-04T01:38:02.642771Z",
+      "lastUpdated": "2026-12-04T13:43:59.814Z",
       "week": 13,
       "probabilities": {
         "2026-12-01": {
@@ -9594,7 +9609,7 @@
       "game_time": "Dec 06, 2026 12:00 AM ET",
       "game_time_iso": "2026-12-06T00:00:00Z",
       "url": "https://polymarket.com/sports/nfl/nfl-jax-chi-2026-12-06",
-      "lastUpdated": "2026-12-04T01:38:02.642771Z",
+      "lastUpdated": "2026-12-04T13:45:58.905974Z",
       "week": 13,
       "probabilities": {
         "2026-12-01": {
@@ -9638,7 +9653,7 @@
       "game_time": "Dec 06, 2026 12:00 AM ET",
       "game_time_iso": "2026-12-06T00:00:00Z",
       "url": "https://polymarket.com/sports/nfl/nfl-lac-tb-2026-12-06",
-      "lastUpdated": "2026-12-04T01:42:00.029185Z",
+      "lastUpdated": "2026-12-04T13:45:58.905974Z",
       "week": 13,
       "probabilities": {
         "2026-12-01": {
@@ -9682,7 +9697,7 @@
       "game_time": "Dec 06, 2026 12:00 AM ET",
       "game_time_iso": "2026-12-06T00:00:00Z",
       "url": "https://polymarket.com/sports/nfl/nfl-sf-nyg-2026-12-06",
-      "lastUpdated": "2026-12-04T01:38:02.642771Z",
+      "lastUpdated": "2026-12-04T13:45:58.905974Z",
       "week": 13,
       "probabilities": {
         "2026-12-01": {
@@ -9726,8 +9741,10 @@
       "game_time": "Dec 04, 2026 12:00 AM ET",
       "game_time_iso": "2026-12-04T00:00:00Z",
       "url": "https://polymarket.com/sports/nfl/nfl-kc-la-2026-12-04",
-      "lastUpdated": "2026-12-04T01:39:08.27175Z",
+      "lastUpdated": "2026-12-04T13:40:06.522664Z",
       "week": 13,
+      "winner": "KC",
+      "result": "Final",
       "probabilities": {
         "2026-12-01": {
           "KC_win_odds": "56",
@@ -9741,21 +9758,25 @@
           "KC_win_odds": "50",
           "LAR_win_odds": "50"
         },
+        "2026-12-04": {
+          "KC_win_odds": "100",
+          "LAR_win_odds": "0"
+        },
         "2026-11-27": {
-          "KC_win_odds": "49",
-          "LAR_win_odds": "51"
+          "KC_win_odds": "50",
+          "LAR_win_odds": "50"
         },
         "2026-11-29": {
           "KC_win_odds": "44",
           "LAR_win_odds": "56"
         },
-        "2026-12-04": {
-          "KC_win_odds": "46",
-          "LAR_win_odds": "54"
+        "2026-12-05": {
+          "KC_win_odds": "100",
+          "LAR_win_odds": "0"
         }
       },
-      "KC_win_odds": "46",
-      "LAR_win_odds": "54"
+      "KC_win_odds": "100",
+      "LAR_win_odds": "0"
     },
     {
       "id": "workers-pay-gdi",
@@ -9908,7 +9929,7 @@
       "game_time": "Dec 06, 2026 12:00 AM ET",
       "game_time_iso": "2026-12-06T00:00:00Z",
       "url": "https://polymarket.com/sports/nfl/nfl-buf-ne-2026-12-06",
-      "lastUpdated": "2026-12-04T01:40:00.055285Z",
+      "lastUpdated": "2026-12-04T13:45:58.905974Z",
       "week": 13,
       "probabilities": {
         "2026-12-04": {
@@ -9948,7 +9969,7 @@
       "game_time": "Dec 06, 2026 12:00 AM ET",
       "game_time_iso": "2026-12-06T00:00:00Z",
       "url": "https://polymarket.com/sports/nfl/nfl-car-min-2026-12-06",
-      "lastUpdated": "2026-12-04T01:40:00.055285Z",
+      "lastUpdated": "2026-12-04T13:45:58.905974Z",
       "week": 13,
       "probabilities": {
         "2026-12-04": {
@@ -9988,7 +10009,7 @@
       "game_time": "Dec 08, 2026 12:00 AM ET",
       "game_time_iso": "2026-12-08T00:00:00Z",
       "url": "https://polymarket.com/sports/nfl/nfl-dal-sea-2026-12-08",
-      "lastUpdated": "2026-12-04T01:40:00.055285Z",
+      "lastUpdated": "2026-12-04T13:47:59.217155Z",
       "week": 13,
       "probabilities": {
         "2026-12-04": {
@@ -10032,7 +10053,7 @@
       "game_time": "Dec 07, 2026 12:00 AM ET",
       "game_time_iso": "2026-12-07T00:00:00Z",
       "url": "https://polymarket.com/sports/nfl/nfl-hou-pit-2026-12-07",
-      "lastUpdated": "2026-12-04T01:40:00.055285Z",
+      "lastUpdated": "2026-12-04T13:45:58.905974Z",
       "week": 13,
       "probabilities": {
         "2026-12-04": {
@@ -10072,7 +10093,7 @@
       "game_time": "Dec 06, 2026 12:00 AM ET",
       "game_time_iso": "2026-12-06T00:00:00Z",
       "url": "https://polymarket.com/sports/nfl/nfl-mia-den-2026-12-06",
-      "lastUpdated": "2026-12-04T01:38:02.642771Z",
+      "lastUpdated": "2026-12-04T13:45:58.905974Z",
       "week": 13,
       "probabilities": {
         "2026-12-04": {
@@ -10112,7 +10133,7 @@
       "game_time": "Dec 06, 2026 12:00 AM ET",
       "game_time_iso": "2026-12-06T00:00:00Z",
       "url": "https://polymarket.com/sports/nfl/nfl-phi-ari-2026-12-06",
-      "lastUpdated": "2026-12-04T01:38:02.642771Z",
+      "lastUpdated": "2026-12-04T13:45:58.905974Z",
       "week": 13,
       "probabilities": {
         "2026-12-04": {
@@ -10152,7 +10173,7 @@
       "game_time": "Dec 06, 2026 12:00 AM ET",
       "game_time_iso": "2026-12-06T00:00:00Z",
       "url": "https://polymarket.com/sports/nfl/nfl-was-ten-2026-12-06",
-      "lastUpdated": "2026-12-04T01:42:00.029185Z",
+      "lastUpdated": "2026-12-04T13:45:58.905974Z",
       "week": 13,
       "probabilities": {
         "2026-12-04": {

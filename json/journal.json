@@ -3,37 +3,58 @@
     "date": "12/04/26",
     "entries": [
       {
-        "title": "💰 1009 Billionaires",
+        "title": "\ud83d\udcb0 1009 Billionaires",
         "content": "UBS's latest Billionaires Ambition report tracks the world's wealthiest and their investing outlooks - concentration, risk appetite, and the drivers behind new billionaire creation.\n\n<br><br><a href=\"https://www.ubs.com/us/en/wealth-management/our-solutions/private-wealth-management/insights/billionaires-ambition-report.html\" target=\"_blank\" rel=\"noopener noreferrer\">Source</a>",
         "category": "economy",
         "subcategory": "markets",
-        "tags": ["billionaires", "wealth", "ubs", "report"],
+        "tags": [
+          "billionaires",
+          "wealth",
+          "ubs",
+          "report"
+        ],
         "type": "curation",
         "link": "https://www.ubs.com/us/en/wealth-management/our-solutions/private-wealth-management/insights/billionaires-ambition-report.html"
       },
       {
-        "title": "🌍 UN: New Nature Relationship Index",
+        "title": "\ud83c\udf0d UN: New Nature Relationship Index",
         "file": "article/posts/2026-12-04-human-development-report-2026.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "un",
+          "human development",
+          "global development",
+          "video"
+        ]
       },
       {
-        "title": "⚡ Panthalassa: Wave Energy for Ocean Datacenters",
+        "title": "\u26a1 Panthalassa: Wave Energy for Ocean Datacenters",
         "file": "article/posts/2026-12-04-panthalassa-wave-energy-datacenters.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "energy"
+        ]
       },
       {
-        "title": "⚖️ DOJ Statement of Interest: NYC Pied-à-Terre Tax Violates Dormant Commerce Clause",
+        "title": "\u2696\ufe0f DOJ Statement of Interest: NYC Pied-\u00e0-Terre Tax Violates Dormant Commerce Clause",
         "file": "article/posts/2026-12-02-doj-statement-interest-pied-a-terre-tax.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "regulation",
+          "policy"
+        ]
       },
       {
-        "title": "🛫 Sole Source vs. RFP: The FAA's $950M Question",
+        "title": "\ud83d\udeeb Sole Source vs. RFP: The FAA's $950M Question",
         "file": "article/posts/2026-12-04-faa-sole-source-rfp.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "transportation"
+        ]
       },
       {
-        "title": "🧬 BRP3: New Peptide Reduces Food Intake Without Taste Aversion",
-        "content": "Cell paper identifies BRP3, a BRINP3-derived peptide that suppresses feeding and reduces body weight (~10% in 2 weeks) in obese mice without conditioned taste aversion — unlike semaglutide (Wegovy/Ozempic). BRP3 acts through distinct hypothalamic neurons; Brinp3 deletion increases hyperphagia and diet-induced obesity. The BRINP3 gene is associated with BMI in humans. DOI: 10.1016/j.cell.2026.11.004\n\n<br><br><a href=\"https://www.cell.com/cell/fulltext/S0092-8674(26)01386-3\" target=\"_blank\" rel=\"noopener noreferrer\">Source</a>",
+        "title": "\ud83e\uddec BRP3: New Peptide Reduces Food Intake Without Taste Aversion",
+        "content": "Cell paper identifies BRP3, a BRINP3-derived peptide that suppresses feeding and reduces body weight (~10% in 2 weeks) in obese mice without conditioned taste aversion \u2014 unlike semaglutide (Wegovy/Ozempic). BRP3 acts through distinct hypothalamic neurons; Brinp3 deletion increases hyperphagia and diet-induced obesity. The BRINP3 gene is associated with BMI in humans. DOI: 10.1016/j.cell.2026.11.004\n\n<br><br><a href=\"https://www.cell.com/cell/fulltext/S0092-8674(26)01386-3\" target=\"_blank\" rel=\"noopener noreferrer\">Source</a>",
         "tags": [
           "science",
           "weight loss",
@@ -57,7 +78,13 @@
       {
         "title": "\u26fd Diesel = Inelastic Demand",
         "file": "article/posts/2026-12-03-diesel-inelastic-demand.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "diesel",
+          "energy",
+          "economics",
+          "demand"
+        ]
       },
       {
         "title": "\ud83d\udcbc Workers Pay % of Gross Domestic Income",
@@ -78,9 +105,14 @@
       {
         "title": "\ud83d\udcda Book, Bulb, Billionaire, Buffett",
         "file": "article/posts/2026-12-02-book-bulb-billionaire-buffett.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "ai",
+          "culture",
+          "wealth",
+          "politics"
+        ]
       },
-      
       {
         "title": "\ud83e\udd57 USDA, HHS Advance MAHA Agenda: Proposed School Lunch Reforms and Draft Definition of Ultra-Processed Foods",
         "content": "USDA Secretary Brooke Rollins and HHS Secretary Robert F. Kennedy, Jr. announced two major initiatives: a proposed rule to bring more real food to school meals and a draft research definition of ultra-processed foods. The school meal proposal requires programs to prioritize protein, reduce added sugars, limit highly processed foods, promote whole foods, stop deep-fat frying, and improve school snacks. The draft definition identifies ultra-processed foods by the presence of certified food colors, nonnutritive sweeteners, chemical preservatives, or added ingredients that modify sweetness, flavor, or texture. Both proposals are open for 30 days of public comment.\n\n<br><br><a href=\"https://www.usda.gov/about-usda/news/press-releases/2026/12/02/usda-hhs-advance-president-trumps-maha-agenda-proposed-school-lunch-reforms-and-draft-definition\" target=\"_blank\" rel=\"noopener noreferrer\">Source</a>",
@@ -100,12 +132,19 @@
       {
         "title": "\ud83c\udf79 Spaghett",
         "file": "article/posts/2026-12-01-spaghett.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "cocktails",
+          "food"
+        ]
       },
       {
         "title": "\ud83d\ude1e Tyranny of the Fall",
         "file": "article/posts/2026-12-01-tyranny-of-the-fall.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "poetry"
+        ]
       }
     ]
   },
@@ -115,7 +154,11 @@
       {
         "title": "\ud83d\udec2 Trump Secured the Border: Encounters Fell 96%",
         "file": "article/posts/2026-11-30-cbp-southern-border-encounters.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "politics",
+          "immigration"
+        ]
       },
       {
         "title": "\ud83d\udcf0 USAID Funded 6,000+ Journalists and 700+ Media Outlets in 2023 Alone",
@@ -135,12 +178,18 @@
       {
         "title": "\ud83e\udd3a R\u00e9sistance",
         "file": "article/posts/2026-11-29-resistance.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "poetry"
+        ]
       },
       {
         "title": "\ua103 Aware of the Situation",
         "file": "article/posts/2026-11-29-dip-buys-13f-insight.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "geopolitics"
+        ]
       }
     ]
   },
@@ -150,17 +199,26 @@
       {
         "title": "\u2699\ufe0f Automatic",
         "file": "article/posts/2026-11-28-automatic.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "automotive"
+        ]
       },
       {
         "title": "\u26fd\ufe0f Go",
         "file": "article/posts/2026-11-28-go.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "poetry"
+        ]
       },
       {
         "title": "\ud83e\udeb6 Dumb Poet",
         "file": "article/posts/2026-11-28-dumb-poet.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "poetry"
+        ]
       }
     ]
   },
@@ -192,7 +250,11 @@
       {
         "title": "\ud83d\udcc8 Q3 GDP Revised Up to 4.3%",
         "file": "article/posts/2026-11-26-q3-gdp-revised-4-3.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "economy",
+          "automotive"
+        ]
       },
       {
         "title": "\u2696\ufe0f Ecuadorian Courts Expose Flaws (70% innocent) in US High-Seas Arrests",
@@ -211,7 +273,13 @@
         "content": "USAID internal FAQ on communications with social media companies (last updated 09/27/2024), drafted post-*Missouri v. Biden* / *Murthy v. Missouri*. Outlines permissible vs. prohibited engagement \u2014 reporting TOS violations via platform channels, safety threats to staff, paid promotion, partnerships/MOUs \u2014 while barring coercion (public pressure, regulatory threats), significant encouragement (senior leadership escalation, repeated demands), and acting on behalf of the public.\n\n<br><br><a href=\"article.html?slug=2026-11-26-usaid-faq-communications-social-media\" target=\"_blank\" rel=\"noopener noreferrer\">Full FAQ with primary sources</a>",
         "file": "article/posts/2026-11-26-usaid-faq-communications-social-media.md",
         "link": "article.html?slug=2026-11-26-usaid-faq-communications-social-media",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "ai",
+          "culture",
+          "media",
+          "politics"
+        ]
       }
     ]
   },
@@ -248,7 +316,14 @@
       {
         "title": "\ud83c\udf19 Nighttime Update",
         "file": "article/posts/2026-11-16-nighttime-update.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "router",
+          "fiber",
+          "infrastructure",
+          "aviation",
+          "faa"
+        ]
       }
     ]
   },
@@ -258,17 +333,31 @@
       {
         "title": "\ud83e\uddd1\u200d\ud83d\ude80 Space Narrative",
         "file": "article/posts/2026-11-15-pick-your-space.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "space"
+        ]
       },
       {
         "title": "\u2696\ufe0f Capital Punishment and the Moral Hero",
         "file": "article/posts/2026-11-15-capital-punishment-moral-hero.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "newsom",
+          "justice",
+          "politics",
+          "crime",
+          "ai"
+        ]
       },
       {
         "title": "\ud83d\udee2\ufe0f Oil Is a Commodity, Not a Metaphor",
         "file": "article/posts/2026-11-15-nyt-venezuela-oil-commodity.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "energy",
+          "technology"
+        ]
       }
     ]
   },
@@ -276,14 +365,24 @@
     "date": "11/14/26",
     "entries": [
       {
-        "title": "🚕 Cybercabs, ✈️ Planes, and 🛻 Keijidōsha",
+        "title": "\ud83d\ude95 Cybercabs, \u2708\ufe0f Planes, and \ud83d\udefb Keijid\u014dsha",
         "file": "article/posts/2026-11-14-planes-cyber-cabs-and-keijidosha.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "faa",
+          "ground-stop",
+          "cybercab",
+          "robotaxi",
+          "tesla"
+        ]
       },
       {
-        "title": "📱 You Dont Need a Smartphone by August Lamm",
+        "title": "\ud83d\udcf1 You Dont Need a Smartphone by August Lamm",
         "file": "article/posts/2026-11-14-you-dont-need-a-smartphone.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "culture"
+        ]
       }
     ]
   },
@@ -310,7 +409,10 @@
       {
         "title": "\ud83e\udecf Restarted Democrats",
         "file": "article/posts/2026-11-12-restarted-democrats.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "culture"
+        ]
       }
     ]
   },
@@ -350,7 +452,11 @@
       {
         "title": "\ud83d\udc8c Dear Joe",
         "file": "article/posts/2026-11-11-dear-joe.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "politics",
+          "trump"
+        ]
       },
       {
         "title": "\ud83e\uddb4 broken arm",
@@ -399,17 +505,33 @@
       {
         "title": "\ud83d\udcca November Data Update: CPI, Jobs, and Small Business",
         "file": "article/posts/2026-11-10-november-data-update.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "economy"
+        ]
       },
       {
         "title": "\ud83c\udf2a\ufe0f El Bad Boy",
         "file": "article/posts/2026-11-10-el-bad-boy.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "weather",
+          "climate",
+          "nature",
+          "philosophy"
+        ]
       },
       {
         "title": "\ud83e\ude90 Venus: A New Era of Exploration",
         "file": "article/posts/2026-11-10-venus-new-era-exploration.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "venus",
+          "nasa",
+          "space",
+          "video",
+          "media"
+        ]
       }
     ]
   },
@@ -419,12 +541,20 @@
       {
         "title": "\ud83e\udd5a The Biggest Egg",
         "file": "article/posts/2026-11-09-the-biggest-egg.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "ai",
+          "food",
+          "culture"
+        ]
       },
       {
         "title": "\ud83d\ude97 BYD Launches New Seagull EV With 5-Minute Flash Charging",
         "file": "article/posts/2026-11-09-byd-seagull-ev.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "automotive"
+        ]
       },
       {
         "title": "\ud83e\udd16 Gen Z Founders and Regulation",
@@ -440,13 +570,22 @@
       {
         "title": "\ud83e\udd16 Waymo Motion Prediction Challenge 2024",
         "file": "article/posts/2026-11-09-waymo-motion-prediction-challenge-2024.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "ai",
+          "cars"
+        ]
       },
       {
         "title": "\ud83d\udcd6 Samuelson's Economics",
         "content": "Paul Samuelson's Economics (1948) is the most influential introductory textbook ever - nineteen editions, four million copies sold, forty-one languages. It popularized the neoclassical synthesis, fusing neoclassical economics with Keynesian economics into the dominant paradigm of mainstream economics for the second half of the 20th century. William Nordhaus joined as co-author for the 17th edition (2001) and contributed the environmental economics sections. The book also coined the paradox of thrift. Attacked by conservatives during the Second Red Scare as communist sympathizers - accusations that continued into the 1980s - it succeeded where Lorie Tarshis's competing Keynesian textbook was marginalized, largely due to Samuelson's dispassionate, scientific style.\n\n<br><br><a href=\"https://en.wikipedia.org/wiki/Economics_(textbook)\" target=\"_blank\" rel=\"noopener noreferrer\">Source</a>",
         "file": "article/posts/2026-11-09-samuelson-economics-textbook.md",
-        "link": "https://en.wikipedia.org/wiki/Economics_(textbook)"
+        "link": "https://en.wikipedia.org/wiki/Economics_(textbook)",
+        "tags": [
+          "ai",
+          "culture",
+          "automotive"
+        ]
       },
       {
         "title": "\ud83d\udcc9 Employment Trends Index Dips in October",
@@ -581,7 +720,14 @@
       {
         "title": "\ud83e\udd14 Meaning What?",
         "file": "article/posts/2026-11-05-meaning-what.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "politics",
+          "media",
+          "media critique",
+          "democracy",
+          "populism"
+        ]
       },
       {
         "title": "\ud83e\udde9 ABA Autism Therapy Billing Oversight ($911,000)",
@@ -724,61 +870,114 @@
         "title": "\ud83c\udfdb\ufe0f Capitalism Index",
         "time": "05:50",
         "file": "article/posts/2026-10-28-capitalism-index.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "capitalism",
+          "economic freedom",
+          "property rights",
+          "rule of law",
+          "index"
+        ]
       },
       {
         "title": "\ud83d\udcc8 New York Fed - Term Premia",
         "time": "05:40",
         "file": "article/posts/2026-10-28-nyfed-term-premia.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "economy"
+        ]
       },
       {
         "title": "\ud83d\udc8a Special K",
         "time": "05:22",
         "file": "article/posts/2026-10-28-end-overdose-courses.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "ketamine",
+          "special k",
+          "party drugs",
+          "campus",
+          "harm reduction"
+        ]
       },
       {
         "title": "\ud83c\udf93 Party Colleges",
         "time": "05:20",
         "file": "article/posts/2026-10-28-niche-colleges-rankings.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "culture",
+          "education"
+        ]
       },
       {
         "title": "\ud83d\udef4 EMS Electric Scooter Incidents Research",
         "time": "04:39",
         "file": "article/posts/2026-10-28-imagetrend-ems-scooter-incidents.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "education"
+        ]
       },
       {
         "title": "\u2694\ufe0f SOUTHCOM - Kinetic Lethal Strikes",
         "time": "04:35",
         "file": "article/posts/2026-10-28-southcom-kinetic-operations-posture.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "southcom",
+          "military",
+          "kinetic strike",
+          "counter-narcotics",
+          "posture statement"
+        ]
       },
       {
         "title": "\ud83d\udc26 Kalshi",
         "time": "03:50",
         "file": "article/posts/2026-10-28-x-mansour-tarek.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "x",
+          "prediction markets",
+          "kalshi",
+          "regulation"
+        ]
       },
       {
         "title": "\ud83c\udfcd\ufe0f 2026 LiveWire S4 Honcho | First Ride",
         "time": "02:55",
         "file": "article/posts/2026-10-28-youtube-shared-video.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "youtube",
+          "video",
+          "motorcycle",
+          "electric",
+          "livewire"
+        ]
       },
       {
         "title": "\ud83c\udfe6 Lombard Credit",
         "time": "03:00",
         "file": "article/posts/2026-10-28-wikipedia-lombard-credit.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "personal finance"
+        ]
       },
       {
         "title": "\ud83d\uddfa\ufe0f Freedom in the 50 States 2026",
         "time": "01:15",
         "file": "article/posts/2026-10-28-cato-freedom-50-states.md",
-        "collapsed": false
+        "collapsed": false,
+        "tags": [
+          "freedom",
+          "states",
+          "regulation",
+          "cato"
+        ]
       }
     ]
   },
@@ -813,7 +1012,11 @@
         "title": "\ud83d\ude80 Anthropic Files for IPO: $16.3B Revenue, $80.7B Net Loss",
         "file": "article/posts/2026-10-26-anthropic-ipo-earnings.md",
         "collapsed": true,
-        "time": "16:00"
+        "time": "16:00",
+        "tags": [
+          "automotive",
+          "markets"
+        ]
       }
     ]
   },
@@ -839,7 +1042,12 @@
       {
         "title": "\ud83d\udc6e LA Health Care Fraud Takedown: 15 Charged, Nearly $2B",
         "file": "article/posts/2026-10-22-los-angeles-health-care-fraud-takedown.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "automotive",
+          "crime",
+          "healthcare"
+        ]
       }
     ]
   },
@@ -861,25 +1069,43 @@
       {
         "title": "\ud83d\udcb3 SNAP Fraud: Nearly $42M Uncovered",
         "file": "article/posts/2026-10-21-snap-benefit-fraud.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "crime"
+        ]
       },
       {
         "title": "\ud83d\udc77\u200d\u2640\ufe0f Cheap Foreign Labor",
         "file": "article/posts/2026-10-20-instacart-settlement.md",
         "collapsed": true,
-        "time": "09:15"
+        "time": "09:15",
+        "tags": [
+          "immigration",
+          "labor",
+          "discrimination",
+          "doj",
+          "eeoc"
+        ]
       },
       {
         "title": "\ud83d\udcb8 Skip the Middle Man, Kirby",
         "file": "article/posts/2026-10-20-scott-kirby-wealth-tax.md",
         "collapsed": true,
-        "time": "09:17"
+        "time": "09:17",
+        "tags": [
+          "wealth",
+          "inequality",
+          "taxes"
+        ]
       },
       {
         "title": "\ud83c\udfe0 NYC Rent Stabilization",
         "file": "article/posts/2026-10-20-rent-guidelines-board-research.md",
         "collapsed": true,
-        "time": "09:16"
+        "time": "09:16",
+        "tags": [
+          "personal finance"
+        ]
       }
     ]
   },
@@ -890,7 +1116,12 @@
         "title": "\ud83d\udcca Weak Housing, a Fed Hold, and a Democratic Year Priced In",
         "file": "article/posts/2026-10-20-new-indicators.md",
         "collapsed": true,
-        "time": "08:00"
+        "time": "08:00",
+        "tags": [
+          "economy",
+          "housing",
+          "immigration"
+        ]
       }
     ]
   },
@@ -915,37 +1146,72 @@
         "title": "\ud83e\udeb6 New York Times - Land Acknowledgments Aren't Just Woke. They're Right.",
         "content": "The New York Times recently ran an opinion piece making the case for land acknowledgments as a necessary recognition of historical reality rather than mere virtue signaling. The argument centers on confronting the uncomfortable truth of colonial dispossession rather than glossing over it.\n\nDoc Riter pushes back hard on that framing, asking pointed questions: if our ancestors benefited from systems of oppression, does awareness automatically produce guilt? Is guilt the point? And more practically, how does acknowledgment translate into material repair: reparation, just compensation, or expropriation?\n\nThose are fair questions. Acknowledgment can be performative if it ends at words. But refusing to acknowledge the history also does nothing to address the material consequences that persist to this day. The tension between recognition and action remains unresolved, and that tension is exactly where the conversation ought to stay.",
         "file": "article/posts/2026-10-18-land-acknowledgments-right.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "ai",
+          "geopolitics",
+          "automotive"
+        ]
       },
       {
         "title": "\ud83e\udd16 New York Times - Unleash the Technocrats!",
         "content": "Another New York Times piece champions the \"technocrat\" solution: let credentialed experts cut through politics and deliver abundance, especially on housing and regulation. Doc Riter isn't buying the brand.\n\nThe skepticism starts with the proposed fixes. Pointing to Europe's lower pilot hour requirements or demanding the federal government override local zoning to punish recalcitrant jurisdictions feels less like sound policy than abstract engineering. \"No thanks\" to trading local control for a top-down diktat.\n\nThe inflation diagnosis also misses the blame game. The cost of living spike came under Biden, not Trump's tariffs, but both approaches aim at the same stated goal: lower prices. One tries to do it by spending less and producing more at home; the other leaned into fiscal expansion. The debate isn't about wanting affordability, it's about the tradeoffs.\n\nDoc Riter's larger point is about means and ends. Tariffs aren't about prices in isolation - they're a means to challenge China's market dominance with the end goal of reasserting American leverage while integrating with trusted partners. But that strategic goal collides with domestic political reality: no democracy votes for steep tax hikes and spending cuts. Pet projects persist across parties, foreign policy swings, and checks and balances make hard tradeoffs nearly impossible. So debt keeps growing.\n\nThe real question isn't whether experts have good ideas. It's whether a technocratic approach can convince \"needy humans\" to accept the costs of those ideas. Without that political coalition, \"unleashing the technocrats\" is just another form of wishful thinking.",
         "file": "article/posts/2026-10-18-unleash-technocrats.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "regulation",
+          "ai",
+          "technology",
+          "economy",
+          "culture"
+        ]
       },
       {
         "title": "\ud83c\udfac New York Times - Hollywood Thinks the Tech Oligarch Must Be Stopped",
         "content": "The New York Times suggests Hollywood has decided the tech oligarch must be stopped, framing Silicon Valley's power as the new existential threat worth dramatizing on screen. Doc Riter flips the lens: \"Americans empowered by AI think Hollywood Must Be Stopped.\"\n\nThe core point is straightforward: technology itself isn't villainous just because a filmmaker made a movie about Zuckerberg. And tech founders aren't inherently liars, fabulists, or narcissists in any way that distinguishes them categorically from Hollywood.\n\nThat asymmetry is telling. Hollywood has spent decades mythmaking and shaping cultural narratives, often with little self-awareness about its own concentration of power and incentives. The industry that built its fortune on selling stories now frets about who controls the next storytelling machine.\n\nInstead of a morality play pitting good creators against evil technologists, the more honest take is a competition over attention, distribution, and cultural influence. Both industries chase those things. Calling one side uniquely corrupt while the other rides to the rescue doesn't hold up. The power struggle is real, but the saints and villains are evenly distributed.",
         "file": "article/posts/2026-10-18-hollywood-tech-oligarch.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "ai",
+          "technology",
+          "culture",
+          "personal finance",
+          "automotive"
+        ]
       },
       {
         "title": "\u26fd $10 Gas and Narrative Journalism",
         "content": "A recent New York Times front page story frames $10-per-gallon gas as a direct consequence of Trump being president, clearly positioning it as part of the \"affordability crisis\" angle ahead of the next election. Doc Riter takes a more skeptical read of what the story actually reports.\n\nBuried in the details is a different reality: in that remote location, residents rent a gas generator for $5,000 a month because solar would cost $3 million to install. That single fact reframes the entire headline. The high cost isn't just \"gas prices under Trump\" so much as the structural economics of energy in a remote, isolated grid.\n\nSo the story is less about national inflation politics than about tradeoffs in extreme geography. But the framing leads readers to a predetermined conclusion: blame the president, blame the party in power. The nuance gets lost while the narrative fits neatly into a partisan message.\n\nThat's the distinction between reporting facts and crafting a narrative. When a story tells readers they're informed, but probing questions reveal context that undermines the headline, it's no longer straight news. It's advocacy packaged as reporting. And it erodes trust in the process more than any particular price ever could.",
         "file": "article/posts/2026-10-18-ten-dollar-gas-narrative.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "ai",
+          "biology",
+          "economy",
+          "media",
+          "culture"
+        ]
       },
       {
         "title": "\ud83d\udd75\ufe0f Shilling and Sleuthing",
         "content": "The New York Times reports on the frenzied online hunt to identify Cornell's \"Jane Doe\" in a campus incident. Doc Riter's quip cuts both ways: what about the frenzied hunt by NYT trolls to identify Cornell's \"Joe Suspect\"?\n\nThe double standard is obvious. When amateur internet sleuths try to unmask a victim or piece together details, they're condemned as ghoulish, invasive, or reckless. But when major outlets engage in the same behavior - digging into identities, speculating, or feeding the very attention they're decrying - it gets a more respectable gloss.\n\nThe outrage depends on who's doing it. If it's anonymous posters on 4chan or X, it's a moral failing. If it's an investigative desk with a masthead, it's \"public interest journalism.\" But the incentives and consequences look remarkably similar: clicks, attention, and the pressure to publish first.\n\nDoc Riter's point isn't to defend online trolls. It's to point out the asymmetry. Journalistic ethics shouldn't bend depending on whether the keyboard belongs to a credentialed reporter or a random user. The principle - don't gratuitously expose private individuals or fuel mob identification - ought to apply across the board. Otherwise it's just shilling for one's own tribe.",
         "file": "article/posts/2026-10-18-frenzied-hunt-double-standard.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "ai",
+          "media",
+          "energy"
+        ]
       },
       {
         "title": "\u270a Mattering",
         "content": "The New York Times covers the latest round of \"No Kings\" rallies focusing on getting out the early vote. Doc Riter points to a photo-op moment: a white liberal woman in Prospect Park holding a sign that reads \"because Black votes matter too.\"\n\nThe contradiction is stark. If the premise is that Black votes matter, the \"too\" implies they don't already - or that the movement needs to be reminded of it. It's a classic case of performative allyship where the focus subtly shifts back to the person holding the sign.\n\nThe sentiment might be well-intentioned, but the phrasing betrays a worldview that treats the cause as something the holder is graciously extending to others, rather than something rooted in basic equality. It centers the white ally rather than the people the message is supposedly about.\n\nThis is the kind of symbolic gesture that dominates modern protest culture: more concerned with signaling one's own virtue than with precision or clarity. The message doesn't persuade skeptics; it reassures the sign-holder that they matter for holding it. And that's the problem - when activism becomes primarily about self-affirmation, the actual goal gets lost.",
         "file": "article/posts/2026-10-18-mattering-black-votes.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "culture",
+          "politics"
+        ]
       }
     ]
   },
@@ -956,12 +1222,22 @@
         "title": "\ud83c\udf93 Harvard's 27% Endowment Return",
         "content": "The NYT writes \"As Trump Cuts, Harvard's Coffer Gushes to $68 Billion\". This headline promotes glee to the Trump-defiant. The bad guy tried to hurt us, but we outsmarted him! Liberals need to gloat that an institution stood tall against facism. That's the kind of journalism people accept. Ah, but what about the actual story? some investigation on how they made that money? how did Harvard earn a 27% return? Narv bought SpaceX, that's how. Please fund Howdy, an independent bulwark against a confiscatory mob coming for your assets and your brain by [clicking the cup of coffee](https://buymeacoffee.com/howdystranger). Thank you!",
         "file": "article/posts/2026-10-16-harvard-27pct-endowment.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "crime",
+          "ai",
+          "culture",
+          "media",
+          "space"
+        ]
       },
       {
         "title": "\ud83d\ude97 Tesla Roadster",
         "file": "article/posts/2026-10-16-tesla-roadster.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "technology"
+        ]
       }
     ]
   },
@@ -1012,7 +1288,11 @@
       {
         "title": "\ud83d\udc75 Fed Survey: Wealth Flows to the Old, Away from the Young",
         "file": "article/posts/2026-10-10-scf-wealth-gap-ages.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "economy",
+          "wealth"
+        ]
       }
     ]
   },
@@ -1066,7 +1346,14 @@
       {
         "title": "\u2696\ufe0f Suncor v. Boulder",
         "file": "article/docs/2026-10-07-suncor-v-boulder.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "scotus",
+          "climate",
+          "preemption",
+          "clean-air-act",
+          "jurisdiction"
+        ]
       },
       {
         "title": "\ud83c\uddeb\ud83c\uddf7 Quoi qu'il en coute",
@@ -1178,7 +1465,13 @@
       {
         "title": "\ud83d\udef6 Kayak-tivists",
         "file": "article/docs/2026-10-04-kayak-tivists.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "society",
+          "scotus",
+          "protest",
+          "constitution"
+        ]
       }
     ]
   },
@@ -1429,7 +1722,10 @@
       {
         "title": "\u2696\ufe0f SCOTUS Grants Stay in DHS v. League of Women Voters",
         "file": "article/docs/2026-09-25-scotus-dhs-v-league-of-women-voters.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "politics"
+        ]
       },
       {
         "title": "\ud83d\ude98 You can speed if you're poor",
@@ -1525,7 +1821,10 @@
       {
         "title": "\ud83d\udc69 Good Moms Have Scary Thoughts (but don't kill their kids)",
         "file": "article/posts/2026-09-20-good-moms-have-scary-thoughts.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "automotive"
+        ]
       },
       {
         "title": "\ud83c\udf99\ufe0f Clancy Trial - Day 12: Brain Death & Ligature Strangulation",
@@ -1696,7 +1995,14 @@
       {
         "title": "\ud83c\udf99\ufe0f Clancy Trial - Day 5",
         "file": "article/posts/2026-09-15-clancy-trial-day-5-brain-herniation.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "clancy trial",
+          "podcast",
+          "medical",
+          "testimony",
+          "legal"
+        ]
       }
     ]
   },
@@ -1976,7 +2282,14 @@
       {
         "title": "\ud83d\udd2d Roman",
         "file": "article/docs/2026-08-30-roman.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "macro-data",
+          "science",
+          "space",
+          "indicators",
+          "media"
+        ]
       }
     ]
   },
@@ -2013,7 +2326,10 @@
       {
         "title": "\ud83c\udf0e War of Worldviews",
         "file": "article/docs/2026-08-25-parties-from-principle.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "geopolitics"
+        ]
       }
     ]
   },
@@ -2023,7 +2339,10 @@
       {
         "title": "\ud83d\udcc9 Where does Capital go?",
         "file": "article/docs/2026-08-24.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "healthcare"
+        ]
       }
     ]
   },
@@ -2033,12 +2352,18 @@
       {
         "title": "\ud83c\udff7\ufe0f Regional Price Parities",
         "file": "article/docs/2026-08-23-marpp-regional-price-parities.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "immigration"
+        ]
       },
       {
         "title": "\ud83c\udfda\ufe0f The Housing First Showdown",
         "file": "article/docs/2026-08-23-nyt-housing-lies.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "housing"
+        ]
       },
       {
         "title": "\ud83c\udf48 Melancholic Rapture",
@@ -2185,7 +2510,10 @@
       {
         "title": "\ud83c\udf9f\ufe0f Democratizing Venture (RVII)",
         "file": "article/docs/2026-08-03-rvii.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "corporate"
+        ]
       },
       {
         "title": "\ud83d\udca3 Anti-Weaponization Fund",
@@ -2255,7 +2583,11 @@
       {
         "title": "\ud83d\udcc8 Tepid Economy",
         "file": "article/docs/2026-07-31.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "macro-data",
+          "indicators"
+        ]
       }
     ]
   },
@@ -2265,7 +2597,11 @@
       {
         "title": "\ud83d\udc89 'I respectively decline based on my rights under the Constitution.'",
         "file": "article/docs/2026-07-30-vaccine-card.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "constitution",
+          "legal"
+        ]
       }
     ]
   },
@@ -2275,7 +2611,10 @@
       {
         "title": "\ud83d\udd4b Whose Bridge?",
         "file": "article/posts/2026-07-26-dispossession.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "politics"
+        ]
       }
     ]
   },
@@ -2368,31 +2707,49 @@
         "title": "\u2696\ufe0f \u2397 Trump v. Vos Selections",
         "file": "article/trump-v-vos-selections.md",
         "collapsed": true,
-        "content": "a href=\"#11/05/25\" target=\"_blank\" rel=\"noopener noreferrer\">Source</a>"
+        "content": "a href=\"#11/05/25\" target=\"_blank\" rel=\"noopener noreferrer\">Source</a>",
+        "tags": [
+          "politics"
+        ]
       },
       {
         "title": "\u2696\ufe0f \u2397 Trump v. Vos Update",
         "file": "article/trump-v-vos-update.md",
         "collapsed": true,
-        "content": "a href=\"#11/08/25\" target=\"_blank\" rel=\"noopener noreferrer\">Source</a>"
+        "content": "a href=\"#11/08/25\" target=\"_blank\" rel=\"noopener noreferrer\">Source</a>",
+        "tags": [
+          "politics"
+        ]
       },
       {
         "title": "\u2696\ufe0f \u2397 SCOTUS Invalidates IEEPA Tariffs",
         "file": "article/posts/2025-11-09-scotus-ieepa-tariff-authority-analysis.md",
         "collapsed": true,
-        "content": "a href=\"#11/09/25\" target=\"_blank\" rel=\"noopener noreferrer\">Source</a>"
+        "content": "a href=\"#11/09/25\" target=\"_blank\" rel=\"noopener noreferrer\">Source</a>",
+        "tags": [
+          "policy"
+        ]
       },
       {
         "title": "\u2696\ufe0f \u2397 Nov 9 Analysis",
         "file": "article/posts/2025-11-09.md",
         "collapsed": true,
-        "content": "a href=\"#11/09/25\" target=\"_blank\" rel=\"noopener noreferrer\">Source</a>"
+        "content": "a href=\"#11/09/25\" target=\"_blank\" rel=\"noopener noreferrer\">Source</a>",
+        "tags": [
+          "macro-data",
+          "indicators"
+        ]
       },
       {
         "title": "\u2696\ufe0f \u2397 Nov 5 Oral Arguments",
         "file": "article/posts/2025-11-05.md",
         "collapsed": true,
-        "content": "a href=\"#11/05/25\" target=\"_blank\" rel=\"noopener noreferrer\">Source</a>"
+        "content": "a href=\"#11/05/25\" target=\"_blank\" rel=\"noopener noreferrer\">Source</a>",
+        "tags": [
+          "macro-data",
+          "indicators",
+          "trump"
+        ]
       },
       {
         "title": "\ud83e\uddd1\u200d\ud83d\udd2c Individual Scientist > Institutional Science",
@@ -2590,7 +2947,10 @@
       {
         "title": "\u2696\ufe0f MA Rent Control",
         "file": "article/cella-v-attorney-general.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "personal finance"
+        ]
       },
       {
         "title": "\ud83e\udef1 Reach Around",
@@ -2626,7 +2986,10 @@
       {
         "title": "\ud83e\udd1d A Chance Meeting",
         "file": "article/docs/2026-06-22.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "books"
+        ]
       },
       {
         "title": "\ud83c\udf6a DRAM",
@@ -2673,7 +3036,14 @@
       {
         "title": "\u26d3\ufe0f Expert Fake",
         "file": "article/docs/2026-06-14.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "media critique",
+          "poetry",
+          "technology",
+          "ai",
+          "journalism"
+        ]
       },
       {
         "title": "\u2764\ufe0f\u200d\ud83e\ude79 Pure Heart Capitalism",
@@ -2700,7 +3070,10 @@
       {
         "title": "\ud83c\udfad Defund Art",
         "file": "article/posts/2026-06-08.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "culture"
+        ]
       },
       {
         "title": "\u26bd\ufe0f Stadium Extortion",
@@ -2744,7 +3117,10 @@
       {
         "title": "\u2708\ufe0f AI Air",
         "file": "article/posts/2026-06-08-i-want-home.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "ai"
+        ]
       },
       {
         "title": "\ud83c\udf69 corporate junk lifestyle",
@@ -2796,7 +3172,11 @@
         "file": "article/spacex-spcx-ipo.md",
         "collapsed": true,
         "time": "07:42",
-        "content": "a href=\"https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm\" target=\"_blank\" rel=\"noopener noreferrer\">Source</a>"
+        "content": "a href=\"https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm\" target=\"_blank\" rel=\"noopener noreferrer\">Source</a>",
+        "tags": [
+          "space",
+          "technology"
+        ]
       }
     ]
   },
@@ -2913,7 +3293,10 @@
         "title": "\ud83d\udcf0 NYT Critique",
         "file": "article/posts/2026-05-25-president-popular-constitution.md",
         "collapsed": true,
-        "time": "07:27"
+        "time": "07:27",
+        "tags": [
+          "media"
+        ]
       },
       {
         "title": "\ud83d\udcf0 Affordability",
@@ -2959,7 +3342,12 @@
         "file": "article/baumol-effect.md",
         "collapsed": true,
         "time": "",
-        "content": "a href=\"financials.html?filter=latest\" target=\"_blank\" rel=\"noopener noreferrer\">Source</a>"
+        "content": "a href=\"financials.html?filter=latest\" target=\"_blank\" rel=\"noopener noreferrer\">Source</a>",
+        "tags": [
+          "financials",
+          "macro-data",
+          "indicators"
+        ]
       }
     ]
   },
@@ -3030,7 +3418,11 @@
         "title": "\ud83c\udfe6 Berkshire Hathaway's Q1 2026 13F Filing",
         "file": "article/posts/2026-05-16-berkshire-13f-filing.md",
         "collapsed": true,
-        "time": "14:30"
+        "time": "14:30",
+        "tags": [
+          "13f",
+          "corporate"
+        ]
       }
     ]
   },
@@ -3080,7 +3472,13 @@
         "content": "CPI, Small Business Optimism, Employment Trends, Existing Home Sales, and Median Home Prices with MoM and YoY changes.\n\n<br><br><a href=\"financials.html?filter=latest\" target=\"_blank\" rel=\"noopener noreferrer\">Source</a>",
         "collapsed": true,
         "time": "07:57",
-        "link": "financials.html?filter=latest"
+        "link": "financials.html?filter=latest",
+        "tags": [
+          "economy",
+          "media",
+          "housing",
+          "immigration"
+        ]
       },
       {
         "title": "\ud83d\udcf0 NYT Family Leave Omission",
@@ -3218,7 +3616,11 @@
       {
         "title": "\ud83d\udc76 Diaper Grift",
         "file": "article/diaper-grift.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "fiscal",
+          "grift"
+        ]
       }
     ]
   },
@@ -3413,7 +3815,11 @@
       {
         "title": "\u2696\ufe0f Chatrie v. United States",
         "file": "article/chatrie-v-united-states.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "legal",
+          "scotus"
+        ]
       },
       {
         "title": "\ud83d\udc68\u200d\ud83d\udcbb 92,272 Layoffs",
@@ -3707,7 +4113,12 @@
         "title": "\ud83c\udfb8 Coachella Sunday",
         "file": "json/coachella-guide-w2.md",
         "collapsed": true,
-        "time": "19:25"
+        "time": "19:25",
+        "tags": [
+          "media-rec",
+          "music",
+          "curation"
+        ]
       },
       {
         "title": "\ud83c\udfb0 Prediction Markets Update",
@@ -3747,7 +4158,12 @@
         "title": "\ud83c\udfb8 Coachella Saturday",
         "file": "json/coachella-guide-w2.md",
         "collapsed": true,
-        "time": "19:11"
+        "time": "19:11",
+        "tags": [
+          "media-rec",
+          "music",
+          "curation"
+        ]
       },
       {
         "title": "\ud83d\udcb0 Money Fan",
@@ -3776,7 +4192,12 @@
         "title": "\ud83c\udfb8 Coachella Weekend 2 Live 4pm",
         "file": "json/coachella-guide-w2.md",
         "collapsed": true,
-        "time": "20:04"
+        "time": "20:04",
+        "tags": [
+          "media-rec",
+          "music",
+          "curation"
+        ]
       },
       {
         "title": "\ud83d\udc7a Lucifer on the Subway",
@@ -3872,7 +4293,11 @@
         "title": "\ud83d\udcca Latest 13F Filings This Week",
         "file": "article/posts/latest_13f_filings_week.md",
         "collapsed": true,
-        "time": "17:05"
+        "time": "17:05",
+        "tags": [
+          "13f",
+          "corporate"
+        ]
       }
     ]
   },
@@ -3898,7 +4323,11 @@
         "title": "\ud83c\udfb8 Live Coachella guide",
         "file": "json/coachella-schedule.md",
         "collapsed": true,
-        "time": "19:52"
+        "time": "19:52",
+        "tags": [
+          "media-rec",
+          "curation"
+        ]
       },
       {
         "title": "\ud83c\udfdb\ufe0f SF Street Cleanup",
@@ -4097,13 +4526,21 @@
         "title": "\ud83d\uddf3\ufe0f 1996: The Last Time Bipartisanship Worked on Immigration",
         "file": "article/posts/2026-04-07-1996-bipartisan-immigration.md",
         "collapsed": true,
-        "time": "09:15"
+        "time": "09:15",
+        "tags": [
+          "culture",
+          "immigration"
+        ]
       },
       {
         "title": "\ud83d\udee1\ufe0f The Iran Problem Transcends Parties",
         "file": "article/posts/2026-04-06-iran-policy-bipartisan.md",
         "collapsed": true,
-        "time": "09:10"
+        "time": "09:10",
+        "tags": [
+          "culture",
+          "geopolitics"
+        ]
       },
       {
         "title": "\ud83c\udfac Unburdened",
@@ -4122,22 +4559,35 @@
       {
         "title": "\u2696\ufe0f NYC Preliminary Racial Equity Plan",
         "file": "article/posts/2026-04-06-nyc-racial-equity-plan.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "markets"
+        ]
       },
       {
         "title": "\ud83d\udcc8 The Shrinking Middle Class Myth",
         "file": "article/posts/2026-04-06-shrinking-middle-class-myth.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "macro-data",
+          "indicators"
+        ]
       },
       {
         "title": "\ud83c\udfdb\ufe0f Trump Accounts Update",
         "file": "article/posts/2026-04-06-trump-accounts-update.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "politics"
+        ]
       },
       {
         "title": "\ud83c\udfdd\ufe0f Iran's Strategic Coastline",
         "file": "article/posts/2026-04-06-iran-coastline-islands.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "geopolitics"
+        ]
       },
       {
         "title": "\ud83d\udea2 Trade Disruptions in the Strait of Hormuz",
@@ -4196,7 +4646,11 @@
       {
         "title": "\ud83c\udf09 B1 Bridge Struck",
         "file": "article/posts/2026-04-04-b1-bridge-struck.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "policy",
+          "fiscal"
+        ]
       },
       {
         "title": "\ud83e\udd5a Bad News Sells",
@@ -4222,7 +4676,10 @@
       {
         "title": "\ud83c\udfdb\ufe0f FY 2027 Budget Request",
         "file": "article/posts/2026-04-03-fy2027-budget-request.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "fiscal"
+        ]
       }
     ]
   },
@@ -4268,7 +4725,11 @@
       {
         "title": "\u2696\ufe0f Birthright on the Brink",
         "file": "article/posts/2026-04-02-scotus-birthright-domicile.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "legal",
+          "scotus"
+        ]
       },
       {
         "title": "\ud83c\udfa7 SCOTUS: Trump v. Barbara Oral Argument",
@@ -4288,7 +4749,10 @@
       {
         "title": "\ud83d\udef8 Military Drones",
         "file": "article/military-drones.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "geopolitics"
+        ]
       }
     ]
   },
@@ -4298,7 +4762,11 @@
       {
         "title": "\u2696\ufe0f The President is a Steward of the White House",
         "file": "article/posts/2026-03-31-white-house-ballroom-injunction.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "politics",
+          "geopolitics"
+        ]
       },
       {
         "title": "\ud83d\udd0a Feminine Ambition",
@@ -4311,23 +4779,35 @@
       {
         "title": "\u2696\ufe0f One Bad Taste",
         "file": "article/posts/2026-03-31-govt-opposition-daedone-cherwitz-rule-29.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "regulation"
+        ]
       },
       {
         "title": "\ud83d\udccb Job Openings down 358,000",
         "file": "article/posts/2026-03-31-jolts-february.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "labor"
+        ]
       },
       {
         "title": "\ud83c\udfe0 Case-Shiller Decline Continues",
         "file": "article/posts/2026-03-31-case-shiller-january.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "housing"
+        ]
       },
       {
         "title": "\ud83c\udfdb\ufe0f Think-Tank Main Street",
         "file": "article/posts/2026-03-31-opportunity-insights.md",
         "collapsed": true,
-        "time": "05:00"
+        "time": "05:00",
+        "tags": [
+          "ai"
+        ]
       }
     ]
   },
@@ -4359,7 +4839,9 @@
       {
         "title": "\u2694\ufe0f Iran By The Numbers",
         "content": "Iran: 93 million people. <br>U.S. troops deployed: 50,000. <br>Iraq required 250,000. <br>Israel deployed 300,000 for Gaza.",
-        "tags": []
+        "tags": [
+          "geopolitics"
+        ]
       }
     ]
   },
@@ -4410,7 +4892,10 @@
       {
         "title": "\u26ea The First No Kings",
         "file": "article/no-kings-religion.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "regulation"
+        ]
       },
       {
         "title": "\ud83e\udd32 Son's Hand",
@@ -4422,7 +4907,10 @@
       {
         "title": "\ud83d\udd25 Cache Energy | Long Term Energy Storage",
         "file": "article/cache-energy.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "energy"
+        ]
       },
       {
         "title": "\ud83d\udc8e 430,000 Households Worth $30M+",
@@ -4523,7 +5011,10 @@
         "title": "\u2696\ufe0f noem v al otro lado",
         "file": "article/posts/2026-03-25-noem-v-al-otro-lado.md",
         "collapsed": true,
-        "time": "07:00"
+        "time": "07:00",
+        "tags": [
+          "legal"
+        ]
       }
     ]
   },
@@ -4533,12 +5024,20 @@
       {
         "title": "\u2696\ufe0f Noem v. Al Otro Lado",
         "file": "article/noem-v-al-otro-lado.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "legal",
+          "scotus"
+        ]
       },
       {
         "title": "\u2696\ufe0f Cox v. Sony",
         "file": "article/cox-v-sony.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "legal",
+          "scotus"
+        ]
       },
       {
         "title": "\ud83d\udea2 Hormuz Update",
@@ -4693,12 +5192,22 @@
         "title": "\ud83d\udcc5 fomc april 2026",
         "file": "article/posts/2026-03-23-fomc-april-2026.md",
         "collapsed": true,
-        "time": "14:30"
+        "time": "14:30",
+        "tags": [
+          "fomc",
+          "prediction-markets",
+          "markets"
+        ]
       },
       {
         "title": "\ud83c\udfdb\ufe0f Oversight Committee Launches Investigation Into Rampant Taxpayer Fraud in California Hospice Programs",
         "file": "article/posts/2026-03-23-oversight-hospice-fraud.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "crime",
+          "policy",
+          "immigration"
+        ]
       }
     ]
   },
@@ -4724,7 +5233,11 @@
         "title": "\ud83c\udde8\ud83c\uddfa Walton, Musk, and Cuba Libre",
         "file": "article/posts/2026-03-22-journal-walton-cuba-libre.md",
         "collapsed": true,
-        "time": "12:00"
+        "time": "12:00",
+        "tags": [
+          "dispatch",
+          "personal"
+        ]
       }
     ]
   },
@@ -4891,7 +5404,10 @@
         "title": "\ud83d\udee2\ufe0f Saudi Finance, Hormuz, Campus Food, and Gossip",
         "file": "article/posts/2026-03-21-journal-energy-gossip.md",
         "collapsed": true,
-        "time": "12:00"
+        "time": "12:00",
+        "tags": [
+          "food"
+        ]
       }
     ]
   },
@@ -4960,7 +5476,12 @@
         "title": "\ud83d\udcc8 30 yr",
         "file": "article/posts/2026-03-20-journal-npr-afroman.md",
         "collapsed": true,
-        "time": "12:00"
+        "time": "12:00",
+        "tags": [
+          "media-critique",
+          "critique",
+          "npr"
+        ]
       }
     ]
   },
@@ -4971,13 +5492,21 @@
         "title": "\ud83c\udfb9 K\u00f6ln 75",
         "file": "article/posts/2026-03-19-koln-75.md",
         "collapsed": true,
-        "time": "13:20"
+        "time": "13:20",
+        "tags": [
+          "media-rec",
+          "curation"
+        ]
       },
       {
         "title": "\ud83c\udfb9 The K\u00f6ln Concert",
         "file": "article/posts/2026-03-19-the-koln-concert.md",
         "collapsed": true,
-        "time": "13:25"
+        "time": "13:25",
+        "tags": [
+          "media-rec",
+          "curation"
+        ]
       }
     ]
   },
@@ -5056,23 +5585,36 @@
         "title": "\ud83c\udfb5 febcara playlist",
         "file": "article/posts/2026-03-17-febcara-playlist.md",
         "collapsed": true,
-        "time": "20:00"
+        "time": "20:00",
+        "tags": [
+          "automotive"
+        ]
       },
       {
         "title": "\ud83c\udfb5 marcara playlist",
         "file": "article/posts/2026-03-17-marcara-playlist.md",
         "collapsed": true,
-        "time": "20:30"
+        "time": "20:30",
+        "tags": [
+          "automotive"
+        ]
       },
       {
         "title": "\ud83d\udcca march data snapshot",
         "file": "article/posts/2026-03-17-march-data-snapshot.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "macro-data",
+          "indicators"
+        ]
       },
       {
         "title": "\ud83c\udfe0 pending homes hmi",
         "file": "article/posts/2026-03-17-pending-homes-hmi.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "housing"
+        ]
       }
     ]
   },
@@ -5083,29 +5625,45 @@
         "title": "\ud83e\uddec Interleukin-10",
         "file": "article/posts/2026-03-16-interleukin-10.md",
         "collapsed": true,
-        "time": "09:00"
+        "time": "09:00",
+        "tags": [
+          "healthcare"
+        ]
       },
       {
         "title": "\ud83d\udcdc Locke",
         "file": "article/posts/2026-03-16-locke.md",
         "collapsed": true,
-        "time": "07:00"
+        "time": "07:00",
+        "tags": [
+          "media-rec",
+          "curation"
+        ]
       },
       {
         "title": "\ud83d\uddfa\ufe0f National Zoning Atlas",
         "file": "article/posts/2026-03-16-national-zoning-atlas.md",
         "collapsed": true,
-        "time": "11:00"
+        "time": "11:00",
+        "tags": [
+          "housing"
+        ]
       },
       {
         "title": "\ud83c\udfb0 new prediction markets",
         "file": "article/posts/2026-03-16-new-prediction-markets.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "markets"
+        ]
       },
       {
         "title": "\ud83e\udd16 prediction tech layoffs",
         "file": "article/posts/2026-03-16-prediction-tech-layoffs.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "technology"
+        ]
       }
     ]
   },
@@ -5199,7 +5757,10 @@
         "title": "\ud83d\udee2\ufe0f Treasuries, Tariffs, Hormuz & Torture Outsourcing",
         "file": "article/posts/2026-03-15-journal-notes.md",
         "collapsed": true,
-        "time": "11:00"
+        "time": "11:00",
+        "tags": [
+          "policy"
+        ]
       }
     ]
   },
@@ -5210,13 +5771,21 @@
         "title": "\ud83c\udfe0 Housing Starts up 7.2%",
         "file": "article/posts/2026-03-14-housing-starts.md",
         "collapsed": true,
-        "time": "14:00"
+        "time": "14:00",
+        "tags": [
+          "housing",
+          "culture"
+        ]
       },
       {
         "title": "\ud83d\udea2 Trade Deficit Chart Updated",
         "file": "article/posts/2026-03-14-trade-deficit-chart-fixed.md",
         "collapsed": true,
-        "time": "10:00"
+        "time": "10:00",
+        "tags": [
+          "culture",
+          "policy"
+        ]
       }
     ]
   },
@@ -5284,13 +5853,19 @@
       {
         "title": "\ud83d\udcca CPI up 2.4% YoY",
         "file": "article/posts/2026-03-12-cpi-february-update.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "economy"
+        ]
       },
       {
         "title": "\ud83c\udfe0 Existing Home Sales Rise",
         "file": "article/posts/2026-03-12-housing-smallbiz.md",
         "collapsed": true,
-        "time": "13:00"
+        "time": "13:00",
+        "tags": [
+          "housing"
+        ]
       }
     ]
   },
@@ -5377,7 +5952,10 @@
         "title": "\ud83d\udef0\ufe0f Satellites Beaming Sunlight On Demand",
         "file": "article/posts/2026-03-10-march-notes.md",
         "collapsed": true,
-        "time": "11:00"
+        "time": "11:00",
+        "tags": [
+          "space"
+        ]
       }
     ]
   },
@@ -5388,7 +5966,11 @@
         "title": "\ud83e\udd37 Asog",
         "file": "article/posts/2026-03-10-asog.md",
         "collapsed": true,
-        "time": "17:10"
+        "time": "17:10",
+        "tags": [
+          "media-rec",
+          "curation"
+        ]
       }
     ]
   },
@@ -5462,7 +6044,11 @@
         "title": "\ud83c\udfe0 Section 8 Meet Amendment 4",
         "file": "article/posts/2026-03-07-section-8-meets-amendment-4.md",
         "collapsed": true,
-        "time": "10:00"
+        "time": "10:00",
+        "tags": [
+          "constitution",
+          "legal"
+        ]
       }
     ]
   },
@@ -5511,19 +6097,30 @@
       {
         "title": "\ud83d\udcbc LinkedOut",
         "content": "Got an email from the corporate soul suckers at Microsoft<br><br>SUBJECT: Missed you yesterday, [name] \ud83d\ude2d<br>In the email, a gamified DAU prompt for a puzzle, \"Your daily puzzle is heating up. 9 already finished. \ud83e\udd75\"<br><br>They're not building professional networks anymore. They're building addiction machines. Your career is now a mobile game with notifications, streaks, and FOMO. The same psychological tricks that keep you scrolling TikTok now keep you checking LinkedIn. Your professional worth measured in daily active users.",
-        "tags": []
+        "tags": [
+          "ai",
+          "technology",
+          "automotive"
+        ]
       },
       {
         "title": "\ud83e\udea2 Knot Life",
         "file": "article/posts/2026-03-06-100-best-knots.md",
         "collapsed": true,
-        "time": "12:00"
+        "time": "12:00",
+        "tags": [
+          "media-rec",
+          "curation"
+        ]
       },
       {
         "title": "\ud83d\udcc9 Jobs: -92k",
         "file": "article/posts/2026-03-06-nonfarm-employment-february.md",
         "collapsed": true,
-        "time": "07:30"
+        "time": "07:30",
+        "tags": [
+          "economy"
+        ]
       }
     ]
   },
@@ -5546,25 +6143,38 @@
         "title": "\ud83c\udfe0 30yr Mortgage down 2.0%",
         "file": "article/posts/2026-02-27-30yr-mortgage-february.md",
         "collapsed": true,
-        "time": "10:00"
+        "time": "10:00",
+        "tags": [
+          "personal finance"
+        ]
       },
       {
         "title": "\ud83c\udfd7\ufe0f Construction Spending Edges Higher in December",
         "file": "article/posts/2026-02-27-construction-spending-december.md",
         "collapsed": true,
-        "time": "07:00"
+        "time": "07:00",
+        "tags": [
+          "policy"
+        ]
       },
       {
         "title": "\ud83d\udcb5 Dollar Value Index Softens in February",
         "file": "article/posts/2026-02-27-dollar-value-index-february.md",
         "collapsed": true,
-        "time": "10:30"
+        "time": "10:30",
+        "tags": [
+          "markets"
+        ]
       },
       {
         "title": "\ud83d\udcca PPI up 0.5%",
         "file": "article/posts/2026-02-27-ppi-january.md",
         "collapsed": true,
-        "time": "09:30"
+        "time": "09:30",
+        "tags": [
+          "macro-data",
+          "indicators"
+        ]
       }
     ]
   },
@@ -5584,7 +6194,11 @@
         "title": "\ud83d\udcca Consumer Holds, Housing Cools, Yields Spike",
         "file": "article/posts/2026-02-22-february-economic-indicators.md",
         "collapsed": true,
-        "time": "10:30"
+        "time": "10:30",
+        "tags": [
+          "housing",
+          "markets"
+        ]
       }
     ]
   },
@@ -5601,7 +6215,12 @@
       {
         "title": "\ud83c\udfe0 Housing Market Softens as Starts and Pending Sales Decline",
         "file": "article/posts/2026-02-19-housing-starts-pending-homes.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "housing",
+          "culture",
+          "markets"
+        ]
       }
     ]
   },
@@ -5688,12 +6307,21 @@
       {
         "title": "\ud83c\udfa4 Golden Ticket Winners - Kill Tony",
         "file": "article/posts/2026-02-18-golden-ticket-winners.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "media-rec",
+          "curation",
+          "media"
+        ]
       },
       {
         "title": "\ud83d\udee2\ufe0f Oil Price Slide, Builder Confidence Wanes",
         "file": "article/posts/2026-02-18-oil-housing-index.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "energy",
+          "immigration"
+        ]
       }
     ]
   },
@@ -5703,7 +6331,11 @@
       {
         "title": "\ud83d\ude80 Robinhood Ventures IPOs for $25 on 2/26",
         "file": "article/posts/2026-02-17-robinhood-ventures-fund.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "corporate",
+          "ipo"
+        ]
       }
     ]
   },
@@ -5714,7 +6346,11 @@
         "title": "\ud83d\udec2 \"Despite claims, massive SNAP fraud is rare\"",
         "file": "article/posts/2026-01-30-massachusetts-fraud-investigation.md",
         "collapsed": true,
-        "time": "04:00"
+        "time": "04:00",
+        "tags": [
+          "ai",
+          "crime"
+        ]
       }
     ]
   },
@@ -5734,7 +6370,10 @@
         "title": "\ud83d\udcb5 January Deficit Down to $94.6B",
         "file": "article/posts/2026-02-15-january-deficit.md",
         "collapsed": true,
-        "time": "06:00"
+        "time": "06:00",
+        "tags": [
+          "policy"
+        ]
       }
     ]
   },
@@ -5774,7 +6413,13 @@
         "title": "\ud83d\udcca Debt %, CPI, Housing Market, and Wagner",
         "file": "article/posts/2026-02-15-journal-media-update.md",
         "collapsed": true,
-        "time": "10:00"
+        "time": "10:00",
+        "tags": [
+          "economy",
+          "housing",
+          "policy",
+          "markets"
+        ]
       }
     ]
   },
@@ -5804,7 +6449,11 @@
         "title": "\ud83d\udcca Jobs, Small Biz, Optimism, Oil, Scroll",
         "file": "article/posts/2026-02-11-nonfarm-sentiment-optimism.md",
         "collapsed": true,
-        "time": "07:00"
+        "time": "07:00",
+        "tags": [
+          "economy",
+          "energy"
+        ]
       }
     ]
   },
@@ -5841,7 +6490,11 @@
         "title": "\ud83c\udfb8 Global Rock",
         "file": "article/posts/2026-02-08-global-rock.md",
         "collapsed": true,
-        "time": "16:00"
+        "time": "16:00",
+        "tags": [
+          "media-rec",
+          "curation"
+        ]
       }
     ]
   },
@@ -5852,7 +6505,10 @@
         "title": "\ud83d\udcc9 Labor Market Stalled Since September Collapse",
         "file": "article/posts/2026-02-05-adp-jolts-labor-market.md",
         "collapsed": true,
-        "time": "11:00"
+        "time": "11:00",
+        "tags": [
+          "markets"
+        ]
       }
     ]
   },
@@ -5964,7 +6620,10 @@
         "title": "\ud83c\udf7d\ufe0f Restaurant Performance Index Slides to 99.3 in December",
         "file": "article/posts/2026-02-02-restaurant-performance-december.md",
         "collapsed": true,
-        "time": "10:00"
+        "time": "10:00",
+        "tags": [
+          "food"
+        ]
       }
     ]
   },
@@ -5974,13 +6633,19 @@
       {
         "title": "\ud83c\udfdb\ufe0f Madison on the Purse: Separation of Powers and Legislative Encroachment",
         "file": "article/madison-purse-power.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "regulation"
+        ]
       },
       {
         "title": "\ud83c\udf51 I Need a New Butt!",
         "file": "article/posts/2026-01-27-price-v-hinds-county-school-district.md",
         "collapsed": true,
-        "time": "10:00"
+        "time": "10:00",
+        "tags": [
+          "legal"
+        ]
       }
     ]
   },
@@ -5991,7 +6656,12 @@
         "title": "\ud83d\udcca FOMC Holds as Predicted, Consumer Sentiment Rebounds",
         "file": "article/posts/2026-01-31-fomc-decision-sentiment-recap.md",
         "collapsed": true,
-        "time": "14:00"
+        "time": "14:00",
+        "tags": [
+          "fomc",
+          "prediction-markets",
+          "markets"
+        ]
       }
     ]
   },
@@ -6002,7 +6672,10 @@
         "title": "\ud83c\udfed Life Expectancy and Factory Activity Up",
         "file": "article/posts/2026-01-29-life-expectancy-record-overdose-decline.md",
         "collapsed": true,
-        "time": "04:00"
+        "time": "04:00",
+        "tags": [
+          "healthcare"
+        ]
       }
     ]
   },
@@ -6025,13 +6698,21 @@
         "title": "\ud83d\udcfb \"Equal Time\" Rule: An Artifact of the 1934 Communications Act",
         "file": "article/posts/2026-01-24-equal-time-rule-1934.md",
         "collapsed": true,
-        "time": "20:30"
+        "time": "20:30",
+        "tags": [
+          "culture"
+        ]
       },
       {
         "title": "\ud83c\udfc8 NFL Conference Championships",
         "file": "article/posts/2026-01-24-nfl-conference-championship-odds.md",
         "collapsed": true,
-        "time": "18:00"
+        "time": "18:00",
+        "tags": [
+          "prediction-markets",
+          "sports",
+          "markets"
+        ]
       }
     ]
   },
@@ -6042,7 +6723,10 @@
         "title": "\ud83c\udfdb\ufe0f All 12 FY2026 Appropriations Bills Complete",
         "file": "article/posts/2026-01-23-appropriations-status-table.md",
         "collapsed": true,
-        "time": "17:00"
+        "time": "17:00",
+        "tags": [
+          "politics"
+        ]
       }
     ]
   },
@@ -6052,18 +6736,31 @@
       {
         "title": "\ud83c\udfdb\ufe0f Congress Completes All 12 FY2026 Appropriations Bills",
         "file": "article/fy2026-appropriations.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "politics"
+        ]
       },
       {
         "title": "\ud83e\udd34 Queen Billionaires v. King President",
         "content": "The actual attack on democracy (one citizen one vote) are billionaires funding activism that influences the popular vote while simultaneously unraveling civic society and self determination.<br><br><b>Billionaire Funders:</b><br>\u2022 Michael Bloomberg<br>\u2022 Pierre Omidyar<br>\u2022 George Soros<br>\u2022 Tom Steyer<br>\u2022 MacKenzie Scott<br><br><b>Key Intermediaries:</b><br>These billionaires channel resources through ostensibly independent organizations that amplify their preferred narratives and policy agendas:<br><br>\u2022 <a href='https://www.lucemass.org' target='_blank'>Luce Foundation</a><br>\u2022 <a href='https://www.tides.org' target='_blank'>Tides Foundation</a><br>\u2022 <a href='https://www.influencewatch.org/non-profit/kaphan-foundation/' target='_blank'>Kaphan Foundation</a><br>\u2022 <a href='https://www.macfound.org' target='_blank'>MacArthur Foundation</a><br>\u2022 <a href='https://www.fordfoundation.org' target='_blank'>Ford Foundation</a><br>\u2022 <a href='https://www.opensocietyfoundations.org' target='_blank'>Open Society Foundations</a><br>\u2022 <a href='https://www.sunrisemovement.org' target='_blank'>Sunrise Movement</a><br><br>The mechanism is straightforward: billionaires donate to foundations which then fund nonprofit organizations and grassroots movements. These groups create the appearance of organic popular support while their funding sources remain obscured. The result is a manufactured consensus that seems to emerge from below but is actually engineered from above.<br><br>This inverts representative democracy. Instead of citizens setting priorities and government responding, billionaires set priorities and hire nonprofits to manufacture consent among the voting population. The funded activism shapes which issues dominate public discourse, which candidates receive coverage, and which policies are considered 'inevitable' or 'progressive.'<br><br>When billionaires control the funding streams for social movements, they control the narrative. When they control the narrative, they control electoral outcomes. When they control electoral outcomes, they control policy. And when they control policy, they have eliminated the \"consent of the governed\" and replaced it with the diktat of the funded.<br><br><a href='https://x.com/basedmikelee/status/2014378040319738192?s=46' target='_blank'>See Mike Lee on X: \"There is no media cartel\"</a><br><br><a href='https://x.com/awakenedoutlaw/status/2015335293780722019?s=46' target='_blank'>Awakened Outlaw on X</a>",
-        "tags": []
+        "tags": [
+          "wealth",
+          "ai",
+          "culture",
+          "media",
+          "politics"
+        ]
       },
       {
         "title": "\ud83c\udfe0 Pending Home Sales Slide While Consumers Keep Spending",
         "file": "article/posts/2026-01-22-pending-home-sales-pce.md",
         "collapsed": true,
-        "time": "06:00"
+        "time": "06:00",
+        "tags": [
+          "housing",
+          "policy"
+        ]
       }
     ]
   },
@@ -6084,7 +6781,10 @@
         "title": "\ud83c\udfe0 Buyers: 47% More Than Sellers",
         "file": "article/posts/2026-01-20-redfin-buyers-sellers-december.md",
         "collapsed": true,
-        "time": "10:00"
+        "time": "10:00",
+        "tags": [
+          "housing"
+        ]
       }
     ]
   },
@@ -6111,7 +6811,10 @@
         "title": "\ud83c\udde8\ud83c\udde6 Canada Affirms Despair",
         "file": "article/posts/2026-01-17-canada-maid-nihilism.md",
         "collapsed": true,
-        "time": "04:00"
+        "time": "04:00",
+        "tags": [
+          "ai"
+        ]
       }
     ]
   },
@@ -6133,19 +6836,32 @@
         "title": "\ud83d\udcca Shirley, FOMC, Jobless, Mortgage",
         "file": "article/posts/2026-01-16-fomc-january-odds-update.md",
         "collapsed": true,
-        "time": "16:00"
+        "time": "16:00",
+        "tags": [
+          "personal finance"
+        ]
       },
       {
         "title": "\ud83c\udfc8 NFL Playoffs and Number updates",
         "file": "article/posts/2026-01-16-nfl-divisional-round-odds.md",
         "collapsed": true,
-        "time": "21:15"
+        "time": "21:15",
+        "tags": [
+          "prediction-markets",
+          "sports",
+          "markets"
+        ]
       },
       {
         "title": "\ud83c\udf09 NYC $10.4B Short",
         "file": "article/posts/2026-01-16-nyc-budget-shortfall.md",
         "collapsed": true,
-        "time": "10:00"
+        "time": "10:00",
+        "tags": [
+          "fiscal",
+          "nyc",
+          "media"
+        ]
       }
     ]
   },
@@ -6170,7 +6886,11 @@
       {
         "title": "\ud83c\udf7d\ufe0f Eating Expertise",
         "file": "article/posts/2026-01-12-eating-expertise.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "dispatch",
+          "personal"
+        ]
       }
     ]
   },
@@ -6191,7 +6911,11 @@
       {
         "title": "\ud83d\udcc5 Monday",
         "file": "article/posts/2026-01-11-monday-billy-collins.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "dispatch",
+          "personal"
+        ]
       }
     ]
   },
@@ -6202,7 +6926,10 @@
         "title": "\ud83d\udcca +50k Jobs, Sentiment Recovers",
         "file": "article/posts/2026-01-10-nonfarm-employment-sentiment.md",
         "collapsed": true,
-        "time": "08:00"
+        "time": "08:00",
+        "tags": [
+          "economy"
+        ]
       }
     ]
   },
@@ -6213,13 +6940,19 @@
         "title": "\ud83c\udfb5 JanCara Playlist",
         "file": "article/posts/2026-01-08-jancara-playlist.md",
         "collapsed": true,
-        "time": "20:00"
+        "time": "20:00",
+        "tags": [
+          "automotive"
+        ]
       },
       {
         "title": "\ud83d\udea2 Trade Deficit Collapses to $29.4B",
         "file": "article/posts/2026-01-08-trade-deficit-debt-snapshot.md",
         "collapsed": true,
-        "time": "06:00"
+        "time": "06:00",
+        "tags": [
+          "policy"
+        ]
       }
     ]
   },
@@ -6237,7 +6970,10 @@
         "title": "\ud83d\udd25 Warm Collectivism",
         "file": "article/posts/2026-01-07-warm-collectivism.md",
         "collapsed": true,
-        "time": "10:00"
+        "time": "10:00",
+        "tags": [
+          "geopolitics"
+        ]
       }
     ]
   },
@@ -6248,7 +6984,11 @@
         "title": "\ud83c\udfed Manufacturing Contraction",
         "file": "article/posts/2026-01-06-ism-manufacturing-pmi.md",
         "collapsed": true,
-        "time": "12:00"
+        "time": "12:00",
+        "tags": [
+          "macro-data",
+          "indicators"
+        ]
       }
     ]
   },
@@ -6259,31 +6999,50 @@
         "title": "\ud83d\udc89 Childhood Immunization Schedule Revised",
         "file": "article/posts/2026-01-05-childhood-immunization-schedule.md",
         "collapsed": true,
-        "time": "15:00"
+        "time": "15:00",
+        "tags": [
+          "automotive"
+        ]
       },
       {
         "title": "\ud83d\udecf\ufe0f Kicking out the people who make the Bed",
         "file": "article/posts/2026-01-05-hilton-dhs-reservation-controversy.md",
         "collapsed": true,
-        "time": "14:30"
+        "time": "14:30",
+        "tags": [
+          "legal"
+        ]
       },
       {
         "title": "\ud83d\udec2 ICE's Mobile Facial Recognition",
         "file": "article/posts/2026-01-05-ice-facial-recognition-markey-letter.md",
         "collapsed": true,
-        "time": "09:00"
+        "time": "09:00",
+        "tags": [
+          "immigration"
+        ]
       },
       {
         "title": "\ud83c\udfc8 NFL Playoff Odds",
         "file": "article/posts/2026-01-05-prediction-markets-fomc-nfl.md",
         "collapsed": true,
-        "time": "17:00"
+        "time": "17:00",
+        "tags": [
+          "fomc",
+          "prediction-markets",
+          "sports",
+          "markets"
+        ]
       },
       {
         "title": "\ud83c\uddfb\ud83c\uddea Rodr\u00edguez, Gonz\u00e1lez, or Machado?",
         "file": "article/posts/2026-01-05-venezuela-head-of-state-2026.md",
         "collapsed": true,
-        "time": "14:30"
+        "time": "14:30",
+        "tags": [
+          "politics",
+          "prediction-markets"
+        ]
       }
     ]
   },
@@ -6294,7 +7053,10 @@
         "title": "\ud83c\udfe0 Inclusionary Housing",
         "file": "article/posts/2026-01-04-columbia-st-cambridge-zoning.md",
         "collapsed": true,
-        "time": "11:00"
+        "time": "11:00",
+        "tags": [
+          "housing"
+        ]
       }
     ]
   },
@@ -6315,42 +7077,64 @@
       {
         "title": "\ud83d\udd25 Massachusetts Fire Deaths Drop 12% in 2025",
         "file": "article/posts/2026-01-02-massachusetts-fire-deaths.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "housing"
+        ]
       },
       {
         "title": "\ud83e\udd32 The Longest Fast: Angus Barbieri's 382-Day Record",
         "file": "article/posts/2026-01-03-angus-barbieri-fast.md",
         "collapsed": true,
-        "time": "10:00"
+        "time": "10:00",
+        "tags": [
+          "healthcare"
+        ]
       },
       {
         "title": "\ud83c\udf7d\ufe0f Food Intelligence",
         "file": "article/posts/2026-01-03-food-intelligence.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "food"
+        ]
       },
       {
         "title": "\ud83d\udd0d Know Your Source",
         "file": "article/posts/2026-01-03-google-about-this-page.md",
         "collapsed": true,
-        "time": "13:00"
+        "time": "13:00",
+        "tags": [
+          "regulation"
+        ]
       },
       {
         "title": "\ud83c\udfdb\ufe0f MAGA INC.",
         "file": "article/posts/2026-01-03-maga-inc-fec-filing.md",
         "collapsed": true,
-        "time": "04:00"
+        "time": "04:00",
+        "tags": [
+          "politics"
+        ]
       },
       {
         "title": "\ud83d\udcb5 Minimum Wage",
         "file": "article/posts/2026-01-03-minimum-wage-tracker.md",
         "collapsed": true,
-        "time": "14:00"
+        "time": "14:00",
+        "tags": [
+          "economy"
+        ]
       },
       {
         "title": "\ud83c\udfe5 CMS Awards $50B Rural Health Transformation",
         "file": "article/posts/2026-01-03-rural-health-50-billion.md",
         "collapsed": true,
-        "time": "10:00"
+        "time": "10:00",
+        "tags": [
+          "geopolitics",
+          "healthcare"
+        ]
       }
     ]
   },
@@ -6389,7 +7173,10 @@
         "title": "\ud83e\uddd2 Minneapolis Daycare",
         "file": "article/posts/2026-01-01-tariff-math-beef-commodities.md",
         "collapsed": true,
-        "time": "09:56"
+        "time": "09:56",
+        "tags": [
+          "automotive"
+        ]
       }
     ]
   },
@@ -6408,7 +7195,10 @@
         "title": "\ud83c\udfe0 Case-Shiller down 0.2%",
         "file": "article/posts/2025-12-31-case-shiller-october.md",
         "collapsed": true,
-        "time": "11:00"
+        "time": "11:00",
+        "tags": [
+          "housing"
+        ]
       }
     ]
   },
@@ -6419,7 +7209,10 @@
         "title": "\ud83c\udfe0 Pending Sales up 3.3%",
         "file": "article/posts/2025-12-30-pending-home-sales-surge.md",
         "collapsed": true,
-        "time": "12:00"
+        "time": "12:00",
+        "tags": [
+          "housing"
+        ]
       }
     ]
   },
@@ -6449,7 +7242,10 @@
         "title": "\ud83d\udec2 68,000 MA Noncitizen SNAP Participants",
         "file": "article/posts/2025-12-29-snap-noncitizens-massachusetts.md",
         "collapsed": true,
-        "time": "14:00"
+        "time": "14:00",
+        "tags": [
+          "culture"
+        ]
       }
     ]
   },
@@ -6459,7 +7255,10 @@
       {
         "title": "\ud83d\udec2 Noncitizen SNAP Participants",
         "file": "article/snap-noncitizens-massachusetts.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "culture"
+        ]
       }
     ]
   },
@@ -6469,7 +7268,11 @@
       {
         "title": "\ud83d\udcdd Posts for December 27, 2025",
         "file": "article/posts/2025-12-27.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "macro-data",
+          "indicators"
+        ]
       }
     ]
   },
@@ -6492,7 +7295,11 @@
         "title": "\u26ea The Sacred and the Profane",
         "file": "article/posts/2025-12-26-will-to-power-berdyaev.md",
         "collapsed": true,
-        "time": "10:00"
+        "time": "10:00",
+        "tags": [
+          "dispatch",
+          "personal"
+        ]
       }
     ]
   },
@@ -6503,7 +7310,10 @@
         "title": "\ud83c\udf09 California Faces $2.5 Billion CalFresh Bill",
         "file": "article/posts/2025-12-24-calfresh-budget-crisis.md",
         "collapsed": true,
-        "time": "12:00"
+        "time": "12:00",
+        "tags": [
+          "politics"
+        ]
       }
     ]
   },
@@ -6514,13 +7324,21 @@
         "title": "\ud83d\udcca Consumer Confidence Down",
         "file": "article/posts/2025-12-23-consumer-confidence-december.md",
         "collapsed": true,
-        "time": "11:00"
+        "time": "11:00",
+        "tags": [
+          "macro-data",
+          "indicators"
+        ]
       },
       {
         "title": "\ud83e\udd16 The Monk and the Machine",
         "file": "article/posts/2025-12-23-monastery-against-machine.md",
         "collapsed": true,
-        "time": "12:00"
+        "time": "12:00",
+        "tags": [
+          "media-rec",
+          "curation"
+        ]
       }
     ]
   },
@@ -6531,7 +7349,11 @@
         "title": "\ud83c\udfd8\ufe0f The Poor Side of Town",
         "file": "article/posts/2025-12-21-poor-side-of-town.md",
         "collapsed": true,
-        "time": "10:30"
+        "time": "10:30",
+        "tags": [
+          "media-rec",
+          "curation"
+        ]
       }
     ]
   },
@@ -6552,7 +7374,10 @@
         "title": "\ud83c\udfe0 Existing Home Sales Accelerate",
         "file": "article/posts/2025-12-20-home-sales-employment-trends.md",
         "collapsed": true,
-        "time": "06:00"
+        "time": "06:00",
+        "tags": [
+          "housing"
+        ]
       }
     ]
   },
@@ -6563,7 +7388,10 @@
         "title": "\ud83d\udcca Consumer Sentiment Up, Inflation Down",
         "file": "article/posts/2025-12-19-sentiment-cpi-update.md",
         "collapsed": true,
-        "time": "11:00"
+        "time": "11:00",
+        "tags": [
+          "economy"
+        ]
       }
     ]
   },
@@ -6581,7 +7409,10 @@
         "title": "\u2694\ufe0f War, Reparations, and Dying",
         "file": "article/posts/2025-12-18-war-bill-reparations-maid.md",
         "collapsed": true,
-        "time": "15:30"
+        "time": "15:30",
+        "tags": [
+          "geopolitics"
+        ]
       }
     ]
   },
@@ -6591,12 +7422,19 @@
       {
         "title": "\u2694\ufe0f Reparations",
         "file": "article/administrative-code-reparations-fund.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "regulation"
+        ]
       },
       {
         "title": "\u2694\ufe0f War Bill",
         "file": "article/ndaa-fy2026-s2296.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "politics",
+          "geopolitics"
+        ]
       },
       {
         "title": "\ud83d\udcb0 SNAP Up",
@@ -6623,13 +7461,20 @@
         "title": "\ud83d\udd22 What do the Numbers Say?",
         "file": "article/posts/2025-12-16-december-economic-snapshot.md",
         "collapsed": true,
-        "time": "10:30"
+        "time": "10:30",
+        "tags": [
+          "macro-data",
+          "indicators"
+        ]
       },
       {
         "title": "\ud83d\udcca Jobs: +64k, -105k",
         "file": "article/posts/2025-12-16-pmi-flash-nonfarm-employment.md",
         "collapsed": true,
-        "time": "10:00"
+        "time": "10:00",
+        "tags": [
+          "economy"
+        ]
       }
     ]
   },
@@ -6640,13 +7485,21 @@
         "title": "\ud83c\udfe6 Five new 13F Filings",
         "file": "article/posts/2025-12-15-13f-december-update.md",
         "collapsed": true,
-        "time": "10:00"
+        "time": "10:00",
+        "tags": [
+          "13f",
+          "corporate"
+        ]
       },
       {
         "title": "\ud83d\udcdd 69 Is Retarded",
         "file": "article/posts/2025-12-15-hamm-v-smith-scotus.md",
         "collapsed": true,
-        "time": "15:00"
+        "time": "15:00",
+        "tags": [
+          "legal",
+          "scotus"
+        ]
       }
     ]
   },
@@ -6656,7 +7509,10 @@
       {
         "title": "\u2696\ufe0f Hamm v. Smith",
         "file": "article/hamm-v-smith.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "legal"
+        ]
       }
     ]
   },
@@ -6667,7 +7523,10 @@
         "title": "\ud83d\udcc8 10-Year",
         "file": "article/posts/2025-12-10-treasury-copper-trade.md",
         "collapsed": true,
-        "time": "06:00"
+        "time": "06:00",
+        "tags": [
+          "tariffs"
+        ]
       }
     ]
   },
@@ -6678,7 +7537,11 @@
         "title": "\u2696\ufe0f Conclusive and Preclusive",
         "file": "article/posts/2025-12-11-slaughter-v-trump.md",
         "collapsed": true,
-        "time": "12:30"
+        "time": "12:30",
+        "tags": [
+          "legal",
+          "trump"
+        ]
       }
     ]
   },
@@ -6700,7 +7563,11 @@
         "title": "\ud83d\udc94 Divorce Money",
         "file": "article/posts/2025-12-09-we-are-the-ones-waiting-for.md",
         "collapsed": true,
-        "time": "11:00"
+        "time": "11:00",
+        "tags": [
+          "dispatch",
+          "personal"
+        ]
       }
     ]
   },
@@ -6711,7 +7578,10 @@
         "title": "\ud83d\udcca October JOLTS",
         "file": "article/posts/2025-12-09-small-business-job-openings.md",
         "collapsed": true,
-        "time": "13:00"
+        "time": "13:00",
+        "tags": [
+          "labor"
+        ]
       }
     ]
   },
@@ -6721,7 +7591,10 @@
       {
         "title": "\u2696\ufe0f Slaughter v. Trump",
         "file": "article/slaughter-v-trump.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "politics"
+        ]
       },
       {
         "title": "\u2696\ufe0f Qualified Immunity",
@@ -6735,7 +7608,11 @@
         "title": "\ud83e\uddfe Your Tax Bill for Misconduct",
         "file": "article/posts/2025-12-08-multi-topic-update.md",
         "collapsed": true,
-        "time": "13:30"
+        "time": "13:30",
+        "tags": [
+          "politics",
+          "policy"
+        ]
       }
     ]
   },
@@ -6745,7 +7622,10 @@
       {
         "title": "\ud83e\udd16 RoboTaxis",
         "file": "article/robotaxi-resistance.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "policy"
+        ]
       }
     ]
   },
@@ -6756,13 +7636,20 @@
         "title": "\ud83d\udcf0 One Day, Everyone Will Have Always Been Against This",
         "file": "article/posts/2025-12-06-one-day-everyone.md",
         "collapsed": true,
-        "time": "14:00"
+        "time": "14:00",
+        "tags": [
+          "ai",
+          "automotive"
+        ]
       },
       {
         "title": "\ud83d\udcca Consumer Spending",
         "file": "article/posts/2025-12-06-sentiment-pce.md",
         "collapsed": true,
-        "time": "15:00"
+        "time": "15:00",
+        "tags": [
+          "policy"
+        ]
       }
     ]
   },
@@ -6773,7 +7660,10 @@
         "title": "\ud83c\udfdb\ufe0f All Power Resides with the People",
         "file": "article/posts/2025-12-05-week-in-readings.md",
         "collapsed": true,
-        "time": "13:00"
+        "time": "13:00",
+        "tags": [
+          "politics"
+        ]
       }
     ]
   },
@@ -6792,7 +7682,10 @@
         "title": "\ud83d\udcca Jobless Claims",
         "file": "article/posts/2025-11-26-jobless-claims-final.md",
         "collapsed": true,
-        "time": "14:00"
+        "time": "14:00",
+        "tags": [
+          "ai"
+        ]
       }
     ]
   },
@@ -6802,13 +7695,20 @@
       {
         "title": "\ud83c\udfe6 13F Holdings Updates",
         "file": "article/posts/2025-12-03-13f-updates.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "13f",
+          "corporate"
+        ]
       },
       {
         "title": "\ud83e\udd43 More Ounces into More Bodies More Often",
         "file": "article/posts/2025-12-03-adp-services-pmi-update.md",
         "collapsed": true,
-        "time": "15:00"
+        "time": "15:00",
+        "tags": [
+          "labor"
+        ]
       }
     ]
   },
@@ -6818,13 +7718,20 @@
       {
         "title": "\ud83e\udd6c SF MAHA",
         "file": "article/san-francisco-upf-complaint.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "legal"
+        ]
       },
       {
         "title": "\u2696\ufe0f Cox v. Sony Copyright Case",
         "file": "article/posts/2025-12-02-ism-november.md",
         "collapsed": true,
-        "time": "15:00"
+        "time": "15:00",
+        "tags": [
+          "macro-data",
+          "indicators"
+        ]
       }
     ]
   },
@@ -6842,12 +7749,19 @@
       {
         "title": "\ud83c\udfe0 Rent Control",
         "file": "article/posts/2025-12-01-affordable-housing-policy.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "personal finance"
+        ]
       },
       {
         "title": "\ud83e\uddd2 The Kids Know",
         "file": "article/posts/2025-12-01-teen-media-distrust.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "media-rec",
+          "curation"
+        ]
       }
     ]
   },
@@ -6858,13 +7772,20 @@
         "title": "\ud83c\udf09 California's Fiscal Cliff",
         "file": "article/posts/2025-11-30-california-sunset-song.md",
         "collapsed": true,
-        "time": "19:00"
+        "time": "19:00",
+        "tags": [
+          "housing"
+        ]
       },
       {
         "title": "\ud83d\udca1 Innovation Beats Government Bribes",
         "file": "article/posts/2025-11-30-liberal-housing-policy.md",
         "collapsed": true,
-        "time": "15:00"
+        "time": "15:00",
+        "tags": [
+          "housing",
+          "regulation"
+        ]
       }
     ]
   },
@@ -6874,12 +7795,18 @@
       {
         "title": "\ud83c\udfe0 Liberal Housing Policy",
         "file": "article/liberal-housing-policy.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "housing"
+        ]
       },
       {
         "title": "\ud83c\udf09 California's $18B Problem",
         "file": "article/california-fiscal-outlook-2025.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "regulation"
+        ]
       }
     ]
   },
@@ -6890,7 +7817,11 @@
         "title": "\ud83d\udcb0 Buy Appreciation, Not Discounts",
         "file": "article/posts/2025-11-28-latest-13f-filings.md",
         "collapsed": true,
-        "time": "12:00"
+        "time": "12:00",
+        "tags": [
+          "13f",
+          "corporate"
+        ]
       }
     ]
   },
@@ -6909,7 +7840,11 @@
         "title": "\u2696\ufe0f Vermiglio",
         "file": "article/posts/2025-11-27-vermiglio.md",
         "collapsed": true,
-        "time": "11:00"
+        "time": "11:00",
+        "tags": [
+          "media-rec",
+          "curation"
+        ]
       }
     ]
   },
@@ -6920,25 +7855,39 @@
         "title": "\ud83c\udfe0 Housing Affordability",
         "file": "article/posts/2025-09-15-affordability-index.md",
         "collapsed": true,
-        "time": "19:00"
+        "time": "19:00",
+        "tags": [
+          "housing"
+        ]
       },
       {
         "title": "\ud83d\udcb5 U.S. Dollar",
         "file": "article/posts/2025-11-26-dollar-value-index.md",
         "collapsed": true,
-        "time": "09:30"
+        "time": "09:30",
+        "tags": [
+          "markets"
+        ]
       },
       {
         "title": "\ud83d\udcca FOMC Back to Rate Cut After Wavering",
         "file": "article/posts/2025-11-26-fomc-december-85-15.md",
         "collapsed": true,
-        "time": "08:15"
+        "time": "08:15",
+        "tags": [
+          "fomc",
+          "markets"
+        ]
       },
       {
         "title": "\ud83d\udcb5 $38,360,841,844,745.79",
         "file": "article/posts/2025-11-26-government-fiscal-update.md",
         "collapsed": true,
-        "time": "14:30"
+        "time": "14:30",
+        "tags": [
+          "policy",
+          "fiscal"
+        ]
       }
     ]
   },
@@ -6949,24 +7898,36 @@
         "title": "\ud83d\udcca Chicago Fed Survey",
         "file": "article/posts/2025-11-25-chicago-fed-survey.md",
         "collapsed": true,
-        "time": "16:56"
+        "time": "16:56",
+        "tags": [
+          "economy"
+        ]
       },
       {
         "title": "\ud83d\udcca Consumer Confidence",
         "file": "article/posts/2025-11-25-consumer-housing-update.md",
         "collapsed": true,
-        "time": "14:00"
+        "time": "14:00",
+        "tags": [
+          "housing"
+        ]
       },
       {
         "title": "\ud83e\udde0 How to Have Willpower",
         "file": "article/posts/2025-11-25-how-to-have-willpower.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "healthcare"
+        ]
       },
       {
         "title": "\ud83c\udfac La Haine",
         "file": "article/posts/2025-11-25-la-haine.md",
         "collapsed": true,
-        "time": "14:30"
+        "time": "14:30",
+        "tags": [
+          "ai"
+        ]
       }
     ]
   },
@@ -6977,18 +7938,31 @@
         "title": "\ud83d\udcca Consumer Sentiment",
         "file": "article/posts/2025-11-22-consumer-sentiment-final.md",
         "collapsed": true,
-        "time": "10:50"
+        "time": "10:50",
+        "tags": [
+          "macro-data",
+          "sentiment",
+          "indicators"
+        ]
       },
       {
         "title": "\ud83d\udee0\ufe0f Performance Upgrade Complete",
         "file": "article/posts/2025-11-22-performance-improvements.md",
         "collapsed": true,
-        "time": "23:50"
+        "time": "23:50",
+        "tags": [
+          "macro-data",
+          "indicators"
+        ]
       },
       {
         "title": "\ud83c\udfed Trump Tariffs Spark Reshoring Wave",
         "file": "article/us-investment-reshoring.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "politics",
+          "policy"
+        ]
       }
     ]
   },
@@ -6998,12 +7972,19 @@
       {
         "title": "\ud83d\udcca BLS Employment Gains",
         "file": "article/posts/2025-11-20-nonfarm-employment.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "ai",
+          "economy"
+        ]
       },
       {
         "title": "\ud83c\udfc8 Bills @ Texans Thursday Night Football",
         "file": "article/posts/2025-11-20.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "politics"
+        ]
       }
     ]
   },
@@ -7023,7 +8004,11 @@
         "title": "\ud83c\udfed Manufacturing Orders",
         "file": "article/posts/2025-11-19-financial-updates.md",
         "collapsed": true,
-        "time": "14:00"
+        "time": "14:00",
+        "tags": [
+          "macro-data",
+          "indicators"
+        ]
       }
     ]
   },
@@ -7032,13 +8017,20 @@
     "entries": [
       {
         "title": "\ud83d\udcf1 Institutional Scroll",
-        "file": "article/posts/2025-11-18-load-more-button.md"
+        "file": "article/posts/2025-11-18-load-more-button.md",
+        "tags": [
+          "regulation"
+        ]
       },
       {
         "title": "\ud83c\udfc8 Patriots @ Bengals",
         "file": "article/posts/2025-11-18-patriots-bengals.md",
         "collapsed": true,
-        "time": "14:00"
+        "time": "14:00",
+        "tags": [
+          "media-rec",
+          "curation"
+        ]
       }
     ]
   },
@@ -7049,7 +8041,11 @@
         "title": "\ud83d\udcc5 2025 11 17",
         "file": "article/posts/2025-11-17.md",
         "collapsed": true,
-        "time": "14:00"
+        "time": "14:00",
+        "tags": [
+          "macro-data",
+          "indicators"
+        ]
       }
     ]
   },
@@ -7060,7 +8056,11 @@
         "title": "\ud83e\udeb5 Lumber Futures Drop to $560 (\u22128.0% MoM)",
         "file": "article/posts/2025-11-16.md",
         "collapsed": true,
-        "time": "14:00"
+        "time": "14:00",
+        "tags": [
+          "macro-data",
+          "indicators"
+        ]
       }
     ]
   },
@@ -7090,7 +8090,10 @@
         "title": "\ud83d\udcc8 10-Year Treasury Yield Rises in November",
         "file": "article/posts/2025-11-14-10yr-treasury.md",
         "collapsed": true,
-        "time": "14:00"
+        "time": "14:00",
+        "tags": [
+          "markets"
+        ]
       }
     ]
   },
@@ -7109,7 +8112,11 @@
         "title": "\ud83d\udcca Small Business Optimism Index (NFIB) - October 2025",
         "file": "article/posts/2025-11-12.md",
         "collapsed": true,
-        "time": "19:00"
+        "time": "19:00",
+        "tags": [
+          "macro-data",
+          "indicators"
+        ]
       }
     ]
   },
@@ -7119,7 +8126,11 @@
       {
         "title": "\u2696\ufe0f Duty of Competence",
         "file": "article/posts/2025-11-11.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "macro-data",
+          "indicators"
+        ]
       }
     ]
   },
@@ -7129,12 +8140,19 @@
       {
         "title": "\u2696\ufe0f SCOTUS November",
         "file": "article/scotus-nov-2025.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "legal",
+          "scotus"
+        ]
       },
       {
         "title": "\ud83d\udcb5 The $2000 Tariff Rebate",
         "file": "article/posts/2025-11-10.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "policy"
+        ]
       }
     ]
   },
@@ -7144,17 +8162,27 @@
       {
         "title": "\ud83c\udfdb\ufe0f Tariffs as Regulatory Leverage",
         "file": "article/trump-v-vos-sauer.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "automotive",
+          "policy"
+        ]
       },
       {
         "title": "\u2696\ufe0f SCOTUS Invalidates IEEPA Tariffs 6-3",
         "file": "article/posts/2025-11-09-scotus-ieepa-tariff-authority-analysis.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "policy"
+        ]
       },
       {
         "title": "\ud83c\udf69 It\u2019s not a donut hole; it\u2019s a different kind of pastry.",
         "file": "article/posts/2025-11-09.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "personal finance"
+        ]
       }
     ]
   },
@@ -7164,7 +8192,10 @@
       {
         "title": "\u2696\ufe0f Trump v. Vos: Update",
         "file": "article/trump-v-vos-update.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "politics"
+        ]
       },
       {
         "title": "\ud83c\udf3e Local Wheat",
@@ -7178,7 +8209,11 @@
       {
         "title": "\ud83c\udf31 Soybean Surplus",
         "file": "article/posts/2025-11-08-local-wheat.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "macro-data",
+          "indicators"
+        ]
       }
     ]
   },
@@ -7226,7 +8261,10 @@
         "title": "\ud83d\udcca Consumer Sentiment & Job Cuts",
         "file": "article/posts/2025-11-07.md",
         "collapsed": true,
-        "time": "12:00"
+        "time": "12:00",
+        "tags": [
+          "labor"
+        ]
       }
     ]
   },
@@ -7237,7 +8275,10 @@
         "title": "\u2696\ufe0f Learning Resources Et al. v. Trump",
         "file": "article/posts/2025-11-06.md",
         "collapsed": true,
-        "time": "15:08"
+        "time": "15:08",
+        "tags": [
+          "politics"
+        ]
       }
     ]
   },
@@ -7247,7 +8288,10 @@
       {
         "title": "\u2696\ufe0f Trump v. Vos",
         "file": "article/trump-v-vos-selections.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "politics"
+        ]
       },
       {
         "title": "\ud83e\udd1e Life Determined",
@@ -7261,7 +8305,10 @@
         "title": "\u2696\ufe0f Learning Resources Et al. v. Trump / Trump v. V.O.S. Selections et al.",
         "file": "article/posts/2025-11-05.md",
         "collapsed": true,
-        "time": "15:08"
+        "time": "15:08",
+        "tags": [
+          "politics"
+        ]
       }
     ]
   },
@@ -7286,32 +8333,54 @@
       {
         "title": "\ud83c\udfb5 novcara playlist",
         "file": "article/posts/2025-11-04-novcara-playlist.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "automotive"
+        ]
       },
       {
         "title": "\ud83c\udf99\ufe0f scotus podcasts",
         "file": "article/posts/2025-11-04-scotus-podcasts.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "legal",
+          "scotus"
+        ]
       },
       {
         "title": "\ud83d\ude97 socialism zeekr",
         "file": "article/posts/2025-11-04-socialism-zeekr.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "tariffs"
+        ]
       },
       {
         "title": "\ud83d\udcb5 tariff revenue",
         "file": "article/posts/2025-11-04-tariff-revenue.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "automotive",
+          "policy",
+          "markets"
+        ]
       },
       {
         "title": "\ud83c\udf99\ufe0f trump interview",
         "file": "article/posts/2025-11-04-trump-interview.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "politics"
+        ]
       },
       {
         "title": "\ud83c\udfe6 Burry's 13F Filing",
         "file": "article/posts/2025-11-04.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "13f",
+          "corporate"
+        ]
       }
     ]
   },
@@ -7325,7 +8394,12 @@
       {
         "title": "\ud83d\udcc5 fomc december",
         "file": "article/posts/2025-10-31-fomc-december.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "fomc",
+          "prediction-markets",
+          "markets"
+        ]
       }
     ]
   },
@@ -7335,7 +8409,11 @@
       {
         "title": "\ud83d\udcca financial updates",
         "file": "article/posts/2025-10-30-financial-updates.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "macro-data",
+          "indicators"
+        ]
       }
     ]
   },
@@ -7345,7 +8423,11 @@
       {
         "title": "\ud83d\udcf0 Today's Updates",
         "file": "article/archive/posts/2025-10-29.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "dispatch",
+          "personal"
+        ]
       }
     ]
   },
@@ -7355,12 +8437,20 @@
       {
         "title": "\ud83d\ude9a Kei Trucks",
         "file": "article/oregon-kei-trucks-sb1213.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "regulation",
+          "kei"
+        ]
       },
       {
         "title": "\ud83c\udfdb\ufe0f Oversight Committee Report",
         "file": "article/oversight-committee-report.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "politics",
+          "media"
+        ]
       },
       {
         "title": "\ud83d\udcd5 Bookmark",
@@ -7374,12 +8464,20 @@
       {
         "title": "\ud83d\udcca financial data",
         "file": "article/posts/2025-10-28-financial-data.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "macro-data",
+          "indicators"
+        ]
       },
       {
         "title": "\ud83d\udee0\ufe0f site update",
         "file": "article/posts/2025-10-28-site-update.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "dispatch",
+          "personal"
+        ]
       }
     ]
   },
@@ -7389,7 +8487,10 @@
       {
         "title": "\ud83d\udcca cpi update",
         "file": "article/posts/2025-10-26-cpi-update.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "economy"
+        ]
       }
     ]
   },
@@ -7399,17 +8500,28 @@
       {
         "title": "\ud83c\udfe0 housing market indicators",
         "file": "article/posts/2025-10-24-housing-market-indicators.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "housing",
+          "markets"
+        ]
       },
       {
         "title": "\ud83c\udf31 sustainable abundance",
         "file": "article/posts/2025-10-24-sustainable-abundance.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "ai"
+        ]
       },
       {
         "title": "\ud83d\ude97 used vehicle value index",
         "file": "article/posts/2025-10-24-used-vehicle-value-index.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "macro-data",
+          "indicators"
+        ]
       }
     ]
   },
@@ -7419,7 +8531,11 @@
       {
         "title": "\ud83d\ude80 navan ipo updates",
         "file": "article/posts/2025-10-23-navan-ipo-updates.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "corporate",
+          "ipo"
+        ]
       }
     ]
   },
@@ -7429,7 +8545,11 @@
       {
         "title": "\ud83d\ude80 navan ipo",
         "file": "article/posts/2025-10-22-navan-ipo.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "corporate",
+          "ipo"
+        ]
       }
     ]
   },
@@ -7449,7 +8569,11 @@
       {
         "title": "\ud83c\udfc8 sharp corner journal nfl",
         "file": "article/posts/2025-10-21-sharp-corner-journal-nfl.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "dispatch",
+          "personal"
+        ]
       }
     ]
   },
@@ -7487,12 +8611,18 @@
       {
         "title": "\ud83d\udea2 shipping update",
         "file": "article/posts/2025-10-18-shipping-update.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "transportation"
+        ]
       },
       {
         "title": "\ud83d\udcb5 treasury statement",
         "file": "article/posts/2025-10-18-treasury-statement.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "markets"
+        ]
       }
     ]
   },
@@ -7510,7 +8640,10 @@
       {
         "title": "\ud83d\udcda new books added",
         "file": "article/posts/2025-10-15-new-books-added.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "culture"
+        ]
       }
     ]
   },
@@ -7520,7 +8653,10 @@
       {
         "title": "\ud83d\udea8 Urban Crime",
         "file": "article/urban_crime_2020.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "crime"
+        ]
       }
     ]
   },
@@ -7530,7 +8666,12 @@
       {
         "title": "\ud83c\udfc8 eagles giants",
         "file": "article/posts/2025-10-10-eagles-giants.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "sports",
+          "prediction-markets",
+          "markets"
+        ]
       }
     ]
   },
@@ -7540,12 +8681,18 @@
       {
         "title": "\ud83d\udcb5 budget deficits money creation",
         "file": "article/posts/2025-10-09-budget-deficits-money-creation.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "policy"
+        ]
       },
       {
         "title": "\u2696\ufe0f legal analysis",
         "file": "article/posts/2025-10-09-legal-analysis.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "legal"
+        ]
       }
     ]
   },
@@ -7555,7 +8702,11 @@
       {
         "title": "\u2696\ufe0f scotus november schedule",
         "file": "article/posts/2025-10-08-scotus-november-schedule.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "legal",
+          "scotus"
+        ]
       }
     ]
   },
@@ -7565,12 +8716,18 @@
       {
         "title": "\u2696\ufe0f Barrett v. United States",
         "file": "article/barrett_v_us.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "legal"
+        ]
       },
       {
         "title": "\u2696\ufe0f Chiles v. Salazar",
         "file": "article/chiles-v-salazar.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "legal"
+        ]
       }
     ]
   },
@@ -7580,77 +8737,132 @@
       {
         "title": "\ud83c\udfc8 49ers rams odds",
         "file": "article/posts/2025-10-06-49ers-rams-odds.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "sports",
+          "prediction-markets",
+          "markets"
+        ]
       },
       {
         "title": "\u2696\ufe0f aaup v rubio",
         "file": "article/posts/2025-10-06-aaup-v-rubio.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "politics"
+        ]
       },
       {
         "title": "\ud83c\udfac all we imagine as light",
         "file": "article/posts/2025-10-06-all-we-imagine-as-light.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "media-rec",
+          "curation"
+        ]
       },
       {
         "title": "\ud83d\udec2 border update",
         "file": "article/posts/2025-10-06-border-update.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "immigration"
+        ]
       },
       {
         "title": "\ud83d\udcb5 budget deficit update",
         "file": "article/posts/2025-10-06-budget-deficit-update.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "policy"
+        ]
       },
       {
         "title": "\ud83c\udfbb hardly strictly bluegrass",
         "file": "article/posts/2025-10-06-hardly-strictly-bluegrass.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "media-rec",
+          "curation"
+        ]
       },
       {
         "title": "\ud83d\udcca key economic indicators",
         "file": "article/posts/2025-10-06-key-economic-indicators.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "macro-data",
+          "indicators"
+        ]
       },
       {
         "title": "\ud83c\udfed manufacturing pmi update",
         "file": "article/posts/2025-10-06-manufacturing-pmi-update.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "macro-data",
+          "indicators"
+        ]
       },
       {
         "title": "\ud83d\udcb5 national debt update",
         "file": "article/posts/2025-10-06-national-debt-update.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "policy"
+        ]
       },
       {
         "title": "\ud83d\udcb5 our dollar your problem",
         "file": "article/posts/2025-10-06-our-dollar-your-problem.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "markets"
+        ]
       },
       {
         "title": "\ud83c\udfc8 patriots bills",
         "file": "article/posts/2025-10-06-patriots-bills.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "politics"
+        ]
       },
       {
         "title": "\ud83d\udcca private employment update",
         "file": "article/posts/2025-10-06-private-employment-update.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "economy"
+        ]
       },
       {
         "title": "\ud83d\udcca september financial snapshot",
         "file": "article/posts/2025-10-06-september-financial-snapshot.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "macro-data",
+          "indicators"
+        ]
       },
       {
         "title": "\ud83d\udee0\ufe0f site updates",
         "file": "article/posts/2025-10-06-site-updates.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "dispatch",
+          "personal"
+        ]
       },
       {
         "title": "\ud83d\udcb5 tariff revenue update",
         "file": "article/posts/2025-10-06-tariff-revenue-update.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "automotive",
+          "policy",
+          "markets"
+        ]
       }
     ]
   },
@@ -7660,7 +8872,11 @@
       {
         "title": "\u2696\ufe0f SCOTUS October",
         "file": "article/scotus-oct-2025.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "legal",
+          "scotus"
+        ]
       }
     ]
   },
@@ -7670,7 +8886,10 @@
       {
         "title": "\u2696\ufe0f AAUP and Rubio",
         "file": "article/aaup-rubio.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "legal"
+        ]
       }
     ]
   },
@@ -7680,7 +8899,10 @@
       {
         "title": "\ud83d\udc89 Vaccine Policy",
         "file": "article/vaccine-policy.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "regulation"
+        ]
       }
     ]
   },
@@ -7722,7 +8944,11 @@
       {
         "title": "\ud83d\ude48 Define Terrorism",
         "content": "'When there is talk of hatred, let us stand up and talk against it. When there is talk of violence, let us stand up and talk against it.' - President Clinton<br><br>\u2022'Famously difficult to define.' - Judge Gregory Carro<br>\u2022 Violently broadcasting a social and political message<br>\u2022 The calculated use of violence or the threat of violence to inculcate fear<br>\u2022 Intended to coerce or intimidate governments or societies<br>\u2022 Often motivated by political, religious, or ideological objectives<br>\u2022 Typically targets civilians or non-combatants<br>\u2022 Aims to create fear for political purposes<br>\u2022 The use of violence and intimidation in the pursuit of political aims<br>\u2022 An act of violence or threat that is intended to create fear in a population",
-        "tags": []
+        "tags": [
+          "ai",
+          "politics",
+          "automotive"
+        ]
       },
       {
         "title": "\ud83d\udc8a America The Fat",
@@ -7746,37 +8972,60 @@
       {
         "title": "\ud83d\udc8a diet drugs dopamine",
         "file": "article/posts/2025-09-06-diet-drugs-dopamine.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "healthcare"
+        ]
       },
       {
         "title": "\ud83d\udcca employment trends",
         "file": "article/posts/2025-09-06-employment-trends.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "economy"
+        ]
       },
       {
         "title": "\ud83d\ude80 ipos to watch",
         "file": "article/posts/2025-09-06-ipos-to-watch.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "corporate",
+          "ipo"
+        ]
       },
       {
         "title": "\ud83d\udcca market economic update",
         "file": "article/posts/2025-09-06-market-economic-update.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "markets"
+        ]
       },
       {
         "title": "\ud83d\udcda new books",
         "file": "article/posts/2025-09-06-new-books.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "culture"
+        ]
       },
       {
         "title": "\ud83d\udcf0 news filtering",
         "file": "article/posts/2025-09-06-news-filtering.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "regulation"
+        ]
       },
       {
         "title": "\ud83c\udf31 seed of sacred fig",
         "file": "article/posts/2025-09-06-seed-of-sacred-fig.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "media-rec",
+          "curation"
+        ]
       }
     ]
   },
@@ -7786,7 +9035,10 @@
       {
         "title": "\ud83d\udc8a Fiber Supplement",
         "file": "article/fiber-supplement.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "healthcare"
+        ]
       }
     ]
   },
@@ -7796,7 +9048,10 @@
       {
         "title": "\ud83d\udcc8 Okta Q2 2026 Earnings",
         "file": "article/okta-q2-2026.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "markets"
+        ]
       }
     ]
   },
@@ -7858,7 +9113,11 @@
       {
         "title": "\ud83c\udfe5 Healthcare Costs",
         "file": "article/healthcare-costs.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "automotive",
+          "healthcare"
+        ]
       }
     ]
   },
@@ -7898,7 +9157,11 @@
       {
         "title": "\u2696\ufe0f Corrections: Hood & TWLO",
         "file": "article/corrections-hood-twlo.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "policy",
+          "politics"
+        ]
       }
     ]
   },
@@ -7908,7 +9171,10 @@
       {
         "title": "\ud83d\udcc8 Robinhood Q2 2025",
         "file": "article/robinhood-q2-2025.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "corporate"
+        ]
       }
     ]
   },
@@ -7918,7 +9184,10 @@
       {
         "title": "\ud83d\udcc8 Local Bounti Q2 2025",
         "file": "article/local-bounti-q2-2025.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "corporate"
+        ]
       }
     ]
   },
@@ -7966,32 +9235,53 @@
       {
         "title": "\ud83d\udcb5 budget surplus",
         "file": "article/posts/2025-08-07-budget-surplus.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "fiscal"
+        ]
       },
       {
         "title": "\ud83d\ude80 figma ipo",
         "file": "article/posts/2025-08-07-figma-ipo.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "corporate",
+          "ipo"
+        ]
       },
       {
         "title": "\ud83c\udfe8 hotel salvation",
         "file": "article/posts/2025-08-07-hotel-salvation.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "media-rec",
+          "curation"
+        ]
       },
       {
         "title": "\ud83c\udfe0 housing pmi flash",
         "file": "article/posts/2025-08-07-housing-pmi-flash.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "housing"
+        ]
       },
       {
         "title": "\ud83d\udcda new books page",
         "file": "article/posts/2025-08-07-new-books-page.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "culture"
+        ]
       },
       {
         "title": "\ud83d\udeb4 peloton upgrade",
         "file": "article/posts/2025-08-07-peloton-upgrade.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "macro-data",
+          "indicators"
+        ]
       }
     ]
   },
@@ -8001,7 +9291,11 @@
       {
         "title": "\ud83d\ude80 Bullish IPO",
         "file": "article/bullish-ipo.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "corporate",
+          "ipo"
+        ]
       }
     ]
   },
@@ -8024,7 +9318,10 @@
       {
         "title": "\ud83d\udcc8 Reddit Q2 2025 Earnings",
         "file": "article/reddit-q2-2025-earnings.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "markets"
+        ]
       }
     ]
   },
@@ -8034,7 +9331,10 @@
       {
         "title": "\ud83d\udeb4 Peloton Stock Update",
         "file": "article/peloton-stock.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "markets"
+        ]
       }
     ]
   },
@@ -8063,7 +9363,11 @@
       {
         "title": "\ud83d\ude80 Figma IPO News",
         "file": "article/figma-ipo.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "corporate",
+          "ipo"
+        ]
       },
       {
         "title": "\u26cf\ufe0f Political Undermining",
@@ -8127,42 +9431,73 @@
       {
         "title": "\ud83d\ude80 airo ipo treasury trump",
         "file": "article/posts/2025-07-08-airo-ipo-treasury-trump.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "ai",
+          "politics",
+          "markets"
+        ]
       },
       {
         "title": "\ud83e\udd81 animal kingdom",
         "file": "article/posts/2025-07-08-animal-kingdom.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "media-rec",
+          "curation"
+        ]
       },
       {
         "title": "\ud83c\udfe0 ca housing bills",
         "file": "article/posts/2025-07-08-ca-housing-bills.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "housing",
+          "politics"
+        ]
       },
       {
         "title": "\ud83d\udc8a cbo prescription drug",
         "file": "article/posts/2025-07-08-cbo-prescription-drug.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "healthcare"
+        ]
       },
       {
         "title": "\u2696\ufe0f financials page scotus",
         "file": "article/posts/2025-07-08-financials-page-scotus.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "macro-data",
+          "indicators"
+        ]
       },
       {
         "title": "\ud83c\udfb0 fomc prediction markets",
         "file": "article/posts/2025-07-08-fomc-prediction-markets.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "markets"
+        ]
       },
       {
         "title": "\u2696\ufe0f scotus financial disclosures",
         "file": "article/posts/2025-07-08-scotus-financial-disclosures.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "macro-data",
+          "indicators"
+        ]
       },
       {
         "title": "\ud83d\udee0\ufe0f site consolidation",
         "file": "article/posts/2025-07-08-site-consolidation.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "dispatch",
+          "personal"
+        ]
       }
     ]
   },
@@ -8172,7 +9507,10 @@
       {
         "title": "\ud83c\udf7d\ufe0f Boston Public Market",
         "file": "article/boston-public-market.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "markets"
+        ]
       },
       {
         "title": "\u26f0\ufe0f",
@@ -8203,12 +9541,18 @@
       {
         "title": "\ud83c\udfdb\ufe0f Big Beautiful Bill",
         "file": "article/big-beautiful-bill.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "politics"
+        ]
       },
       {
         "title": "\ud83c\udfdb\ufe0f CEQA Reforms",
         "file": "article/ceqa-reforms.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "regulation"
+        ]
       },
       {
         "title": "\u231b\ufe0f Time Suck",
@@ -8226,7 +9570,11 @@
       {
         "title": "\ud83d\ude80 Circle IPO",
         "file": "article/circle-ipo.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "corporate",
+          "ipo"
+        ]
       }
     ]
   },
@@ -8236,7 +9584,10 @@
       {
         "title": "\ud83d\ude80 Airo IPO",
         "file": "article/airo-ipo.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "ai"
+        ]
       }
     ]
   },
@@ -8289,32 +9640,55 @@
       {
         "title": "\ud83d\ude80 circle ipo tbps",
         "file": "article/posts/2025-06-08-circle-ipo-tbps.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "corporate",
+          "ipo"
+        ]
       },
       {
         "title": "\ud83c\udfb5 fathers song",
         "file": "article/posts/2025-06-08-fathers-song.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "media-rec",
+          "music",
+          "curation"
+        ]
       },
       {
         "title": "\ud83c\udfac holy spider",
         "file": "article/posts/2025-06-08-holy-spider.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "media-rec",
+          "curation"
+        ]
       },
       {
         "title": "\ud83d\udcbc investment portfolio review",
         "file": "article/posts/2025-06-08-investment-portfolio-review.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "automotive"
+        ]
       },
       {
         "title": "\ud83c\udfac movie ratings",
         "file": "article/posts/2025-06-08-movie-ratings.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "culture"
+        ]
       },
       {
         "title": "\ud83d\udcbc new position ives",
         "file": "article/posts/2025-06-08-new-position-ives.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "macro-data",
+          "indicators"
+        ]
       }
     ]
   },
@@ -8324,7 +9698,10 @@
       {
         "title": "\u2696\ufe0f Trump v. CASA",
         "file": "article/trump-v-casa.md",
-        "collapsed": true
+        "collapsed": true,
+        "tags": [
+          "politics"
+        ]
       }
     ]
   },
@@ -8373,7 +9750,11 @@
         "title": "\ud83c\udfe2 NYC Audit Exposes $11M DocGo Asylum Housing Failure",
         "file": "article/posts/2024-08-07-docgo-audit-nyc-oversight.md",
         "collapsed": true,
-        "time": "12:00"
+        "time": "12:00",
+        "tags": [
+          "ai",
+          "housing"
+        ]
       }
     ]
   }

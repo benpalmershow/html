@@ -73,11 +73,13 @@
     if (labels.length) return { labels, values };
 
     years.forEach(year => {
-      const periods = isQuarterly ? QUARTERS : MONTHS;
+      const yearData = indicator[year] || {};
+      const yearIsQuarterly = QUARTERS.some(quarter => Object.prototype.hasOwnProperty.call(yearData, quarter));
+      const periods = yearIsQuarterly ? QUARTERS : MONTHS;
       periods.forEach((period, index) => {
-        const number = numericValue(indicator[year]?.[period]);
+        const number = numericValue(yearData[period]);
         if (number === null) return;
-        const label = isQuarterly
+        const label = yearIsQuarterly
           ? `${year} Q${index + 1}`
           : `${year} ${period.slice(0, 3)}`;
         labels.push(label);

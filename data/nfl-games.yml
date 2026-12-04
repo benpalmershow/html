@@ -4519,6 +4519,61 @@ games:
   - timestamp: '2026-12-01T04:33:11.631606Z'
     CAR_win_odds: 100.0¢
     TB_win_odds: 0.0¢
+- id: kc-la-2026-12-04
+  week: 13
+  away: KC
+  home: LAR
+  away_full: Kansas City Chiefs
+  home_full: Los Angeles Rams
+  away_pm_name: KC
+  home_pm_name: LAR
+  game_time: Dec 04, 2026 12:00 AM ET
+  game_time_iso: '2026-12-04T00:00:00Z'
+  url: https://polymarket.com/sports/nfl/nfl-kc-la-2026-12-04
+  polymarket_slug: nfl-kc-la-2026-12-04
+  KC_win_odds: 46.5¢
+  LAR_win_odds: 53.5¢
+  lastUpdated: '2026-12-04T01:39:08.27175Z'
+  odds_history:
+  - timestamp: '2026-12-01T00:53:11.778111Z'
+    KC_win_odds: 55.5¢
+    LAR_win_odds: 44.5¢
+  - timestamp: '2026-12-01T09:07:11.726989Z'
+    KC_win_odds: 55.5¢
+    LAR_win_odds: 44.5¢
+  - timestamp: '2026-12-01T13:51:13.775613Z'
+    KC_win_odds: 55.5¢
+    LAR_win_odds: 44.5¢
+  - timestamp: '2026-12-01T16:52:19.552071Z'
+    KC_win_odds: 55.5¢
+    LAR_win_odds: 44.5¢
+  - timestamp: '2026-12-02T00:26:20.905016Z'
+    KC_win_odds: 55.5¢
+    LAR_win_odds: 44.5¢
+  - timestamp: '2026-12-02T14:16:23.942194Z'
+    KC_win_odds: 55.5¢
+    LAR_win_odds: 44.5¢
+  - timestamp: '2026-12-02T15:48:23.40273Z'
+    KC_win_odds: 55.5¢
+    LAR_win_odds: 44.5¢
+  - timestamp: '2026-12-02T19:48:24.614625Z'
+    KC_win_odds: 54.5¢
+    LAR_win_odds: 45.5¢
+  - timestamp: '2026-12-03T05:41:59.330692Z'
+    KC_win_odds: 53.5¢
+    LAR_win_odds: 46.5¢
+  - timestamp: '2026-12-03T16:37:59.030939Z'
+    KC_win_odds: 52.5¢
+    LAR_win_odds: 47.5¢
+  - timestamp: '2026-12-03T20:18:01.996858Z'
+    KC_win_odds: 51.5¢
+    LAR_win_odds: 48.5¢
+  - timestamp: '2026-12-03T23:22:01.260086Z'
+    KC_win_odds: 50.5¢
+    LAR_win_odds: 49.5¢
+  - timestamp: '2026-12-04T01:39:08.27175Z'
+    KC_win_odds: 46.5¢
+    LAR_win_odds: 53.5¢
 - id: cin-cle-2026-12-06
   week: 13
   away: CIN
@@ -4867,64 +4922,6 @@ games:
   - timestamp: '2026-12-04T01:38:02.642771Z'
     SF_win_odds: 71.5¢
     NYG_win_odds: 28.5¢
-- id: kc-la-2026-12-04
-  week: 13
-  away: KC
-  home: LAR
-  away_full: Kansas City Chiefs
-  home_full: Los Angeles Rams
-  away_pm_name: KC
-  home_pm_name: LAR
-  game_time: Dec 04, 2026 12:00 AM ET
-  game_time_iso: '2026-12-04T00:00:00Z'
-  url: https://polymarket.com/sports/nfl/nfl-kc-la-2026-12-04
-  polymarket_slug: nfl-kc-la-2026-12-04
-  KC_win_odds: 46.5¢
-  LAR_win_odds: 53.5¢
-  lastUpdated: '2026-12-04T01:39:08.27175Z'
-  odds_history:
-  - timestamp: '2026-12-01T00:53:11.778111Z'
-    KC_win_odds: 55.5¢
-    LAR_win_odds: 44.5¢
-  - timestamp: '2026-12-01T09:07:11.726989Z'
-    KC_win_odds: 55.5¢
-    LAR_win_odds: 44.5¢
-  - timestamp: '2026-12-01T13:51:13.775613Z'
-    KC_win_odds: 55.5¢
-    LAR_win_odds: 44.5¢
-  - timestamp: '2026-12-01T16:52:19.552071Z'
-    KC_win_odds: 55.5¢
-    LAR_win_odds: 44.5¢
-  - timestamp: '2026-12-01T21:46:21.438103Z'
-    KC_win_odds: 55.5¢
-    LAR_win_odds: 44.5¢
-  - timestamp: '2026-12-02T00:26:20.905016Z'
-    KC_win_odds: 55.5¢
-    LAR_win_odds: 44.5¢
-  - timestamp: '2026-12-02T14:16:23.942194Z'
-    KC_win_odds: 55.5¢
-    LAR_win_odds: 44.5¢
-  - timestamp: '2026-12-02T15:48:23.40273Z'
-    KC_win_odds: 55.5¢
-    LAR_win_odds: 44.5¢
-  - timestamp: '2026-12-02T19:48:24.614625Z'
-    KC_win_odds: 54.5¢
-    LAR_win_odds: 45.5¢
-  - timestamp: '2026-12-03T05:41:59.330692Z'
-    KC_win_odds: 53.5¢
-    LAR_win_odds: 46.5¢
-  - timestamp: '2026-12-03T16:37:59.030939Z'
-    KC_win_odds: 52.5¢
-    LAR_win_odds: 47.5¢
-  - timestamp: '2026-12-03T20:18:01.996858Z'
-    KC_win_odds: 51.5¢
-    LAR_win_odds: 48.5¢
-  - timestamp: '2026-12-03T23:22:01.260086Z'
-    KC_win_odds: 50.5¢
-    LAR_win_odds: 49.5¢
-  - timestamp: '2026-12-04T01:39:08.27175Z'
-    KC_win_odds: 46.5¢
-    LAR_win_odds: 53.5¢
 - id: buf-ne-2026-12-06
   week: 13
   away: BUF

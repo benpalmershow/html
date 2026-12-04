@@ -111,45 +111,40 @@ const IndicatorRenderers = (function () {
         const coveredMonths = new Set();
         const currentYear = new Date().getFullYear();
 
-        // Check if this indicator uses quarterly data (q1, q2, q3, q4)
-        const hasQuarterlyData = yearKeys.some(year => {
-            const yearData = indicator[year];
-            if (!yearData) return false;
-            return Object.keys(yearData).some(key => /^q[1-4]$/.test(key));
-        });
+        const QUARTERS = ['q1', 'q2', 'q3', 'q4'];
+        const QUARTER_LABELS = ['Q1', 'Q2', 'Q3', 'Q4'];
 
-        if (hasQuarterlyData) {
-            // Collect quarterly data
-            const QUARTERS = ['q1', 'q2', 'q3', 'q4'];
-            const QUARTER_LABELS = ['Q1', 'Q2', 'Q3', 'Q4'];
-            yearKeys.forEach(year => {
+        // Emit one entry per year, using quarterly keys (q1-q4) when a year has
+        // them and monthly keys otherwise. This lets a single indicator mix an
+        // annual history (january) with newer quarterly releases (e.g. 2026 q3).
+        yearKeys.forEach(year => {
+            const yearData = indicator[year] || {};
+            const yearHasQuarterly = Object.keys(yearData).some(key => /^q[1-4]$/.test(key));
+            if (yearHasQuarterly) {
                 QUARTERS.forEach((quarter, index) => {
-                    const value = indicator[year] ? indicator[year][quarter] : undefined;
+                    const value = yearData[quarter];
                     if (isValidData(value)) {
                         const label = year === currentYear ? QUARTER_LABELS[index] : `${year} ${QUARTER_LABELS[index]}`;
                         availableData.push({ month: quarter, label, value, index, year });
                     }
                 });
-            });
-        } else {
-            // Emit one entry per year+month so multiple nested years (e.g. 2025 and 2026) both render.
-            yearKeys.forEach(year => {
+            } else {
                 MONTHS.forEach((month, index) => {
-                    const value = indicator[year] ? indicator[year][month] : undefined;
+                    const value = yearData[month];
                     if (isValidData(value)) {
                         const label = year === currentYear ? MONTH_LABELS[index] : `${year} ${MONTH_LABELS[index]}`;
                         availableData.push({ month, label, value, index, year });
                         coveredMonths.add(month);
                     }
                 });
-            });
-            // Legacy flat months represent prior-year data; include only when not already covered by nested years.
-            MONTHS.forEach((month, index) => {
-                if (coveredMonths.has(month)) return;
-                const value = indicator[month];
-                if (isValidData(value)) availableData.push({ month, label: MONTH_LABELS[index], value, index, year: null });
-            });
-        }
+            }
+        });
+        // Legacy flat months represent prior-year data; include only when not already covered by nested years.
+        MONTHS.forEach((month, index) => {
+            if (coveredMonths.has(month)) return;
+            const value = indicator[month];
+            if (isValidData(value)) availableData.push({ month, label: MONTH_LABELS[index], value, index, year: null });
+        });
 
         availableData.sort((a, b) => {
             if (a.year !== null && b.year !== null) { if (a.year !== b.year) return b.year - a.year; }
@@ -163,32 +158,32 @@ const IndicatorRenderers = (function () {
     function collectSparklineValues(indicator, MONTHS) {
         let sparklineValues = [];
         const yearKeys = Object.keys(indicator).filter(key => /^\d{4}$/.test(key)).map(k => parseInt(k)).sort();
+        const QUARTERS = ['q1', 'q2', 'q3', 'q4'];
 
-        // Check if this indicator uses quarterly data
-        const hasQuarterlyData = yearKeys.some(year => {
-            const yearData = indicator[year];
-            if (!yearData) return false;
-            return Object.keys(yearData).some(key => /^q[1-4]$/.test(key));
-        });
-
-        if (hasQuarterlyData) {
-            const QUARTERS = ['q1', 'q2', 'q3', 'q4'];
-            yearKeys.forEach(year => {
+        // Legacy flat months represent prior-year data.
+        MONTHS.forEach(month => { const flatVal = extractNumericValue(indicator[month]); if (flatVal !== null) sparklineValues.push(flatVal); });
+        // Per-year: use quarterly keys when present, otherwise monthly keys.
+        yearKeys.forEach(year => {
+            const yearData = indicator[year] || {};
+            const yearHasQuarterly = Object.keys(yearData).some(key => /^q[1-4]$/.test(key));
+            if (yearHasQuarterly) {
                 QUARTERS.forEach(quarter => {
-                    if (indicator[year] && indicator[year][quarter] !== undefined) {
-                        const val = extractNumericValue(indicator[year][quarter]);
+                    if (yearData[quarter] !== undefined) {
+                        const val = extractNumericValue(yearData[quarter]);
                         if (val !== null) sparklineValues.push(val);
                     }
                 });
-            });
-            // Match the 1yr chart range (4 quarters)
-            if (sparklineValues.length > 4) sparklineValues = sparklineValues.slice(-4);
-        } else {
-            MONTHS.forEach(month => { const flatVal = extractNumericValue(indicator[month]); if (flatVal !== null) sparklineValues.push(flatVal); });
-            yearKeys.forEach(year => { MONTHS.forEach(month => { if (indicator[year] && indicator[year][month] !== undefined) { const val = extractNumericValue(indicator[year][month]); if (val !== null) sparklineValues.push(val); } }); });
-            // Match the 1yr chart range (12 months)
-            if (sparklineValues.length > 12) sparklineValues = sparklineValues.slice(-12);
-        }
+            } else {
+                MONTHS.forEach(month => {
+                    if (yearData[month] !== undefined) {
+                        const val = extractNumericValue(yearData[month]);
+                        if (val !== null) sparklineValues.push(val);
+                    }
+                });
+            }
+        });
+        // Match the 1yr chart range
+        if (sparklineValues.length > 12) sparklineValues = sparklineValues.slice(-12);
         return sparklineValues;
     }
 
@@ -1663,6 +1658,17 @@ function buildChangeIndicators(momChange, yoyChange, indicator) {
         return result;
     }
     const quarterlyPoints = collectQuarterlyPoints(indicator);
+    if (quarterlyPoints.length >= 2 && indicator.quarterly_levels) {
+        // Level-based quarterly series (e.g. workers' share of GDI): the stored
+        // values are levels, so QoQ/YoY are percent changes between levels.
+        if (momChange !== null) {
+            result += buildChangeMetricButton('QoQ', formatChangeIndicator(momChange.percentChange), 'Quarter-over-Quarter');
+        }
+        if (yoyChange !== null) {
+            result += buildChangeMetricButton('YoY', formatChangeIndicator(yoyChange.percentChange), 'Year-over-Year');
+        }
+        return result;
+    }
     if (quarterlyPoints.length >= 2) {
         // Quarterly series (e.g. real GDP) already store a growth rate, so the
         // QoQ/YoY buttons show the comparison quarters' rates rather than a

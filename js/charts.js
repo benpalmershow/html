@@ -332,18 +332,22 @@ function buildStandardLineChartConfig(indicatorName, indicatorData) {
     const labels = [], values = [], dataMap = {};
     const currentYear = new Date().getFullYear();
 
-    // Check if this indicator uses quarterly data
-    const hasQuarterlyData = yearKeys.some(year => {
-        const yearData = indicatorData[year];
-        if (!yearData) return false;
-        return Object.keys(yearData).some(key => /^q[1-4]$/.test(key));
+    // Legacy flat months represent prior-year data.
+    MONTHS.forEach((month, index) => {
+        const value = indicatorData[month];
+        if (isValidData(value)) {
+            const numValue = extractNumericValue(value);
+            if (numValue !== null) dataMap[`${null}-${index}`] = { month, label: MONTH_LABELS[index], value: numValue, monthIndex: index, year: null };
+        }
     });
-
-    if (hasQuarterlyData) {
-        const QUARTERS = ['q1', 'q2', 'q3', 'q4'];
-        const QUARTER_LABELS = ['Q1', 'Q2', 'Q3', 'Q4'];
-        for (const year of yearKeys) {
-            const yearData = indicatorData[year];
+    // Per-year: use quarterly keys (q1-q4) when a year has them, otherwise
+    // monthly keys, so an indicator can mix annual history with quarterly data.
+    const QUARTERS = ['q1', 'q2', 'q3', 'q4'];
+    const QUARTER_LABELS = ['Q1', 'Q2', 'Q3', 'Q4'];
+    for (const year of yearKeys) {
+        const yearData = indicatorData[year] || {};
+        const yearHasQuarterly = Object.keys(yearData).some(key => /^q[1-4]$/.test(key));
+        if (yearHasQuarterly) {
             QUARTERS.forEach((quarter, index) => {
                 const value = yearData[quarter];
                 if (isValidData(value)) {
@@ -354,17 +358,7 @@ function buildStandardLineChartConfig(indicatorName, indicatorData) {
                     }
                 }
             });
-        }
-    } else {
-        MONTHS.forEach((month, index) => {
-            const value = indicatorData[month];
-            if (isValidData(value)) {
-                const numValue = extractNumericValue(value);
-                if (numValue !== null) dataMap[`${null}-${index}`] = { month, label: MONTH_LABELS[index], value: numValue, monthIndex: index, year: null };
-            }
-        });
-        for (const year of yearKeys) {
-            const yearData = indicatorData[year];
+        } else {
             MONTHS.forEach((month, index) => {
                 const value = yearData[month];
                 if (isValidData(value)) {

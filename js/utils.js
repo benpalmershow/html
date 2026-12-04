@@ -65,15 +65,28 @@ function calcDaysOld(year, monthIndex, releaseDay) {
 
 // Get latest data point from indicator (handles year-nested and flat)
 function getLatestDataPoint(indicator, MONTHS = DEFAULT_MONTHS) {
+    const QUARTERS = ['q1', 'q2', 'q3', 'q4'];
     const yearKeys = getYearKeys(indicator);
     const releaseDay = indicator.releaseDay && indicator.releaseDay > 0 ? indicator.releaseDay : 15;
 
     for (const year of yearKeys) {
-        for (let i = MONTHS.length - 1; i >= 0; i--) {
-            const month = MONTHS[i];
-            const value = indicator[year]?.[month];
-            if (isValidData(value)) {
-                return { value, numeric: extractNumericValue(value), year, month, monthIndex: i, daysOld: calcDaysOld(year, i, releaseDay) };
+        const yearData = indicator[year] || {};
+        const yearHasQuarterly = Object.keys(yearData).some(key => /^q[1-4]$/.test(key));
+        if (yearHasQuarterly) {
+            for (let qi = QUARTERS.length - 1; qi >= 0; qi--) {
+                const value = yearData[QUARTERS[qi]];
+                if (isValidData(value)) {
+                    const monthIndex = qi * 3; // approximate month for days-old calc
+                    return { value, numeric: extractNumericValue(value), year, month: QUARTERS[qi], monthIndex, daysOld: calcDaysOld(year, monthIndex, releaseDay) };
+                }
+            }
+        } else {
+            for (let i = MONTHS.length - 1; i >= 0; i--) {
+                const month = MONTHS[i];
+                const value = yearData[month];
+                if (isValidData(value)) {
+                    return { value, numeric: extractNumericValue(value), year, month, monthIndex: i, daysOld: calcDaysOld(year, i, releaseDay) };
+                }
             }
         }
     }
@@ -100,8 +113,9 @@ function calculatePercentChange(currentValue, previousValue) {
 }
 
 function calculateMoMChange(indicator, MONTHS = DEFAULT_MONTHS) {
+    const QUARTERS = ['q1', 'q2', 'q3', 'q4'];
     const yearKeys = getYearKeys(indicator);
-    const allDataPoints = [];
+    const points = [];
     const coveredFlatMonths = new Set();
 
     for (const year of yearKeys) {
@@ -112,11 +126,23 @@ function calculateMoMChange(indicator, MONTHS = DEFAULT_MONTHS) {
         }
     }
 
+    // Build one point per year, using quarterly keys (q1-q4) when a year has
+    // them and monthly keys otherwise. This lets a single indicator mix an
+    // annual/monthly history with newer quarterly releases.
     for (const year of yearKeys) {
-        for (let i = MONTHS.length - 1; i >= 0; i--) {
-            const month = MONTHS[i];
-            const value = indicator[year]?.[month];
-            if (isValidData(value)) allDataPoints.push({ value, numeric: extractNumericValue(value), year, monthIndex: i });
+        const yearData = indicator[year] || {};
+        const yearHasQuarterly = Object.keys(yearData).some(key => /^q[1-4]$/.test(key));
+        if (yearHasQuarterly) {
+            QUARTERS.forEach((quarter, qi) => {
+                const value = yearData[quarter];
+                if (isValidData(value)) points.push({ value, numeric: extractNumericValue(value), year, periodIndex: qi, kind: 'quarter' });
+            });
+        } else {
+            for (let i = MONTHS.length - 1; i >= 0; i--) {
+                const month = MONTHS[i];
+                const value = yearData[month];
+                if (isValidData(value)) points.push({ value, numeric: extractNumericValue(value), year, periodIndex: i, kind: 'month' });
+            }
         }
     }
 
@@ -124,44 +150,72 @@ function calculateMoMChange(indicator, MONTHS = DEFAULT_MONTHS) {
         const month = MONTHS[i];
         if (coveredFlatMonths.has(month)) continue;
         const value = indicator[month];
-        if (isValidData(value)) allDataPoints.push({ value, numeric: extractNumericValue(value), year: null, monthIndex: i });
+        if (isValidData(value)) points.push({ value, numeric: extractNumericValue(value), year: null, periodIndex: i, kind: 'month' });
     }
 
-    if (allDataPoints.length < 2) return null;
-    const currentValue = allDataPoints[0].numeric;
-    const previousValue = allDataPoints[1].numeric;
-    if (currentValue === null || previousValue === null || previousValue === 0) return null;
+    if (points.length < 2) return null;
+    points.sort((a, b) => {
+        const ya = a.year !== null ? a.year : 2025;
+        const yb = b.year !== null ? b.year : 2025;
+        if (ya !== yb) return ya - yb;
+        return a.periodIndex - b.periodIndex;
+    });
+    const current = points[points.length - 1];
+    const previous = points[points.length - 2];
+    if (current.numeric === null || previous.numeric === null || previous.numeric === 0) return null;
 
-    const { percentChange, numberChange } = calculatePercentChange(currentValue, previousValue);
-    return { percentChange, numberChange, currentRawValue: allDataPoints[0].value };
+    const { percentChange, numberChange } = calculatePercentChange(current.numeric, previous.numeric);
+    return { percentChange, numberChange, currentRawValue: current.value };
 }
 
 function calculateYoYChange(indicator, MONTHS = DEFAULT_MONTHS) {
+    const QUARTERS = ['q1', 'q2', 'q3', 'q4'];
     const yearKeys = getYearKeys(indicator);
-    let totalValidPoints = 0;
-    for (const month of MONTHS) if (isValidData(indicator[month]) && extractNumericValue(indicator[month]) !== null) totalValidPoints++;
-    for (const year of yearKeys) for (const month of MONTHS) { const value = indicator[year]?.[month]; if (isValidData(value) && extractNumericValue(value) !== null) totalValidPoints++; }
-    if (totalValidPoints < 12) return null;
 
-    const latest = getLatestDataPoint(indicator, MONTHS);
-    if (!latest) return null;
+    // Find the latest point, quarter-aware.
+    let latest = null;
+    for (const year of yearKeys) {
+        const yearData = indicator[year] || {};
+        const yearHasQuarterly = Object.keys(yearData).some(key => /^q[1-4]$/.test(key));
+        if (yearHasQuarterly) {
+            for (let qi = QUARTERS.length - 1; qi >= 0; qi--) {
+                const value = yearData[QUARTERS[qi]];
+                if (isValidData(value)) { latest = { kind: 'quarter', year, quarter: QUARTERS[qi], value, numeric: extractNumericValue(value) }; break; }
+            }
+        } else if (!latest) {
+            for (let i = MONTHS.length - 1; i >= 0; i--) {
+                const value = yearData[MONTHS[i]];
+                if (isValidData(value)) { latest = { kind: 'month', year, month: MONTHS[i], monthIndex: i, value, numeric: extractNumericValue(value) }; break; }
+            }
+        }
+        if (latest) break;
+    }
+    if (!latest || latest.numeric === null) return null;
 
-    // Try the latest month first, then fall back to previous months until we find one with valid YoY
+    if (latest.kind === 'quarter') {
+        const previousYearData = indicator[latest.year - 1];
+        const yearBackValue = previousYearData ? previousYearData[latest.quarter] : undefined;
+        const yearBackNumeric = extractNumericValue(yearBackValue);
+        if (!isValidData(yearBackValue) || yearBackNumeric === null || yearBackNumeric === 0) return null;
+        const changeResult = calculatePercentChange(latest.numeric, yearBackNumeric);
+        return changeResult ? { percentChange: changeResult.percentChange, numberChange: changeResult.numberChange, currentRawValue: latest.value } : null;
+    }
+
+    // Monthly path: try the latest month first, then fall back to previous months.
     for (let offset = 0; offset < MONTHS.length; offset++) {
         const monthIndex = (latest.monthIndex - offset + MONTHS.length) % MONTHS.length;
         const checkMonth = MONTHS[monthIndex];
-        
-        // Find the year for this month (could be current year or previous year depending on month)
+
         let checkYear = latest.year;
         if (monthIndex > latest.monthIndex) {
             checkYear = latest.year - 1;
         }
-        
+
         const value = indicator[checkYear]?.[checkMonth];
         if (!isValidData(value)) continue;
         const currentNumeric = extractNumericValue(value);
         if (currentNumeric === null) continue;
-        
+
         const previousYearData = indicator[checkYear - 1];
         const yearBackValue = (previousYearData && previousYearData[checkMonth] !== undefined) ? previousYearData[checkMonth] : indicator[checkMonth];
         const yearBackNumeric = extractNumericValue(yearBackValue);

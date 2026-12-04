@@ -9738,15 +9738,24 @@
       "color": "#1abc9c",
       "agency": "FRED",
       "name": "Workers Pay % of Gross Domestic Income",
-      "2025": {
-        "january": "50.9"
+      "2026": {
+        "q1": "50.5",
+        "q2": "49.9",
+        "q3": "49.6"
       },
-      "lastUpdated": "2026-12-03T14:43:36Z",
+      "2025": {
+        "q1": "51.3",
+        "q2": "51.0",
+        "q3": "50.7",
+        "q4": "50.5"
+      },
+      "lastUpdated": "2026-12-04T02:21:00Z",
       "url": "https://fred.stlouisfed.org/series/A4002E1A156NBEA",
       "source_url": "https://apps.bea.gov/iTable/index.cfm",
       "change": "",
       "explanation": "Compensation of employees (wages, salaries, and supplements) as a share of gross domestic income, published by the Bureau of Economic Analysis (U.S. Department of Commerce) and distributed via FRED. Tracks how much of national income goes to workers versus capital, taxes, and profits.",
       "newMonth": true,
+      "quarterly_levels": true,
       "2024": {
         "january": "51.4"
       },

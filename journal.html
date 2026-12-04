@@ -58,7 +58,7 @@
   <link rel="stylesheet" href="css/body.css?v=20261128">
   <link rel="stylesheet" href="css/nav.css?v=20261128-icons">
   <link rel="stylesheet" href="css/filter-bar.css?v=20260614">
-  <link rel="stylesheet" href="css/journal.css?v=20261128">
+  <link rel="stylesheet" href="css/journal.css?v=20261204">
   <link rel="stylesheet" href="css/components/cards.css?v=20260614">
   <link rel="stylesheet" href="css/components/tables.css?v=20260614">
   <link rel="stylesheet" href="css/components/alerts.css?v=20260614">
@@ -208,7 +208,21 @@
         const link = document.createElement('a');
         link.className = 'entry-permalink entry-permalink-bottom';
         link.href = href;
-        link.textContent = label || '🔗 Permalink';
+        const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        icon.setAttribute('class', 'permalink-icon');
+        icon.setAttribute('viewBox', '0 0 24 24');
+        icon.setAttribute('fill', 'none');
+        icon.setAttribute('stroke', 'currentColor');
+        icon.setAttribute('stroke-width', '1.8');
+        icon.setAttribute('stroke-linecap', 'round');
+        icon.setAttribute('stroke-linejoin', 'round');
+        icon.setAttribute('aria-hidden', 'true');
+        const linkPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        linkPath.setAttribute('d', 'M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71');
+        const linkPathTwo = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        linkPathTwo.setAttribute('d', 'M14 11a5 5 0 0 0-7.07 0l-3 3A5 5 0 0 0 11 21.07l1.71-1.71');
+        icon.append(linkPath, linkPathTwo);
+        link.append(icon, document.createTextNode(label || 'Permalink'));
         link.setAttribute('aria-label', 'Link to this entry');
         footer.appendChild(link);
         container.appendChild(footer);
@@ -326,9 +340,9 @@
           let entryFooter = null;
           if (hasFile && entry.file.startsWith('article/')) {
             const slug = entry.file.split('/').pop().replace(/\.md$/, '');
-            entryFooter = appendPermalink(accordionEl, '/article.html?slug=' + encodeURIComponent(slug), '🔗 Permalink');
+            entryFooter = appendPermalink(accordionEl, '/article.html?slug=' + encodeURIComponent(slug), 'Permalink');
           } else if (div.dataset.slug) {
-            entryFooter = appendPermalink(accordionEl, '#' + div.dataset.slug, '🔗 Permalink');
+            entryFooter = appendPermalink(accordionEl, '#' + div.dataset.slug, 'Permalink');
           }
 
           let loaded = false;
@@ -456,7 +470,7 @@
         }
         if (accordionEl) div.appendChild(accordionEl);
         if (!hasToggle && div.dataset.slug) {
-          const footer = appendPermalink(div, '#' + div.dataset.slug, '🔗 Permalink');
+          const footer = appendPermalink(div, '#' + div.dataset.slug, 'Permalink');
           promoteSourceToFooter(contentEl, footer);
         }
         return div;

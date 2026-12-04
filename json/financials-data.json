@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-04T01:43:56.713969Z",
+  "lastUpdated": "2026-12-04T02:52:17Z",
   "indices": [
     {
       "id": "fomc-rate-decision-december-2026",
@@ -7,7 +7,7 @@
       "color": "#e74c3c",
       "agency": "Polymarket",
       "name": "FOMC Rate Decision - December",
-      "lastUpdated": "2026-12-03T14:38:01.572937Z",
+      "lastUpdated": "2026-12-04T02:47:59.851277Z",
       "meeting_date": "Dec 8-9, 2026",
       "announcement_time": "2:00 PM ET",
       "announcement_time_iso": "2026-12-09T14:00:00-05:00",
@@ -214,6 +214,13 @@
           "rate_hold_odds": "1¢",
           "rate_hike_odds": "95¢",
           "rate_hike_50_bps_odds": "3¢"
+        },
+        "2026-12-04": {
+          "rate_cut_50_bps_odds": "0¢",
+          "rate_cut_odds": "0¢",
+          "rate_hold_odds": "1¢",
+          "rate_hike_odds": "95¢",
+          "rate_hike_50_bps_odds": "4¢"
         }
       },
       "explanation": "Polymarket prediction on the December 8-9, 2026 FOMC rate decision. Market-implied odds assign 78% to a 25 bps increase, 20% to no change, and <1% to 25 bps decrease / 50+ bps increase. Current federal funds target range 3.75%-4.00%. Volume: $14.9M.",
@@ -221,7 +228,7 @@
       "releaseTimeZone": "America/New_York",
       "newMonth": true,
       "rate_cut_50_bps_odds": "0¢",
-      "rate_hike_50_bps_odds": "3¢"
+      "rate_hike_50_bps_odds": "4¢"
     },
     {
       "id": "trump-impeachment",
@@ -1510,7 +1517,8 @@
         "june": "$657.8B",
         "july": "$662.8B",
         "august": "$665.0B",
-        "september": "$677.2B"
+        "september": "$678.6B",
+        "october": "$685.4B"
       },
       "2025": {
         "march": "$617.4B",
@@ -1528,12 +1536,12 @@
       "color": "#2ecc71",
       "agency": "Commerce",
       "name": "New Orders for Manufactured Goods",
-      "lastUpdated": "2026-11-05T15:36:37Z",
+      "lastUpdated": "2026-12-04T02:51:59Z",
       "releaseDay": 3,
       "url": "https://www.census.gov/economic-indicators/",
       "change": "",
       "explanation": "The New Orders indicator measures the value of new orders placed with domestic manufacturers for both durable and non-durable goods. It's a leading indicator of manufacturing activity and future production. The data, published by the U.S. Census Bureau, is adjusted for seasonal variation and trading day differences. A rising trend in new orders typically signals increased production and employment in the manufacturing sector, while declining orders may indicate an economic slowdown. The report breaks down orders by industry and includes data on unfilled orders and inventories, providing insights into supply chain conditions and future manufacturing activity.",
-      "newMonth": false,
+      "newMonth": true,
       "releaseTimeISO": "2026-10-03T15:00:00Z",
       "releaseTimeZone": "America/New_York"
     },
@@ -2593,18 +2601,19 @@
         "august": "6.66",
         "september": "7.03",
         "october": "7.2",
-        "november": "7.2"
+        "november": "7.2",
+        "december": "7.2"
       },
       "category": "Housing Market",
       "color": "#e67e22",
       "agency": "FRED",
       "name": "30-yr Mortgage Rate",
-      "lastUpdated": "2026-11-26T21:06:03Z",
+      "lastUpdated": "2026-12-04T02:51:49Z",
       "releaseDay": 0,
       "url": "https://fred.stlouisfed.org/series/MORTGAGE30US",
       "change": "",
       "explanation": "The average interest rate on a 30-year fixed-rate mortgage, a key benchmark for U.S. home loans. This rate is based on a weekly survey of about 125 lenders by Freddie Mac and represents the interest rate a borrower would pay on a 30-year fixed mortgage with an 80% loan-to-value ratio. Mortgage rates are influenced by the 10-year Treasury yield, Federal Reserve monetary policy, inflation expectations, and overall economic conditions. Lower rates improve housing affordability and can stimulate home buying and refinancing activity, while higher rates can cool housing demand. The 30-year fixed mortgage is the most popular home loan product in the U.S., making this rate a critical indicator for the housing market and broader economy.",
-      "newMonth": false,
+      "newMonth": true,
       "releaseTimeISO": "2026-10-15T15:00:00Z",
       "releaseTimeZone": "America/New_York",
       "2024": {
@@ -3058,7 +3067,7 @@
         "august": "206,000",
         "september": "200,500",
         "october": "195,800",
-        "november": "197,667"
+        "november": "194,000"
       },
       "2025": {
         "march": "223,000",
@@ -3078,7 +3087,7 @@
       "color": "#34495e",
       "agency": "FRED",
       "name": "Jobless Claims",
-      "lastUpdated": "2026-11-25T17:00:12Z",
+      "lastUpdated": "2026-12-04T02:51:49Z",
       "releaseDay": 0,
       "url": "https://fred.stlouisfed.org/series/ICSA",
       "change": "",

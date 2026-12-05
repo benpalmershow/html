@@ -55,15 +55,15 @@ tags: ["legal", "scotus", "second amendment", "bruen", "assault weapons"]
 
 | Justice | Position | Confidence | Key Evidence |
 |---------|----------|------------|--------------|
-| **Roberts** | Skeptical of ban | 4/5 | Focused on common-use prevalence; questioned line-drawing |
-| **Thomas** | Opposed to ban | 5/5 | *Bruen* author; emphasizes text/history/tradition |
-| **Alito** | Opposed to ban | 5/5 | Pressed on "common use" — 40% of gun-owning households |
-| **Gorsuch** | Opposed to ban | 4/5 | Colt revolver historical analogue; questioned danger alone |
-| **Kavanaugh** | Skeptical of ban | 4/5 | Cited 400–500M guns; emphasized common ownership |
-| **Barrett** | Skeptical of ban | 3/5 | Probed historical analogues; Colt revolver comparison |
-| **Sotomayor** | Supports ban | 4/5 | "Pulverize" language; emphasized mass shooting data |
-| **Kagan** | Supports ban | 3/5 | Focused on dangerousness; military lineage |
-| **Jackson** | Supports ban | 3/5 | Questioned whether AR-15 is "in common use" for lawful purposes |
+| **Roberts** | Skeptical of ban | 4/5 | Focused on common-use prevalence; questioned line-drawing |
+| **Thomas** | Opposed to ban | 5/5 | *Bruen* author; emphasizes text/history/tradition |
+| **Alito** | Opposed to ban | 5/5 | Pressed on "common use" — 40% of gun-owning households |
+| **Gorsuch** | Opposed to ban | 4/5 | Colt revolver historical analogue; questioned danger alone |
+| **Kavanaugh** | Skeptical of ban | 4/5 | Cited 400–500M guns; emphasized common ownership |
+| **Barrett** | Skeptical of ban | 3/5 | Probed historical analogues; Colt revolver comparison |
+| **Sotomayor** | Supports ban | 4/5 | "Pulverize" language; emphasized mass shooting data |
+| **Kagan** | Supports ban | 3/5 | Focused on dangerousness; military lineage |
+| **Jackson** | Supports ban | 3/5 | Questioned whether AR-15 is "in common use" for lawful purposes |
 
 ## Precedents Cited
 
@@ -79,35 +79,18 @@ tags: ["legal", "scotus", "second amendment", "bruen", "assault weapons"]
 
 *References are to the official transcript (No. 25-238, Dec. 2, 2026): `p.` = page number, `ll.` = line number(s).*
 
-**Roberts** — "What if this were enacted in 1990?" — before these rifles were in common use. (p. 9, l. 21)  
-→ Tests whether a ban predating common use would survive *Bruen*.
-
-**Roberts** — "What if there are 3,000 people?" — is that "common use"? (p. 13, l. 5)  
-→ Probes the numerical threshold for "common use."
-
-**Kagan** — "Suppose an arm came on the market and people didn't know what it would do... no matter how dangerous that arm proved to be?" (p. 15, ll. 3–9)  
-→ Tests whether waiting to assess danger constitutionally protects an arm.
-
-**Kagan** — "Suppose the assault weapons ban had stayed on... you wouldn't have a case then?" (p. 16, ll. 6–11)  
-→ Tests reliance on the ban's repeal.
-
-**Barrett** — "Let's say I think the Bowie knife evidence is relevant." (p. 50, l. 21)  
-→ Whether courts may look beyond 1791.
-
-**Sauer (counsel)** — "Suppose there's a brand-new weapon... a thermal detonator, to take an example from 'Star Wars'... just entered the market." (p. 64, ll. 18–24)  
-→ Illustrates *Bruen* step 2 for novel weapons not in common use.
-
-**Sauer (counsel)** — "Suppose the AR-15 comes on the market in the 1960s... widespread circulation things like the M-1 carbine." (p. 65, ll. 17–21)  
-→ Historical analogues for modern rifles.
-
-**Sotomayor** — Most of them can be "3D-printed at home" — how can a legislature regulate them? (p. 80, l. 17)  
-→ Tests framework against emerging technology.
-
-**Sotomayor** — "Let's imagine... in Connecticut, this is strengthened after Sandy Hook." (p. 97, ll. 21–25)  
-→ Legislative response to mass shootings.
-
-**Gorsuch** — The Colt revolver was "a revolution in arms" and "enormously more dangerous and deadly" — was it bannable? (pp. 136–137)  
-→ Historical analogue for a technological outlier.
+| Justice | Hypothetical | Ref | Tests |
+|---|---|---|---|
+| Roberts | "What if this were enacted in 1990?" — before these rifles were in common use. | p. 9, l. 21 | Whether a ban predating common use survives *Bruen*. |
+| Roberts | "What if there are 3,000 people?" — is that "common use"? | p. 13, l. 5 | Numerical threshold for "common use." |
+| Kagan | "Suppose an arm came on the market and people didn't know what it would do... no matter how dangerous that arm proved to be?" | p. 15, ll. 3-9 | Whether waiting to assess danger protects an arm. |
+| Kagan | "Suppose the assault weapons ban had stayed on... you wouldn't have a case then?" | p. 16, ll. 6-11 | Reliance on the ban's repeal. |
+| Barrett | "Let's say I think the Bowie knife evidence is relevant." | p. 50, l. 21 | Whether courts may look beyond 1791. |
+| Sauer (counsel) | "Suppose there's a brand-new weapon... a thermal detonator, to take an example from 'Star Wars'... just entered the market." | p. 64, ll. 18-24 | *Bruen* step 2 for novel weapons not in common use. |
+| Sauer (counsel) | "Suppose the AR-15 comes on the market in the 1960s... widespread circulation things like the M-1 carbine." | p. 65, ll. 17-21 | Historical analogues for modern rifles. |
+| Sotomayor | Most of them can be "3D-printed at home" — how can a legislature regulate them? | p. 80, l. 17 | Framework against emerging technology. |
+| Sotomayor | "Let's imagine... in Connecticut, this is strengthened after Sandy Hook." | p. 97, ll. 21-25 | Legislative response to mass shootings. |
+| Gorsuch | The Colt revolver was "a revolution in arms" and "enormously more dangerous and deadly" — was it bannable? | pp. 136-137 | Historical analogue for a technological outlier. |
 
 ---
 
@@ -162,11 +145,11 @@ tags: ["legal", "scotus", "second amendment", "bruen", "assault weapons"]
 
 | Analog | Era | Relevance | Justice |
 |--------|-----|-----------|---------|
-| **Colt Revolver** | 1836 | Technological outlier; "unusually dangerous" for its time; Prelogar did not concede it could have been banned, leaving the analogue's protective scope contested (analysis) | Gorsuch |
-| **Semiautomatic Handgun** | Modern | Concealable but not unusual or an outlier since widely held and widely used in violent crime — tests whether "dangerousness" alone suffices (analysis) | — |
-| **Thompson Submachine Gun** | 1920s | Military-origin; regulated via NFA 1934 | Sotomayor (implied) |
-| **M1 Carbine** | 1940s | Semi-auto military rifle; later civilian surplus | Kagan |
-| **Stun Gun (Caetano)** | 2016 | Modern non-firearm; unanimously protected | Alito, Gorsuch |
+| **Colt Revolver** | 1836 | Technological outlier; "unusually dangerous" for its time; Prelogar did not concede it could have been banned, leaving the analogue's protective scope contested (analysis) | Gorsuch |
+| **Semiautomatic Handgun** | Modern | Concealable but not unusual or an outlier since widely held and widely used in violent crime — tests whether "dangerousness" alone suffices (analysis) | — |
+| **Thompson Submachine Gun** | 1920s | Military-origin; regulated via NFA 1934 | Sotomayor (implied) |
+| **M1 Carbine** | 1940s | Semi-auto military rifle; later civilian surplus | Kagan |
+| **Stun Gun (Caetano)** | 2016 | Modern non-firearm; unanimously protected | Alito, Gorsuch |
 
 - **Rand policy research review:** Inconclusive evidence of effective bans on high-capacity magazines
 - **No study shows AR-15 more dangerous:** Parties disputed whether empirical evidence supports the claim that AR-15s are uniquely dangerous relative to other commonly owned firearms

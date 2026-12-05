@@ -29,7 +29,7 @@
   font-size: clamp(1.5rem, 5vw, 2.25rem);
   line-height: 1.2;
   font-weight: 800;
-  word-break: break-word;
+  overflow-wrap: anywhere;
   text-wrap: balance;
 }
 
@@ -62,19 +62,19 @@
    margin or padding, so the bullets render flush with the left border. */
 .article-body ul,
 .article-body ol {
-  padding-left: 1.5rem;
+  padding-inline-start: 1.5rem;
 }
 
 .article-body ol {
-  padding-left: 2rem;
-  list-style-position: inside;
+  padding-inline-start: 2rem;
+  list-style-position: outside;
 }
 .article-body h1 { font-size: 1.35rem; }
 .article-body h2 { font-size: 1.15rem; }
 .article-body h3 { font-size: 1rem; }
 
 .article-body p,
-.article-body li { line-height: 1.65; }
+.article-body li { line-height: 1.65; overflow-wrap: anywhere; }
 
 .article-body p { margin-block: 0 1rem; }
 
@@ -181,7 +181,7 @@
   text-align: left;
   vertical-align: top;
   white-space: normal;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .article-body tbody tr:last-child td { border-bottom: 0; }
@@ -257,5 +257,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .article { animation: none; }
+  .article-page, .article-body { animation: none; transition: none; }
 }

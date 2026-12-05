@@ -44,6 +44,9 @@ Journal entries are stored in `json/journal.json` as a JSON array sorted by date
 
 ### Required elements
 
+All journal entries must be backed by a markdown file via the `file` field. Inline-only entries (content without `file`) are deprecated; create the markdown file first, then reference it.
+
+
 1. `date` in `MM/DD/YY` format at the group level
 2. `title` for every entry (include emoji prefix)
 3. `category` - One of the 5 canonical pillars: `economy`, `policy`, `trade`, `society`, `dispatches`

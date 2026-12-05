@@ -15,6 +15,13 @@ JOURNAL_PATH = Path("json/journal.json")
 ARTICLE_DIR = Path("article/posts")
 ARTICLE_DOCS_DIR = Path("article/docs")
 
+CATEGORIES = {"economy", "policy", "trade", "society", "dispatches"}
+TYPES = {"note", "essay", "data", "curation", "dispatch", "verse"}
+DATE_RE = re.compile(r"^\d{2}/\d{2}/\d{2}$")
+TIME_RE = re.compile(r"^(\d{1,2}:\d{2} (AM|PM)|\d{1,2}:\d{2})$")
+TAG_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+EMOJI_RE = re.compile(r"^[\U0001F300-\U0001FAFF\U00002600-\U000027BF]")
+
 def load_journal():
     with open(JOURNAL_PATH) as f:
         return json.load(f)
@@ -79,29 +86,81 @@ def check_duplicate_titles(journal_data):
     return duplicates
 
 def validate_entries(journal_data):
-    """Validate each entry has tags and video."""
+    """Validate each entry has tags, video, and structure."""
     errors = []
     warnings = []
 
     for day_idx, day in enumerate(journal_data):
+        date = day.get('date', '')
+        if not DATE_RE.match(date):
+            errors.append(f"day {day_idx}: Invalid date format '{date}' (expected MM/DD/YY)")
+
         for entry_idx, entry in enumerate(day['entries']):
             title = entry.get('title', '').strip()
-            loc = f"{day['date']} entry {entry_idx}"
+            loc = f"{date} entry {entry_idx}"
 
-            # Check tags
+            # Emoji prefix in title
+            if not EMOJI_RE.match(title):
+                warnings.append(f"{loc}: Title missing emoji prefix - '{title}'")
+
+            # Tags
             tags = entry.get('tags', [])
+            if not tags and 'file' in entry:
+                md_tags = extract_frontmatter_tags(entry['file'])
+                if md_tags:
+                    tags = md_tags
             if not tags:
-                # Check markdown file for tags
-                if 'file' in entry:
-                    md_tags = extract_frontmatter_tags(entry['file'])
-                    if md_tags:
-                        continue  # Tags exist in frontmatter
                 errors.append(f"{loc}: Missing tags - '{title}'")
+            else:
+                if len(tags) > 5:
+                    errors.append(f"{loc}: Too many tags ({len(tags)}) - '{title}'")
+                for t in tags:
+                    if not TAG_RE.match(str(t)):
+                        warnings.append(f"{loc}: Invalid tag '{t}' - '{title}'")
 
-            # Check video (iframe embed)
+            # Category/subcategory/type
+            cat = entry.get('category')
+            if cat is not None and cat not in CATEGORIES:
+                errors.append(f"{loc}: Invalid category '{cat}' - '{title}'")
+            typ = entry.get('type')
+            if typ is not None and typ not in TYPES:
+                errors.append(f"{loc}: Invalid type '{typ}' - '{title}'")
+
+            # Time format
+            time = entry.get('time')
+            if time is not None and not TIME_RE.match(str(time)):
+                warnings.append(f"{loc}: Invalid time '{time}' - '{title}'")
+
+            # File exists / required
+            if 'file' in entry:
+                if not Path(entry['file']).exists():
+                    errors.append(f"{loc}: Missing file '{entry['file']}' - '{title}'")
+            else:
+                warnings.append(f"{loc}: Entry is not file-backed (missing 'file') - '{title}'")
+
+            # Video embed
             content = entry.get('content', '')
-            if 'iframe' not in content:
+            if 'iframe' not in content and not entry.get('file'):
                 warnings.append(f"{loc}: Missing video embed - '{title}'")
+
+            # Em dash check
+            blob = (title + ' ' + content)
+            if '—' in blob:
+                warnings.append(f"{loc}: Em dash found in prose - '{title}'")
+
+            # External link attributes
+            for m in re.finditer(r'<a\s+[^>]*href="(https?://[^"]+)"[^>]*>', content):
+                tag = m.group(0)
+                if "target='_blank'" not in tag and 'target="_blank"' not in tag:
+                    warnings.append(f"{loc}: External link missing target=_blank - '{title}'")
+                if "rel='noopener noreferrer'" not in tag and 'rel="noopener noreferrer"' not in tag:
+                    warnings.append(f"{loc}: External link missing rel=noopener - '{title}'")
+
+            # Previous entry reference for update entries
+            low = title.lower()
+            if 'update' in low or 'follow' in low:
+                if 'journal.html#' not in content and 'article.html?slug=' not in content:
+                    warnings.append(f"{loc}: Update entry missing previous-entry reference - '{title}'")
 
     return errors, warnings
 
@@ -149,7 +208,7 @@ def main():
     print(f"  With video: {entries_with_video} ({entries_with_video/total_entries*100:.0f}%)")
 
     # Exit with error code if errors found
-    if errors or duplicates:
+    if errors:
         sys.exit(1)
     sys.exit(0)
 

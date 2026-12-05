@@ -1,22 +1,20 @@
 [
   {
-    "id": "2026-12-05-viramontes-v-cook-county",
-    "url": "/article.html?slug=2026-12-05-viramontes-v-cook-county",
-    "source": "article/posts/2026-12-05-viramontes-v-cook-county.md",
-    "title": "Viramontes v. Cook County",
+    "id": "2026-12-05-nature-study",
+    "url": "/article.html?slug=2026-12-05-nature-study",
+    "source": "article/posts/2026-12-05-nature-study.md",
+    "title": "New Nature Study",
     "date": "2026-12-05",
-    "dateTime": "2026-12-05T00:00:00Z",
-    "category": "legal",
+    "dateTime": "2026-12-05T18:00:00Z",
+    "category": "society",
     "tags": [
-      "legal",
-      "scotus",
-      "second amendment",
-      "bruen",
-      "assault weapons"
+      "nature",
+      "research",
+      "science"
     ],
-    "wordCount": 1493,
-    "readingMinutes": 7,
-    "journalSlug": "viramontes-v-cook-county"
+    "wordCount": 15,
+    "readingMinutes": 1,
+    "journalSlug": "new-nature-study"
   },
   {
     "id": "2026-12-04-mis-dis-mal",
@@ -26,7 +24,11 @@
     "date": "2026-12-04",
     "dateTime": "2026-12-04T16:00:00Z",
     "category": "government",
-    "tags": [],
+    "tags": [
+      "usaid",
+      "policy",
+      "privacy"
+    ],
     "wordCount": 93,
     "readingMinutes": 1,
     "journalSlug": "mis-dis-mal"
@@ -39,7 +41,11 @@
     "date": "2026-12-04",
     "dateTime": "2026-12-04T15:46:00Z",
     "category": "global development",
-    "tags": [],
+    "tags": [
+      "un",
+      "natue",
+      "policy"
+    ],
     "wordCount": 32,
     "readingMinutes": 1,
     "journalSlug": "un-new-nature-relationship-index"
@@ -52,7 +58,11 @@
     "date": "2026-12-04",
     "dateTime": "2026-12-04T15:45:00Z",
     "category": "technology",
-    "tags": [],
+    "tags": [
+      "wave-energy",
+      "datacenters",
+      "ocean"
+    ],
     "wordCount": 353,
     "readingMinutes": 2,
     "journalSlug": "panthalassa-wave-energy-for-ocean-datacenters"
@@ -68,10 +78,9 @@
     "tags": [
       "faa",
       "government",
-      "contracts",
-      "procurement",
-      "aviation",
-      "policy"
+      "safety",
+      "transportation",
+      "aviation"
     ],
     "wordCount": 98,
     "readingMinutes": 1,
@@ -103,7 +112,11 @@
     "date": "2026-12-02",
     "dateTime": "2026-12-02T17:00:00Z",
     "category": "government",
-    "tags": [],
+    "tags": [
+      "doj",
+      "tax",
+      "housing"
+    ],
     "wordCount": 453,
     "readingMinutes": 2,
     "journalSlug": "doj-nyc-pied-terre-tax-violates-dormant-commerce-clause"
@@ -124,6 +137,25 @@
     "wordCount": 179,
     "readingMinutes": 1,
     "journalSlug": "book-bulb-billionaire-buffett"
+  },
+  {
+    "id": "2026-12-05-viramontes-v-cook-county",
+    "url": "/article.html?slug=2026-12-05-viramontes-v-cook-county",
+    "source": "article/posts/2026-12-05-viramontes-v-cook-county.md",
+    "title": "Viramontes v. Cook County",
+    "date": "2026-12-02",
+    "dateTime": "2026-12-02T00:00:00Z",
+    "category": "legal",
+    "tags": [
+      "legal",
+      "scotus",
+      "second amendment",
+      "bruen",
+      "assault weapons"
+    ],
+    "wordCount": 1560,
+    "readingMinutes": 7,
+    "journalSlug": "viramontes-v-cook-county"
   },
   {
     "id": "2026-12-01-spaghett",
@@ -164,7 +196,11 @@
     "date": "2026-11-30",
     "dateTime": "2026-11-30T15:00:00Z",
     "category": "government",
-    "tags": [],
+    "tags": [
+      "border",
+      "cbp",
+      "immigration"
+    ],
     "wordCount": 96,
     "readingMinutes": 1,
     "journalSlug": "trump-secured-the-border-encounters-fell-96"
@@ -254,7 +290,11 @@
     "date": "2026-11-26",
     "dateTime": "2026-11-26T18:00:00Z",
     "category": "economy",
-    "tags": [],
+    "tags": [
+      "gdp",
+      "economy",
+      "growth"
+    ],
     "wordCount": 124,
     "readingMinutes": 1,
     "journalSlug": "q3-gdp-revised-up-to-43"
@@ -1382,12 +1422,9 @@
     "category": "poem",
     "tags": [
       "media",
-      "academia",
-      "expertise",
+      "college",
       "technology",
-      "democratization",
-      "journalism",
-      "poetry"
+      "journalism"
     ],
     "wordCount": 1089,
     "readingMinutes": 5,

@@ -1,6 +1,7 @@
 ---
 date: 2026-12-02T17:00:00Z
 category: government
+tags: ["doj", "tax", "housing"]
 ---
 
 ### <i data-lucide="scale"></i> **DOJ Statement of Interest: NYC Pied-à-Terre Tax Violates Dormant Commerce Clause**

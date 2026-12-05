@@ -1,6 +1,6 @@
 ---
 category: journal
-tags: ["faa", "government", "contracts", "procurement", "aviation", "policy"]
+tags: ["faa", "government", "safety", "transportation", "aviation"]
 ---
 <i data-lucide="satelite"></i>
 

@@ -1,7 +1,7 @@
 ---
 date: 2026-09-19T12:00:00Z
 category: 
-tags: ["clancy trial", "medical", "testimony", "podcast", "legal"]
+tags: ["clancy-trial", "medical", "testimony", "podcast", "legal"]
 ---
 
 "Now, as a result of this conversation, did you determine whether she was having any suicidal ideations?"

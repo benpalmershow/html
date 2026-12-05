@@ -1,7 +1,7 @@
 ---
 date: 2026-11-05T12:00:00Z
 category: 
-tags: ["congress", "research", "hard power", "external"]
+tags: ["congress", "research", "hard-power", "external"]
 ---
 
 

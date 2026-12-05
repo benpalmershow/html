@@ -1,7 +1,7 @@
 ---
 date: 2026-09-19T12:00:00Z
 category: 
-tags: ["clancy trial", "medical", "testimony", "forensics", "legal"]
+tags: ["clancy-trial", "medical", "testimony", "forensics", "legal"]
 ---
 
 **Q: How long, based on your training and experience, does it take for the brain to start dying after the loss of blood flow and oxygen?**

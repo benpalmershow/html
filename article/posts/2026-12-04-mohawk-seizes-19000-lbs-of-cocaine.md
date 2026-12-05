@@ -1,7 +1,7 @@
 ---
 date: 2026-12-04T12:00:00Z
 category: 
-tags: ["border security", "coast guard", "cocaine", "drug smuggling"]
+tags: ["border-security", "coast-guard", "cocaine", "drug-smuggling"]
 ---
 
 [Video](https://www.youtube.com/watch?v=l3gcSBLZOcI)

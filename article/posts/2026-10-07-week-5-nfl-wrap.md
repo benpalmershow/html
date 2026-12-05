@@ -1,7 +1,7 @@
 ---
 date: 2026-10-07T12:00:00Z
 category: 
-tags: ["nfl", "prediction markets", "sports"]
+tags: ["nfl", "prediction-markets", "sports"]
 ---
 
 Week 5 NFL complete. Market favorites:

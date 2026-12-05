@@ -1,7 +1,7 @@
 ---
 date: 2026-10-28T02:50:00Z
 category: social media
-tags: ["x", "prediction markets", "kalshi", "regulation"]
+tags: ["x", "prediction-markets", "kalshi", "regulation"]
 ---
 Tarek Mansour, CEO of [Kalshi](https://kalshi.com/), argues that prediction markets are fundamentally different from sportsbooks. 
 

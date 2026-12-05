@@ -1,7 +1,7 @@
 ---
 date: 2026-10-10T14:00:00Z
 category: economy
-tags: ["wealth", "income", "federal reserve"]
+tags: ["wealth", "income", "federal-reserve"]
 ---
 The Federal Reserve released the 2025 Survey of Consumer Finances on Friday, and the generational wealth gap is now stark. Between 2022 and 2025, median net worth for families headed by someone under 35 fell 23 percent to $33,000. For families 75 and older, median net worth rose 37 percent to roughly $505,000. The oldest age group now holds the most wealth of any cohort, displacing the 65-to-74 bracket that led the prior survey.
 

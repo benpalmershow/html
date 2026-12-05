@@ -1,7 +1,7 @@
 ---
 title: USAID FAQ on Communications with Social Media Companies
 date: 2026-11-26
-tags: ["usaid", "social media", "content moderation", "first amendment", "government"]
+tags: ["usaid", "social-media", "content-moderation", "first-amendment", "government"]
 ---
 
 # FAQ on Communications with Social Media Companies

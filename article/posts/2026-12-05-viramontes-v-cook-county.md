@@ -19,7 +19,7 @@ resources:
   - title: SCOTUSblog Case Page
     url: https://www.scotusblog.com/case-files/cases/viramontes-v-cook-county/
     icon: book-open
-tags: ["legal", "scotus", "second amendment", "bruen", "assault weapons"]
+tags: ["legal", "scotus", "second-amendment", "bruen", "assault-weapons"]
 ---
 
 ## Issues at Hand

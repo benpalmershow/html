@@ -1,7 +1,7 @@
 ---
 date: 2026-11-29T14:00:00Z
 category: economic
-tags: ["13f", "$shaz", "situational awareness"]
+tags: ["13f", "$shaz", "situational-awareness"]
 ---
 
 <i data-lucide="chart-line"></i>

@@ -1,5 +1,5 @@
 ---
-tags: ["politics", "media", "media critique", "democracy", "populism"]
+tags: ["politics", "media", "media-critique", "democracy", "populism"]
 ---
 
 "This is not a blue moment. Or a red moment. It's a red, white and blue moment because America has won tonight," - Your next speaker of the House.

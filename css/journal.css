@@ -241,8 +241,11 @@ main {
 
 /* ── Entry ───────────────────────────────────────────────── */
 .entry {
-  padding-block: 8px;
+  padding-block: 4px;
   border-bottom: 1px solid color-mix(in srgb, var(--border-color) 78%, transparent);
+}
+.entry:has(.entry-head[aria-expanded="false"]) {
+  padding-block: 0;
 }
 
 .entry:last-child {

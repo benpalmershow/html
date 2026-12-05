@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-05T02:29:48.468176Z",
+  "lastUpdated": "2026-12-05T02:51:25Z",
   "indices": [
     {
       "id": "fomc-rate-decision-december-2026",
@@ -7,7 +7,7 @@
       "color": "#e74c3c",
       "agency": "Polymarket",
       "name": "FOMC Rate Decision - December",
-      "lastUpdated": "2026-12-04T20:24:30.758357Z",
+      "lastUpdated": "2026-12-05T02:46:29.257714Z",
       "meeting_date": "Dec 8-9, 2026",
       "announcement_time": "2:00 PM ET",
       "announcement_time_iso": "2026-12-09T14:00:00-05:00",
@@ -221,6 +221,13 @@
           "rate_hold_odds": "2¢",
           "rate_hike_odds": "96¢",
           "rate_hike_50_bps_odds": "2¢"
+        },
+        "2026-12-05": {
+          "rate_cut_50_bps_odds": "0¢",
+          "rate_cut_odds": "0¢",
+          "rate_hold_odds": "2¢",
+          "rate_hike_odds": "96¢",
+          "rate_hike_50_bps_odds": "1¢"
         }
       },
       "explanation": "Polymarket prediction on the December 8-9, 2026 FOMC rate decision. Market-implied odds assign 78% to a 25 bps increase, 20% to no change, and <1% to 25 bps decrease / 50+ bps increase. Current federal funds target range 3.75%-4.00%. Volume: $14.9M.",
@@ -228,7 +235,7 @@
       "releaseTimeZone": "America/New_York",
       "newMonth": true,
       "rate_cut_50_bps_odds": "0¢",
-      "rate_hike_50_bps_odds": "2¢"
+      "rate_hike_50_bps_odds": "1¢"
     },
     {
       "id": "trump-impeachment",

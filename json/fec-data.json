@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-04T16:38:56.122172Z",
+  "lastUpdated": "2026-12-05T16:49:17.091131Z",
   "source": "OpenFEC API",
   "source_url": "https://api.open.fec.gov/developers/",
   "cycle": 2026,
@@ -35,9 +35,9 @@
           "incumbent": false,
           "source_url": "https://www.fec.gov/data/candidate/S6GA00390/",
           "source": "OpenFEC API",
-          "receipts": 10696870.73,
-          "disbursements": 10194301.11,
-          "cash_on_hand_end_period": "1105740.16",
+          "receipts": 11673453.67,
+          "disbursements": 11970090.95,
+          "cash_on_hand_end_period": "303051.64",
           "coverage_end_date": "2026-11-23"
         }
       ]
@@ -63,10 +63,10 @@
           "incumbent": false,
           "source_url": "https://www.fec.gov/data/candidate/S6TX00388/",
           "source": "OpenFEC API",
-          "receipts": 22327473.92,
-          "disbursements": 17543065.62,
-          "cash_on_hand_end_period": "4784408.30",
-          "coverage_end_date": "2026-10-14"
+          "receipts": 25937308.04,
+          "disbursements": 25553181.39,
+          "cash_on_hand_end_period": "384126.65",
+          "coverage_end_date": "2026-11-23"
         },
         {
           "candidate_id": "S6TX00479",
@@ -75,10 +75,10 @@
           "incumbent": false,
           "source_url": "https://www.fec.gov/data/candidate/S6TX00479/",
           "source": "OpenFEC API",
-          "receipts": 146349912.38,
-          "disbursements": 136427054.98,
-          "cash_on_hand_end_period": "9922857.40",
-          "coverage_end_date": "2026-10-14"
+          "receipts": 173348831.8,
+          "disbursements": 169341178.08,
+          "cash_on_hand_end_period": "4007653.72",
+          "coverage_end_date": "2026-11-23"
         }
       ]
     },
@@ -113,10 +113,10 @@
           "incumbent": false,
           "source_url": "https://www.fec.gov/data/candidate/S6OH00163/",
           "source": "OpenFEC API",
-          "receipts": 68409199.85,
-          "disbursements": 63956396.53,
-          "cash_on_hand_end_period": "4452803.32",
-          "coverage_end_date": "2026-10-14"
+          "receipts": 77242027.47,
+          "disbursements": 74823606.35,
+          "cash_on_hand_end_period": "2418421.12",
+          "coverage_end_date": "2026-11-23"
         }
       ]
     },
@@ -191,10 +191,10 @@
           "incumbent": false,
           "source_url": "https://www.fec.gov/data/candidate/S6KS00312/",
           "source": "OpenFEC API",
-          "receipts": 19175044.34,
-          "disbursements": 16300680.6,
-          "cash_on_hand_end_period": "2874363.74",
-          "coverage_end_date": "2026-10-14"
+          "receipts": 24935817.98,
+          "disbursements": 24434327.6,
+          "cash_on_hand_end_period": "501490.38",
+          "coverage_end_date": "2026-11-23"
         }
       ]
     },
@@ -217,10 +217,10 @@
           "incumbent": true,
           "source_url": "https://www.fec.gov/data/candidate/S6ME00159/",
           "source": "OpenFEC API",
-          "receipts": 25225468.39,
-          "disbursements": 23830778.33,
-          "cash_on_hand_end_period": "2689882.54",
-          "coverage_end_date": "2026-10-14"
+          "receipts": 27048511.11,
+          "disbursements": 27371673.78,
+          "cash_on_hand_end_period": "972029.81",
+          "coverage_end_date": "2026-11-23"
         },
         {
           "candidate_id": "S6ME00464",
@@ -267,9 +267,9 @@
           "incumbent": false,
           "source_url": "https://www.fec.gov/data/candidate/S6MI00418/",
           "source": "OpenFEC API",
-          "receipts": 53830872.19,
-          "disbursements": 51096843.3,
-          "cash_on_hand_end_period": "2734028.89",
+          "receipts": 71769165.03,
+          "disbursements": 70410683.53,
+          "cash_on_hand_end_period": "1358481.50",
           "coverage_end_date": "2026-12-03"
         }
       ]

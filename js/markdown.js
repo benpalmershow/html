@@ -87,6 +87,12 @@
     if (rows.length < 2) return '';
     const headerCells = rows[0].split('|').slice(1, -1).map(c => c.trim());
     const bodyRows = rows.slice(2);
+    const plain = (s) => escapeAttr(
+      s.replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1')
+        .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+        .replace(/[`*~_]/g, '')
+        .trim()
+    );
     let h = '<table><thead><tr>';
     headerCells.forEach(cell => {
       h += '<th>' + parseInline(cell, true) + '</th>';
@@ -95,13 +101,13 @@
     bodyRows.forEach(row => {
       const cells = row.split('|').slice(1, -1).map(c => c.trim());
       h += '<tr>';
-      cells.forEach(cell => {
-        h += '<td>' + parseInline(cell, true) + '</td>';
+      cells.forEach((cell, i) => {
+        h += '<td data-label="' + plain(headerCells[i] || '') + '">' + parseInline(cell, true) + '</td>';
       });
       h += '</tr>';
     });
     h += '</tbody></table>';
-    return '<div class="table-scroll">' + h + '</div>';
+    return '<div class="table-scroll" role="region" tabindex="0" aria-label="Data table">' + h + '</div>';
   }
 
   function renderTitle(title, link) {
@@ -227,9 +233,17 @@
         inList = false;
       }
     }
+    function flushTable() {
+      if (inTable) {
+        html += renderTableRows(tableRows);
+        tableRows = [];
+        inTable = false;
+      }
+    }
     lines.forEach(line => {
       const trimmed = line.trim();
       if (!trimmed) {
+        flushTable();
         flushParagraph();
         return;
       }
@@ -261,6 +275,7 @@
       }
       const heading = line.match(/^(#{1,6})\s+(.+)$/);
       if (heading) {
+        flushTable();
         flushParagraph();
         closeList();
         if (!headingSkipped && options.skipFirstHeading) {
@@ -286,6 +301,7 @@
       }
       const quote = line.match(/^>\s?(.+)$/);
       if (quote) {
+        flushTable();
         flushParagraph();
         closeList();
         html += '<blockquote>' + parseInline(quote[1], true) + '</blockquote>';
@@ -293,6 +309,7 @@
       }
       const hr = line.match(/^(-{3,}|\*{3,}|_{3,})$/);
       if (hr) {
+        flushTable();
         flushParagraph();
         closeList();
         html += '<hr>';
@@ -300,6 +317,7 @@
       }
       const item = line.match(/^[-*]\s+(.+)$/);
       if (item) {
+        flushTable();
         flushParagraph();
         if (inOrderedList) {
           html += '</ol>';

@@ -4,7 +4,7 @@ date: 2025-06-01
 category: legal
 icon: gavel
 summary: Supreme Court examines judicial authority to issue nationwide injunctions against federal policies
-tags: ["legal", "trump"]
+tags: ["legal", "trump", "scotus"]
 ---
 <div class="article-wrapper">
 

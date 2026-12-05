@@ -857,16 +857,18 @@ main {
 .entry-tag-chip.tag-video,
 .entry-tag-chip.tag-external { --tag: var(--accent-primary); }
 
+.entry-tag-chip.tag-scoutus { --tag: var(--logo-teal); }
+
 /* :where() keeps specificity flat so the .active rule below always wins
    without !important. */
-.entry-tag-chip:where(.tag-financials, .tag-media, .tag-video, .tag-external) {
+.entry-tag-chip:where(.tag-financials, .tag-media, .tag-video, .tag-external, .tag-scoutus) {
   color: var(--tag);
   background: color-mix(in srgb, var(--tag) 8%, transparent);
   border-color: color-mix(in srgb, var(--tag) 25%, transparent);
 }
 
 @media (hover: hover) {
-  .entry-tag-chip:where(.tag-financials, .tag-media, .tag-video, .tag-external):hover {
+  .entry-tag-chip:where(.tag-financials, .tag-media, .tag-video, .tag-external, .tag-scoutus):hover {
     color: var(--tag);
     background: color-mix(in srgb, var(--tag) 16%, transparent);
     border-color: var(--tag);

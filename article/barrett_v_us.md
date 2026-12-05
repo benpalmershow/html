@@ -4,7 +4,7 @@ date: 2025-10-08
 category: legal
 icon: scale
 summary: Focused analysis on double jeopardy, cumulative punishment, and lenity doctrine prompted by Justice Gorsuch's questioning at oral argument
-tags: ["legal"]
+tags: ["legal", "scotus"]
 ---
 <div class="article-wrapper">
 

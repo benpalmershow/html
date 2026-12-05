@@ -20,7 +20,7 @@ resources:
   - title: SCOTUS Blog Analysis
     url: https://www.scotusblog.com/cases/case-files/hamm-v-smith-4/
     icon: bookmark
-tags: ["legal"]
+tags: ["legal", "scotus"]
 ---
 <div class="article-wrapper">
 

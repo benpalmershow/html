@@ -16,6 +16,10 @@
         { id: 'video', name: 'Videos', icon: '<i data-lucide="video" class="filter-icon"></i>', tags: ['video'] }
     ];
 
+    const TAG_FILTERS = [
+        { id: 'scotus', name: 'SCOTUS', icon: '<i data-lucide="scale" class="filter-icon"></i>', tag: 'scotus' }
+    ];
+
     const MEDIA_TAG_SETS = MEDIA_FILTERS.reduce((acc, filter) => {
         acc[filter.id] = new Set(filter.tags.map(normalizeTag));
         return acc;
@@ -109,6 +113,7 @@
         const days = app && typeof app.getDays === 'function' ? app.getDays() : [];
         categoryCounts = { all: 0 };
         MEDIA_FILTERS.forEach(filter => { categoryCounts[filter.id] = 0; });
+        TAG_FILTERS.forEach(filter => { categoryCounts[filter.id] = 0; });
 
         days.forEach(day => {
             (day.entries || []).forEach(entry => {
@@ -121,6 +126,11 @@
                             categoryCounts[filter.id] += 1;
                             break;
                         }
+                    }
+                });
+                TAG_FILTERS.forEach(filter => {
+                    if (tagSet.has(filter.tag)) {
+                        categoryCounts[filter.id] += 1;
                     }
                 });
             });
@@ -222,7 +232,7 @@
                 btn.setAttribute('aria-expanded', active ? 'true' : 'false');
                 return;
             }
-            const active = id === currentCategory;
+            const active = id === currentCategory || (btn.dataset.tag && btn.dataset.tag === currentTagKey);
             btn.classList.toggle('active', active);
             btn.setAttribute('aria-pressed', active ? 'true' : 'false');
         });
@@ -286,6 +296,14 @@
             buttonsContainer.appendChild(createFilterBtn(filter.id, filter.icon, filter.name, count));
         });
 
+        TAG_FILTERS.forEach(filter => {
+            const count = categoryCounts[filter.id] || 0;
+            if (count === 0) return;
+            const btn = createFilterBtn(filter.id, filter.icon, filter.name, count);
+            btn.dataset.tag = filter.tag;
+            buttonsContainer.appendChild(btn);
+        });
+
         searchToggleBtn = createFilterBtn('search', '<i data-lucide="search" class="filter-icon"></i>', 'Search');
         searchToggleBtn.dataset.category = 'search';
         searchToggleBtn.setAttribute('aria-expanded', 'false');
@@ -299,9 +317,21 @@
             const category = btn.dataset.category;
             if (category === 'search') return;
 
-            currentCategory = category;
-            currentTag = null;
-            currentTagKey = '';
+            const tag = btn.dataset.tag || '';
+            if (tag) {
+                currentCategory = 'all';
+                if (currentTagKey && currentTagKey === normalizeTag(tag)) {
+                    currentTag = null;
+                    currentTagKey = '';
+                } else {
+                    currentTag = tag;
+                    currentTagKey = normalizeTag(tag);
+                }
+            } else {
+                currentCategory = category;
+                currentTag = null;
+                currentTagKey = '';
+            }
             currentSearchQuery = '';
             clearTimeout(searchTimer);
 

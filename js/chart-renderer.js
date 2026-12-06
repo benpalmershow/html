@@ -11,7 +11,7 @@
 
   function loadFinancialData() {
     if (!financialDataPromise) {
-      financialDataPromise = fetch('/json/financials-data.json')
+      financialDataPromise = fetch('json/financials-data.json')
         .then(response => {
           if (!response.ok) throw new Error(`Financial data request failed: ${response.status}`);
           return response.json();
@@ -20,8 +20,8 @@
     return financialDataPromise;
   }
 
-  function loadChartLibrary() {
-    if (typeof window.Chart !== 'undefined') return Promise.resolve();
+   function loadChartLibrary() {
+    if (typeof window.Chart !== 'undefined' && typeof window.Chart.controllers !== 'undefined' && window.Chart.controllers.treemap) return Promise.resolve();
     if (!chartLibraryPromise) {
       chartLibraryPromise = new Promise((resolve, reject) => {
         const script = document.createElement('script');
@@ -32,7 +32,12 @@
             reject(new Error('Chart.js loaded without exposing its Chart constructor'));
             return;
           }
-          resolve();
+          const pluginScript = document.createElement('script');
+          pluginScript.src = 'https://cdn.jsdelivr.net/npm/chartjs-chart-treemap@2.3.1/dist/chartjs-chart-treemap.min.js';
+          pluginScript.crossOrigin = 'anonymous';
+          pluginScript.onload = () => resolve();
+          pluginScript.onerror = () => reject(new Error('Failed to load treemap plugin'));
+          document.head.appendChild(pluginScript);
         };
         script.onerror = () => reject(new Error('Failed to load Chart.js'));
         document.head.appendChild(script);
@@ -53,6 +58,17 @@
     const match = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(String(hex));
     if (!match) return `rgba(44, 95, 90, ${alpha})`;
     return `rgba(${parseInt(match[1], 16)}, ${parseInt(match[2], 16)}, ${parseInt(match[3], 16)}, ${alpha})`;
+  }
+
+  function getTileTextColor(hex) {
+    const match = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(String(hex));
+    if (!match) return '#ffffff';
+    const channels = match.slice(1).map(value => parseInt(value, 16) / 255);
+    const linear = channels.map(value =>
+      value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4
+    );
+    const luminance = 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2];
+    return luminance > 0.17913 ? '#000000' : '#ffffff';
   }
 
   function extractSeries(indicator, range) {
@@ -164,13 +180,20 @@
     const canvas = container.querySelector('canvas');
     if (!canvas) throw new Error(`Chart canvas missing for "${indicatorName}"`);
 
-    await loadChartLibrary();
+    const chartType = container.dataset.chartType;
     const status = container.querySelector('.journal-chart-status');
+    if ((chartType === 'pie' || chartType === 'doughnut') &&
+        indicator.portfolio_links && indicator.portfolio_descriptions) {
+      if (status) status.remove();
+      renderPortfolioGrid(container, indicator, labels);
+      return;
+    }
+
+    await loadChartLibrary();
     if (status) status.remove();
 
-    const chartType = container.dataset.chartType;
     if (chartType === 'pie' || chartType === 'doughnut') {
-      return renderPieChart(canvas, indicator, labels, values, chartType);
+      return renderTreemapChart(canvas, indicator, labels, values);
     }
     if (chartType === 'bar') {
       return renderBarChart(canvas, indicator, labels, values);
@@ -224,8 +247,54 @@
     });
   }
 
-  function renderPieChart(canvas, indicator, labels, values, chartType) {
-    const total = values.reduce((sum, v) => sum + (v || 0), 0);
+  function renderPortfolioGrid(container, indicator, labels) {
+    const links = indicator.portfolio_links || {};
+    const descriptions = indicator.portfolio_descriptions || {};
+    const colors = indicator.portfolio_colors || {};
+    const heading = document.createElement('h3');
+    heading.className = 'portfolio-grid-heading';
+    heading.textContent = indicator.name;
+
+    const grid = document.createElement('div');
+    grid.className = 'portfolio-grid';
+    grid.setAttribute('role', 'list');
+    grid.setAttribute('aria-label', `${indicator.name} companies`);
+
+    labels.forEach(name => {
+      const url = links[name];
+      if (!url) throw new Error(`Missing portfolio website for "${name}"`);
+
+      const tile = document.createElement('a');
+      tile.className = 'portfolio-tile';
+      tile.href = url;
+      tile.target = '_blank';
+      tile.rel = 'noopener noreferrer';
+      const tileColor = colors[name] || '#2C5F5A';
+      tile.style.setProperty('--portfolio-color', tileColor);
+      tile.style.setProperty('--portfolio-text-color', getTileTextColor(tileColor));
+
+      const title = document.createElement('span');
+      title.className = 'portfolio-tile-name';
+      title.textContent = name;
+
+      const description = document.createElement('span');
+      description.className = 'portfolio-tile-description';
+      description.textContent = descriptions[name] || '';
+
+      tile.append(title, description);
+      grid.appendChild(tile);
+    });
+
+    container.classList.add('has-portfolio-grid');
+    container.style.height = 'auto';
+    container.style.minHeight = '0';
+    container.removeAttribute('role');
+    container.removeAttribute('aria-label');
+    container.replaceChildren(heading, grid);
+  }
+
+  function renderTreemapChart(canvas, indicator, labels, values) {
+    const portfolioColors = indicator.portfolio_colors || {};
     const backgroundColors = labels.map((_, i) => {
       const t = i / Math.max(labels.length - 1, 1);
       const hue = 195;
@@ -233,64 +302,58 @@
       const light = 30 + Math.round(t * 35);
       return `hsla(${hue}, ${sat}%, ${light}%, 0.9)`;
     });
-    const borderColors = labels.map(() => 'hsla(195, 35%, 15%, 1)');
     const links = indicator.portfolio_links || {};
-
     const container = canvas.parentElement;
     if (container) {
       container.style.display = 'block';
       container.style.width = '100%';
-      container.style.height = 'auto';
+      container.style.height = 'clamp(320px, 55vw, 520px)';
     }
     canvas.style.width = '100%';
-    canvas.style.height = 'auto';
+    canvas.style.height = '100%';
+
+    const data = labels.map((label, i) => ({
+      name: label,
+      value: values[i] || 0,
+      color: portfolioColors[label] || backgroundColors[i]
+    }));
 
     new window.Chart(canvas.getContext('2d'), {
-      type: chartType === 'doughnut' ? 'doughnut' : 'pie',
+      type: 'treemap',
       data: {
-        labels: labels,
         datasets: [{
           label: indicator.name,
-          data: values,
-          backgroundColor: backgroundColors,
-          borderColor: borderColors,
+          data: data,
+          key: 'value',
+          backgroundColor: (ctx) => ctx.raw?._data?.color || backgroundColors[ctx.dataIndex] || '#2C5F5A',
+          borderColor: 'hsla(195, 35%, 15%, 1)',
           borderWidth: 1,
-          hoverOffset: 12
-        }]
+          labels: {
+            display: true,
+            color: '#ffffff',
+            font: { size: 11, weight: '600' },
+            formatter: (ctx) => ctx.raw?._data?.name || ''
+          }
+        }],
       },
       options: {
         responsive: true,
-        maintainAspectRatio: true,
-        aspectRatio: 1,
-        animation: { duration: 400 },
+        maintainAspectRatio: false,
         plugins: {
-          legend: {
-             display: false,
-            labels: { font: { size: 10 }, padding: 12, boxWidth: 12 }
-          },
-          tooltip: {
-            callbacks: {
-              label: function(context) {
-                 const url = links && links[context.label];
-                  return url ? context.label + ' — ' + url : context.label;
-               }
-            }
-          },
-          title: {
-            display: true,
-            text: indicator.name,
-            font: { size: 13, weight: 600 },
-            padding: { top: 6, bottom: 6 }
-          }
+          legend: { display: false },
+          title: { display: true, text: indicator.name, font: { size: 13, weight: 600 }, padding: { top: 6, bottom: 6 } },
+          tooltip: { enabled: false }
+        },
+        onHover: (event, elements) => {
+          const target = event.native && event.native.target;
+          if (target) target.style.cursor = elements && elements.length ? 'pointer' : 'default';
         },
         onClick: (event, elements, chart) => {
-          if (!elements || elements.length === 0) return;
+          if (!elements || !elements.length) return;
           const index = elements[0].index;
-          const label = chart.data.labels[index];
-          const url = links && links[label];
-          if (url) {
-            window.open(url, '_blank', 'noopener,noreferrer');
-          }
+          const company = chart.data.datasets[0].data[index]?._data;
+          const url = company && links[company.name];
+          if (url) window.open(url, '_blank', 'noopener,noreferrer');
         }
       }
     });
@@ -387,7 +450,7 @@
     });
 
     try {
-      const [data] = await Promise.all([loadFinancialData(), loadChartLibrary()]);
+      const data = await loadFinancialData();
       await Promise.all(containers.map(async container => {
         try {
           await renderChart(container, data.indices || []);

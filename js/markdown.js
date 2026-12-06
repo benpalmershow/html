@@ -60,6 +60,22 @@
     return escapeHtml(value).replace(/`/g, '&#96;');
   }
 
+  // Baseline XSS stripper for trusted authored markdown. Removes the core
+  // unsafe constructs (script blocks, inline event handlers, javascript: URLs)
+  // before the HTML is inserted via innerHTML. Works in both browser and Node
+  // (no DOM dependency), so behavior is identical everywhere. For untrusted
+  // user-submitted content, pair with server-side sanitization or DOMPurify.
+  function sanitizeHtml(html) {
+    if (!html) return html;
+    return String(html)
+      // Remove <script> elements and their content.
+      .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
+      // Remove inline event-handler attributes (onclick, onerror, ...).
+      .replace(/\s(on\w+)\s*=\s*(?:"[^"]*"|'[^']*'|[^>\s]+)/gi, '')
+      // Strip javascript: URL schemes.
+      .replace(/\bjavascript\s*:/gi, '');
+  }
+
   function slugify(text) {
     return String(text)
       .toLowerCase()
@@ -76,7 +92,8 @@
 
   function getAttr(tag, name) {
     const match = tag.match(new RegExp('\\s' + name + '\\s*=\\s*(?:"([^"]*)"|\'([^\']*)\')', 'i'));
-    return (match && (match[1] || match[2] || '')).trim();
+    if (!match) return '';
+    return (match[1] || match[2] || '').trim();
   }
 
   function imageSize(src) {
@@ -95,7 +112,7 @@
     );
     let h = '<table><thead><tr>';
     headerCells.forEach(cell => {
-      h += '<th>' + parseInline(cell, true) + '</th>';
+      h += '<th scope="col">' + parseInline(cell, true) + '</th>';
     });
     h += '</tr></thead><tbody>';
     bodyRows.forEach(row => {
@@ -218,6 +235,7 @@
     let tableRows = [];
     const footnotes = {};
     let headingSkipped = false;
+    const usedSlugs = {};
     function flushParagraph() {
       if (!paragraph.length) return;
       const joined = paragraph.join(' ').replace(/@@BR@@ ?/g, '<br>');
@@ -284,7 +302,13 @@
           return;
         }
         const level = Math.min(heading[1].length, 3);
-        const slug = slugify(heading[2]);
+        let slug = slugify(heading[2]);
+        if (usedSlugs[slug]) {
+          let n = 2;
+          while (usedSlugs[slug + '-' + n]) n++;
+          slug = slug + '-' + n;
+        }
+        usedSlugs[slug] = true;
         html += '<h' + level + ' id="' + escapeAttr(slug) + '">' + parseInline(heading[2], true) + '</h' + level + '>';
         return;
       }
@@ -435,7 +459,11 @@
   }
 
   function normalizeContent(html) {
-    return normalizeVideoLinks(normalizeIframes(normalizeImages(html)));
+    // Sanitize the raw parsed HTML first so <script>, on* handlers and
+    // javascript: URLs are stripped before normalizeImages/Iframes/VideoLinks
+    // add their own wrappers (those wrappers' data-* and aria-* attributes
+    // must survive, so sanitization runs before them, not after).
+    return normalizeVideoLinks(normalizeIframes(normalizeImages(sanitizeHtml(html))));
   }
 
   /**
@@ -452,6 +480,7 @@
   return {
     escapeHtml,
     escapeAttr,
+    sanitizeHtml,
     slugify,
     stripFrontmatter,
     getAttr,

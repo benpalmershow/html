@@ -405,7 +405,7 @@ When publishing a data update (e.g., monthly economic indicators):
    - Use `requestIdleCallback` for non-critical tasks
    - Implement IndexedDB caching for API responses
 
-### When Making Changes
+- **Verify rendered output after any code change.** Prefer minimal, non-breaking edits; do not break existing links, data, or UI.
 
 - **Adding new scripts:** Always use `defer` or load on-demand
 - **Adding new CSS:** Consider if it can be deferred or loaded asynchronously

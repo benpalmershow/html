@@ -85,7 +85,7 @@ This file provides guidance to WARP (warp.dev) when working with code in this re
   - `scripts/fetch_other_indicators.py` `SOURCE_REGISTRY` is the source-of-truth list of non-FRED sources. When a source moves to its own fetcher, set `implemented: False` and add a `note` starting with "Now covered by ..." (the coverage check counts these as moved).
 
 ## Project-specific guardrails
-- Do not change these without explicit approval:
+- Prefer minimal, non-breaking edits; verify rendered output still works after changes.
   - `sw.js` cache strategy
   - Google Analytics IDs/snippets
   - `vercel.json` routing behavior

@@ -1,0 +1,227 @@
+/* entry-beautifier.css — Generic entry beautifier for specific entries that need extra styling.
+   Part 1: embedded Chart.js containers (safe to reuse across posts).
+   Part 2: CSS-only infographic styling for one post (no HTML authored in markdown).
+           Scoped through the post's unique "Issues at Hand" heading id
+           (#issues-at-hand) so no other entry is touched. */
+
+/* ============================================================
+   Part 1 — Embedded Chart.js containers
+   ============================================================ */
+
+.journal-chart {
+  display: block;
+  /* Never exceed the content column: shrink to fit narrow viewports instead of
+     forcing horizontal page overflow. max-inline-size also caps the inline
+     px width the pie renderer sets on the container. */
+  inline-size: 100%;
+  max-inline-size: 100%;
+  /* Hold vertical space so the chart doesn't collapse (and the page doesn't
+     jump) while Chart.js loads and sizes the canvas. */
+  min-block-size: 420px;
+  margin: 12px auto;
+  /* Card styling so article-context charts match the journal entry/accordion
+     charts. journal.css overrides these with identical values where it applies. */
+  padding: 10px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--card-radius);
+  background: var(--bg-secondary);
+  /* Isolate layout/paint so canvas redraws don't invalidate the page, and skip
+     rendering off-screen charts until they near the viewport. `auto` reuses the
+     last rendered height once known. */
+  contain: layout paint;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 420px;
+}
+
+.journal-chart canvas {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .journal-chart canvas:hover {
+    filter: brightness(1.05);
+  }
+}
+
+/* ============================================================
+   Part 2 — Post-scoped infographic styling (CSS only)
+   Brand-aligned palette (teal + orange with tonal tints) so any
+   pie/donut accents follow the site brand and adapt to dark mode.
+   ============================================================ */
+
+:is(.article-body, .accordion-inner):has(#issues-at-hand) {
+  --ig-c1: var(--logo-teal);
+  --ig-c2: var(--logo-orange);
+  --ig-c3: color-mix(in srgb, var(--logo-teal) 42%, var(--bg-tertiary));
+  --ig-c4: color-mix(in srgb, var(--logo-orange) 42%, var(--bg-tertiary));
+}
+
+/* ---------- Section headings as infographic section bars ---------- */
+:is(.article-body, .accordion-inner):has(#issues-at-hand) h2 {
+  position: relative;
+  padding-inline-start: 0.85rem;
+  border-inline-start: 4px solid var(--ig-c1);
+}
+
+:is(.article-body, .accordion-inner):has(#issues-at-hand) h3 {
+  color: var(--ig-c1);
+  letter-spacing: 0.01em;
+}
+
+/* ---------- Dividers become brand gradient rules ---------- */
+:is(.article-body, .accordion-inner):has(#issues-at-hand) hr {
+  block-size: 1px;
+  margin: 2.25rem 0;
+  border: 0;
+  background: linear-gradient(90deg, transparent, var(--ig-c1), var(--ig-c2), transparent);
+  opacity: 0.55;
+}
+
+/* ---------- Blockquotes become pull-quotes ---------- */
+:is(.article-body, .accordion-inner):has(#issues-at-hand) blockquote {
+  position: relative;
+  margin: 1.5rem 0;
+  padding: 1.1rem 1.25rem 1.1rem 3rem;
+  border-inline-start: 4px solid var(--ig-c2);
+  border-radius: var(--card-radius);
+  background: var(--bg-secondary);
+  box-shadow: var(--shadow-card);
+  color: var(--text-primary);
+  font-style: italic;
+  transition: transform var(--transition-fast), box-shadow var(--transition-base),
+    border-color var(--transition-fast);
+}
+
+:is(.article-body, .accordion-inner):has(#issues-at-hand) blockquote::before {
+  content: "\201C";
+  position: absolute;
+  inset-block-start: 0.15rem;
+  inset-inline-start: 0.85rem;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 3.25rem;
+  line-height: 1;
+  color: var(--ig-c2);
+  opacity: 0.55;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :is(.article-body, .accordion-inner):has(#issues-at-hand) blockquote:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card-hover);
+    border-color: var(--ig-c1);
+  }
+}
+
+/* ---------- Tables become elevated data panels ---------- */
+:is(.article-body, .accordion-inner):has(#issues-at-hand) .table-scroll {
+  margin: 1.5rem 0;
+  border-radius: var(--card-radius);
+  box-shadow: var(--shadow-card);
+}
+
+:is(.article-body, .accordion-inner):has(#issues-at-hand) table {
+  font-size: 0.88em;
+}
+
+:is(.article-body, .accordion-inner):has(#issues-at-hand) thead th {
+  background: linear-gradient(180deg, var(--bg-secondary), var(--bg-tertiary));
+  border-bottom: 2px solid var(--ig-c1);
+  color: var(--text-primary);
+  letter-spacing: 0.03em;
+}
+
+:is(.article-body, .accordion-inner):has(#issues-at-hand) tbody tr {
+  transition: background var(--transition-fast);
+}
+
+:is(.article-body, .accordion-inner):has(#issues-at-hand) tbody tr:hover {
+  background: color-mix(in srgb, var(--ig-c1) 8%, var(--bg-secondary));
+}
+
+:is(.article-body, .accordion-inner):has(#issues-at-hand) tbody td:first-child {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+/* ---------- Data lists become stat-card grids ---------- */
+:is(.article-body, .accordion-inner):has(#issues-at-hand) #key-data-points + ul,
+:is(.article-body, .accordion-inner):has(#issues-at-hand) #popularity-common-use + ul,
+:is(.article-body, .accordion-inner):has(#issues-at-hand) #dangerousness + ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 0.85rem;
+  margin: 1rem 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+:is(.article-body, .accordion-inner):has(#issues-at-hand) #key-data-points + ul > li,
+:is(.article-body, .accordion-inner):has(#issues-at-hand) #popularity-common-use + ul > li,
+:is(.article-body, .accordion-inner):has(#issues-at-hand) #dangerousness + ul > li {
+  position: relative;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--card-radius);
+  background: var(--bg-secondary);
+  box-shadow: var(--shadow-card);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  transition: transform var(--transition-fast), box-shadow var(--transition-base),
+    border-color var(--transition-fast);
+}
+
+:is(.article-body, .accordion-inner):has(#issues-at-hand) #key-data-points + ul > li::before,
+:is(.article-body, .accordion-inner):has(#issues-at-hand) #popularity-common-use + ul > li::before,
+:is(.article-body, .accordion-inner):has(#issues-at-hand) #dangerousness + ul > li::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 1rem;
+  inline-size: 2.25rem;
+  block-size: 3px;
+  border-radius: 0 0 3px 3px;
+  background: linear-gradient(90deg, var(--ig-c1), var(--ig-c2));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :is(.article-body, .accordion-inner):has(#issues-at-hand) #key-data-points + ul > li:hover,
+  :is(.article-body, .accordion-inner):has(#issues-at-hand) #popularity-common-use + ul > li:hover,
+  :is(.article-body, .accordion-inner):has(#issues-at-hand) #dangerousness + ul > li:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-card-hover);
+    border-color: color-mix(in srgb, var(--ig-c1) 45%, var(--border-color));
+  }
+}
+
+/* ---------- CSS-only donut/pie accents on the AR-15 share data points ---------- */
+:is(.article-body, .accordion-inner):has(#issues-at-hand) #key-data-points + ul > li:nth-child(4)::after,
+:is(.article-body, .accordion-inner):has(#issues-at-hand) #key-data-points + ul > li:nth-child(5)::after {
+  content: "";
+  float: right;
+  inline-size: 2.6rem;
+  block-size: 2.6rem;
+  margin-inline-start: 0.6rem;
+  border-radius: 50%;
+  /* 4% of all guns */
+  background: conic-gradient(var(--ig-c1) 0 4%, var(--ig-c2) 4% 100%);
+  /* punch the donut hole */
+  -webkit-mask: radial-gradient(circle at center, transparent 50%, #000 51%);
+  mask: radial-gradient(circle at center, transparent 50%, #000 51%);
+}
+
+:is(.article-body, .accordion-inner):has(#issues-at-hand) #key-data-points + ul > li:nth-child(5)::after {
+  /* 24% of mass shootings */
+  background: conic-gradient(var(--ig-c1) 0 24%, var(--ig-c2) 24% 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.article-body, .accordion-inner):has(#issues-at-hand) blockquote,
+  :is(.article-body, .accordion-inner):has(#issues-at-hand) #key-data-points + ul > li,
+  :is(.article-body, .accordion-inner):has(#issues-at-hand) #popularity-common-use + ul > li,
+  :is(.article-body, .accordion-inner):has(#issues-at-hand) #dangerousness + ul > li {
+    transition: none;
+  }
+}

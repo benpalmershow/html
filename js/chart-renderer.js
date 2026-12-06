@@ -77,6 +77,13 @@
       });
     }
 
+    if (!labels.length && indicator.portfolio_links && typeof indicator.portfolio_links === 'object') {
+      Object.keys(indicator.portfolio_links).forEach(name => {
+        labels.push(name);
+        values.push(1);
+      });
+    }
+
     if (labels.length) return { labels, values };
 
     years.forEach(year => {
@@ -125,15 +132,34 @@
     if (status) status.textContent = 'Chart unavailable';
   }
 
+  // Resolve the data index under the pointer: either a bar (slice) or a
+  // y-axis company-name tick label. Returns null when neither is hit.
+  function hitTest(event, elements, chart) {
+    if (elements && elements.length) return elements[0].index;
+    const scale = chart.scales.y;
+    const area = chart.chartArea;
+    if (!scale || !area || event.x > area.left) return null;
+    let bestIndex = null;
+    let bestDist = Infinity;
+    scale.ticks.forEach((tick, i) => {
+      const dist = Math.abs(scale.getPixelForTick(i) - event.y);
+      if (dist < bestDist) {
+        bestDist = dist;
+        bestIndex = i;
+      }
+    });
+    return bestDist <= 12 ? bestIndex : null;
+  }
+
   async function renderChart(container, indices) {
     const indicatorName = container.dataset.chartIndicator;
     const indicator = indices.find(item =>
       item.name.trim().toLowerCase() === indicatorName.trim().toLowerCase()
     );
-    if (!indicator) throw new Error(`No financial indicator found for "${indicatorName}"`);
+    if (!indicator) { showError(container); return; }
 
     const { labels, values } = extractSeries(indicator, container.dataset.chartRange);
-    if (!labels.length) throw new Error(`No historical chart data found for "${indicatorName}"`);
+    if (!labels.length) { showError(container); return; }
 
     const canvas = container.querySelector('canvas');
     if (!canvas) throw new Error(`Chart canvas missing for "${indicatorName}"`);
@@ -141,6 +167,14 @@
     await loadChartLibrary();
     const status = container.querySelector('.journal-chart-status');
     if (status) status.remove();
+
+    const chartType = container.dataset.chartType;
+    if (chartType === 'pie' || chartType === 'doughnut') {
+      return renderPieChart(canvas, indicator, labels, values, chartType);
+    }
+    if (chartType === 'bar') {
+      return renderBarChart(canvas, indicator, labels, values);
+    }
 
     const color = indicator.color || '#2C5F5A';
     const datasets = values.some(v => v !== null)
@@ -186,6 +220,159 @@
           }
         },
         interaction: { mode: 'nearest', axis: 'x', intersect: false }
+      }
+    });
+  }
+
+  function renderPieChart(canvas, indicator, labels, values, chartType) {
+    const total = values.reduce((sum, v) => sum + (v || 0), 0);
+    const backgroundColors = labels.map((_, i) => {
+      const t = i / Math.max(labels.length - 1, 1);
+      const hue = 195;
+      const sat = 35 - Math.round(t * 20);
+      const light = 30 + Math.round(t * 35);
+      return `hsla(${hue}, ${sat}%, ${light}%, 0.9)`;
+    });
+    const borderColors = labels.map(() => 'hsla(195, 35%, 15%, 1)');
+    const links = indicator.portfolio_links || {};
+
+    const container = canvas.parentElement;
+    if (container) {
+      container.style.display = 'block';
+      container.style.width = '100%';
+      container.style.height = 'auto';
+    }
+    canvas.style.width = '100%';
+    canvas.style.height = 'auto';
+
+    new window.Chart(canvas.getContext('2d'), {
+      type: chartType === 'doughnut' ? 'doughnut' : 'pie',
+      data: {
+        labels: labels,
+        datasets: [{
+          label: indicator.name,
+          data: values,
+          backgroundColor: backgroundColors,
+          borderColor: borderColors,
+          borderWidth: 1,
+          hoverOffset: 12
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: true,
+        aspectRatio: 1,
+        animation: { duration: 400 },
+        plugins: {
+          legend: {
+             display: false,
+            labels: { font: { size: 10 }, padding: 12, boxWidth: 12 }
+          },
+          tooltip: {
+            callbacks: {
+              label: function(context) {
+                 const url = links && links[context.label];
+                  return url ? context.label + ' — ' + url : context.label;
+               }
+            }
+          },
+          title: {
+            display: true,
+            text: indicator.name,
+            font: { size: 13, weight: 600 },
+            padding: { top: 6, bottom: 6 }
+          }
+        },
+        onClick: (event, elements, chart) => {
+          if (!elements || elements.length === 0) return;
+          const index = elements[0].index;
+          const label = chart.data.labels[index];
+          const url = links && links[label];
+          if (url) {
+            window.open(url, '_blank', 'noopener,noreferrer');
+          }
+        }
+      }
+    });
+  }
+
+  function renderBarChart(canvas, indicator, labels, values) {
+    const links = indicator.portfolio_links || {};
+    const container = canvas.parentElement;
+    if (container) {
+      container.style.display = 'block';
+      container.style.width = '520px';
+      container.style.height = Math.max(480, labels.length * 22) + 'px';
+    }
+    canvas.width = 520;
+    canvas.height = Math.max(480, labels.length * 22);
+
+    const backgroundColors = labels.map((_, i) => {
+      const t = i / Math.max(labels.length - 1, 1);
+      const hue = 195;
+      const sat = 35 - Math.round(t * 20);
+      const light = 30 + Math.round(t * 35);
+      return `hsla(${hue}, ${sat}%, ${light}%, 0.9)`;
+    });
+    const borderColors = labels.map(() => 'hsla(195, 35%, 15%, 1)');
+
+    new window.Chart(canvas.getContext('2d'), {
+      type: 'bar',
+      data: {
+        labels: labels.slice().reverse(),
+        datasets: [{
+          label: indicator.name,
+          data: values.slice().reverse(),
+          backgroundColor: backgroundColors.slice().reverse(),
+          borderColor: borderColors.slice().reverse(),
+          borderWidth: 1,
+          borderRadius: 2
+        }]
+      },
+      options: {
+        responsive: false,
+        maintainAspectRatio: false,
+        indexAxis: 'y',
+        animation: { duration: 300 },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: function(context) {
+                return context.label;
+              }
+            }
+          },
+          title: {
+            display: true,
+            text: indicator.name,
+            font: { size: 13, weight: 600 },
+            padding: { top: 6, bottom: 6 }
+          }
+        },
+        scales: {
+          x: {
+            beginAtZero: true,
+            display: false
+          },
+          y: {
+            ticks: { font: { size: 10 } },
+            grid: { display: false }
+          }
+        },
+        onMouseMove: (event, elements, chart) => {
+          const target = event.native && event.native.target;
+          if (target) target.style.cursor = hitTest(event, elements, chart) ? 'pointer' : 'default';
+        },
+        onClick: (event, elements, chart) => {
+          const index = hitTest(event, elements, chart);
+          if (index === null) return;
+          const label = chart.data.labels[index];
+          const url = links && links[label];
+          if (url) {
+            window.open(url, '_blank', 'noopener,noreferrer');
+          }
+        }
       }
     });
   }

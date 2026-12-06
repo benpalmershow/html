@@ -10185,6 +10185,42 @@
       },
       "WAS_win_odds": "66",
       "TEN_win_odds": "34"
+    },
+    {
+      "id": "conviction-partners-portfolio",
+      "category": "Venture Capital",
+      "name": "Conviction Partners Portfolio",
+      "color": "#2C5F5A",
+      "agency": "Conviction Partners",
+      "lastUpdated": "2026-12-06T00:00:00Z",
+      "releaseDay": 0,
+      "portfolio_links": {
+        "Baseten": "https://baseten.ai",
+        "Cartesia": "https://cartesia.ai",
+        "Cognition": "https://cognition.ai",
+        "Corridor": "https://corridor.dev",
+        "Distributed Spectrum": "https://distributedspectrum.com",
+        "Enigma": "https://enigma.io",
+        "Harvey": "https://harvey.ai",
+        "HeyGen": "https://heygen.com",
+        "Instinct": "https://instinct.ai",
+        "Keenable": "https://keenable.com",
+        "Latent": "https://latent.health",
+        "Listen Labs": "https://listenlabs.ai",
+        "Mistral": "https://mistral.ai",
+        "Onyx": "https://onyx.ai",
+        "Open Evidence": "https://openevidence.com",
+        "Quadrillion": "https://quadrillion.ai",
+        "RunSybil": "https://runsybil.com",
+        "Sierra": "https://sierra.ai",
+        "Sola": "https://sola.ai",
+        "Sunday": "https://sundayrobotics.com",
+        "Trajectory": "https://trajectory.ai",
+        "Watney": "https://watney.ai",
+        "Yutori": "https://yutori.ai"
+      },
+      "portfolio_descriptions": {},
+      "explanation": "Illustrative breakdown of Conviction Partners disclosed portfolio companies. Each slice represents one company in the 23-company disclosed portfolio (equal weight per slice, not capital allocation). Several additional portfolio companies remain in stealth and are not shown."
     }
   ]
 }

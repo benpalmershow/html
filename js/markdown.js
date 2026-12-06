@@ -140,7 +140,7 @@
     const source = String(text).replace(/(`[^`]+`)|\{\{chart:([^}]+)\}\}/gi, (match, code, indicatorName) => {
       if (code) return code;
       const parts = indicatorName.split('|');
-      charts.push({ name: parts[0].trim(), range: (parts[1] || '').trim() });
+      charts.push({ name: parts[0].trim(), range: (parts[1] || '').trim(), type: (parts[2] || '').trim() });
       return '@@CHART' + (charts.length - 1) + '@@';
     });
     let out = source.replace(/<[^>]*>/g, match => {
@@ -197,7 +197,8 @@
       const chart = charts[Number(i)];
       if (!chart || !chart.name) return '';
       const rangeAttr = chart.range ? ' data-chart-range="' + escapeAttr(chart.range) + '"' : '';
-      return '<span class="journal-chart" data-chart-indicator="' + escapeAttr(chart.name) + '"' + rangeAttr +
+      const typeAttr = chart.type ? ' data-chart-type="' + escapeAttr(chart.type) + '"' : '';
+      return '<span class="journal-chart" data-chart-indicator="' + escapeAttr(chart.name) + '"' + rangeAttr + typeAttr +
         ' role="img" aria-label="Chart showing ' + escapeAttr(chart.name) + ' over time">' +
         '<span class="journal-chart-status" aria-hidden="true">Loading chart...</span>' +
         '<canvas aria-hidden="true"></canvas></span>';

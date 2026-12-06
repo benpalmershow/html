@@ -124,7 +124,7 @@ const IndicatorRenderers = (function () {
                 QUARTERS.forEach((quarter, index) => {
                     const value = yearData[quarter];
                     if (isValidData(value)) {
-                        const label = year === currentYear ? QUARTER_LABELS[index] : `${year} ${QUARTER_LABELS[index]}`;
+                        const label = QUARTER_LABELS[index];
                         availableData.push({ month: quarter, label, value, index, year });
                     }
                 });
@@ -132,7 +132,7 @@ const IndicatorRenderers = (function () {
                 MONTHS.forEach((month, index) => {
                     const value = yearData[month];
                     if (isValidData(value)) {
-                        const label = year === currentYear ? MONTH_LABELS[index] : `${year} ${MONTH_LABELS[index]}`;
+                        const label = MONTH_LABELS[index];
                         availableData.push({ month, label, value, index, year });
                         coveredMonths.add(month);
                     }

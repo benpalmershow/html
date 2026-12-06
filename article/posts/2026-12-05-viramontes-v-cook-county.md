@@ -98,13 +98,9 @@ tags: ["legal", "scotus", "second-amendment", "bruen", "assault-weapons"]
 
 *All quotes drawn verbatim from the official transcript (No. 25-238, Dec. 2, 2026): `p.` = page, `ll.` = line(s).*
 
-> **"The gun pulverizes whatever it hits. The force of the bullet destroys organs, destroys the animal."**  
-> — *Sotomayor (p. 22, ll. 7–9)*  
-> *Describing AR-15 terminal ballistics vs. hunting* · **Criticism / vivid imagery**
+> **"The gun pulverizes whatever it hits. The force of the bullet destroys organs, destroys the animal."** — *Sotomayor (p. 22, ll. 7–9)*  
 
-> **"The Colt revolver was a revolution in arms in this country and it was enormously more dangerous and deadly and effective and portable in a way."**  
-> — *Gorsuch (p. 137, ll. 7–9)*  
-> *Historical analogue discussion* · **Analogy**
+> **"The Colt revolver was a revolution in arms in this country and it was enormously more dangerous and deadly and effective and portable in a way."**   — *Gorsuch (p. 137, ll. 7–9)*  
 
 ### Popularity / Common Use
 

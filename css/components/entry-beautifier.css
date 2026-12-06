@@ -10,24 +10,14 @@
 
 .journal-chart {
   display: block;
-  /* Never exceed the content column: shrink to fit narrow viewports instead of
-     forcing horizontal page overflow. max-inline-size also caps the inline
-     px width the pie renderer sets on the container. */
   inline-size: 100%;
   max-inline-size: 100%;
-  /* Hold vertical space so the chart doesn't collapse (and the page doesn't
-     jump) while Chart.js loads and sizes the canvas. */
   min-block-size: 420px;
   margin: 12px auto;
-  /* Card styling so article-context charts match the journal entry/accordion
-     charts. journal.css overrides these with identical values where it applies. */
   padding: 10px 12px;
   border: 1px solid var(--border-color);
   border-radius: var(--card-radius);
   background: var(--bg-secondary);
-  /* Isolate layout/paint so canvas redraws don't invalidate the page, and skip
-     rendering off-screen charts until they near the viewport. `auto` reuses the
-     last rendered height once known. */
   contain: layout paint;
   content-visibility: auto;
   contain-intrinsic-size: auto 420px;
@@ -51,8 +41,7 @@
 .journal-chart.has-portfolio-grid .portfolio-grid-heading {
   margin: 0 0 10px;
   color: var(--text-primary);
-  font-size: 1rem;
-  font-weight: 650;
+  font: 650 1rem/1 var(--font-family);
   text-align: center;
   text-wrap: balance;
 }
@@ -77,7 +66,6 @@
   border: 1px solid rgba(0, 0, 0, 0.12);
   border-radius: 8px;
   background: var(--portfolio-color);
-  color: var(--portfolio-text-color, #fff);
   color: contrast-color(var(--portfolio-color));
   font-family: 'Crimson Pro', Georgia, serif;
   text-decoration: none;
@@ -87,30 +75,22 @@
 }
 
 .portfolio-tile-name {
-  font-size: 0.875rem;
-  font-weight: 700;
-  line-height: 1.2;
+  font: 700 0.875rem/1.2 var(--font-family);
 }
 
 .portfolio-tile-description {
   color: inherit;
-  font-size: 0.75rem;
-  line-height: 1.35;
+  font: 0.75rem/1.35 var(--font-family);
 }
 
 .journal-chart.has-portfolio-grid .portfolio-tile:focus-visible {
-  outline: 3px solid var(--portfolio-text-color, #fff);
+  outline: 3px solid contrast-color(var(--portfolio-color));
   outline-offset: 3px;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .journal-chart canvas:hover {
-    filter: brightness(1.05);
-  }
-
-  .journal-chart.has-portfolio-grid .portfolio-tile:hover {
-    filter: brightness(1.08);
-  }
+  .journal-chart canvas:hover { filter: brightness(1.05); }
+  .journal-chart.has-portfolio-grid .portfolio-tile:hover { filter: brightness(1.08); }
 }
 
 @media (forced-colors: active) {
@@ -119,16 +99,12 @@
     background: Canvas;
     color: LinkText;
   }
-
-  .journal-chart.has-portfolio-grid .portfolio-tile:focus-visible {
-    outline-color: Highlight;
-  }
+  .journal-chart.has-portfolio-grid .portfolio-tile:focus-visible { outline-color: Highlight; }
 }
 
 /* ============================================================
    Part 2 — Post-scoped infographic styling (CSS only)
-   Brand-aligned palette (teal + orange with tonal tints) so any
-   pie/donut accents follow the site brand and adapt to dark mode.
+   Brand-aligned palette (teal + orange with tonal tints).
    ============================================================ */
 
 :is(.article-body, .accordion-inner):has(#issues-at-hand) {
@@ -136,9 +112,10 @@
   --ig-c2: var(--logo-orange);
   --ig-c3: color-mix(in srgb, var(--logo-teal) 42%, var(--bg-tertiary));
   --ig-c4: color-mix(in srgb, var(--logo-orange) 42%, var(--bg-tertiary));
+  --ig-transition: transform var(--transition-fast), box-shadow var(--transition-base), border-color var(--transition-fast);
 }
 
-/* ---------- Section headings as infographic section bars ---------- */
+/* Section headings as infographic section bars */
 :is(.article-body, .accordion-inner):has(#issues-at-hand) h2 {
   position: relative;
   padding-inline-start: 0.85rem;
@@ -150,7 +127,7 @@
   letter-spacing: 0.01em;
 }
 
-/* ---------- Dividers become brand gradient rules ---------- */
+/* Dividers become brand gradient rules */
 :is(.article-body, .accordion-inner):has(#issues-at-hand) hr {
   block-size: 1px;
   margin: 2.25rem 0;
@@ -159,7 +136,7 @@
   opacity: 0.55;
 }
 
-/* ---------- Blockquotes become pull-quotes ---------- */
+/* Blockquotes become pull-quotes */
 :is(.article-body, .accordion-inner):has(#issues-at-hand) blockquote {
   position: relative;
   margin: 1.5rem 0;
@@ -170,8 +147,7 @@
   box-shadow: var(--shadow-card);
   color: var(--text-primary);
   font-style: italic;
-  transition: transform var(--transition-fast), box-shadow var(--transition-base),
-    border-color var(--transition-fast);
+  transition: var(--ig-transition);
 }
 
 :is(.article-body, .accordion-inner):has(#issues-at-hand) blockquote::before {
@@ -179,9 +155,7 @@
   position: absolute;
   inset-block-start: 0.15rem;
   inset-inline-start: 0.85rem;
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 3.25rem;
-  line-height: 1;
+  font: 3.25rem/1 Georgia, 'Times New Roman', serif;
   color: var(--ig-c2);
   opacity: 0.55;
 }
@@ -194,16 +168,14 @@
   }
 }
 
-/* ---------- Tables become elevated data panels ---------- */
+/* Tables become elevated data panels */
 :is(.article-body, .accordion-inner):has(#issues-at-hand) .table-scroll {
   margin: 1.5rem 0;
   border-radius: var(--card-radius);
   box-shadow: var(--shadow-card);
 }
 
-:is(.article-body, .accordion-inner):has(#issues-at-hand) table {
-  font-size: 0.88em;
-}
+:is(.article-body, .accordion-inner):has(#issues-at-hand) table { font-size: 0.88em; }
 
 :is(.article-body, .accordion-inner):has(#issues-at-hand) thead th {
   background: linear-gradient(180deg, var(--bg-secondary), var(--bg-tertiary));
@@ -225,10 +197,9 @@
   font-weight: 700;
 }
 
-/* ---------- Data lists become stat-card grids ---------- */
-:is(.article-body, .accordion-inner):has(#issues-at-hand) #key-data-points + ul,
-:is(.article-body, .accordion-inner):has(#issues-at-hand) #popularity-common-use + ul,
-:is(.article-body, .accordion-inner):has(#issues-at-hand) #dangerousness + ul {
+/* Data lists become stat-card grids */
+:is(.article-body, .accordion-inner):has(#issues-at-hand)
+  :is(#key-data-points, #popularity-common-use, #dangerousness) + ul {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
   gap: 0.85rem;
@@ -237,24 +208,20 @@
   list-style: none;
 }
 
-:is(.article-body, .accordion-inner):has(#issues-at-hand) #key-data-points + ul > li,
-:is(.article-body, .accordion-inner):has(#issues-at-hand) #popularity-common-use + ul > li,
-:is(.article-body, .accordion-inner):has(#issues-at-hand) #dangerousness + ul > li {
+:is(.article-body, .accordion-inner):has(#issues-at-hand)
+  :is(#key-data-points, #popularity-common-use, #dangerousness) + ul > li {
   position: relative;
   padding: 0.85rem 1rem;
   border: 1px solid var(--border-color);
   border-radius: var(--card-radius);
   background: var(--bg-secondary);
   box-shadow: var(--shadow-card);
-  font-size: 0.85rem;
-  line-height: 1.5;
-  transition: transform var(--transition-fast), box-shadow var(--transition-base),
-    border-color var(--transition-fast);
+  font: 0.85rem/1.5 var(--font-family);
+  transition: var(--ig-transition);
 }
 
-:is(.article-body, .accordion-inner):has(#issues-at-hand) #key-data-points + ul > li::before,
-:is(.article-body, .accordion-inner):has(#issues-at-hand) #popularity-common-use + ul > li::before,
-:is(.article-body, .accordion-inner):has(#issues-at-hand) #dangerousness + ul > li::before {
+:is(.article-body, .accordion-inner):has(#issues-at-hand)
+  :is(#key-data-points, #popularity-common-use, #dangerousness) + ul > li::before {
   content: "";
   position: absolute;
   inset-block-start: 0;
@@ -266,41 +233,39 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  :is(.article-body, .accordion-inner):has(#issues-at-hand) #key-data-points + ul > li:hover,
-  :is(.article-body, .accordion-inner):has(#issues-at-hand) #popularity-common-use + ul > li:hover,
-  :is(.article-body, .accordion-inner):has(#issues-at-hand) #dangerousness + ul > li:hover {
+  :is(.article-body, .accordion-inner):has(#issues-at-hand)
+    :is(#key-data-points, #popularity-common-use, #dangerousness) + ul > li:hover {
     transform: translateY(-3px);
     box-shadow: var(--shadow-card-hover);
     border-color: color-mix(in srgb, var(--ig-c1) 45%, var(--border-color));
   }
 }
 
-/* ---------- CSS-only donut/pie accents on the AR-15 share data points ---------- */
-:is(.article-body, .accordion-inner):has(#issues-at-hand) #key-data-points + ul > li:nth-child(4)::after,
-:is(.article-body, .accordion-inner):has(#issues-at-hand) #key-data-points + ul > li:nth-child(5)::after {
+/* CSS-only donut/pie accents on the AR-15 share data points */
+:is(.article-body, .accordion-inner):has(#issues-at-hand)
+  #key-data-points + ul > li:nth-child(4)::after,
+:is(.article-body, .accordion-inner):has(#issues-at-hand)
+  #key-data-points + ul > li:nth-child(5)::after {
   content: "";
   float: right;
   inline-size: 2.6rem;
   block-size: 2.6rem;
   margin-inline-start: 0.6rem;
   border-radius: 50%;
-  /* 4% of all guns */
   background: conic-gradient(var(--ig-c1) 0 4%, var(--ig-c2) 4% 100%);
-  /* punch the donut hole */
   -webkit-mask: radial-gradient(circle at center, transparent 50%, #000 51%);
   mask: radial-gradient(circle at center, transparent 50%, #000 51%);
 }
 
-:is(.article-body, .accordion-inner):has(#issues-at-hand) #key-data-points + ul > li:nth-child(5)::after {
-  /* 24% of mass shootings */
+:is(.article-body, .accordion-inner):has(#issues-at-hand)
+  #key-data-points + ul > li:nth-child(5)::after {
   background: conic-gradient(var(--ig-c1) 0 24%, var(--ig-c2) 24% 100%);
 }
 
 @media (prefers-reduced-motion: reduce) {
   :is(.article-body, .accordion-inner):has(#issues-at-hand) blockquote,
-  :is(.article-body, .accordion-inner):has(#issues-at-hand) #key-data-points + ul > li,
-  :is(.article-body, .accordion-inner):has(#issues-at-hand) #popularity-common-use + ul > li,
-  :is(.article-body, .accordion-inner):has(#issues-at-hand) #dangerousness + ul > li {
+  :is(.article-body, .accordion-inner):has(#issues-at-hand)
+    :is(#key-data-points, #popularity-common-use, #dangerousness) + ul > li {
     transition: none;
   }
 }

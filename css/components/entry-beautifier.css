@@ -1,271 +1,109 @@
-/* entry-beautifier.css — Generic entry beautifier for specific entries that need extra styling.
+/* entry-beautifier.css — Generic entry beautifier for specific entries needing extra styling.
    Part 1: embedded Chart.js containers (safe to reuse across posts).
-   Part 2: CSS-only infographic styling for one post (no HTML authored in markdown).
-           Scoped through the post's unique "Issues at Hand" heading id
-           (#issues-at-hand) so no other entry is touched. */
+   Part 2: CSS-only infographic styling scoped to #issues-at-hand heading. */
 
 /* ============================================================
    Part 1 — Embedded Chart.js containers
    ============================================================ */
 
 .journal-chart {
-  display: block;
-  inline-size: 100%;
-  max-inline-size: 100%;
-  min-block-size: 420px;
-  margin: 12px auto;
-  padding: 10px 12px;
-  border: 1px solid var(--border-color);
-  border-radius: var(--card-radius);
-  background: var(--bg-secondary);
-  contain: layout paint;
-  content-visibility: auto;
-  contain-intrinsic-size: auto 420px;
+  display: block; inline-size: 100%; max-inline-size: 100%; min-block-size: 420px;
+  margin: 12px auto; padding: 10px 12px;
+  border: 1px solid var(--border-color); background: var(--bg-secondary);
+  contain: layout paint; content-visibility: auto; contain-intrinsic-size: auto 420px;
 }
+.journal-chart canvas { display: block; inline-size: 100%; max-inline-size: 100%; block-size: auto; }
 
-.journal-chart canvas {
-  display: block;
-  inline-size: 100%;
-  max-inline-size: 100%;
-  block-size: auto;
-}
-
-.journal-chart.has-portfolio-grid {
-  min-block-size: 0;
-  padding-inline-start: 4px;
-  border: 0;
-  background: transparent;
-  box-shadow: none;
-}
-
-.journal-chart.has-portfolio-grid .portfolio-grid-heading {
-  margin: 0 0 10px;
-  color: var(--text-primary);
-  font: 650 1rem/1 var(--font-family);
-  text-align: center;
-  text-wrap: balance;
-}
-
-.portfolio-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
-  align-items: start;
-  gap: 10px;
-}
+.journal-chart.has-portfolio-grid { min-block-size: 0; padding-inline-start: 4px; border: 0; background: transparent; box-shadow: none; }
+.journal-chart.has-portfolio-grid .portfolio-grid-heading { margin: 0 0 10px; color: var(--text-primary); font: 650 1rem/1 var(--font-family); text-align: center; text-wrap: balance; }
+.portfolio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); align-items: start; gap: 10px; }
 
 .journal-chart.has-portfolio-grid .portfolio-tile {
-  display: flex;
-  inline-size: 100%;
-  min-inline-size: 0;
-  flex-direction: column;
-  align-items: flex-start;
-  align-self: start;
-  justify-content: flex-start;
-  gap: 3px;
-  padding: 0;
-  border: 1px solid rgba(0, 0, 0, 0.12);
-  border-radius: 8px;
-  background: var(--portfolio-color);
-  color: contrast-color(var(--portfolio-color));
-  font-family: 'Crimson Pro', Georgia, serif;
-  text-decoration: none;
-  text-align: left;
-  overflow-wrap: break-word;
-  cursor: pointer;
+  display: flex; inline-size: 100%; min-inline-size: 0; flex-direction: column;
+  align-items: stretch; align-self: start; justify-content: flex-start; gap: 0;
+  padding: 0; border: 1px solid rgba(0,0,0,0.12); border-block-start: none;
+  color: inherit; font-family: 'Crimson Pro', Georgia, serif; text-decoration: none; text-align: left; overflow-wrap: break-word; cursor: pointer;
+  background: var(--bg-secondary);
 }
-
 .portfolio-tile-name {
-  font: 700 0.875rem/1.2 var(--font-family);
+  font: 700 1rem/1.2 var(--font-family); letter-spacing: 0.02em; text-transform: uppercase;
+  background: var(--portfolio-color); color: contrast-color(var(--portfolio-color));
+  padding: 0.5rem 1rem 0.4rem; position: relative; z-index: 1;
+  clip-path: polygon(0 0, 100% 0, 100% 70%, calc(100% - 12px) 70%, calc(100% - 12px) 100%, 12px 100%, 12px 70%, 0 70%);
+  border: 1px solid rgba(0,0,0,0.12); border-block-end: none; margin-block-end: -1px;
 }
+.portfolio-tile-description { color: inherit; font: 0.75rem/1.35 var(--font-family); opacity: 0.85; padding: 0.75rem 1rem 1rem; }
+.journal-chart.has-portfolio-grid .portfolio-tile:focus-visible { outline: 3px solid contrast-color(var(--portfolio-color)); outline-offset: 3px; }
 
-.portfolio-tile-description {
-  color: inherit;
-  font: 0.75rem/1.35 var(--font-family);
-}
-
-.journal-chart.has-portfolio-grid .portfolio-tile:focus-visible {
-  outline: 3px solid contrast-color(var(--portfolio-color));
-  outline-offset: 3px;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .journal-chart canvas:hover { filter: brightness(1.05); }
-  .journal-chart.has-portfolio-grid .portfolio-tile:hover { filter: brightness(1.08); }
-}
-
-@media (forced-colors: active) {
-  .journal-chart.has-portfolio-grid .portfolio-tile {
-    border-color: LinkText;
-    background: Canvas;
-    color: LinkText;
-  }
-  .journal-chart.has-portfolio-grid .portfolio-tile:focus-visible { outline-color: Highlight; }
-}
+@media (hover: hover) and (pointer: fine) { .journal-chart canvas:hover { filter: brightness(1.05); } .journal-chart.has-portfolio-grid .portfolio-tile:hover { filter: brightness(1.08); } }
+@media (forced-colors: active) { .journal-chart.has-portfolio-grid .portfolio-tile { border-color: LinkText; background: Canvas; color: LinkText; } .journal-chart.has-portfolio-grid .portfolio-tile:focus-visible { outline-color: Highlight; } }
 
 /* ============================================================
    Part 2 — Post-scoped infographic styling (CSS only)
-   Brand-aligned palette (teal + orange with tonal tints).
    ============================================================ */
 
 :is(.article-body, .accordion-inner):has(#issues-at-hand) {
-  --ig-c1: var(--logo-teal);
-  --ig-c2: var(--logo-orange);
-  --ig-c3: color-mix(in srgb, var(--logo-teal) 42%, var(--bg-tertiary));
-  --ig-c4: color-mix(in srgb, var(--logo-orange) 42%, var(--bg-tertiary));
+  --ig-c1: var(--logo-teal); --ig-c2: var(--logo-orange);
   --ig-transition: transform var(--transition-fast), box-shadow var(--transition-base), border-color var(--transition-fast);
 }
 
-/* Section headings as infographic section bars */
+/* Headings: balanced wrapping, capped line length for readability */
 :is(.article-body, .accordion-inner):has(#issues-at-hand) h2 {
-  position: relative;
-  padding-inline-start: 0.85rem;
-  border-inline-start: 4px solid var(--ig-c1);
+  position: relative; padding-inline-start: 0.85rem; border-inline-start: 4px solid var(--ig-c1);
+  text-wrap: balance; max-inline-size: 70ch;
 }
-
 :is(.article-body, .accordion-inner):has(#issues-at-hand) h3 {
-  color: var(--ig-c1);
-  letter-spacing: 0.01em;
+  color: var(--ig-c1); letter-spacing: 0.01em; text-wrap: balance; max-inline-size: 70ch;
 }
 
-/* Dividers become brand gradient rules */
-:is(.article-body, .accordion-inner):has(#issues-at-hand) hr {
-  block-size: 1px;
-  margin: 2.25rem 0;
-  border: 0;
-  background: linear-gradient(90deg, transparent, var(--ig-c1), var(--ig-c2), transparent);
-  opacity: 0.55;
-}
+/* Dividers */
+:is(.article-body, .accordion-inner):has(#issues-at-hand) hr { block-size: 1px; margin: 2.25rem 0; border: 0; background: linear-gradient(90deg, transparent, var(--ig-c1), var(--ig-c2), transparent); opacity: 0.55; }
 
-/* Blockquotes become pull-quotes */
+/* Blockquotes: pretty wrapping for body text, no fixed height */
 :is(.article-body, .accordion-inner):has(#issues-at-hand) blockquote {
-  position: relative;
-  margin: 1.5rem 0;
-  padding: 1.1rem 1.25rem 1.1rem 3rem;
-  border-inline-start: 4px solid var(--ig-c2);
-  border-radius: var(--card-radius);
-  background: var(--bg-secondary);
-  box-shadow: var(--shadow-card);
-  color: var(--text-primary);
-  font-style: italic;
-  transition: var(--ig-transition);
+  position: relative; margin: 1.5rem 0; padding: 1.1rem 1.25rem 1.1rem 3rem;
+  border-inline-start: 4px solid var(--ig-c2); border-radius: var(--card-radius);
+  background: var(--bg-secondary); box-shadow: var(--shadow-card);
+  color: var(--text-primary); font-style: italic; transition: var(--ig-transition);
+  text-wrap: pretty; overflow-wrap: break-word;
 }
-
 :is(.article-body, .accordion-inner):has(#issues-at-hand) blockquote::before {
-  content: "\201C";
-  position: absolute;
-  inset-block-start: 0.15rem;
-  inset-inline-start: 0.85rem;
-  font: 3.25rem/1 Georgia, 'Times New Roman', serif;
-  color: var(--ig-c2);
-  opacity: 0.55;
+  content: "\201C"; position: absolute; inset-block-start: 0.15rem; inset-inline-start: 0.85rem;
+  font: 3.25rem/1 Georgia, 'Times New Roman', serif; color: var(--ig-c2); opacity: 0.55;
 }
+@media (hover: hover) and (pointer: fine) { :is(.article-body, .accordion-inner):has(#issues-at-hand) blockquote:hover { transform: translateY(-2px); box-shadow: var(--shadow-card-hover); border-color: var(--ig-c1); } }
 
-@media (hover: hover) and (pointer: fine) {
-  :is(.article-body, .accordion-inner):has(#issues-at-hand) blockquote:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-card-hover);
-    border-color: var(--ig-c1);
-  }
+/* Tables: fluid sizing, readable line lengths */
+:is(.article-body, .accordion-inner):has(#issues-at-hand) .table-scroll { margin: 1.5rem 0; border-radius: var(--card-radius); box-shadow: var(--shadow-card); }
+:is(.article-body, .accordion-inner):has(#issues-at-hand) table { font-size: 0.88em; text-wrap: pretty; }
+:is(.article-body, .accordion-inner):has(#issues-at-hand) thead th { background: linear-gradient(180deg, var(--bg-secondary), var(--bg-tertiary)); border-bottom: 2px solid var(--ig-c1); color: var(--text-primary); letter-spacing: 0.03em; text-wrap: balance; }
+:is(.article-body, .accordion-inner):has(#issues-at-hand) tbody tr { transition: background var(--transition-fast); }
+:is(.article-body, .accordion-inner):has(#issues-at-hand) tbody tr:hover { background: color-mix(in srgb, var(--ig-c1) 8%, var(--bg-secondary)); }
+:is(.article-body, .accordion-inner):has(#issues-at-hand) tbody td:first-child { color: var(--text-primary); font-weight: 700; }
+:is(.article-body, .accordion-inner):has(#issues-at-hand) td { overflow-wrap: break-word; }
+
+/* Data lists as stat cards: pretty wrapping for list items */
+:is(.article-body, .accordion-inner):has(#issues-at-hand) :is(#key-data-points, #popularity-common-use, #dangerousness) + ul {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0.85rem; margin: 1rem 0 1.5rem; padding: 0; list-style: none;
 }
-
-/* Tables become elevated data panels */
-:is(.article-body, .accordion-inner):has(#issues-at-hand) .table-scroll {
-  margin: 1.5rem 0;
-  border-radius: var(--card-radius);
-  box-shadow: var(--shadow-card);
+:is(.article-body, .accordion-inner):has(#issues-at-hand) :is(#key-data-points, #popularity-common-use, #dangerousness) + ul > li {
+  position: relative; padding: 0.85rem 1rem; border: 1px solid var(--border-color); border-radius: var(--card-radius);
+  background: var(--bg-secondary); box-shadow: var(--shadow-card); font: 0.85rem/1.5 var(--font-family); transition: var(--ig-transition);
+  text-wrap: pretty; overflow-wrap: break-word;
 }
-
-:is(.article-body, .accordion-inner):has(#issues-at-hand) table { font-size: 0.88em; }
-
-:is(.article-body, .accordion-inner):has(#issues-at-hand) thead th {
-  background: linear-gradient(180deg, var(--bg-secondary), var(--bg-tertiary));
-  border-bottom: 2px solid var(--ig-c1);
-  color: var(--text-primary);
-  letter-spacing: 0.03em;
+:is(.article-body, .accordion-inner):has(#issues-at-hand) :is(#key-data-points, #popularity-common-use, #dangerousness) + ul > li::before {
+  content: ""; position: absolute; inset-block-start: 0; inset-inline-start: 1rem; inline-size: 2.25rem; block-size: 3px;
+  border-radius: 0 0 3px 3px; background: linear-gradient(90deg, var(--ig-c1), var(--ig-c2));
 }
+@media (hover: hover) and (pointer: fine) { :is(.article-body, .accordion-inner):has(#issues-at-hand) :is(#key-data-points, #popularity-common-use, #dangerousness) + ul > li:hover { transform: translateY(-3px); box-shadow: var(--shadow-card-hover); border-color: color-mix(in srgb, var(--ig-c1) 45%, var(--border-color)); } }
 
-:is(.article-body, .accordion-inner):has(#issues-at-hand) tbody tr {
-  transition: background var(--transition-fast);
+/* CSS-only donut accents */
+:is(.article-body, .accordion-inner):has(#issues-at-hand) #key-data-points + ul > li:nth-child(4)::after,
+:is(.article-body, .accordion-inner):has(#issues-at-hand) #key-data-points + ul > li:nth-child(5)::after {
+  content: ""; float: right; inline-size: 2.6rem; block-size: 2.6rem; margin-inline-start: 0.6rem;
+  border-radius: 50%; background: conic-gradient(var(--ig-c1) 0 4%, var(--ig-c2) 4% 100%);
+  -webkit-mask: radial-gradient(circle at center, transparent 50%, #000 51%); mask: radial-gradient(circle at center, transparent 50%, #000 51%);
 }
+:is(.article-body, .accordion-inner):has(#issues-at-hand) #key-data-points + ul > li:nth-child(5)::after { background: conic-gradient(var(--ig-c1) 0 24%, var(--ig-c2) 24% 100%); }
 
-:is(.article-body, .accordion-inner):has(#issues-at-hand) tbody tr:hover {
-  background: color-mix(in srgb, var(--ig-c1) 8%, var(--bg-secondary));
-}
-
-:is(.article-body, .accordion-inner):has(#issues-at-hand) tbody td:first-child {
-  color: var(--text-primary);
-  font-weight: 700;
-}
-
-/* Data lists become stat-card grids */
-:is(.article-body, .accordion-inner):has(#issues-at-hand)
-  :is(#key-data-points, #popularity-common-use, #dangerousness) + ul {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
-  gap: 0.85rem;
-  margin: 1rem 0 1.5rem;
-  padding: 0;
-  list-style: none;
-}
-
-:is(.article-body, .accordion-inner):has(#issues-at-hand)
-  :is(#key-data-points, #popularity-common-use, #dangerousness) + ul > li {
-  position: relative;
-  padding: 0.85rem 1rem;
-  border: 1px solid var(--border-color);
-  border-radius: var(--card-radius);
-  background: var(--bg-secondary);
-  box-shadow: var(--shadow-card);
-  font: 0.85rem/1.5 var(--font-family);
-  transition: var(--ig-transition);
-}
-
-:is(.article-body, .accordion-inner):has(#issues-at-hand)
-  :is(#key-data-points, #popularity-common-use, #dangerousness) + ul > li::before {
-  content: "";
-  position: absolute;
-  inset-block-start: 0;
-  inset-inline-start: 1rem;
-  inline-size: 2.25rem;
-  block-size: 3px;
-  border-radius: 0 0 3px 3px;
-  background: linear-gradient(90deg, var(--ig-c1), var(--ig-c2));
-}
-
-@media (hover: hover) and (pointer: fine) {
-  :is(.article-body, .accordion-inner):has(#issues-at-hand)
-    :is(#key-data-points, #popularity-common-use, #dangerousness) + ul > li:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--shadow-card-hover);
-    border-color: color-mix(in srgb, var(--ig-c1) 45%, var(--border-color));
-  }
-}
-
-/* CSS-only donut/pie accents on the AR-15 share data points */
-:is(.article-body, .accordion-inner):has(#issues-at-hand)
-  #key-data-points + ul > li:nth-child(4)::after,
-:is(.article-body, .accordion-inner):has(#issues-at-hand)
-  #key-data-points + ul > li:nth-child(5)::after {
-  content: "";
-  float: right;
-  inline-size: 2.6rem;
-  block-size: 2.6rem;
-  margin-inline-start: 0.6rem;
-  border-radius: 50%;
-  background: conic-gradient(var(--ig-c1) 0 4%, var(--ig-c2) 4% 100%);
-  -webkit-mask: radial-gradient(circle at center, transparent 50%, #000 51%);
-  mask: radial-gradient(circle at center, transparent 50%, #000 51%);
-}
-
-:is(.article-body, .accordion-inner):has(#issues-at-hand)
-  #key-data-points + ul > li:nth-child(5)::after {
-  background: conic-gradient(var(--ig-c1) 0 24%, var(--ig-c2) 24% 100%);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  :is(.article-body, .accordion-inner):has(#issues-at-hand) blockquote,
-  :is(.article-body, .accordion-inner):has(#issues-at-hand)
-    :is(#key-data-points, #popularity-common-use, #dangerousness) + ul > li {
-    transition: none;
-  }
-}
+@media (prefers-reduced-motion: reduce) { :is(.article-body, .accordion-inner):has(#issues-at-hand) blockquote, :is(.article-body, .accordion-inner):has(#issues-at-hand) :is(#key-data-points, #popularity-common-use, #dangerousness) + ul > li { transition: none; } }

@@ -19,9 +19,3 @@ One not killed after 2 hours attempting to inject Pentobarbital.
 He killed 13. She killed 1.
 
 [Source](https://www.bbc.com/news)
-
----
-
-## Disclosure
-
-The content on this site is for informational and commentary purposes only. Opinions expressed are solely those of the author and do not constitute legal, financial, or professional advice. All factual claims are cited with source links; errors should be reported for correction. This site does not endorse or recommend any political candidates, policies, or actions discussed in articles.

@@ -477,6 +477,14 @@
       .replace(/<img\b[^>]*src="([^"]*)"/gi, (tag, url) => tag.replace(`src="${url}"`, `src="${rewrite(url)}"`));
   }
 
+  async function fetchMarkdown(path) {
+    const base = (typeof window !== 'undefined' && window.__MARKDOWN_BASE__) || '';
+    const url = base + path;
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`Failed to load ${path}: ${res.status} ${res.statusText}`);
+    return res.text();
+  }
+
   return {
     escapeHtml,
     escapeAttr,
@@ -495,6 +503,7 @@
     videoEmbedUrl,
     withEmbedClientParams,
     normalizeContent,
-    rewriteLinks
+    rewriteLinks,
+    fetchMarkdown
   };
 });

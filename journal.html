@@ -384,6 +384,10 @@
       function appendPermalink(container, href, label) {
         const footer = document.createElement('div');
         footer.className = 'entry-accordion-footer entry-footer';
+        const disclosure = document.createElement('p');
+        disclosure.className = 'entry-disclosure';
+        disclosure.textContent = 'Disclosure: The content on this site is for informational and commentary purposes only. Opinions expressed are solely those of the author and do not constitute legal, financial, or professional advice. All factual claims are cited with source links; errors should be reported for correction. This site does not endorse or recommend any political candidates, policies, or actions discussed in articles. ';
+        footer.appendChild(disclosure);
         const link = document.createElement('a');
         link.className = 'entry-permalink entry-permalink-bottom';
         link.href = href;
@@ -401,16 +405,26 @@
         const linkPathTwo = document.createElementNS('http://www.w3.org/2000/svg', 'path');
         linkPathTwo.setAttribute('d', 'M14 11a5 5 0 0 0-7.07 0l-3 3A5 5 0 0 0 11 21.07l1.71-1.71');
         icon.append(linkPath, linkPathTwo);
-        link.append(icon, document.createTextNode(label || 'Permalink'));
+        link.append(icon);
         link.setAttribute('aria-label', 'Link to this entry');
-        footer.appendChild(link);
+        link.title = 'Permalink';
+        disclosure.appendChild(link);
         const copyBtn = document.createElement('button');
         copyBtn.type = 'button';
         copyBtn.className = 'entry-copy-btn';
-        copyBtn.textContent = 'Copy link';
-        copyBtn.setAttribute('aria-label', 'Copy link to this entry');
+        copyBtn.textContent = '📋';
+        copyBtn.setAttribute('aria-label', 'Copy link');
+        copyBtn.title = 'Copy link';
         copyBtn.addEventListener('click', () => copyText(new URL(href, window.location.href).href, copyBtn));
-        footer.appendChild(copyBtn);
+        disclosure.appendChild(copyBtn);
+        const coffee = document.createElement('a');
+        coffee.className = 'entry-coffee-btn';
+        coffee.href = 'https://www.buymeacoffee.com/howdystranger';
+        coffee.target = '_blank';
+        coffee.rel = 'noopener noreferrer';
+        coffee.title = 'Buy me a coffee';
+        coffee.textContent = '☕';
+        disclosure.appendChild(coffee);
         container.appendChild(footer);
         return footer;
       }
@@ -440,9 +454,14 @@
           prev = prev.previousSibling;
           stale.remove();
         }
-        source.classList.add('entry-source-link');
-        footer.insertBefore(source, footer.firstChild);
-        footer.classList.add('has-source');
+source.classList.add('entry-source-link');
+source.textContent = '📎';
+source.title = 'Source';
+const anchor = footer.querySelector('.entry-permalink');
+const parent = anchor ? anchor.parentNode : footer;
+if (anchor && parent) parent.insertBefore(source, anchor);
+else (parent || footer).appendChild(source);
+footer.classList.add('has-source');
       }
 
       function getEntryTags(entry) {
@@ -471,6 +490,8 @@
         }
         if (entry.title) {
           div.dataset.slug = slugify(entry.title);
+        } else {
+          div.dataset.slug = 'entry-' + Math.random().toString(36).slice(2, 8);
         }
         if (entry.file) {
           div.dataset.file = entry.file;
@@ -666,7 +687,7 @@
           div.appendChild(contentEl);
         }
         if (accordionEl) div.appendChild(accordionEl);
-        if (!hasToggle && div.dataset.slug) {
+        if (!hasToggle) {
           const footer = appendPermalink(div, '#' + div.dataset.slug, 'Permalink');
           promoteSourceToFooter(contentEl, footer);
         }

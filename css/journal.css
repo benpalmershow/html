@@ -134,6 +134,13 @@ main {
   contain-intrinsic-size: auto none auto 400px;
 }
 
+/* Fallback for browsers without content-visibility support */
+@supports not (content-visibility: auto) {
+  .day.deferred {
+    content-visibility: visible;
+  }
+}
+
 .day,
 .entry {
   scroll-margin-top: calc(var(--journal-sticky-space) + env(safe-area-inset-top, 0px));
@@ -250,7 +257,7 @@ main {
 /* ── Entry ───────────────────────────────────────────────── */
 .entry {
   padding-block: 4px;
-  border-bottom: 1px solid color-mix(in srgb, var(--border-color) 78%, transparent);
+  border-bottom: 1px solid color-mix(in oklab, var(--border-color) 78%, transparent);
 }
 .entry:has(.entry-head[aria-expanded="false"]) {
   padding-block: 0;
@@ -277,7 +284,7 @@ main {
 
 @media (hover: hover) {
   .entry-head.has-toggle:hover {
-    background: color-mix(in srgb, var(--logo-teal) 6%, transparent);
+    background: color-mix(in oklab, var(--logo-teal) 6%, transparent);
     border-radius: var(--radius-sm);
   }
 }
@@ -363,7 +370,7 @@ main {
 
 @media (hover: hover) {
   .entry-head.has-toggle:hover {
-    background: color-mix(in srgb, var(--logo-teal) 6%, transparent);
+    background: color-mix(in oklab, var(--logo-teal) 6%, transparent);
     border-radius: var(--radius-sm);
   }
 }
@@ -939,19 +946,19 @@ main {
    without !important. */
 .entry-tag-chip:where(.tag-financials, .tag-media, .tag-video, .tag-external, .tag-scoutus) {
   color: var(--tag);
-  background: color-mix(in srgb, var(--tag) 8%, transparent);
-  border-color: color-mix(in srgb, var(--tag) 25%, transparent);
+  background: color-mix(in oklab, var(--tag) 8%, transparent);
+  border-color: color-mix(in oklab, var(--tag) 25%, transparent);
 }
 
 @media (hover: hover) {
   .entry-tag-chip:where(.tag-financials, .tag-media, .tag-video, .tag-external, .tag-scoutus):hover {
     color: var(--tag);
-    background: color-mix(in srgb, var(--tag) 16%, transparent);
+    background: color-mix(in oklab, var(--tag) 16%, transparent);
     border-color: var(--tag);
   }
 }
 
-@supports not (color: color-mix(in srgb, black, white)) {
+@supports not (color: color-mix(in oklab, black, white)) {
   .entry-tag-chip:where(.tag-financials, .tag-media, .tag-video, .tag-external) {
     background: var(--bg-secondary);
     border-color: currentColor;
@@ -1010,7 +1017,7 @@ main {
 .entry-copy-btn:focus-visible {
   color: var(--journal-accent);
   border-color: var(--journal-accent);
-  background: color-mix(in srgb, var(--journal-accent) 8%, transparent);
+  background: color-mix(in oklab, var(--journal-accent) 8%, transparent);
 }
 
 .entry-permalink:focus-visible,
@@ -1031,10 +1038,63 @@ main {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: center;
   gap: 0.4rem;
-  margin: 0;
-  padding: 0;
+  margin: 0.6rem 0 0;
+  padding: 0.6rem 0 0;
+  border-top: 1px solid var(--border, #ddd);
+  font-size: 0.75rem;
+}
+
+.entry-disclosure {
+  flex: 1 1 auto;
+  min-width: 200px;
+  text-align: left;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: var(--text-muted, #888);
+  margin: 0.4rem 0 0;
+}
+
+.entry-disclosure .entry-permalink-bottom,
+.entry-disclosure .entry-source-link,
+.entry-disclosure .entry-copy-btn,
+.entry-disclosure .entry-coffee-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  height: auto;
+  min-width: 0;
+  min-height: 0;
+  padding: 0 0.25em;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity 0.15s ease, color 0.15s ease;
+}
+
+.entry-permalink-bottom:hover,
+.entry-source-link:hover,
+.entry-copy-btn:hover,
+.entry-coffee-btn:hover {
+  transform: none;
+  opacity: 0.7;
+  color: var(--journal-accent);
+}
+
+.entry-permalink-bottom:focus-visible,
+.entry-source-link:focus-visible,
+.entry-copy-btn:focus-visible,
+.entry-coffee-btn:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+  border-radius: 2px;
 }
 
 .entry-footer {
@@ -1145,13 +1205,13 @@ html {
 
 /* ── Search match highlight ──────────────────────────────── */
 ::highlight(journal-search) {
-  background-color: color-mix(in srgb, var(--accent-primary) 30%, transparent);
+  background-color: color-mix(in oklab, var(--accent-primary) 30%, transparent);
   color: var(--text-primary);
 }
 
 mark.journal-hl {
   color: inherit;
-  background: color-mix(in srgb, var(--accent-primary) 30%, transparent);
+  background: color-mix(in oklab, var(--accent-primary) 30%, transparent);
   border-radius: 2px;
 }
 
@@ -1263,7 +1323,7 @@ mark.journal-hl {
 .skeleton-day {
   inline-size: 100%;
   padding: 0.5rem 0;
-  border-bottom: 1px solid color-mix(in srgb, var(--border-color) 60%, transparent);
+  border-bottom: 1px solid color-mix(in oklab, var(--border-color) 60%, transparent);
 }
 
 .skeleton-day-date,

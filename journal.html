@@ -153,15 +153,35 @@
       <button id="toggle-all-entries" class="toggle-all-entries" type="button" aria-expanded="false">Expand all</button>
       <p id="journal-status" class="sr-only" role="status" aria-live="polite"></p>
       <div id="feed" aria-busy="true">
-        <div id="feed-loading" class="feed-loading">
-          <div class="loading-spinner"></div>
-          <span>Loading journal entries...</span>
+        <div id="feed-loading" class="feed-loading" aria-hidden="true">
+          <div class="skeleton-day">
+            <span class="skeleton-day-date"></span>
+            <span class="skeleton-day-line"></span>
+            <span class="skeleton-day-line skeleton-day-line-short"></span>
+          </div>
+          <div class="skeleton-day">
+            <span class="skeleton-day-date"></span>
+            <span class="skeleton-day-line"></span>
+            <span class="skeleton-day-line skeleton-day-line-short"></span>
+          </div>
+          <div class="skeleton-day">
+            <span class="skeleton-day-date"></span>
+            <span class="skeleton-day-line"></span>
+          </div>
         </div>
       </div>
+      <p id="resultCount" class="result-count" hidden></p>
       <button id="load-more" class="load-more" type="button" title="this is how you curtail engagement farming">Dopamine</button>
       <p id="empty">No entries found.</p>
     </div>
   </main>
+
+  <dialog id="imageLightbox" class="image-lightbox" aria-label="Image preview">
+    <button type="button" class="image-lightbox-close" aria-label="Close image preview">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
+    <img alt="">
+  </dialog>
 
   <script src="js/markdown.js?v=20261206i"></script>
   <script src="js/chart-renderer.js?v=20261206l"></script>
@@ -184,6 +204,153 @@
       let journalTags = {};
       let activeDays = [];
       let filteredMode = false;
+      let highlightQuery = '';
+      let newEntryKeys = new Set();
+      const resultCountEl = document.getElementById('resultCount');
+      const imageLightbox = document.getElementById('imageLightbox');
+
+      function entryKey(entry) {
+        return entry.file || ((entry.title || '') + '|' + (entry.time || ''));
+      }
+
+      function parseDayTime(date) {
+        const m = /^(\d{2})\/(\d{2})\/(\d{2})$/.exec(String(date || ''));
+        if (!m) return 0;
+        return new Date(2000 + Number(m[3]), Number(m[1]) - 1, Number(m[2])).getTime();
+      }
+
+      function computeNewEntries() {
+        let lastSeen = 0;
+        try { lastSeen = Number(localStorage.getItem('journal-last-seen') || 0); } catch (e) {}
+        newEntryKeys = new Set();
+        if (lastSeen) {
+          allDays.forEach(day => {
+            if (parseDayTime(day.date) > lastSeen) {
+              (day.entries || []).forEach(entry => newEntryKeys.add(entryKey(entry)));
+            }
+          });
+        }
+        try { localStorage.setItem('journal-last-seen', String(Date.now())); } catch (e) {}
+      }
+
+      async function copyText(text, btn) {
+        try {
+          await navigator.clipboard.writeText(text);
+          setStatus('Copied to clipboard');
+          if (btn) {
+            const original = btn.dataset.label || btn.textContent;
+            btn.dataset.label = original;
+            btn.textContent = 'Copied';
+            setTimeout(() => { if (btn) btn.textContent = original; }, 1200);
+          }
+        } catch (e) {
+          setStatus('Copy failed');
+        }
+      }
+
+      function enhanceCodeBlocks(container) {
+        if (!container) return;
+        container.querySelectorAll('pre').forEach(pre => {
+          if (pre.querySelector('.code-copy-btn')) return;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'code-copy-btn';
+          btn.textContent = 'Copy';
+          btn.setAttribute('aria-label', 'Copy code');
+          btn.addEventListener('click', () => copyText(pre.innerText, btn));
+          pre.appendChild(btn);
+        });
+      }
+
+      const HIGHLIGHT_NAME = 'journal-search';
+      function clearHighlights() {
+        if (window.CSS && CSS.highlights && CSS.highlights.delete) CSS.highlights.delete(HIGHLIGHT_NAME);
+        if (feed) feed.querySelectorAll('mark.journal-hl').forEach(mark => {
+          mark.replaceWith(document.createTextNode(mark.textContent));
+        });
+        if (feed) feed.normalize();
+      }
+
+      function highlightMatches(root, query) {
+        if (!root) return;
+        clearHighlights();
+        if (!query) return;
+        const q = String(query).toLowerCase();
+        if (!q) return;
+        if (window.CSS && CSS.highlights && typeof window.Highlight === 'function') {
+          const ranges = [];
+          const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+            acceptNode(node) {
+              if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+              const parent = node.parentElement;
+              if (!parent || parent.closest('script, style, mark.journal-hl')) return NodeFilter.FILTER_REJECT;
+              return NodeFilter.FILTER_ACCEPT;
+            }
+          });
+          let node;
+          while ((node = walker.nextNode())) {
+            const lower = node.nodeValue.toLowerCase();
+            let idx = lower.indexOf(q);
+            while (idx !== -1) {
+              const range = document.createRange();
+              range.setStart(node, idx);
+              range.setEnd(node, idx + q.length);
+              ranges.push(range);
+              idx = lower.indexOf(q, idx + q.length);
+            }
+          }
+          if (ranges.length) CSS.highlights.set(HIGHLIGHT_NAME, new Highlight(...ranges));
+          return;
+        }
+        highlightFallback(root, q);
+      }
+
+      function highlightFallback(root, q) {
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+            const parent = node.parentElement;
+            if (!parent || parent.closest('script, style, mark.journal-hl')) return NodeFilter.FILTER_REJECT;
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+        const nodes = [];
+        let node;
+        while ((node = walker.nextNode())) nodes.push(node);
+        nodes.forEach(textNode => {
+          const text = textNode.nodeValue;
+          const lower = text.toLowerCase();
+          if (!lower.includes(q)) return;
+          const frag = document.createDocumentFragment();
+          let last = 0;
+          let idx = lower.indexOf(q);
+          while (idx !== -1) {
+            frag.appendChild(document.createTextNode(text.slice(last, idx)));
+            const mark = document.createElement('mark');
+            mark.className = 'journal-hl';
+            mark.textContent = text.slice(idx, idx + q.length);
+            frag.appendChild(mark);
+            last = idx + q.length;
+            idx = lower.indexOf(q, last);
+          }
+          frag.appendChild(document.createTextNode(text.slice(last)));
+          textNode.replaceWith(frag);
+        });
+      }
+
+      function openLightbox(src, alt) {
+        if (!imageLightbox) return;
+        const img = imageLightbox.querySelector('img');
+        if (img) { img.src = src; img.alt = alt || ''; }
+        if (typeof imageLightbox.showModal === 'function') imageLightbox.showModal();
+        else imageLightbox.setAttribute('open', '');
+      }
+
+      function closeLightbox() {
+        if (!imageLightbox) return;
+        if (typeof imageLightbox.close === 'function') imageLightbox.close();
+        else imageLightbox.removeAttribute('open');
+      }
 
       function loadSearchIndex() {
         if (searchIndexPromise) return searchIndexPromise;
@@ -237,6 +404,13 @@
         link.append(icon, document.createTextNode(label || 'Permalink'));
         link.setAttribute('aria-label', 'Link to this entry');
         footer.appendChild(link);
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'entry-copy-btn';
+        copyBtn.textContent = 'Copy link';
+        copyBtn.setAttribute('aria-label', 'Copy link to this entry');
+        copyBtn.addEventListener('click', () => copyText(new URL(href, window.location.href).href, copyBtn));
+        footer.appendChild(copyBtn);
         container.appendChild(footer);
         return footer;
       }
@@ -331,6 +505,13 @@
           time.textContent = entry.time;
           metaEl.appendChild(time);
         }
+        if (newEntryKeys.has(entryKey(entry))) {
+          const dot = document.createElement('span');
+          dot.className = 'entry-new-dot';
+          dot.textContent = 'New';
+          dot.setAttribute('aria-label', 'New since last visit');
+          metaEl.appendChild(dot);
+        }
         headEl.appendChild(titleEl);
         headEl.appendChild(metaEl);
 
@@ -362,6 +543,8 @@
             inner.innerHTML = html;
             window.ChartRenderer.render(inner);
             promoteSourceToFooter(inner, entryFooter);
+            enhanceCodeBlocks(inner);
+            if (highlightQuery) highlightMatches(inner, highlightQuery);
           }
           function loadContent() {
             if (loaded) return;
@@ -478,6 +661,8 @@
           contentEl.className = 'entry-content';
           contentEl.innerHTML = normalizeContent(parseInline(entry.content, true));
           window.ChartRenderer.render(contentEl);
+          enhanceCodeBlocks(contentEl);
+          if (highlightQuery) highlightMatches(contentEl, highlightQuery);
           div.appendChild(contentEl);
         }
         if (accordionEl) div.appendChild(accordionEl);
@@ -525,6 +710,14 @@
         emptyEl.textContent = message;
       }
 
+      function updateResultCount() {
+        if (!resultCountEl) return;
+        const shown = feed.querySelectorAll('.entry').length;
+        const total = activeDays.reduce((sum, day) => sum + ((day.entries || []).length), 0);
+        resultCountEl.textContent = `Showing ${shown} of ${total} entries`;
+        resultCountEl.hidden = total === 0 || shown === 0;
+      }
+
       function scrollToHash() {
         const id = window.location.hash.slice(1);
         if (!id) return false;
@@ -564,6 +757,8 @@
         renderIndex += next.length;
         loadMore.classList.toggle('is-visible', renderIndex < activeDays.length);
         emptyEl.style.display = activeDays.length === 0 ? 'block' : 'none';
+        updateResultCount();
+        if (highlightQuery) highlightMatches(feed, highlightQuery);
         if (keepHash !== false && window.location.hash) {
           if (!scrollToHash() && renderIndex < activeDays.length) {
             renderMore(true);
@@ -590,6 +785,8 @@
           emptyEl.style.display = 'none';
         }
         setStatus(`${matching} ${matching === 1 ? 'entry' : 'entries'} found`);
+        updateResultCount();
+        if (highlightQuery) highlightMatches(feed, highlightQuery);
            if (meta && meta.scrollToFilters) {
              const filtersEl = document.getElementById('journal-filters');
              if (filtersEl) filtersEl.scrollIntoView({ behavior: 'smooth' });
@@ -614,7 +811,12 @@
         },
         renderDefault: showDefaultView,
         renderFiltered: renderFilteredDays,
-        setEmptyMessage: setEmptyMessage
+        setEmptyMessage: setEmptyMessage,
+        highlight: function (query) {
+          highlightQuery = query || '';
+          if (highlightQuery) highlightMatches(feed, highlightQuery);
+          else clearHighlights();
+        }
       };
 
       function activateVideo(target) {
@@ -641,6 +843,41 @@
           activateVideo(target);
         }
       });
+      feed.addEventListener('click', function (event) {
+        const img = event.target.closest('.entry-content img, .accordion-inner img');
+        if (!img) return;
+        event.preventDefault();
+        openLightbox(img.currentSrc || img.src, img.alt);
+      });
+      if (imageLightbox) {
+        imageLightbox.addEventListener('click', function (event) {
+          if (event.target === imageLightbox) closeLightbox();
+        });
+        const closeBtn = imageLightbox.querySelector('.image-lightbox-close');
+        if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
+      }
+
+      document.addEventListener('keydown', function (event) {
+        const target = event.target;
+        const typing = target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT' || target.isContentEditable);
+        if (typing || event.metaKey || event.ctrlKey || event.altKey) return;
+        if (event.key === '/') {
+          event.preventDefault();
+          if (typeof window.openJournalSearch === 'function') window.openJournalSearch();
+        } else if (event.key === 'j' || event.key === 'k') {
+          const heads = Array.prototype.slice.call(document.querySelectorAll('.entry-head.has-toggle'));
+          if (!heads.length) return;
+          event.preventDefault();
+          const current = heads.indexOf(document.activeElement);
+          const next = current === -1
+            ? (event.key === 'j' ? 0 : heads.length - 1)
+            : Math.max(0, Math.min(heads.length - 1, current + (event.key === 'j' ? 1 : -1)));
+          const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          heads[next].focus();
+          heads[next].scrollIntoView({ block: 'center', behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+        }
+      });
+
       loadMore.addEventListener('click', function () { renderMore(true); });
 
       const toggleAllBtn = document.getElementById('toggle-all-entries');
@@ -675,6 +912,7 @@
         .then(([data, tags]) => {
           allDays = Array.isArray(data) ? data : [];
           journalTags = tags && typeof tags === 'object' ? tags : {};
+          computeNewEntries();
           const loadingEl = document.getElementById('feed-loading');
           if (loadingEl) loadingEl.style.display = 'none';
           feed.setAttribute('aria-busy', 'false');

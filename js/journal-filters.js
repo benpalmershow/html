@@ -170,6 +170,7 @@
         if (!hasFilters) {
             app.renderDefault();
             app.setEmptyMessage('No entries found.');
+            if (app.highlight) app.highlight('');
             const statusEl = document.getElementById('journal-status');
             if (statusEl) statusEl.textContent = `${totalEntries} ${totalEntries === 1 ? 'entry' : 'entries'}`;
             updateActiveTagUI();
@@ -204,6 +205,7 @@
             totalEntries,
             scrollToFilters: !!opts.scrollToFilters
         });
+        if (app.highlight) app.highlight(currentSearchQuery);
         updateActiveTagUI();
         syncURL();
         updateSearchUI();
@@ -477,4 +479,14 @@
 
     window.initJournalFilters = initJournalFilters;
     window.filterJournalEntries = filterJournalEntries;
+    window.openJournalSearch = function () {
+        const searchBar = document.getElementById('searchBar');
+        const searchInput = document.getElementById('searchInput');
+        if (!searchBar || !searchInput) return;
+        if (searchBar.hidden) {
+            if (searchToggleBtn) searchToggleBtn.click();
+            else searchBar.hidden = false;
+        }
+        searchInput.focus();
+    };
 })();

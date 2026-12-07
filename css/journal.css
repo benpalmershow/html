@@ -974,9 +974,11 @@ main {
   }
 }
 
-/* ── Entry Permalink ─────────────────────────────────────── */
+/* ── Entry footer actions (source, permalink, copy) ──────── */
+/* Compact, standardized buttons pinned to the bottom-right. */
 .entry-permalink,
-.entry-source-link {
+.entry-source-link,
+.entry-copy-btn {
   flex-shrink: 0;
   margin: 0;
   min-block-size: var(--target-size);
@@ -984,23 +986,38 @@ main {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.4rem;
+  gap: 0.35rem;
+  padding: 0.18rem 0.5rem;
   color: var(--text-muted);
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.62rem;
+  font-size: 0.6rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   text-decoration: none;
-  border-bottom: 1px solid transparent;
+  background: transparent;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
 }
 
 .entry-permalink:hover,
 .entry-permalink:focus-visible,
 .entry-source-link:hover,
-.entry-source-link:focus-visible {
+.entry-source-link:focus-visible,
+.entry-copy-btn:hover,
+.entry-copy-btn:focus-visible {
   color: var(--journal-accent);
-  border-bottom-color: var(--journal-accent);
+  border-color: var(--journal-accent);
+  background: color-mix(in srgb, var(--journal-accent) 8%, transparent);
+}
+
+.entry-permalink:focus-visible,
+.entry-source-link:focus-visible,
+.entry-copy-btn:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
 }
 
 .permalink-icon {
@@ -1012,17 +1029,12 @@ main {
 
 .entry-accordion-footer {
   display: flex;
-  align-items: baseline;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: flex-end;
-  gap: 0.85rem;
+  gap: 0.4rem;
   margin: 0;
   padding: 0;
-}
-
-/* When a source link is present it sits on the left and the permalink on the
-   right, sharing a single baseline-aligned row. */
-.entry-accordion-footer.has-source {
-  justify-content: space-between;
 }
 
 .entry-footer {
@@ -1031,7 +1043,6 @@ main {
 
 .entry-permalink-bottom {
   margin: 0;
-  padding: 0;
 }
 
 /* ── Responsive ──────────────────────────────────────────── */
@@ -1129,5 +1140,208 @@ html {
 @media (max-width: 640px) {
   :root {
     --journal-sticky-space: 3.75rem;
+  }
+}
+
+/* ── Search match highlight ──────────────────────────────── */
+::highlight(journal-search) {
+  background-color: color-mix(in srgb, var(--accent-primary) 30%, transparent);
+  color: var(--text-primary);
+}
+
+mark.journal-hl {
+  color: inherit;
+  background: color-mix(in srgb, var(--accent-primary) 30%, transparent);
+  border-radius: 2px;
+}
+
+/* ── New-since-last-visit marker ─────────────────────────── */
+.entry-new-dot {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 1.2rem;
+  padding: 0 0.35rem;
+  color: var(--accent-foreground);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.56rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--journal-accent);
+  border-radius: 999px;
+}
+
+/* ── Code copy button ────────────────────────────────────── */
+.accordion-inner pre,
+.entry-content pre {
+  position: relative;
+}
+
+.code-copy-btn {
+  position: absolute;
+  inset-block-start: 0.4rem;
+  inset-inline-end: 0.4rem;
+  padding: 0.15rem 0.45rem;
+  color: var(--text-muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.62rem;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease, color 0.15s ease;
+}
+
+.accordion-inner pre:hover .code-copy-btn,
+.entry-content pre:hover .code-copy-btn,
+.code-copy-btn:focus-visible {
+  opacity: 1;
+}
+
+.code-copy-btn:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+/* ── Result count ────────────────────────────────────────── */
+.result-count {
+  margin: 0.5rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.result-count[hidden] {
+  display: none;
+}
+
+/* ── Image lightbox ──────────────────────────────────────── */
+.image-lightbox {
+  max-inline-size: 92vw;
+  max-block-size: 88vh;
+  padding: 0;
+  background: transparent;
+  border: 0;
+}
+
+.image-lightbox::backdrop {
+  background: rgba(0, 0, 0, 0.82);
+}
+
+.image-lightbox img {
+  display: block;
+  max-inline-size: 92vw;
+  max-block-size: 88vh;
+  border-radius: var(--radius-lg);
+}
+
+.image-lightbox-close {
+  position: fixed;
+  inset-block-start: 1rem;
+  inset-inline-end: 1rem;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 40px;
+  block-size: 40px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.image-lightbox-close:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* ── Skeleton day placeholders ───────────────────────────── */
+.skeleton-day {
+  inline-size: 100%;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--border-color) 60%, transparent);
+}
+
+.skeleton-day-date,
+.skeleton-day-line {
+  display: block;
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-sm);
+  animation: skeleton-pulse 1.4s ease-in-out infinite;
+}
+
+.skeleton-day-date {
+  inline-size: 30%;
+  block-size: 0.7rem;
+  margin-bottom: 0.6rem;
+}
+
+.skeleton-day-line {
+  inline-size: 90%;
+  block-size: 0.85rem;
+  margin-bottom: 0.4rem;
+}
+
+.skeleton-day-line-short {
+  inline-size: 60%;
+}
+
+@keyframes skeleton-pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 0.9; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-day-date,
+  .skeleton-day-line {
+    animation: none;
+  }
+  .code-copy-btn,
+  .entry-copy-btn {
+    transition: none;
+  }
+}
+
+/* ── Print ───────────────────────────────────────────────── */
+@media print {
+  .page-header,
+  .filter-bar,
+  .toggle-all-entries,
+  .load-more,
+  .result-count,
+  #social-footer,
+  .back-to-top,
+  .entry-copy-btn,
+  .code-copy-btn,
+  .video-placeholder {
+    display: none !important;
+  }
+
+  .content {
+    max-width: none;
+    padding: 0;
+  }
+
+  .day.deferred {
+    content-visibility: visible !important;
+  }
+
+  .accordion[hidden] {
+    display: block !important;
+  }
+
+  .entry {
+    break-inside: avoid;
+  }
+
+  .entry-content a[href]::after,
+  .accordion-inner a[href]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.8em;
+    color: var(--text-muted);
   }
 }

@@ -5469,7 +5469,7 @@ games:
   polymarket_slug: nfl-dal-sea-2026-12-08
   DAL_win_odds: 26.5¢
   SEA_win_odds: 73.5¢
-  lastUpdated: '2026-12-07T01:28:25.564831Z'
+  lastUpdated: '2026-12-07T01:26:26.320357Z'
   odds_history:
   - timestamp: '2026-12-04T01:40:00.055285Z'
     DAL_win_odds: 27.5¢
@@ -5531,6 +5531,9 @@ games:
   - timestamp: '2026-12-07T01:28:25.564831Z'
     DAL_win_odds: 26.5¢
     SEA_win_odds: 73.5¢
+  - timestamp: '2026-12-07T01:26:26.320357Z'
+    DAL_win_odds: 26.5¢
+    SEA_win_odds: 73.5¢
 - id: den-nyj-2026-12-13
   week: 14
   away: DEN
@@ -5555,9 +5558,9 @@ games:
   game_time_iso: '2026-12-07T00:00:00Z'
   url: https://polymarket.com/sports/nfl/nfl-hou-pit-2026-12-07
   polymarket_slug: nfl-hou-pit-2026-12-07
-  HOU_win_odds: 56.5¢
-  PIT_win_odds: 43.5¢
-  lastUpdated: '2026-12-07T01:26:48.004266Z'
+  HOU_win_odds: 54.5¢
+  PIT_win_odds: 45.5¢
+  lastUpdated: '2026-12-07T01:30:08.064452Z'
   odds_history:
   - timestamp: '2026-12-04T01:40:00.055285Z'
     HOU_win_odds: 54.5¢
@@ -5619,6 +5622,9 @@ games:
   - timestamp: '2026-12-07T01:26:48.004266Z'
     HOU_win_odds: 56.5¢
     PIT_win_odds: 43.5¢
+  - timestamp: '2026-12-07T01:30:08.064452Z'
+    HOU_win_odds: 54.5¢
+    PIT_win_odds: 45.5¢
 - id: hou-was-2026-12-13
   week: 14
   away: HOU

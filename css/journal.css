@@ -197,6 +197,14 @@ main {
   color: var(--text-muted);
 }
 
+/* The custom clear button already handles clearing; hide the native
+   WebKit search cancel affordance so two clear controls never show. */
+.search-input::-webkit-search-cancel-button,
+.search-input::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
 .clear-search-btn {
   display: none;
   align-items: center;
@@ -345,6 +353,12 @@ main {
 /* Entire .entry-head is clickable for accordion entries — no separate chevron. */
 .entry-head.has-toggle {
   cursor: pointer;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .entry-head.has-toggle {
+    transition: background-color 0.15s ease;
+  }
 }
 
 @media (hover: hover) {
@@ -532,9 +546,12 @@ main {
 
 /* ── Video Placeholder ───────────────────────────────────── */
 .video-placeholder {
+  --play-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='none' stroke='black' stroke-width='2'/%3E%3Cpolygon points='10 8 16 12 10 16 10 8' fill='black'/%3E%3C/svg%3E");
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 0.55rem;
   box-sizing: border-box;
   width: 100%;
   inline-size: 100%;
@@ -550,6 +567,31 @@ main {
   cursor: pointer;
   min-block-size: var(--target-size);
   min-inline-size: var(--target-size);
+}
+
+.video-placeholder::before {
+  content: "";
+  inline-size: 3.25rem;
+  block-size: 3.25rem;
+  background-color: currentColor;
+  -webkit-mask: var(--play-icon) no-repeat center / contain;
+  mask: var(--play-icon) no-repeat center / contain;
+  opacity: 0.85;
+}
+
+@media (hover: hover) {
+  .video-placeholder:hover::before {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .video-placeholder::before {
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+  .video-placeholder:hover::before {
+    transform: scale(1.06);
+  }
 }
 
 .video-placeholder:focus-visible {
@@ -636,6 +678,18 @@ main {
   font-size: 0.9rem;
   text-align: center;
   text-wrap: balance;
+}
+
+#empty::before {
+  content: "";
+  display: block;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  margin: 0 auto 0.6rem;
+  background-color: currentColor;
+  opacity: 0.55;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3C/svg%3E") no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3C/svg%3E") no-repeat center / contain;
 }
 
 /* ── Loading States ──────────────────────────────────────── */

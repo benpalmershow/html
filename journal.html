@@ -122,7 +122,8 @@
     </header>
 
 <main id="main-content" tabindex="-1">
-  <div class="filter-bar" id="journal-filters" role="toolbar" aria-label="Filter journal entries">
+  <h1 class="sr-only">Journal</h1>
+  <div class="filter-bar" id="journal-filters" role="group" aria-label="Filter journal entries">
       <div class="filters" id="filter-buttons">
         <div class="skeleton-filter-btn skeleton-filter-xs"></div>
         <div class="skeleton-filter-btn skeleton-filter-sm"></div>
@@ -150,7 +151,8 @@
 
     <div class="content">
       <button id="toggle-all-entries" class="toggle-all-entries" type="button" aria-expanded="false">Expand all</button>
-      <div id="feed" aria-live="polite">
+      <p id="journal-status" class="sr-only" role="status" aria-live="polite"></p>
+      <div id="feed" aria-busy="true">
         <div id="feed-loading" class="feed-loading">
           <div class="loading-spinner"></div>
           <span>Loading journal entries...</span>
@@ -169,6 +171,10 @@
       const feed = document.getElementById('feed');
       const emptyEl = document.getElementById('empty');
       const loadMore = document.getElementById('load-more');
+      const statusEl = document.getElementById('journal-status');
+      function setStatus(message) {
+        if (statusEl) statusEl.textContent = message;
+      }
       const mdCache = {};
       const monthLabels = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
       let allDays = [];
@@ -402,11 +408,11 @@
             loadContent();
           });
           headEl.addEventListener('click', event => {
-            if (event.target.closest('a')) return;
+            if (event.target.closest('a, button, input, select, textarea, [contenteditable="true"]')) return;
             toggle();
           });
           headEl.addEventListener('keydown', event => {
-            if (event.target.closest('a')) return;
+            if (event.target.closest('a, button, input, select, textarea, [contenteditable="true"]')) return;
             if (event.key === 'Enter' || event.key === ' ') {
               event.preventDefault();
               toggle();
@@ -522,7 +528,7 @@
       function scrollToHash() {
         const id = window.location.hash.slice(1);
         if (!id) return false;
-        const escaped = id.replace(/"/g, '\\"');
+        const escaped = window.CSS && CSS.escape ? CSS.escape(id) : id.replace(/"/g, '\\"');
         const target = document.getElementById(id)
           || document.querySelector('[data-slug="' + escaped + '"]')
           || document.querySelector('[data-date="' + escaped + '"]');
@@ -578,11 +584,12 @@
         const matching = meta && typeof meta.matchingEntries === 'number' ? meta.matchingEntries : 0;
         const total = meta && typeof meta.totalEntries === 'number' ? meta.totalEntries : 0;
         if (activeDays.length === 0) {
-          setEmptyMessage(total ? `No entries found matching your criteria (${total} total entries)` : 'No entries found.');
+          setEmptyMessage(total ? `No entries match those filters (${total} total entries). Try clearing them.` : 'No entries match those filters. Try clearing them.');
           emptyEl.style.display = 'block';
         } else {
           emptyEl.style.display = 'none';
         }
+        setStatus(`${matching} ${matching === 1 ? 'entry' : 'entries'} found`);
            if (meta && meta.scrollToFilters) {
              const filtersEl = document.getElementById('journal-filters');
              if (filtersEl) filtersEl.scrollIntoView({ behavior: 'smooth' });
@@ -670,6 +677,7 @@
           journalTags = tags && typeof tags === 'object' ? tags : {};
           const loadingEl = document.getElementById('feed-loading');
           if (loadingEl) loadingEl.style.display = 'none';
+          feed.setAttribute('aria-busy', 'false');
 
            showDefaultView();
            setTimeout(updateToggleAllLabel, 0);
@@ -695,6 +703,7 @@
         .catch(() => {
           const loadingEl = document.getElementById('feed-loading');
           if (loadingEl) loadingEl.style.display = 'none';
+          feed.setAttribute('aria-busy', 'false');
           feed.innerHTML = '<p class="journal-load-error">Failed to load journal.json</p>';
           emptyEl.style.display = 'none';
           loadMore.style.display = 'none';

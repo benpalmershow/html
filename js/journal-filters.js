@@ -170,6 +170,8 @@
         if (!hasFilters) {
             app.renderDefault();
             app.setEmptyMessage('No entries found.');
+            const statusEl = document.getElementById('journal-status');
+            if (statusEl) statusEl.textContent = `${totalEntries} ${totalEntries === 1 ? 'entry' : 'entries'}`;
             updateActiveTagUI();
             syncURL();
             updateSearchUI();

@@ -73,6 +73,7 @@ jobs:
           run fetch-manheim python3 scripts/fetch_manheim.py
           run fetch-housing-sentiment python3 scripts/fetch_housing_sentiment.py
           run fetch-sp500-pe python3 scripts/fetch_sp500_pe.py
+          run fetch-sce python3 scripts/fetch_sce.py
 
           echo "failed=$FAILED" >> "$GITHUB_OUTPUT"
 

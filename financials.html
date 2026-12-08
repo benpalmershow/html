@@ -109,6 +109,7 @@
   <!-- Preload critical resources -->
   <link rel="preload" href="js/services.js?v=20261022" as="script">
   <link rel="preload" href="js/utils.js?v=20260816" as="script">
+  <link rel="preload" href="js/color-scales.js?v=20261208" as="script">
   <link rel="preload" href="js/indicators.js?v=20261202d" as="script">
   <link rel="preload" href="js/charts.js?v=20260816" as="script">
   <link rel="preload" href="js/filters.js?v=20260816" as="script">
@@ -261,6 +262,7 @@
   <script src="js/services.js?v=20261022" defer></script>
   <script src="js/html-utils.js?v=20261019" defer></script>
   <script src="js/utils.js?v=20260816" defer></script>
+  <script src="js/color-scales.js?v=20261208" defer></script>
   <script src="js/indicators.js?v=20261202d" defer></script>
   <script src="js/charts.js?v=20260816" defer></script>
   <script src="js/filters.js?v=20260816" defer></script>
@@ -276,12 +278,6 @@
         worldCupScript.src = 'js/world-cup.js?v=20260816';
         worldCupScript.defer = true;
         document.head.appendChild(worldCupScript);
-
-        // Countdown - non-critical
-        const countdownScript = document.createElement('script');
-        countdownScript.src = 'js/countdown.js?v=20260816';
-        countdownScript.defer = true;
-        document.head.appendChild(countdownScript);
 
         // Back to top - non-critical
         const backToTopScript = document.createElement('script');

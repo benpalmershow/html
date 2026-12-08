@@ -24,6 +24,9 @@ import time
 import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
+ET = ZoneInfo("America/New_York")
+SCHED_RE = re.compile(r"scheduled for (\w+ \d{1,2}) at (\d{1,2}):(\d{2})\s*(AM|PM)\s*ET", re.IGNORECASE)
 from pathlib import Path
 
 try:
@@ -168,6 +171,41 @@ def extract_game_links(html):
     return found
 
 
+def fetch_market_scheduled_time(slug, date_str, timeout=30):
+    """Fetch Polymarket market page and extract scheduled game time -> UTC datetime."""
+    url = f"https://polymarket.com/sports/nfl/{slug}"
+    req = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml",
+        },
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            html = resp.read().decode("utf-8")
+    except (urllib.error.URLError, urllib.error.HTTPError) as e:
+        print(f"  market page fetch error {slug}: {e}")
+        return None
+    m = SCHED_RE.search(html)
+    if not m:
+        return None
+    month_day = m.group(1)
+    hour = int(m.group(2))
+    minute = int(m.group(3))
+    ampm = m.group(4).upper()
+    year = date_str.split("-")[0]
+    # build parseable string
+    text = f"{month_day} {year} {hour}:{minute:02d} {ampm}"
+    try:
+        dt = datetime.strptime(text, "%B %d %Y %I:%M %p")
+    except ValueError:
+        try:
+            dt = datetime.strptime(text, "%b %d %Y %I:%M %p")
+        except ValueError:
+            return None
+    dt = dt.replace(tzinfo=ET)
+    return dt.astimezone(timezone.utc)
 def main(dry_run=False, target_week=None):
     doc = load_yaml()
     games = doc.setdefault("games", [])
@@ -206,10 +244,18 @@ def main(dry_run=False, target_week=None):
         computed_week = nfl_week(game_dt)
         if target_week is not None and computed_week != target_week:
             continue
-        game_time = game_dt.strftime("%b %d, %Y %-I:%M %p ET")
-        game_time_iso = game_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
 
         slug = f"nfl-{away.lower()}-{home.lower()}-{date_str}"
+
+        # Fetch actual scheduled game time from market page.
+        sched_utc = fetch_market_scheduled_time(slug, date_str)
+        if sched_utc is not None:
+            game_dt = sched_utc
+            computed_week = nfl_week(game_dt)
+
+        game_time = game_dt.astimezone(ET).strftime("%b %d, %Y %-I:%M %p ET")
+        game_time_iso = game_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+
         game_id = f"{away.lower()}-{home.lower()}-{date_str}"
 
         if slug in existing_slugs:
@@ -235,7 +281,7 @@ def main(dry_run=False, target_week=None):
         existing_slugs.add(slug)
         existing_keys.add((away_abbr, home_abbr, game_time_iso))
         added += 1
-        print(f"  + {away_abbr} @ {home_abbr} ({date_str}) week {week} -> {slug}")
+        print(f"  + {away_abbr} @ {home_abbr} ({date_str}) week {computed_week} -> {slug}")
 
     print(f"\nScanned Polymarket NFL page; added {added} new game(s).")
     save_yaml(doc, dry_run=dry_run)

@@ -360,16 +360,21 @@ const IndicatorRenderers = (function () {
 
     function renderSports(indicator) {
         const rows = [];
-        if (indicator.game_time) {
-            const winnerAbbr = indicator.winner || null;
-            const resultLabel = winnerAbbr
-                ? `Final: ${winnerAbbr} wins`
-                : (indicator.result || indicator.game_time);
-            rows.push(`<span class="month-label">Time:</span> <span class="month-value">${indicator.result ? `<span class="game-final">${resultLabel}</span>` : `<span class="game-countdown" data-game-time="${indicator.game_time_iso}">${indicator.game_time}</span>`}</span>`);
-            if (indicator.url) {
-                rows.push(`<span class="month-label">Source:</span> <span class="month-value"><a href="${indicator.url}" target="_blank" rel="noopener noreferrer">Polymarket</a></span>`);
-            }
+        const winnerAbbr = indicator.winner || null;
+        const resultLabel = winnerAbbr
+            ? `Final: ${winnerAbbr} wins`
+            : (indicator.result || indicator.game_time);
+        if (indicator.game_time_iso) {
+            const d = new Date(indicator.game_time_iso);
+            const localTime = d.toLocaleString(undefined, { weekday: 'short', hour: 'numeric', minute: '2-digit', hour12: true });
+            rows.push(`<span class="month-label">Time:</span> <span class="month-value">${indicator.result ? `<span class="game-final">${resultLabel}</span>` : `<span class="game-time">${localTime}</span>`}</span>`);
+        } else if (indicator.game_time) {
+            rows.push(`<span class="month-label">Time:</span> <span class="month-value">${indicator.result ? `<span class="game-final">${resultLabel}</span>` : `<span class="game-time">${indicator.game_time}</span>`}</span>`);
         }
+        if (indicator.url) {
+            rows.push(`<span class="month-label">Source:</span> <span class="month-value"><a href="${indicator.url}" target="_blank" rel="noopener noreferrer">Polymarket</a></span>`);
+        }
+
 
         // Win odds as a single stacked dual-color bar (same pattern as other prediction markets).
         const winOddsKeys = Object.keys(indicator).filter(key => key.endsWith('_win_odds'));
@@ -658,7 +663,13 @@ latestDataHtml = `
             if (indicator.name === 'GDP') {
                 const pct = parseFloat(String(value));
                 if (!Number.isNaN(pct)) {
-                    return `<span style="color: ${getGdpGrowthColor(pct)}">${String(value || '')}</span>`;
+                    return `<span style="color: ${ColorScales.getGdpGrowthColor(pct)}">${String(value || '')}</span>`;
+                }
+            }
+            if (indicator.name === 'SCE Inflation Expectations (1-Year)') {
+                const pct = parseFloat(String(value));
+                if (!Number.isNaN(pct)) {
+                    return `<span style="color: ${ColorScales.getSceInflationColor(pct)}">${String(value || '')}</span>`;
                 }
             }
             return String(value || '');
@@ -1434,28 +1445,6 @@ function renderIndicatorData(indicator, type, MONTHS, MONTH_LABELS) {
 
 const INLINE_CHANGE_IDS = new Set(['total-nonfarm-employment', 'job-openings', 'private-employment']);
 
-function getCpiYoyColor(pct) {
-    if (pct < 0) return '#3b82f6';         // blue - deflation
-    if (pct <= 2) return '#22c55e';        // green - target range
-    if (pct <= 3) return '#84cc16';        // lime-green
-    if (pct <= 4) return '#eab308';        // yellow
-    if (pct <= 5) return '#f97316';        // orange
-    if (pct <= 6) return '#ef4444';        // red
-    return '#b91c1c';                       // dark red - very high
-}
-
-/* Real GDP growth (SAAR) color scale: contraction is blue, weak growth green,
-   accelerating growth warms through yellow/orange to red for very hot prints. */
-function getGdpGrowthColor(pct) {
-    if (pct < 0) return '#3b82f6';         // blue - contraction
-    if (pct < 2) return '#22c55e';         // green - weak
-    if (pct < 3) return '#84cc16';         // lime-green
-    if (pct < 4) return '#eab308';         // yellow
-    if (pct < 5) return '#f97316';         // orange
-    if (pct < 6) return '#ef4444';         // red
-    return '#b91c1c';                       // dark red - very hot
-}
-
 function hasInlineMonthlyChange(indicator) {
     return INLINE_CHANGE_IDS.has(indicator.id);
 }
@@ -1487,7 +1476,7 @@ function buildExtraHtml(indicator, dataItem, MONTHS) {
         const yoyValue = getCpiYoy(indicator, dataItem);
         if (yoyValue) {
             const pct = parseFloat(yoyValue);
-            const color = getCpiYoyColor(pct);
+            const color = ColorScales.getCpiYoyColor(pct);
             extraHtml = `<span class="month-change month-change-inline" style="color: ${color}">${yoyValue}</span>`;
         }
     }
@@ -1767,7 +1756,7 @@ function buildIndicatorCardHTML({ indicator, DATA_ATTRS, url, explanation, chang
         try { const p = new URL(u).hostname.split('.'); return p.slice(-2).join('.'); } catch { return 'Source'; }
     };
     const sourceLinks = [
-        `<a href="${url}" target="_blank" rel="noopener noreferrer">${indicator.agency}</a>`,
+        `<a href="${url}" target="_blank" rel="noopener noreferrer">${/fred\.stlouisfed\.org/i.test(url) ? 'FRED' : indicator.agency}</a>`,
         indicator.source_url ? `<a href="${indicator.source_url}" target="_blank" rel="noopener noreferrer">${domainLabel(indicator.source_url)}</a>` : '',
         indicator.portwatch_url ? `<a href="${indicator.portwatch_url}" target="_blank" rel="noopener noreferrer">PortWatch</a>` : '',
         indicator.category === 'Prediction Markets' && indicator.kalshi_url ? `<a href="${indicator.kalshi_url}" target="_blank" rel="noopener noreferrer">Kalshi</a>` : '',

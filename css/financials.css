@@ -257,6 +257,8 @@
 
 .indicator-name { font-size: 0.95rem; font-weight: 700; color: var(--text-primary); line-height: 1.2; flex: 1; min-inline-size: 0; word-break: normal; overflow-wrap: break-word; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
 
+.indicator-record { width: 100%; font-size: 0.68rem; color: var(--text-secondary); font-weight: 600; margin-top: 3px; line-height: 1.2; letter-spacing: 0.02em; }
+
 .indicator-title-main { display: inline; }
 .indicator-title-paren {
     display: block;

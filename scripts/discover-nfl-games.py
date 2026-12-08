@@ -168,7 +168,7 @@ def extract_game_links(html):
     return found
 
 
-def main(dry_run=False):
+def main(dry_run=False, target_week=None):
     doc = load_yaml()
     games = doc.setdefault("games", [])
 
@@ -203,7 +203,9 @@ def main(dry_run=False):
         if game_dt < SEASON_START or game_dt > SEASON_END:
             continue
 
-        week = nfl_week(game_dt)
+        computed_week = nfl_week(game_dt)
+        if target_week is not None and computed_week != target_week:
+            continue
         game_time = game_dt.strftime("%b %d, %Y %-I:%M %p ET")
         game_time_iso = game_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
 
@@ -217,7 +219,7 @@ def main(dry_run=False):
 
         new_game = {
             "id": game_id,
-            "week": week,
+            "week": computed_week,
             "away": away_abbr,
             "home": home_abbr,
             "away_full": away_full,
@@ -243,5 +245,6 @@ def main(dry_run=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Discover missing NFL games from Polymarket and add to data/nfl-games.yml.")
     parser.add_argument("--dry-run", action="store_true", help="Preview changes without writing YAML")
+    parser.add_argument("--week", type=int, help="Only add games whose computed NFL week equals this number.")
     args = parser.parse_args()
-    raise SystemExit(main(dry_run=args.dry_run))
+    raise SystemExit(main(dry_run=args.dry_run, target_week=args.week))

@@ -124,8 +124,17 @@ def build_indicator(game):
         "game_time": game["game_time"],
         "game_time_iso": game["game_time_iso"],
         "url": game["url"],
+        "away": away,
+        "home": home,
         "lastUpdated": game.get("lastUpdated", datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")),
     }
+
+    away_record = game.get("away_record")
+    if away_record:
+        indicator["away_record"] = away_record
+    home_record = game.get("home_record")
+    if home_record:
+        indicator["home_record"] = home_record
 
     polymarket_url = game.get("polymarket_url")
     if polymarket_url:

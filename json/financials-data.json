@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-08T01:31:57Z",
+  "lastUpdated": "2026-12-08T02:56:04.226581Z",
   "indices": [
     {
       "id": "fomc-rate-decision-december-2026",
@@ -10323,7 +10323,11 @@
       "game_time": "Dec 13, 2026 12:00 AM ET",
       "game_time_iso": "2026-12-13T00:00:00Z",
       "url": "https://polymarket.com/sports/nfl/nfl-chi-mia-2026-12-13",
-      "lastUpdated": "2026-12-08T01:08:42.70822Z",
+      "away": "CHI",
+      "home": "MIA",
+      "lastUpdated": "2026-12-08T02:52:42.248553Z",
+      "away_record": "10-2",
+      "home_record": "1-11",
       "week": 14,
       "probabilities": {
         "2026-12-08": {
@@ -10363,7 +10367,11 @@
       "game_time": "Dec 13, 2026 12:00 AM ET",
       "game_time_iso": "2026-12-13T00:00:00Z",
       "url": "https://polymarket.com/sports/nfl/nfl-den-nyj-2026-12-13",
-      "lastUpdated": "2026-12-08T01:08:42.70822Z",
+      "away": "DEN",
+      "home": "NYJ",
+      "lastUpdated": "2026-12-08T02:52:42.248553Z",
+      "away_record": "9-3",
+      "home_record": "4-8",
       "week": 14,
       "probabilities": {
         "2026-12-08": {
@@ -10403,7 +10411,11 @@
       "game_time": "Dec 13, 2026 12:00 AM ET",
       "game_time_iso": "2026-12-13T00:00:00Z",
       "url": "https://polymarket.com/sports/nfl/nfl-hou-was-2026-12-13",
-      "lastUpdated": "2026-12-08T01:08:42.70822Z",
+      "away": "HOU",
+      "home": "WAS",
+      "lastUpdated": "2026-12-08T02:52:42.248553Z",
+      "away_record": "5-7",
+      "home_record": "5-6",
       "week": 14,
       "probabilities": {
         "2026-12-08": {
@@ -10443,7 +10455,11 @@
       "game_time": "Dec 13, 2026 12:00 AM ET",
       "game_time_iso": "2026-12-13T00:00:00Z",
       "url": "https://polymarket.com/sports/nfl/nfl-kc-cin-2026-12-13",
-      "lastUpdated": "2026-12-08T01:08:42.70822Z",
+      "away": "KC",
+      "home": "CIN",
+      "lastUpdated": "2026-12-08T02:52:42.248553Z",
+      "away_record": "9-3",
+      "home_record": "8-4",
       "week": 14,
       "probabilities": {
         "2026-12-08": {
@@ -10483,7 +10499,11 @@
       "game_time": "Dec 11, 2026 12:00 AM ET",
       "game_time_iso": "2026-12-11T00:00:00Z",
       "url": "https://polymarket.com/sports/nfl/nfl-min-ne-2026-12-11",
-      "lastUpdated": "2026-12-08T01:08:42.70822Z",
+      "away": "MIN",
+      "home": "NE",
+      "lastUpdated": "2026-12-08T02:52:42.248553Z",
+      "away_record": "9-3",
+      "home_record": "7-5",
       "week": 14,
       "probabilities": {
         "2026-12-08": {
@@ -10523,7 +10543,11 @@
       "game_time": "Dec 13, 2026 12:00 AM ET",
       "game_time_iso": "2026-12-13T00:00:00Z",
       "url": "https://polymarket.com/sports/nfl/nfl-tb-bal-2026-12-13",
-      "lastUpdated": "2026-12-08T01:08:42.70822Z",
+      "away": "TB",
+      "home": "BAL",
+      "lastUpdated": "2026-12-08T02:52:42.248553Z",
+      "away_record": "4-8",
+      "home_record": "4-8",
       "week": 14,
       "probabilities": {
         "2026-12-08": {
@@ -10563,7 +10587,11 @@
       "game_time": "Dec 13, 2026 12:00 AM ET",
       "game_time_iso": "2026-12-13T00:00:00Z",
       "url": "https://polymarket.com/sports/nfl/nfl-ten-det-2026-12-13",
-      "lastUpdated": "2026-12-08T01:08:42.70822Z",
+      "away": "TEN",
+      "home": "DET",
+      "lastUpdated": "2026-12-08T02:52:42.248553Z",
+      "away_record": "2-10",
+      "home_record": "9-3",
       "week": 14,
       "probabilities": {
         "2026-12-08": {
@@ -10593,6 +10621,360 @@
       },
       "TEN_win_odds": "18",
       "DET_win_odds": "82"
+    },
+    {
+      "id": "atl-cle-2026-12-13",
+      "category": "Prediction Markets",
+      "agency": "Polymarket",
+      "name": "ATL @ CLE",
+      "game_title": "Atlanta Falcons @ Cleveland Browns",
+      "game_time": "Dec 13, 2026 12:00 AM ET",
+      "game_time_iso": "2026-12-13T00:00:00Z",
+      "url": "https://polymarket.com/sports/nfl/nfl-atl-cle-2026-12-13",
+      "away": "ATL",
+      "home": "CLE",
+      "lastUpdated": "2026-12-08T02:52:42.248553Z",
+      "away_record": "3-9",
+      "home_record": "7-5",
+      "week": 14,
+      "probabilities": {
+        "2026-12-08": {
+          "ATL_win_odds": "34",
+          "CLE_win_odds": "66"
+        },
+        "2026-12-06": {
+          "ATL_win_odds": "37",
+          "CLE_win_odds": "63"
+        },
+        "2026-12-10": {
+          "ATL_win_odds": "36",
+          "CLE_win_odds": "64"
+        },
+        "2026-12-11": {
+          "ATL_win_odds": "33",
+          "CLE_win_odds": "67"
+        },
+        "2026-12-12": {
+          "ATL_win_odds": "35",
+          "CLE_win_odds": "65"
+        },
+        "2026-12-13": {
+          "ATL_win_odds": "34",
+          "CLE_win_odds": "66"
+        }
+      },
+      "ATL_win_odds": "34",
+      "CLE_win_odds": "66"
+    },
+    {
+      "id": "buf-gb-2026-12-14",
+      "category": "Prediction Markets",
+      "agency": "Polymarket",
+      "name": "BUF @ GB",
+      "game_title": "Buffalo Bills @ Green Bay Packers",
+      "game_time": "Dec 14, 2026 12:00 AM ET",
+      "game_time_iso": "2026-12-14T00:00:00Z",
+      "url": "https://polymarket.com/sports/nfl/nfl-buf-gb-2026-12-14",
+      "away": "BUF",
+      "home": "GB",
+      "lastUpdated": "2026-12-08T02:54:43.002562Z",
+      "away_record": "10-2",
+      "home_record": "7-5",
+      "week": 14,
+      "probabilities": {
+        "2026-12-08": {
+          "BUF_win_odds": "58",
+          "GB_win_odds": "42"
+        },
+        "2026-12-07": {
+          "BUF_win_odds": "61",
+          "GB_win_odds": "39"
+        },
+        "2026-12-09": {
+          "BUF_win_odds": "56",
+          "GB_win_odds": "44"
+        },
+        "2026-12-11": {
+          "BUF_win_odds": "60",
+          "GB_win_odds": "40"
+        },
+        "2026-12-12": {
+          "BUF_win_odds": "57",
+          "GB_win_odds": "43"
+        },
+        "2026-12-13": {
+          "BUF_win_odds": "59",
+          "GB_win_odds": "41"
+        },
+        "2026-12-14": {
+          "BUF_win_odds": "58",
+          "GB_win_odds": "42"
+        }
+      },
+      "BUF_win_odds": "58",
+      "GB_win_odds": "42"
+    },
+    {
+      "id": "ind-phi-2026-12-13",
+      "category": "Prediction Markets",
+      "agency": "Polymarket",
+      "name": "IND @ PHI",
+      "game_title": "Indianapolis Colts @ Philadelphia Eagles",
+      "game_time": "Dec 13, 2026 12:00 AM ET",
+      "game_time_iso": "2026-12-13T00:00:00Z",
+      "url": "https://polymarket.com/sports/nfl/nfl-ind-phi-2026-12-13",
+      "away": "IND",
+      "home": "PHI",
+      "lastUpdated": "2026-12-08T02:52:42.248553Z",
+      "away_record": "3-9",
+      "home_record": "4-8",
+      "week": 14,
+      "probabilities": {
+        "2026-12-08": {
+          "IND_win_odds": "40",
+          "PHI_win_odds": "60"
+        },
+        "2026-12-06": {
+          "IND_win_odds": "43",
+          "PHI_win_odds": "57"
+        },
+        "2026-12-10": {
+          "IND_win_odds": "42",
+          "PHI_win_odds": "58"
+        },
+        "2026-12-11": {
+          "IND_win_odds": "39",
+          "PHI_win_odds": "61"
+        },
+        "2026-12-12": {
+          "IND_win_odds": "41",
+          "PHI_win_odds": "59"
+        },
+        "2026-12-13": {
+          "IND_win_odds": "40",
+          "PHI_win_odds": "60"
+        }
+      },
+      "IND_win_odds": "40",
+      "PHI_win_odds": "60"
+    },
+    {
+      "id": "la-sf-2026-12-13",
+      "category": "Prediction Markets",
+      "agency": "Polymarket",
+      "name": "LAR @ SF",
+      "game_title": "Los Angeles Rams @ San Francisco 49ers",
+      "game_time": "Dec 13, 2026 12:00 AM ET",
+      "game_time_iso": "2026-12-13T00:00:00Z",
+      "url": "https://polymarket.com/sports/nfl/nfl-la-sf-2026-12-13",
+      "away": "LAR",
+      "home": "SF",
+      "lastUpdated": "2026-12-08T02:52:42.248553Z",
+      "away_record": "7-5",
+      "home_record": "11-1",
+      "week": 14,
+      "probabilities": {
+        "2026-12-08": {
+          "LAR_win_odds": "30",
+          "SF_win_odds": "70"
+        },
+        "2026-12-06": {
+          "LAR_win_odds": "33",
+          "SF_win_odds": "67"
+        },
+        "2026-12-10": {
+          "LAR_win_odds": "32",
+          "SF_win_odds": "68"
+        },
+        "2026-12-11": {
+          "LAR_win_odds": "29",
+          "SF_win_odds": "71"
+        },
+        "2026-12-12": {
+          "LAR_win_odds": "31",
+          "SF_win_odds": "69"
+        },
+        "2026-12-13": {
+          "LAR_win_odds": "30",
+          "SF_win_odds": "70"
+        }
+      },
+      "LAR_win_odds": "30",
+      "SF_win_odds": "70"
+    },
+    {
+      "id": "lac-lv-2026-12-13",
+      "category": "Prediction Markets",
+      "agency": "Polymarket",
+      "name": "LAC @ LV",
+      "game_title": "Los Angeles Chargers @ Las Vegas Raiders",
+      "game_time": "Dec 13, 2026 12:00 AM ET",
+      "game_time_iso": "2026-12-13T00:00:00Z",
+      "url": "https://polymarket.com/sports/nfl/nfl-lac-lv-2026-12-13",
+      "away": "LAC",
+      "home": "LV",
+      "lastUpdated": "2026-12-08T02:52:42.248553Z",
+      "away_record": "1-11",
+      "home_record": "5-7",
+      "week": 14,
+      "probabilities": {
+        "2026-12-08": {
+          "LAC_win_odds": "38",
+          "LV_win_odds": "62"
+        },
+        "2026-12-06": {
+          "LAC_win_odds": "41",
+          "LV_win_odds": "59"
+        },
+        "2026-12-10": {
+          "LAC_win_odds": "40",
+          "LV_win_odds": "60"
+        },
+        "2026-12-11": {
+          "LAC_win_odds": "37",
+          "LV_win_odds": "63"
+        },
+        "2026-12-12": {
+          "LAC_win_odds": "39",
+          "LV_win_odds": "61"
+        },
+        "2026-12-13": {
+          "LAC_win_odds": "38",
+          "LV_win_odds": "62"
+        }
+      },
+      "LAC_win_odds": "38",
+      "LV_win_odds": "62"
+    },
+    {
+      "id": "no-car-2026-12-13",
+      "category": "Prediction Markets",
+      "agency": "Polymarket",
+      "name": "NO @ CAR",
+      "game_title": "New Orleans Saints @ Carolina Panthers",
+      "game_time": "Dec 13, 2026 12:00 AM ET",
+      "game_time_iso": "2026-12-13T00:00:00Z",
+      "url": "https://polymarket.com/sports/nfl/nfl-no-car-2026-12-13",
+      "away": "NO",
+      "home": "CAR",
+      "lastUpdated": "2026-12-08T02:52:42.248553Z",
+      "away_record": "3-9",
+      "home_record": "6-6",
+      "week": 14,
+      "probabilities": {
+        "2026-12-08": {
+          "NO_win_odds": "30",
+          "CAR_win_odds": "70"
+        },
+        "2026-12-06": {
+          "NO_win_odds": "33",
+          "CAR_win_odds": "67"
+        },
+        "2026-12-10": {
+          "NO_win_odds": "32",
+          "CAR_win_odds": "68"
+        },
+        "2026-12-11": {
+          "NO_win_odds": "29",
+          "CAR_win_odds": "71"
+        },
+        "2026-12-12": {
+          "NO_win_odds": "31",
+          "CAR_win_odds": "69"
+        },
+        "2026-12-13": {
+          "NO_win_odds": "30",
+          "CAR_win_odds": "70"
+        }
+      },
+      "NO_win_odds": "30",
+      "CAR_win_odds": "70"
+    },
+    {
+      "id": "nyg-sea-2026-12-13",
+      "category": "Prediction Markets",
+      "agency": "Polymarket",
+      "name": "NYG @ SEA",
+      "game_title": "New York Giants @ Seattle Seahawks",
+      "game_time": "Dec 13, 2026 12:00 AM ET",
+      "game_time_iso": "2026-12-13T00:00:00Z",
+      "url": "https://polymarket.com/sports/nfl/nfl-nyg-sea-2026-12-13",
+      "away": "NYG",
+      "home": "SEA",
+      "lastUpdated": "2026-12-08T02:54:43.002562Z",
+      "away_record": "7-4",
+      "home_record": "6-5",
+      "week": 14,
+      "probabilities": {
+        "2026-12-08": {
+          "NYG_win_odds": "28",
+          "SEA_win_odds": "72"
+        },
+        "2026-12-06": {
+          "NYG_win_odds": "31",
+          "SEA_win_odds": "69"
+        },
+        "2026-12-10": {
+          "NYG_win_odds": "30",
+          "SEA_win_odds": "70"
+        },
+        "2026-12-11": {
+          "NYG_win_odds": "27",
+          "SEA_win_odds": "73"
+        },
+        "2026-12-12": {
+          "NYG_win_odds": "29",
+          "SEA_win_odds": "71"
+        },
+        "2026-12-13": {
+          "NYG_win_odds": "28",
+          "SEA_win_odds": "72"
+        }
+      },
+      "NYG_win_odds": "28",
+      "SEA_win_odds": "72"
+    },
+    {
+      "id": "pit-jax-2026-12-15",
+      "category": "Prediction Markets",
+      "agency": "Polymarket",
+      "name": "PIT @ JAX",
+      "game_title": "Pittsburgh Steelers @ Jacksonville Jaguars",
+      "game_time": "Dec 15, 2026 12:00 AM ET",
+      "game_time_iso": "2026-12-15T00:00:00Z",
+      "url": "https://polymarket.com/sports/nfl/nfl-pit-jax-2026-12-15",
+      "away": "PIT",
+      "home": "JAX",
+      "lastUpdated": "2026-12-08T02:54:43.002562Z",
+      "week": 14,
+      "probabilities": {
+        "2026-12-08": {
+          "PIT_win_odds": "28",
+          "JAX_win_odds": "72"
+        },
+        "2026-12-10": {
+          "PIT_win_odds": "26",
+          "JAX_win_odds": "74"
+        },
+        "2026-12-12": {
+          "PIT_win_odds": "30",
+          "JAX_win_odds": "70"
+        },
+        "2026-12-13": {
+          "PIT_win_odds": "27",
+          "JAX_win_odds": "73"
+        },
+        "2026-12-14": {
+          "PIT_win_odds": "29",
+          "JAX_win_odds": "71"
+        },
+        "2026-12-15": {
+          "PIT_win_odds": "28",
+          "JAX_win_odds": "72"
+        }
+      },
+      "PIT_win_odds": "28",
+      "JAX_win_odds": "72"
     }
   ]
 }

@@ -4334,6 +4334,46 @@
       }
     },
     {
+      "id": "sp500-pe-ratio",
+      "category": "Business Indicators",
+      "color": "#9b59b6",
+      "agency": "S&P / Multpl",
+      "name": "S&P 500 P/E Ratio",
+      "lastUpdated": "2026-12-07T22:45:46Z",
+      "releaseDay": 0,
+      "url": "https://historyofmarket.com/sp500/pe-by-year",
+      "change": "",
+      "explanation": "The S&P 500 Price-to-Earnings (P/E) ratio measures the index price divided by the aggregate earnings of its constituent companies. It is a key valuation metric for U.S. equities. Historical extremes: 1973 peak of 18.0x before the bear market, 1975 trough of 8.0x during the recession. The long-term average is approximately 16x. Current level of 24x suggests elevated valuations relative to history.",
+      "newMonth": true,
+      "releaseTimeISO": "2026-12-07T22:45:46Z",
+      "releaseTimeZone": "America/New_York",
+      "2026": {
+        "january": "27.98",
+        "february": "29.39",
+        "march": "27.89"
+      },
+      "2025": {
+        "january": "28.16",
+        "february": "28.15",
+        "march": "26.23",
+        "april": "24.56",
+        "may": "26.34",
+        "june": "27.10",
+        "july": "27.81",
+        "august": "27.84",
+        "september": "28.13",
+        "october": "29.22",
+        "november": "29.26",
+        "december": "29.25"
+      },
+      "1975": {
+        "december": "8"
+      },
+      "1973": {
+        "december": "18"
+      }
+    },
+    {
       "id": "building-permits",
       "2026": {
         "january": "1,393,000",
@@ -10264,91 +10304,6 @@
       },
       "WAS_win_odds": "0",
       "TEN_win_odds": "100"
-    },
-    {
-      "id": "conviction-partners-portfolio",
-      "category": "Venture Capital",
-      "name": "Conviction Partners Portfolio",
-      "color": "#2C5F5A",
-      "agency": "Conviction Partners",
-      "lastUpdated": "2026-12-06T00:00:00Z",
-      "releaseDay": 0,
-      "portfolio_links": {
-        "Baseten": "https://www.baseten.co",
-        "Cartesia": "https://cartesia.ai",
-        "Cognition": "https://cognition.ai",
-        "Corridor": "https://corridor.dev",
-        "Distributed Spectrum": "https://distributedspectrum.com",
-        "Enigma": "https://enigma.io",
-        "Harvey": "https://harvey.ai",
-        "HeyGen": "https://heygen.com",
-        "Instinct": "https://instinct.com/",
-        "Keenable": "https://keenable.com",
-        "Latent": "https://latent.health",
-        "Listen Labs": "https://listenlabs.ai",
-        "Mistral": "https://mistral.ai",
-        "Onyx": "https://onyx.app",
-        "Open Evidence": "https://openevidence.com",
-        "Quadrillion": "https://quadrillion.ai",
-        "RunSybil": "https://runsybil.com",
-        "Sierra": "https://sierra.ai",
-        "Sola": "https://sola.ai",
-        "Sunday": "https://sundayrobotics.com",
-        "Trajectory": "https://trajectory.ai",
-        "Watney": "https://watney.ai",
-        "Yutori": "https://yutori.ai"
-      },
-      "portfolio_colors": {
-        "Baseten": "#377255",
-        "Cartesia": "#6350A1",
-        "Cognition": "#A95236",
-        "Corridor": "#4E5E9C",
-        "Distributed Spectrum": "#39737A",
-        "Enigma": "#357459",
-        "Harvey": "#3C516C",
-        "HeyGen": "#64429B",
-        "Instinct": "#8F3F4A",
-        "Keenable": "#8A642D",
-        "Latent": "#705083",
-        "Listen Labs": "#657A34",
-        "Mistral": "#A3661F",
-        "Onyx": "#404040",
-        "Open Evidence": "#356A9C",
-        "Quadrillion": "#584A8B",
-        "RunSybil": "#2F7075",
-        "Sierra": "#34745B",
-        "Sola": "#9B5331",
-        "Sunday": "#36734D",
-        "Trajectory": "#3E5F93",
-        "Watney": "#45737C",
-        "Yutori": "#8B4F67"
-      },
-      "portfolio_descriptions": {
-        "Baseten": "Machine learning model deployment and inference platform",
-        "Cartesia": "Real-time, low-latency voice AI (Sonic foundation model)",
-        "Cognition": "Applied AI lab building autonomous software engineering agents (Devin)",
-        "Corridor": "AI-powered developer tools and coding agent infrastructure",
-        "Distributed Spectrum": "Radio frequency and spectrum intelligence platform",
-        "Enigma": "Financial data enrichment and analytics for institutions",
-        "Harvey": "Generative AI platform for legal professionals and law firms",
-        "HeyGen": "AI video generation and avatar platform",
-        "Instinct": "Personal AI assistant that handles everyday tasks across apps and devices",
-        "Keenable": "AI-powered productivity and workflow assistant",
-        "Latent": "Health AI platform for clinical data and care delivery",
-        "Listen Labs": "AI-driven market research and consumer insights",
-        "Mistral": "Frontier large language models and AI products",
-        "Onyx": "Enterprise AI search and workplace knowledge assistant",
-        "Open Evidence": "AI for medical evidence and clinical decision support",
-        "Quadrillion": "AI platform for quantitative analysis and modeling",
-        "RunSybil": "AI security and red teaming for generative AI systems",
-        "Sierra": "Conversational AI platform for customer service and support",
-        "Sola": "AI workflow automation for business operations",
-        "Sunday": "Restaurant robotics and automation technology",
-        "Trajectory": "AI platform for planning and decision intelligence",
-        "Watney": "AI agent infrastructure and automation",
-        "Yutori": "AI personal assistant and productivity agent"
-      },
-      "explanation": "Illustrative breakdown of Conviction Partners disclosed portfolio companies. Each card is sized to fit its company's name and description and does not represent capital allocation. Several additional portfolio companies remain in stealth and are not shown."
     }
   ]
 }

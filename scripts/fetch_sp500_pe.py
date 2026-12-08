@@ -1,0 +1,161 @@
+#!/usr/bin/env python3
+"""
+Fetch S&P 500 P/E Ratio from historyofmarket.com API and update the
+"sp500-pe-ratio" indicator in json/financials-data.json.
+
+Source: https://historyofmarket.com/api/sp500/pe.json
+- Monthly trailing P/E data from Robert Shiller's dataset
+- Updated monthly with a lag (latest reading is typically previous month)
+- The API returns monthly observations; we store as monthly keys (january, february, etc.)
+
+Usage:
+  python3 scripts/fetch_sp500_pe.py            # fetch and update the JSON
+  python3 scripts/fetch_sp500_pe.py --dry-run  # preview changes without writing
+"""
+from fetch_utils import atomic_write_json, http_get
+import argparse
+import json
+import logging
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+try:
+    import requests
+except ImportError:
+    print("requests is required. Install with: pip install requests")
+    sys.exit(1)
+
+ROOT = Path(__file__).resolve().parent.parent
+FINANCIALS_PATH = ROOT / "json" / "financials-data.json"
+
+API_URL = "https://historyofmarket.com/api/sp500/pe.json"
+
+MONTH_KEYS = [
+    "january", "february", "march", "april", "may", "june",
+    "july", "august", "september", "october", "november", "december"
+]
+
+logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
+logger = logging.getLogger(__name__)
+
+
+def fetch_pe_data():
+    resp = http_get(API_URL)
+    if resp.status_code != 200:
+        logger.error("API returned status %s", resp.status_code)
+        return None
+    return resp.json()
+
+
+def parse_monthly(data):
+    """
+    Extract monthly values from the monthly data.
+    Returns dict: {year_str: {month_key: value_str}}
+    """
+    monthly = data.get("pe", [])
+    if not monthly:
+        return {}
+
+    # Filter to entries with valid numeric values and dates
+    valid_entries = []
+    for entry in monthly:
+        date_str = entry.get("date")
+        value = entry.get("value")
+        if not date_str or value is None:
+            continue
+        try:
+            dt = datetime.fromisoformat(date_str.replace("Z", "+00:00"))
+            val = float(value)
+            valid_entries.append((dt, val))
+        except (ValueError, TypeError):
+            continue
+
+    if not valid_entries:
+        return {}
+
+    # Sort by date
+    valid_entries.sort(key=lambda x: x[0])
+
+    # Group by year and month, taking the latest value for each month
+    yearly = {}
+    for dt, val in valid_entries:
+        year = dt.year
+        month_idx = dt.month - 1
+        month_key = MONTH_KEYS[month_idx]
+        year_str = str(year)
+        if year_str not in yearly:
+            yearly[year_str] = {}
+        # Overwrite so we get the latest value for each month
+        yearly[year_str][month_key] = f"{val:.2f}"
+
+    return yearly
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--dry-run", action="store_true")
+    args = parser.parse_args()
+
+    now = datetime.now(timezone.utc)
+    current_year = now.year
+
+    logger.info("Fetching S&P 500 P/E ratio from %s", API_URL)
+    data = fetch_pe_data()
+    if not data:
+        logger.error("No data returned from API")
+        sys.exit(1)
+
+    yearly = parse_monthly(data)
+    if not yearly:
+        logger.error("Could not parse monthly data")
+        sys.exit(1)
+
+    logger.info("Parsed %d years of monthly data", len(yearly))
+
+    # Only update current year and previous year (like other monthly fetchers)
+    target_years = {str(current_year), str(current_year - 1)}
+    yearly = {y: m for y, m in yearly.items() if y in target_years}
+    logger.info("Updating years: %s", ", ".join(sorted(yearly.keys())))
+
+    # Load current financials data
+    financials = json.loads(FINANCIALS_PATH.read_text())
+
+    # Find the indicator
+    indicator = None
+    for idx in financials.get("indices", []):
+        if idx.get("id") == "sp500-pe-ratio":
+            indicator = idx
+            break
+
+    if indicator is None:
+        logger.error("sp500-pe-ratio indicator not found in financials-data.json")
+        sys.exit(1)
+
+    changed = False
+    for year_str, months in yearly.items():
+        year_obj = indicator.setdefault(year_str, {})
+        for month_key, value in months.items():
+            if year_obj.get(month_key) != value:
+                year_obj[month_key] = value
+                changed = True
+                logger.info("Set %s %s = %s", year_str, month_key, value)
+
+    if args.dry_run:
+        print(json.dumps(yearly, indent=2))
+        return
+
+    if not changed:
+        logger.info("No S&P 500 P/E data changes; skipping write")
+        indicator["newMonth"] = False
+        return
+
+    indicator["newMonth"] = True
+    indicator["lastUpdated"] = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+    indicator["releaseTimeISO"] = now.replace(microsecond=0).isoformat().replace("+00:00", "Z")
+    atomic_write_json(FINANCIALS_PATH, financials)
+    logger.info("Updated %s", FINANCIALS_PATH)
+
+
+if __name__ == "__main__":
+    main()

@@ -4,31 +4,30 @@ from __future__ import annotations
 
 import json
 import time
-import urllib.error
-import urllib.parse
-import urllib.request
 from datetime import datetime, timezone
+
+from fetch_utils import http_get
 
 GAMMA_BASE = "https://gamma-api.polymarket.com/events"
 
 
 def fetch_event(slug, max_retries=3, timeout=30, user_agent="howdy-stranger-nfl-odds/1.0"):
-    """Fetch event data from Polymarket gamma API with retry logic."""
-    url = f"{GAMMA_BASE}?slug={urllib.parse.quote(slug)}"
-    req = urllib.request.Request(url, headers={"User-Agent": user_agent})
+    """Fetch event data from Polymarket gamma API with retry logic.
+
+    Uses fetch_utils.http_get for consistent User-Agent, timeout, and
+    exponential-backoff retries across all fetchers.
+    """
+    url = f"{GAMMA_BASE}?slug={slug}"
     last_err = None
     for attempt in range(max_retries):
         try:
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
-                return json.loads(resp.read().decode("utf-8"))
-        except (urllib.error.URLError, urllib.error.HTTPError) as e:
+            resp = http_get(url, timeout=timeout, headers={"User-Agent": user_agent})
+            return json.loads(resp.text)
+        except Exception as e:
             last_err = e
             if attempt < max_retries - 1:
                 wait_time = 2 ** attempt
                 time.sleep(wait_time)
-        except Exception as e:
-            last_err = e
-            raise
     raise last_err
 
 

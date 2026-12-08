@@ -19,15 +19,12 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import random
 import re
 import time
-import urllib.error
-import urllib.request
 from datetime import datetime, timedelta, timezone
-from zoneinfo import ZoneInfo
-ET = ZoneInfo("America/New_York")
-SCHED_RE = re.compile(r"scheduled for (\w+ \d{1,2}) at (\d{1,2}):(\d{2})\s*(AM|PM)\s*ET", re.IGNORECASE)
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 try:
     import yaml
@@ -35,13 +32,27 @@ except ImportError:
     print("PyYAML is required. Install with: pip install pyyaml")
     raise SystemExit(1)
 
-ROOT = Path(__file__).resolve().parent.parent
-YAML_PATH = ROOT / "data" / "nfl-games.yml"
-POLYPAGE_URL = "https://polymarket.com/sports/nfl"
+try:
+    from bs4 import BeautifulSoup
+except ImportError:
+    print("beautifulsoup4 is required. Install with: pip install beautifulsoup4")
+    raise SystemExit(1)
 
-# NFL season 2026: week 1 kicks off Thursday 2026-09-10.
-SEASON_START = datetime(2026, 9, 10, tzinfo=timezone.utc)
-SEASON_END = datetime(2027, 2, 28, tzinfo=timezone.utc)
+from fetch_utils import http_get, atomic_write_text
+
+ET = ZoneInfo("America/New_York")
+SLUG_RE = re.compile(r"/sports/nfl/nfl-([a-z]+)-([a-z]+)-(\d{4}-\d{2}-\d{2})")
+SCHED_RE = re.compile(r"scheduled for (\w+ \d{1,2}) at (\d{1,2}):(\d{2})\s*(AM|PM)\s*ET", re.IGNORECASE)
+
+# Default season bounds (used when YAML has no games yet).
+DEFAULT_SEASON_START = datetime(2026, 9, 10, tzinfo=timezone.utc)
+DEFAULT_SEASON_END = datetime(2027, 2, 28, tzinfo=timezone.utc)
+
+# Polymarket slug abbreviation -> canonical team abbreviation.
+# Some slugs use short forms (e.g. "la" for Rams vs "lac" for Chargers).
+SLUG_ABBREV_MAP = {
+    "la": "LAR",
+}
 
 # Team abbreviation -> full name (authoritative, from existing YAML).
 ABBREV_TO_FULL = {
@@ -79,14 +90,9 @@ ABBREV_TO_FULL = {
     "WAS": "Washington Commanders",
 }
 
-# Slug pattern: /sports/nfl/nfl-<away>-<home>-<YYYY-MM-DD>
-SLUG_RE = re.compile(r"/sports/nfl/nfl-([a-z]+)-([a-z]+)-(\d{4}-\d{2}-\d{2})")
-
-# Polymarket slug abbreviation -> canonical team abbreviation.
-# Some slugs use short forms (e.g. "la" for Rams vs "lac" for Chargers).
-SLUG_ABBREV_MAP = {
-    "la": "LAR",
-}
+ROOT = Path(__file__).resolve().parent.parent
+YAML_PATH = ROOT / "data" / "nfl-games.yml"
+POLYPAGE_URL = "https://polymarket.com/sports/nfl"
 
 
 def load_yaml():
@@ -102,8 +108,26 @@ def save_yaml(doc, dry_run=False):
         print("--- dry run: YAML would be written ---")
         print(rendered)
         return
-    from fetch_utils import atomic_write_text
     atomic_write_text(YAML_PATH, rendered)
+
+
+def derive_season_bounds(games):
+    """Derive SEASON_START/SEASON_END from existing game dates, falling back
+    to defaults when the YAML is empty."""
+    dates = []
+    for g in games:
+        iso = g.get("game_time_iso")
+        if not iso:
+            continue
+        try:
+            dates.append(datetime.fromisoformat(iso.replace("Z", "+00:00")))
+        except ValueError:
+            continue
+    if not dates:
+        return DEFAULT_SEASON_START, DEFAULT_SEASON_END
+    season_start = min(dates)
+    season_end = max(dates) + timedelta(days=180)  # allow ~6 months after last game
+    return season_start, season_end
 
 
 def abbrev_full(abbr):
@@ -128,9 +152,9 @@ def parse_iso(value):
         return None
 
 
-def nfl_week(game_dt):
+def nfl_week(game_dt, season_start):
     """Compute NFL week (1-based) from a game datetime. Week 1 = first Thursday
-    on/after SEASON_START; a game's week is the week of the Thursday on or
+    on/after season_start; a game's week is the week of the Thursday on or
     before its date."""
     if game_dt is None:
         return None
@@ -138,24 +162,18 @@ def nfl_week(game_dt):
     while thursday.weekday() != 3:
         thursday -= timedelta(days=1)
     thursday = thursday.replace(hour=0, minute=0, second=0, microsecond=0)
-    if thursday < SEASON_START.replace(hour=0, minute=0, second=0, microsecond=0):
-        thursday = SEASON_START.replace(hour=0, minute=0, second=0, microsecond=0)
-    return ((thursday - SEASON_START).days // 7) + 1
+    season_thursday = season_start.replace(hour=0, minute=0, second=0, microsecond=0)
+    if thursday < season_thursday:
+        thursday = season_thursday
+    return ((thursday - season_thursday).days // 7) + 1
 
 
 def fetch_polymarket_page(timeout=30):
     """Fetch the Polymarket NFL sports page HTML."""
-    req = urllib.request.Request(
-        POLYPAGE_URL,
-        headers={
-            "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36",
-            "Accept": "text/html,application/xhtml+xml",
-        },
-    )
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            return resp.read().decode("utf-8")
-    except (urllib.error.URLError, urllib.error.HTTPError) as e:
+        resp = http_get(POLYPAGE_URL, timeout=timeout)
+        return resp.text
+    except Exception as e:
         print(f"  Polymarket page fetch error: {e}")
         return None
 
@@ -163,52 +181,54 @@ def fetch_polymarket_page(timeout=30):
 def extract_game_links(html):
     """Extract unique (away_abbr, home_abbr, date_str) tuples from page HTML."""
     found = set()
-    for m in SLUG_RE.finditer(html):
-        away = m.group(1).upper()
-        home = m.group(2).upper()
-        date_str = m.group(3)
-        found.add((away, home, date_str))
+    soup = BeautifulSoup(html, "lxml")
+    for a in soup.find_all("a", href=True):
+        m = SLUG_RE.search(a["href"])
+        if m:
+            away = m.group(1).upper()
+            home = m.group(2).upper()
+            date_str = m.group(3)
+            found.add((away, home, date_str))
     return found
 
 
 def fetch_market_scheduled_time(slug, date_str, timeout=30):
     """Fetch Polymarket market page and extract scheduled game time -> UTC datetime."""
     url = f"https://polymarket.com/sports/nfl/{slug}"
-    req = urllib.request.Request(
-        url,
-        headers={
-            "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36",
-            "Accept": "text/html,application/xhtml+xml",
-        },
-    )
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            html = resp.read().decode("utf-8")
-    except (urllib.error.URLError, urllib.error.HTTPError) as e:
+        resp = http_get(url, timeout=timeout)
+    except Exception as e:
         print(f"  market page fetch error {slug}: {e}")
         return None
-    m = SCHED_RE.search(html)
-    if not m:
-        return None
-    month_day = m.group(1)
-    hour = int(m.group(2))
-    minute = int(m.group(3))
-    ampm = m.group(4).upper()
-    year = date_str.split("-")[0]
-    # build parseable string
-    text = f"{month_day} {year} {hour}:{minute:02d} {ampm}"
-    try:
-        dt = datetime.strptime(text, "%B %d %Y %I:%M %p")
-    except ValueError:
-        try:
-            dt = datetime.strptime(text, "%b %d %Y %I:%M %p")
-        except ValueError:
-            return None
-    dt = dt.replace(tzinfo=ET)
-    return dt.astimezone(timezone.utc)
+    html = resp.text
+    soup = BeautifulSoup(html, "lxml")
+    for string in soup.stripped_strings:
+        m = SCHED_RE.search(string)
+        if m:
+            month_day = m.group(1)
+            hour = int(m.group(2))
+            minute = int(m.group(3))
+            ampm = m.group(4).upper()
+            year = date_str.split("-")[0]
+            text = f"{month_day} {year} {hour}:{minute:02d} {ampm}"
+            try:
+                dt = datetime.strptime(text, "%B %d %Y %I:%M %p")
+            except ValueError:
+                try:
+                    dt = datetime.strptime(text, "%b %d %Y %I:%M %p")
+                except ValueError:
+                    return None
+            dt = dt.replace(tzinfo=ET)
+            return dt.astimezone(timezone.utc)
+    return None
+
+
 def main(dry_run=False, target_week=None):
     doc = load_yaml()
     games = doc.setdefault("games", [])
+
+    # Derive season bounds from existing games (falls back to defaults).
+    season_start, season_end = derive_season_bounds(games)
 
     # Index existing entries by slug and by (away, home, date) to avoid dupes.
     existing_slugs = {g.get("polymarket_slug") for g in games if g.get("polymarket_slug")}
@@ -238,10 +258,10 @@ def main(dry_run=False, target_week=None):
             print(f"  could not parse date {date_str}; skipping")
             continue
 
-        if game_dt < SEASON_START or game_dt > SEASON_END:
+        if game_dt < season_start or game_dt > season_end:
             continue
 
-        computed_week = nfl_week(game_dt)
+        computed_week = nfl_week(game_dt, season_start)
         if target_week is not None and computed_week != target_week:
             continue
 
@@ -249,9 +269,11 @@ def main(dry_run=False, target_week=None):
 
         # Fetch actual scheduled game time from market page.
         sched_utc = fetch_market_scheduled_time(slug, date_str)
+        # Rate limit between market-page fetches to be polite to Polymarket.
+        time.sleep(random.uniform(0.2, 0.6))
         if sched_utc is not None:
             game_dt = sched_utc
-            computed_week = nfl_week(game_dt)
+            computed_week = nfl_week(game_dt, season_start)
 
         game_time = game_dt.astimezone(ET).strftime("%b %d, %Y %-I:%M %p ET")
         game_time_iso = game_dt.strftime("%Y-%m-%dT%H:%M:%SZ")

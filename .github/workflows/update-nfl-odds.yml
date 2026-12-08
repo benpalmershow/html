@@ -63,6 +63,15 @@ jobs:
           echo "week=$WEEK" >> "$GITHUB_OUTPUT"
           echo "NFL week: $WEEK"
 
+      - name: Discover new NFL games from Polymarket
+        run: |
+          if [ -n "${{ steps.week.outputs.week }}" ]; then
+            python3 scripts/discover-nfl-games.py --week "${{ steps.week.outputs.week }}"
+          else
+            python3 scripts/discover-nfl-games.py
+          fi
+        continue-on-error: true
+
       - name: Resolve game id from webhook payload
         id: game
         run: |

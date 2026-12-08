@@ -366,7 +366,7 @@ const IndicatorRenderers = (function () {
             : (indicator.result || indicator.game_time);
         if (indicator.game_time_iso) {
             const d = new Date(indicator.game_time_iso);
-            const localTime = d.toLocaleString(undefined, { weekday: 'short', hour: 'numeric', minute: '2-digit', hour12: true });
+            const localTime = d.toLocaleString('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', minute: '2-digit', hour12: true });
             rows.push(`<span class="month-label">Time:</span> <span class="month-value">${indicator.result ? `<span class="game-final">${resultLabel}</span>` : `<span class="game-time">${localTime}</span>`}</span>`);
         } else if (indicator.game_time) {
             rows.push(`<span class="month-label">Time:</span> <span class="month-value">${indicator.result ? `<span class="game-final">${resultLabel}</span>` : `<span class="game-time">${indicator.game_time}</span>`}</span>`);

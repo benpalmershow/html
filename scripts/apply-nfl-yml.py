@@ -288,7 +288,6 @@ def main():
     now = datetime.now(timezone.utc)
     new_indicators = []
     completed_ids = []
-    incomplete_odds_ids = []
     selected_games = 0
 
     for game in games:
@@ -306,9 +305,7 @@ def main():
         away_odds = game.get(f"{game.get('away')}_win_odds")
         home_odds = game.get(f"{game.get('home')}_win_odds")
         if not away_odds or not home_odds:
-            print(f"Skipping game with incomplete live odds: {game_id}")
-            incomplete_odds_ids.append(game_id)
-            continue
+            print(f"  Game {game_id} has incomplete live odds; adding without odds fields (upcoming).")
 
         new_indicators.append(build_indicator(game))
 
@@ -334,11 +331,13 @@ def main():
                 print(f"Updated existing indicator: {game_id}")
                 updated += 1
             else:
-                print(
-                    f"Skipping stale update for indicator: {game_id} "
-                    f"(existing {old_ts} newer than YAML {new_ts})"
-                )
-                skipped_stale += 1
+                # Data differs but YAML timestamp isn't strictly newer — still sync
+                # from YAML (source of truth). Handles cases where timestamps are
+                # equal but game data (e.g. game_time) was corrected after the
+                # financials-data.json snapshot was written.
+                indices[existing_ids[game_id]] = indicator
+                print(f"Synced existing indicator from YAML: {game_id}")
+                updated += 1
         else:
             appended.append(indicator)
             print(f"Appending new indicator: {game_id}")
@@ -370,18 +369,7 @@ def main():
     else:
         removed_completed = 0
 
-    if remove_ids:
-        before = len(indices)
-        indices[:] = [ind for ind in indices if ind.get("id") not in remove_ids]
-        removed_other = before - len(indices)
-        if removed_other:
-            print(f"Removed {removed_other} unavailable game(s): {', '.join(sorted(remove_ids))}")
-    else:
-        removed_other = 0
-
-    removed = removed_completed + removed_other
-
-    if updated == 0 and removed == 0 and not appended:
+    if updated == 0 and removed_completed == 0 and not appended:
         print("No NFL financials data changes; skipping write")
         return 0
 

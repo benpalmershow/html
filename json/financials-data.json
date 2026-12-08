@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-08T11:51:54.530627Z",
+  "lastUpdated": "2026-12-08T12:50:49Z",
   "indices": [
     {
       "id": "fomc-rate-decision-december-2026",
@@ -7,16 +7,16 @@
       "color": "#e74c3c",
       "agency": "Polymarket",
       "name": "FOMC Rate Decision - December",
-      "lastUpdated": "2026-12-08T01:28:40.520469Z",
+      "lastUpdated": "2026-12-08T12:44:41.745435Z",
       "meeting_date": "Dec 8-9, 2026",
       "announcement_time": "2:00 PM ET",
       "announcement_time_iso": "2026-12-09T14:00:00-05:00",
       "url": "https://polymarket.com/event/fed-decision-in-december-20260729232808632",
       "kalshi_url": "https://kalshi.com/markets/kxfeddecision/fed-meeting/kxfeddecision-26dec",
       "polymarket_url": "https://polymarket.com/event/fed-decision-in-december-20260729232808632",
-      "rate_hold_odds": "2¢",
+      "rate_hold_odds": "1¢",
       "rate_cut_odds": "0¢",
-      "rate_hike_odds": "97¢",
+      "rate_hike_odds": "98¢",
       "change": "",
       "probabilities": {
         "2026-11-06": {
@@ -246,8 +246,8 @@
         "2026-12-08": {
           "rate_cut_50_bps_odds": "0¢",
           "rate_cut_odds": "0¢",
-          "rate_hold_odds": "2¢",
-          "rate_hike_odds": "97¢",
+          "rate_hold_odds": "1¢",
+          "rate_hike_odds": "98¢",
           "rate_hike_50_bps_odds": "1¢"
         }
       },

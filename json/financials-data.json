@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-09T19:22:11Z",
+  "lastUpdated": "2026-12-09T20:38:22Z",
   "indices": [
     {
       "id": "fomc-rate-decision-december-2026",
@@ -1427,27 +1427,39 @@
         "october": "$120.3B"
       },
       "2025": {
-        "march": "$132,983B",
-        "april": "$60,574B",
-        "may": "$66,748B",
-        "june": "$58,697B",
-        "july": "$75,062B",
-        "august": "$59,642B",
-        "september": "$59,392B",
-        "october": "$37,376B",
-        "november": "$63,868B",
-        "december": "$76,078B"
+        "march": "$133.0B",
+        "april": "$60.3B",
+        "may": "$66.7B",
+        "june": "$58.7B",
+        "july": "$75.1B",
+        "august": "$59.6B",
+        "september": "$59.4B",
+        "october": "$37.4B",
+        "november": "$63.9B",
+        "december": "$76.1B"
       },
       "category": "Trade & Tariffs",
       "color": "#1abc9c",
       "agency": "Census",
       "name": "Trade Deficit",
-      "lastUpdated": "2026-12-09T19:22:11Z",
+      "lastUpdated": "2026-12-09T20:38:22Z",
       "releaseDay": 9,
       "url": "https://www.census.gov/foreign-trade/Press-Release/ft900_index.html",
       "change": "",
       "explanation": "The difference between the value of a country's imports and exports of goods and services. A trade deficit occurs when imports exceed exports. The U.S. has run persistent trade deficits since the 1970s, reflecting strong consumer demand and the dollar's role as the global reserve currency. The trade balance is influenced by exchange rates, economic growth differentials, and trade policies. While a trade deficit can indicate economic strength (strong consumer demand), persistent large deficits may raise concerns about domestic manufacturing and job losses in certain sectors.",
       "imports": {
+        "2025": {
+          "march": "$416.4B",
+          "april": "$350.9B",
+          "may": "$349.0B",
+          "june": "$339.7B",
+          "july": "$359.2B",
+          "august": "$344.4B",
+          "september": "$351.7B",
+          "october": "$338.5B",
+          "november": "$353.4B",
+          "december": "$361.4B"
+        },
         "2026": {
           "january": "$353.9B",
           "february": "$366.1B",
@@ -1459,19 +1471,21 @@
           "august": "$421.8B",
           "september": "$426.8B",
           "october": "$451.6B"
-        },
-        "march": "$420,0B",
-        "april": "$352,083B",
-        "may": "$351,457B",
-        "june": "$338,704B",
-        "july": "$358,321B",
-        "august": "$339,690B",
-        "september": "$342,351B",
-        "october": "$338,534B",
-        "november": "$353,372B",
-        "december": "$361,360B"
+        }
       },
       "exports": {
+        "2025": {
+          "march": "$283.4B",
+          "april": "$290.6B",
+          "may": "$282.2B",
+          "june": "$281.0B",
+          "july": "$284.2B",
+          "august": "$284.7B",
+          "september": "$292.4B",
+          "october": "$301.2B",
+          "november": "$289.5B",
+          "december": "$285.3B"
+        },
         "2026": {
           "january": "$301.3B",
           "february": "$313.6B",
@@ -1483,17 +1497,7 @@
           "august": "$316.5B",
           "september": "$322.3B",
           "october": "$331.4B"
-        },
-        "march": "$283,369B",
-        "april": "$290,598B",
-        "may": "$282,229B",
-        "june": "$281,048B",
-        "july": "$284,172B",
-        "august": "$284,741B",
-        "september": "$292,352B",
-        "october": "$301,158B",
-        "november": "$289,504B",
-        "december": "$285,282B"
+        }
       },
       "newMonth": true,
       "releaseTimeISO": "2026-11-04T13:30:00Z",

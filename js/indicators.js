@@ -880,6 +880,55 @@ latestDataHtml = `
                         latestItems.push(`<div class="latest-data-row"><span class="month-label">Unit Economics:</span><span class="month-value">${quickMetrics.join('<span class="earnings-sep"> · </span>')}</span></div>`);
                     }
                 }
+            } else {
+                // For non-S-1 filings (like NVDA 10-Q), show key margins and filing date
+                const marginParts = [];
+                if (indicator.grossMargins != null) {
+                    marginParts.push(`<span title="Gross profit margin">${(indicator.grossMargins * 100).toFixed(0)}% GM</span>`);
+                }
+                if (indicator.operatingMargins != null) {
+                    marginParts.push(`<span title="Operating margin">${(indicator.operatingMargins * 100).toFixed(0)}% OM</span>`);
+                }
+                if (indicator.profitMargins != null) {
+                    marginParts.push(`<span title="Net profit margin">${(indicator.profitMargins * 100).toFixed(0)}% PM</span>`);
+                }
+                if (marginParts.length) {
+                    latestItems.push(`<div class="latest-data-row"><span class="month-label">Margins:</span><span class="month-value">${marginParts.join('<span class="earnings-sep"> · </span>')}</span></div>`);
+                }
+
+                // Show filing date for the latest quarter (important for new 10-Q/K filings)
+                const filingDate = latestQ.filingDate || latestQ.acceptedDate;
+                if (filingDate) {
+                    const filedOn = new Date(filingDate + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+                    const daysSinceFiling = (Date.now() - new Date(filingDate + 'T00:00:00Z').getTime()) / (1000 * 60 * 60 * 24);
+                    const isNewFiling = daysSinceFiling <= 7;
+                    const filingBadge = isNewFiling ? `<span class="new-filing-badge" title="New SEC filing">${filedOn} (New)</span>` : `<span title="Filing date">${filedOn}</span>`;
+                    latestItems.push(`<div class="latest-data-row"><span class="month-label">Filed:</span><span class="month-value">${filingBadge}</span></div>`);
+                }
+
+                // Show R&D and SG&A for the latest quarter if available
+                const expenseParts = [];
+                if (latestQ.rdExpense != null) {
+                    expenseParts.push(`<span title="Research & Development">${formatAmount(latestQ.rdExpense)} R&D</span>`);
+                }
+                if (latestQ.sgaExpense != null) {
+                    expenseParts.push(`<span title="Selling, General & Administrative">${formatAmount(latestQ.sgaExpense)} SG&A</span>`);
+                }
+                if (expenseParts.length) {
+                    latestItems.push(`<div class="latest-data-row"><span class="month-label">Expenses:</span><span class="month-value">${expenseParts.join('<span class="earnings-sep"> · </span>')}</span></div>`);
+                }
+
+                // Show Operating Cash Flow and Free Cash Flow for the latest quarter
+                const cashFlowParts = [];
+                if (latestQ.operatingCashFlow != null) {
+                    cashFlowParts.push(`<span title="Operating Cash Flow">${formatAmount(latestQ.operatingCashFlow)} OCF</span>`);
+                }
+                if (latestQ.freeCashFlow != null) {
+                    cashFlowParts.push(`<span title="Free Cash Flow">${formatAmount(latestQ.freeCashFlow)} FCF</span>`);
+                }
+                if (cashFlowParts.length) {
+                    latestItems.push(`<div class="latest-data-row"><span class="month-label">Cash Flow:</span><span class="month-value">${cashFlowParts.join('<span class="earnings-sep"> · </span>')}</span></div>`);
+                }
             }
         }
 

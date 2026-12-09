@@ -54,10 +54,13 @@
 .header-home img {
   display: block;
   border-radius: 50%;
-  width: clamp(34px, 5.5vw, 40px);
-  height: clamp(34px, 5.5vw, 40px);
+  width: auto;
+  height: 100%;
+  max-height: 44px;
+  aspect-ratio: 1 / 1;
   border: 1px solid var(--border-color);
   transition: border-color 0.2s ease;
+  object-fit: cover;
 }
 
 .header-home:hover img,

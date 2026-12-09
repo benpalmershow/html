@@ -74,6 +74,9 @@ This file is the main guidance for any prompt working with code in this reposito
 - `index.html` summary cards are aggregated by `js/one-pager.js`, which pulls latest items from journal/media/financials and links into full pages via query params.
 
 ### Content and automation flows
+- Journal entries live as `.md` files in `article/posts/`; `json/journal.json` is the generated feed index.
+- Every journal entry should include a YouTube video embed (`<iframe ... src="https://www.youtube.com/embed/...">`), using the primary or official YouTube upload when available. Videos should be recent, relevant, and informative.
+- Tags are canonical in the markdown frontmatter. `npm run generate:content` writes them to `json/journal-tags.json`.
 
 - Earnings automation:
   - Fetcher: `scripts/fetch_earnings.py` (yfinance) + `scripts/fetch_sec_quarterly.py` (SEC EDGAR) -> `json/earnings.json`

@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-08T14:47:15.563664Z",
+  "lastUpdated": "2026-12-09T19:22:11Z",
   "indices": [
     {
       "id": "fomc-rate-decision-december-2026",
@@ -1418,12 +1418,13 @@
         "january": "$52.7B",
         "february": "$52.5B",
         "march": "$53.7B",
-        "april": "$52.9B",
+        "april": "$56.2B",
         "may": "$75.8B",
-        "june": "$71.2B",
-        "july": "$92.8B",
-        "august": "$105.7B",
-        "september": "$105.0B"
+        "june": "$71.9B",
+        "july": "$88.8B",
+        "august": "$105.3B",
+        "september": "$104.5B",
+        "october": "$120.3B"
       },
       "2025": {
         "march": "$132,983B",
@@ -1441,7 +1442,7 @@
       "color": "#1abc9c",
       "agency": "Census",
       "name": "Trade Deficit",
-      "lastUpdated": "2026-11-04T13:30:00Z",
+      "lastUpdated": "2026-12-09T19:22:11Z",
       "releaseDay": 9,
       "url": "https://www.census.gov/foreign-trade/Press-Release/ft900_index.html",
       "change": "",
@@ -1451,12 +1452,13 @@
           "january": "$353.9B",
           "february": "$366.1B",
           "march": "$374.8B",
-          "april": "$382.8B",
-          "may": "$395.7B",
-          "june": "$388.5B",
-          "july": "$403.6B",
-          "august": "$421.4B",
-          "september": "$426.6B"
+          "april": "$386.4B",
+          "may": "$396.5B",
+          "june": "$390.2B",
+          "july": "$400.7B",
+          "august": "$421.8B",
+          "september": "$426.8B",
+          "october": "$451.6B"
         },
         "march": "$420,0B",
         "april": "$352,083B",
@@ -1474,12 +1476,13 @@
           "january": "$301.3B",
           "february": "$313.6B",
           "march": "$321.2B",
-          "april": "$329.9B",
-          "may": "$320.0B",
-          "june": "$317.3B",
-          "july": "$310.7B",
-          "august": "$315.7B",
-          "september": "$321.5B"
+          "april": "$330.2B",
+          "may": "$320.7B",
+          "june": "$318.3B",
+          "july": "$311.9B",
+          "august": "$316.5B",
+          "september": "$322.3B",
+          "october": "$331.4B"
         },
         "march": "$283,369B",
         "april": "$290,598B",
@@ -1492,7 +1495,7 @@
         "november": "$289,504B",
         "december": "$285,282B"
       },
-      "newMonth": false,
+      "newMonth": true,
       "releaseTimeISO": "2026-11-04T13:30:00Z",
       "releaseTimeZone": "America/New_York"
     },

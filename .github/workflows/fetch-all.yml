@@ -6,11 +6,14 @@ name: Fetch All Financial Indicators
 # workflows could write/commit the same file at once.
 on:
   schedule:
-    # Hourly through the US morning release window (12-21 UTC) plus an early
-    # daily catch-up. Every fetcher is idempotent and no-ops when unchanged.
-    - cron: '0 12-21 * * *'
-    - cron: '0 2 * * *'
+    # Run every 5 minutes (GitHub Actions minimum) so every fetcher picks up a
+    # new release within ~5 minutes of publication, with no manual trigger.
+    # Every fetcher is idempotent and no-ops when data is unchanged, so only
+    # sources with actual updates commit.
+    - cron: '*/5 * * * *'
   workflow_dispatch:
+  repository_dispatch:
+    types: [release-published-fetch-all]
 
 permissions:
   contents: write

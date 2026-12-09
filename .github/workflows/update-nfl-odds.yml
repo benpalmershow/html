@@ -16,7 +16,7 @@ on:
     - cron: '30 3-5 * * 1'
     - cron: '30 3-5 * * 2'
   repository_dispatch:
-    types: [nfl-game-complete]
+    types: [nfl-game-complete, release-published-nfl-odds]
   workflow_dispatch:
 
 permissions:

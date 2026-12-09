@@ -7,6 +7,8 @@ on:
     - cron: '*/30 8-16 10-25 2,5,8,11 *'
     - cron: '30 8 * * 1'
   workflow_dispatch: # Allow manual trigger from GitHub UI
+  repository_dispatch:
+    types: [release-published-fetch-13f]
 
 permissions:
   contents: write

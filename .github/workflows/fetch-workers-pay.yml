@@ -12,6 +12,8 @@ on:
     # idempotent and no-ops when the value is unchanged.
     - cron: '0 6 1 * *'
   workflow_dispatch:
+  repository_dispatch:
+    types: [release-published-fetch-workers-pay]
 
 permissions:
   contents: write

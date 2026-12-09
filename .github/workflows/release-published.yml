@@ -1,0 +1,64 @@
+name: Release Published
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  trigger-workflows:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Trigger fetch-all
+        uses: peter-evans/repository-dispatch@v3
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          event-type: release-published-fetch-all
+          client-payload: '{"release": "${{ github.event.release.tag_name }}"}'
+
+      - name: Trigger fetch-earnings
+        uses: peter-evans/repository-dispatch@v3
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          event-type: release-published-fetch-earnings
+          client-payload: '{"release": "${{ github.event.release.tag_name }}"}'
+
+      - name: Trigger update-nfl-odds
+        uses: peter-evans/repository-dispatch@v3
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          event-type: release-published-nfl-odds
+          client-payload: '{"release": "${{ github.event.release.tag_name }}"}'
+
+      - name: Trigger fetch-13f
+        uses: peter-evans/repository-dispatch@v3
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          event-type: release-published-fetch-13f
+          client-payload: '{"release": "${{ github.event.release.tag_name }}"}'
+
+      - name: Trigger fetch-fec
+        uses: peter-evans/repository-dispatch@v3
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          event-type: release-published-fetch-fec
+          client-payload: '{"release": "${{ github.event.release.tag_name }}"}'
+
+      - name: Trigger fetch-workers-pay
+        uses: peter-evans/repository-dispatch@v3
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          event-type: release-published-fetch-workers-pay
+          client-payload: '{"release": "${{ github.event.release.tag_name }}"}'
+
+      - name: Trigger fetch-world-cup
+        uses: peter-evans/repository-dispatch@v3
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          event-type: release-published-fetch-world-cup
+          client-payload: '{"release": "${{ github.event.release.tag_name }}"}'

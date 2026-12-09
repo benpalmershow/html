@@ -49,7 +49,8 @@ function fetchHtml(url) {
   return new Promise((resolve, reject) => {
     https.get(url, { followRedirect: true }, (res) => {
       if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
-        https.get(res.headers.location, (res2) => {
+        const redirectUrl = new URL(res.headers.location, url).href;
+        https.get(redirectUrl, (res2) => {
           let data = '';
           res2.on('data', chunk => data += chunk);
           res2.on('end', () => resolve(data));

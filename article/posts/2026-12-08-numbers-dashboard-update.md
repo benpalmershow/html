@@ -23,4 +23,3 @@ Nov: **95.2** — down from 97.8 in Oct. MoM -2.7%, YoY -3.8%. Slipped below 96 
 Fed meets Dec 8-9. 98¢ chance of 25 bps hike (to 4.00-4.25%), 1¢ hold. Hike odds climbed from 78¢ Nov 6. Volume: $14.9M.
 <iframe width="560" height="315" src="https://www.youtube.com/embed/ESm_1vqwxY0" title="YouTube video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
-<br><br>

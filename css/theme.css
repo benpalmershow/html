@@ -71,6 +71,15 @@
     --color-error: #e53935;
     --color-warning: #fb8c00;
 
+    /* ACCESSIBLE DATA SIGNAL TOKENS (WCAG AA >= 4.5:1 on light surfaces) */
+    --signal-positive: #15803d;
+    --signal-negative: #c81e1e;
+    --signal-blue: #1d4ed8;
+    --signal-amber: #92400e;
+    --signal-orange: #c2410c;
+    --signal-lime: #3f6212;
+    --signal-red-deep: #991b1b;
+
     /* THEME-SPECIFIC TOKENS (LIGHT MODE DEFAULT) */
     --text-primary: #171917;
     --text-secondary: #525753;
@@ -197,6 +206,13 @@
         --shadow-card-hover: 0 4px 6px rgba(0, 0, 0, 0.35), 0 12px 32px rgba(0, 0, 0, 0.4);
         
         --color-apple: #ffffff;
+        --signal-positive: #4ade80;
+        --signal-negative: #f87171;
+        --signal-blue: #60a5fa;
+        --signal-amber: #fbbf24;
+        --signal-orange: #fb923c;
+        --signal-lime: #a3e635;
+        --signal-red-deep: #fca5a5;
     }
 }
 
@@ -225,6 +241,13 @@ html.dark-mode {
     --shadow-card-hover: 0 4px 12px rgba(0, 0, 0, 0.22);
     
     --color-apple: #ffffff;
+    --signal-positive: #4ade80;
+    --signal-negative: #f87171;
+    --signal-blue: #60a5fa;
+    --signal-amber: #fbbf24;
+    --signal-orange: #fb923c;
+    --signal-lime: #a3e635;
+    --signal-red-deep: #fca5a5;
 }
 
 html.dark-mode .site-header {

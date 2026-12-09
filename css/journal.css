@@ -84,6 +84,10 @@ main {
   container: journal-content / inline-size;
 }
 
+#feed {
+  min-height: 75dvh;
+}
+
 /* ── Day Group ───────────────────────────────────────────── */
 .day {
   margin-block-end: 6px;
@@ -259,7 +263,7 @@ main {
   padding-block: 4px;
   border-bottom: 1px solid color-mix(in oklab, var(--border-color) 78%, transparent);
 }
-.entry:has(.entry-head[aria-expanded="false"]) {
+.entry:has(.entry-head[data-expanded="false"]) {
   padding-block: 0;
 }
 
@@ -289,7 +293,8 @@ main {
   }
 }
 
-.entry-head.has-toggle:focus-visible {
+.entry-head.has-toggle:focus-visible,
+.entry-head.has-toggle .entry-toggle-trigger:focus-visible {
   outline: 2px solid var(--accent-primary);
   outline-offset: 4px;
   border-radius: var(--radius-md);
@@ -375,7 +380,8 @@ main {
   }
 }
 
-.entry-head.has-toggle:focus-visible {
+.entry-head.has-toggle:focus-visible,
+.entry-head.has-toggle .entry-toggle-trigger:focus-visible {
   outline: 2px solid var(--accent-primary);
   outline-offset: 4px;
   border-radius: var(--radius-md);
@@ -1122,10 +1128,10 @@ main {
   }
 
   /* Hide tags on mobile until entry is expanded (for accordion entries) */
-  .entry-head.has-toggle:not([aria-expanded="true"]) .entry-tags {
+  .entry-head.has-toggle:not([data-expanded="true"]) .entry-tags {
     display: none;
   }
-  .entry-head.has-toggle[aria-expanded="true"] .entry-tags {
+  .entry-head.has-toggle[data-expanded="true"] .entry-tags {
     display: inline-flex;
   }
 

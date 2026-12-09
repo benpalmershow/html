@@ -562,8 +562,12 @@
     justify-content: center;
     margin: 2rem auto;
     max-width: 1200px;
+    min-height: 75dvh;
+}
+
+.media-card:nth-child(n+13) {
     content-visibility: auto;
-    contain-intrinsic-size: auto 600px;
+    contain-intrinsic-size: auto 320px;
 }
 
 /* Desktop Styles (769px and above) */

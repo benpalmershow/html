@@ -27,9 +27,10 @@ const Services = (function () {
             }
 
             let fetchPath = path;
-            if (!bustCache && !noCacheBust) {
+            if (bustCache && !noCacheBust) {
+                const separator = path.includes('?') ? '&' : '?';
                 const params = new URLSearchParams({ _t: Date.now() });
-                fetchPath = `${path}?${params.toString()}`;
+                fetchPath = `${path}${separator}${params.toString()}`;
             }
 
             const fetchPromise = fetch(fetchPath, {
@@ -53,10 +54,14 @@ const Services = (function () {
             return fetchPromise;
         }
 
-        async fetchAnyJSON(paths) {
+        async fetchAnyJSON(paths, options = {}) {
             const fetchPromises = paths.map(async path => {
-                const params = new URLSearchParams({ _t: Date.now() });
-                const fetchPath = `${path}?${params.toString()}`;
+                let fetchPath = path;
+                if (options.bustCache) {
+                    const separator = path.includes('?') ? '&' : '?';
+                    const params = new URLSearchParams({ _t: Date.now() });
+                    fetchPath = `${path}${separator}${params.toString()}`;
+                }
                 const response = await fetch(fetchPath, {
                     headers: { 'Accept': 'application/json' }
                 });

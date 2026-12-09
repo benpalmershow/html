@@ -4,7 +4,7 @@
 (function () {
   const loadLucide = () => {
     const script = document.createElement('script');
-    script.src = 'https://cdn.jsdelivr.net/npm/lucide@0.400.0/dist/umd/lucide.js';
+    script.src = 'https://cdn.jsdelivr.net/npm/lucide@0.400.0/dist/umd/lucide.min.js';
     script.defer = true;
     script.onload = () => window.lucide?.createIcons();
     document.head.appendChild(script);

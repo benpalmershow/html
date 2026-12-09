@@ -83,22 +83,13 @@
     })();
   </script>
 
-  <!-- Stylesheets - deferred load for non-critical CSS -->
-  <link rel="stylesheet" href="css/theme.css?v=20261128">
+  <!-- Stylesheets - load above-the-fold styles synchronously to prevent FOUC -->
+  <link rel="stylesheet" href="css/theme.css?v=20261208">
   <link rel="stylesheet" href="css/body.css?v=20261128">
-  <link rel="preload" href="css/nav.css?v=20261128-icons" as="style" onload="this.rel='stylesheet'">
+  <link rel="stylesheet" href="css/nav.css?v=20261128-icons">
+  <link rel="stylesheet" href="css/components.css?v=20261128">
   <script src="js/nav-scroll.js?v=20261204a" defer></script>
-  <noscript>
-    <link rel="stylesheet" href="css/theme.css?v=20261128">
-    <link rel="stylesheet" href="css/body.css?v=20261128">
-    <link rel="stylesheet" href="css/nav.css?v=20261128-icons">
-  </noscript>
-  <link rel="preload" href="css/components.css?v=20261128" as="style" onload="this.rel='stylesheet'">
-  <noscript>
-    <link rel="stylesheet" href="css/components.css?v=20261128">
-    <link rel="stylesheet" href="css/components/footer.css?v=20260628">
-  </noscript>
-  <link rel="stylesheet" href="css/components/footer.css?v=20260628">
+  <link rel="stylesheet" href="css/components/footer.css?v=20260816">
   <!-- Force a style resolution so the @view-transition opt-in is set before first paint (avoids aborted-transition console errors) -->
   <script>getComputedStyle(document.documentElement).color</script>
 

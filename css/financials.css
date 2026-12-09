@@ -1,4 +1,4 @@
-.last-updated { font-size: 0.72rem; font-family: var(--font-mono); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-secondary); text-align: center; margin: 2px 0 0; opacity: 0.75; min-height: 1.25rem; line-height: 1.25; }
+.last-updated { font-size: 0.72rem; font-family: var(--font-mono); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); text-align: center; margin: 2px 0 0; min-height: 1.25rem; line-height: 1.25; }
 
 .contained-category { contain: layout; }
 
@@ -150,11 +150,14 @@
     overflow: clip;
     contain: layout style;
     container: indicator / inline-size;
-    content-visibility: auto;
-    contain-intrinsic-size: 220px 220px;
     min-inline-size: 0;
     inline-size: 100%;
     box-sizing: border-box;
+}
+
+.indicator:nth-child(n+12) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 220px;
 }
 
 .indicator:hover {
@@ -479,7 +482,7 @@
 
 .sec-filing-tag:hover { color: var(--logo-orange); text-decoration: underline; }
 
-.form-badge { display: inline-block; font-size: 0.58rem; font-weight: 700; padding: 0px 3px; border-radius: 3px; background: rgba(var(--border-color-rgb), 0.2); color: var(--text-muted); text-transform: uppercase; margin-inline-start: 2px; }
+.form-badge { display: inline-block; font-size: 0.58rem; font-weight: 700; padding: 0px 3px; border-radius: 3px; background: rgba(var(--border-color-rgb), 0.2); color: var(--text-secondary); text-transform: uppercase; margin-inline-start: 2px; }
 
 .earnings-vs { font-size: 0.68rem; color: var(--text-muted); font-weight: 400; }
 
@@ -946,7 +949,7 @@
 
 .earnings-metric { font-size: 0.75rem; font-weight: 600; color: var(--text-primary); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
-.month-change, .job-change-inline { font-size: 0.85rem; opacity: 0.8; font-weight: 600; }
+.month-change, .job-change-inline { font-size: 0.85rem; font-weight: 600; }
 
 /* Keep metric chips on one row; narrow cards can scroll rather than clip or wrap. */
 .change-indicators { margin: 8px 0 10px; padding: 4px 6px 10px; display: flex; flex-wrap: nowrap; gap: 10px; justify-content: flex-start; align-items: center; border-bottom: 1px solid rgba(var(--border-color-rgb), 0.55); overflow-x: auto; overflow-y: hidden; min-inline-size: 0; position: relative; z-index: 1; scrollbar-width: thin; }
@@ -967,8 +970,8 @@
 
 .change-metric-value { font-size: 0.82rem; font-weight: 700; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; flex-shrink: 0; line-height: 1.1; text-align: left; }
 
-.change-metric-btn.change-positive .change-metric-value { color: #22c55e; }
-.change-metric-btn.change-negative .change-metric-value { color: #ef4444; }
+.change-metric-btn.change-positive .change-metric-value { color: var(--signal-positive, #15803d); }
+.change-metric-btn.change-negative .change-metric-value { color: var(--signal-negative, #c81e1e); }
 .change-metric-btn.change-neutral .change-metric-value { color: var(--text-secondary); }
 
 .change-metric-btn.change-positive { background: rgba(34, 197, 94, 0.12); border-color: rgba(34, 197, 94, 0.3); }
@@ -978,8 +981,8 @@
 .change-metric-btn.change-neutral { background: rgba(209, 213, 219, 0.12); border-color: rgba(209, 213, 219, 0.26); }
 .change-metric-btn.change-neutral:hover { background: rgba(209, 213, 219, 0.2); }
 
-.change-metric-title-icon.change-positive { color: #22c55e; }
-.change-metric-title-icon.change-negative { color: #ef4444; }
+.change-metric-title-icon.change-positive { color: var(--signal-positive, #15803d); }
+.change-metric-title-icon.change-negative { color: var(--signal-negative, #c81e1e); }
 .change-metric-title-icon.change-neutral { color: #d1d5db; }
 
 @media (pointer: coarse) {
@@ -1661,11 +1664,11 @@ html[data-initial-filter="Elections"] #categories #world-cup { display: none; }
     font-weight: 700;
 }
 
-.prediction-yes-value { color: #22c55e; }
-.prediction-no-value { color: #ef4444; }
-.prediction-hold-value { color: #3b82f6; }
-.prediction-hike-value { color: #f59e0b; }
-.prediction-cut-value { color: #ef4444; }
+.prediction-yes-value { color: var(--signal-positive, #15803d); }
+.prediction-no-value { color: var(--signal-negative, #c81e1e); }
+.prediction-hold-value { color: var(--signal-blue, #1d4ed8); }
+.prediction-hike-value { color: var(--signal-amber, #92400e); }
+.prediction-cut-value { color: var(--signal-negative, #c81e1e); }
 
 .prediction-history-item {
     display: flex;
@@ -1697,8 +1700,8 @@ html[data-initial-filter="Elections"] #categories #world-cup { display: none; }
     font-weight: 600;
 }
 
-.month-change-inline.change-positive { color: #22c55e; }
-.month-change-inline.change-negative { color: #ef4444; }
+.month-change-inline.change-positive { color: var(--signal-positive, #15803d); }
+.month-change-inline.change-negative { color: var(--signal-negative, #c81e1e); }
 
 /* Inline sparkline on card face */
 .sparkline-container {
@@ -1850,8 +1853,8 @@ html[data-initial-filter="Elections"] #categories #world-cup { display: none; }
 /* 13F styles moved to css/components/13f-holdings.css */
 
 .firm-delta { margin-inline-start: 6px; font-size: 0.75rem; font-weight: 700; font-variant-numeric: tabular-nums; }
-.firm-delta.change-positive { color: #22c55e; }
-.firm-delta.change-negative { color: #ef4444; }
+.firm-delta.change-positive { color: var(--signal-positive, #15803d); }
+.firm-delta.change-negative { color: var(--signal-negative, #c81e1e); }
 .firm-delta.change-flat { color: var(--text-muted); }
 
 #firmCardsContainer { min-height: 400px; scrollbar-gutter: stable; }

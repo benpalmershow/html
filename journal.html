@@ -54,12 +54,12 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="css/theme.css?v=20261128">
+  <link rel="stylesheet" href="css/theme.css?v=20261208">
   <link rel="stylesheet" href="css/body.css?v=20261128">
   <link rel="stylesheet" href="css/nav.css?v=20261128-icons">
   <script src="js/nav-scroll.js?v=20261204a" defer></script>
   <link rel="stylesheet" href="css/filter-bar.css?v=20261204">
-  <link rel="stylesheet" href="css/journal.css?v=20261204">
+  <link rel="stylesheet" href="css/journal.css?v=20261208">
   <link rel="stylesheet" href="css/article.css?v=20261128">
   <link rel="stylesheet" href="css/components/cards.css?v=20260614">
   <link rel="stylesheet" href="css/components/tables.css?v=20260614">
@@ -67,7 +67,7 @@
   <link rel="stylesheet" href="css/components/utilities.css?v=20260614">
   <link rel="stylesheet" href="css/components/entry-beautifier.css?v=20261206r">
 
-  <link rel="stylesheet" href="css/components/footer.css?v=20260614">
+  <link rel="stylesheet" href="css/components/footer.css?v=20260816">
   <!-- Force a style resolution so the @view-transition opt-in is set before first paint (avoids aborted-transition console errors) -->
   <script>getComputedStyle(document.documentElement).color</script>
 
@@ -101,7 +101,7 @@
 
   <header class="page-header" role="banner">
       <a href="index.html" class="header-home" aria-label="Howdy, Stranger home">
-        <img src="images/logo-360x360.webp" alt="" width="44" height="44" loading="eager" decoding="async" fetchpriority="high">
+        <img src="images/logo-79x79.webp" alt="" width="44" height="44" loading="eager" decoding="async" fetchpriority="high">
       </a>
       <nav class="site-navigation" aria-label="Primary">
       <ul class="header-nav">
@@ -180,7 +180,6 @@
     <button type="button" class="image-lightbox-close" aria-label="Close image preview">
       <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
     </button>
-    <img alt="">
   </dialog>
 
   <script src="js/markdown.js?v=20261206i"></script>
@@ -339,15 +338,22 @@
       }
 
       function openLightbox(src, alt) {
-        if (!imageLightbox) return;
-        const img = imageLightbox.querySelector('img');
-        if (img) { img.src = src; img.alt = alt || ''; }
+        if (!imageLightbox || !src) return;
+        let img = imageLightbox.querySelector('img');
+        if (!img) {
+          img = document.createElement('img');
+          imageLightbox.appendChild(img);
+        }
+        img.src = src;
+        img.alt = alt || '';
         if (typeof imageLightbox.showModal === 'function') imageLightbox.showModal();
         else imageLightbox.setAttribute('open', '');
       }
 
       function closeLightbox() {
         if (!imageLightbox) return;
+        const img = imageLightbox.querySelector('img');
+        if (img) img.remove();
         if (typeof imageLightbox.close === 'function') imageLightbox.close();
         else imageLightbox.removeAttribute('open');
       }
@@ -535,6 +541,7 @@ footer.classList.add('has-source');
           // .entry-head.has-toggle gets cursor:pointer + focus styles via CSS
           // Click/Enter/Space on entire header toggles the accordion
           headEl.classList.add('has-toggle');
+          headEl.setAttribute('data-expanded', 'false');
 
           accordionEl = document.createElement('div');
           accordionEl.className = 'accordion';
@@ -587,13 +594,20 @@ footer.classList.add('has-source');
             loadContent();
           }
 
-          headEl.setAttribute('role', 'button');
-          headEl.setAttribute('tabindex', '0');
-          headEl.setAttribute('aria-expanded', 'false');
-          headEl.setAttribute('aria-controls', panelId);
+          const toggleTrigger = !titleText.querySelector('a, button') ? titleText : metaEl;
+          toggleTrigger.classList.add('entry-toggle-trigger');
+          toggleTrigger.setAttribute('role', 'button');
+          toggleTrigger.setAttribute('tabindex', '0');
+          toggleTrigger.setAttribute('aria-expanded', 'false');
+          toggleTrigger.setAttribute('aria-controls', panelId);
+          if (toggleTrigger === metaEl) {
+            toggleTrigger.setAttribute('aria-label', 'Toggle entry: ' + (titleText.textContent || 'entry'));
+          }
           function toggle() {
-            const open = headEl.getAttribute('aria-expanded') === 'true';
-            headEl.setAttribute('aria-expanded', String(!open));
+            const open = toggleTrigger.getAttribute('aria-expanded') === 'true';
+            const nextState = String(!open);
+            toggleTrigger.setAttribute('aria-expanded', nextState);
+            headEl.setAttribute('data-expanded', nextState);
             if (!open) {
               accordionEl.removeAttribute('hidden');
               loadContent();
@@ -602,16 +616,24 @@ footer.classList.add('has-source');
             }
           }
           accordionEl.addEventListener('beforematch', () => {
-            headEl.setAttribute('aria-expanded', 'true');
+            toggleTrigger.setAttribute('aria-expanded', 'true');
+            headEl.setAttribute('data-expanded', 'true');
             loadContent();
           });
           headEl.addEventListener('click', event => {
             if (event.target.closest('a, button, input, select, textarea, [contenteditable="true"]')) return;
             toggle();
           });
-          headEl.addEventListener('keydown', event => {
-            if (event.target.closest('a, button, input, select, textarea, [contenteditable="true"]')) return;
-            if (event.key === 'Enter' || event.key === ' ') {
+          toggleTrigger.addEventListener('keydown', event => {
+            if (event.key === 'Enter') {
+              event.preventDefault();
+              toggle();
+            } else if (event.key === ' ') {
+              event.preventDefault();
+            }
+          });
+          toggleTrigger.addEventListener('keyup', event => {
+            if (event.key === ' ') {
               event.preventDefault();
               toggle();
             }
@@ -741,7 +763,7 @@ footer.classList.add('has-source');
           || document.querySelector('[data-slug="' + escaped + '"]')
           || document.querySelector('[data-date="' + escaped + '"]');
         if (!target) return false;
-        const toggleHead = target.querySelector('.entry-head.has-toggle') || target.closest('.entry')?.querySelector('.entry-head.has-toggle');
+        const toggleHead = target.querySelector('.entry-head.has-toggle .entry-toggle-trigger') || target.closest('.entry')?.querySelector('.entry-head.has-toggle .entry-toggle-trigger');
         if (toggleHead && toggleHead.getAttribute('aria-expanded') === 'false') {
           toggleHead.click();
         }
@@ -880,7 +902,7 @@ footer.classList.add('has-source');
           event.preventDefault();
           if (typeof window.openJournalSearch === 'function') window.openJournalSearch();
         } else if (event.key === 'j' || event.key === 'k') {
-          const heads = Array.prototype.slice.call(document.querySelectorAll('.entry-head.has-toggle'));
+          const heads = Array.prototype.slice.call(document.querySelectorAll('.entry-head.has-toggle .entry-toggle-trigger'));
           if (!heads.length) return;
           event.preventDefault();
           const current = heads.indexOf(document.activeElement);
@@ -898,14 +920,14 @@ footer.classList.add('has-source');
       const toggleAllBtn = document.getElementById('toggle-all-entries');
       function updateToggleAllLabel() {
         if (!toggleAllBtn) return;
-        const heads = document.querySelectorAll('.entry-head.has-toggle');
+        const heads = document.querySelectorAll('.entry-head.has-toggle .entry-toggle-trigger');
         const allOpen = heads.length > 0 && Array.prototype.every.call(heads, h => h.getAttribute('aria-expanded') === 'true');
         toggleAllBtn.setAttribute('aria-expanded', String(allOpen));
         toggleAllBtn.textContent = allOpen ? 'Collapse all' : 'Expand all';
       }
       if (toggleAllBtn) {
         toggleAllBtn.addEventListener('click', function () {
-          const heads = Array.from(document.querySelectorAll('.entry-head.has-toggle'));
+          const heads = Array.from(document.querySelectorAll('.entry-head.has-toggle .entry-toggle-trigger'));
           const allOpen = heads.length > 0 && heads.every(h => h.getAttribute('aria-expanded') === 'true');
           const target = !allOpen;
           heads.forEach(h => {

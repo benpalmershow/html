@@ -316,7 +316,7 @@
             const endIndex = Math.min(currentIndex + BATCH_SIZE, items.length);
 
             for (let i = currentIndex; i < endIndex; i++) {
-                const card = createMediaCard(items[i], i === 0);
+                const card = createMediaCard(items[i], i);
                 fragment.appendChild(card);
             }
 
@@ -366,7 +366,9 @@
         }
     }
 
-    function createMediaCard(item, isFirst = false) {
+    function createMediaCard(item, cardIndex = 999) {
+        const isFirst = cardIndex === 0 || cardIndex === true;
+        const isAboveFold = isFirst || (typeof cardIndex === 'number' && cardIndex < 6);
         const card = document.createElement('div');
         card.className = 'media-card';
         if (item.mediaType === 'video') {
@@ -422,8 +424,8 @@
 
         if (isFirst) {
             coverImg.fetchPriority = 'high';
-        } else {
-            coverImg.loading = 'lazy'; // Lazy load non-LCP images
+        } else if (!isAboveFold) {
+            coverImg.loading = 'lazy'; // Lazy load below-the-fold images
         }
 
         if (item.mediaType === 'playlist') {
@@ -517,8 +519,12 @@
         plCover.className = 'media-cover playlist-custom-cover';
 
         const plIcon = document.createElement('img');
-        plIcon.src = 'images/listen.webp';
+        plIcon.src = 'images/listen-240.webp';
         plIcon.className = 'doc-riter-custom-icon';
+        plIcon.width = 64;
+        plIcon.height = 64;
+        plIcon.loading = 'lazy';
+        plIcon.decoding = 'async';
         plIcon.alt = '';
 
         const plTitle = document.createElement('div');
@@ -827,10 +833,17 @@
 
     function openArtLightbox(src, alt) {
         const lightbox = document.getElementById('art-lightbox');
-        const img = document.getElementById('art-lightbox-img');
         const closeBtn = document.getElementById('art-lightbox-close');
 
-        if (!lightbox || !img) return;
+        if (!lightbox || !closeBtn || !src) return;
+
+        let img = document.getElementById('art-lightbox-img');
+        if (!img) {
+            img = document.createElement('img');
+            img.id = 'art-lightbox-img';
+            img.className = 'art-lightbox-img';
+            lightbox.appendChild(img);
+        }
 
         img.src = src;
         img.alt = alt || '';
@@ -844,10 +857,10 @@
         const lightbox = document.getElementById('art-lightbox');
         const img = document.getElementById('art-lightbox-img');
 
-        if (!lightbox || !img) return;
+        if (!lightbox) return;
 
         lightbox.hidden = true;
-        img.src = '';
+        if (img) img.remove();
         document.body.style.overflow = '';
     }
 

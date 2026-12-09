@@ -234,7 +234,7 @@
 }
 
 .holding-change.change-new { color: var(--logo-orange); }
-.holding-change.change-positive { color: #22c55e; }
+.holding-change.change-positive { color: var(--signal-positive, #15803d); }
 .holding-change.change-negative { color: #ef4444; }
 .holding-change.change-flat { color: var(--text-muted); }
 

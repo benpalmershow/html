@@ -1,6 +1,6 @@
 # AGENTS.md
 
-This file provides guidance to WARP (warp.dev) when working with code in this repository.
+This file is the main guidance for any prompt working with code in this repository.
 
 ## Development commands
 - Install Python deps for data scripts:
@@ -28,6 +28,19 @@ This file provides guidance to WARP (warp.dev) when working with code in this re
 - Validate one JSON file quickly:
   - `python3 -m json.tool json/journal.json > /dev/null`
   - `python3 -m json.tool json/financials-data.json > /dev/null`
+
+### Testing & lint
+- Tests: `python3 -m pytest tests/` (runs `test_cbp_encounters.py`, `test_nfl_data.py`)
+- HTML lint: `.hintrc` config present; run `npx hint .` to lint HTML files
+
+### Remaining npm scripts (see package.json)
+- `build:index` — `node scripts/build-article-index.js`
+- `generate:rss` — `node scripts/generate-rss.js`
+- `validate:watch` — `node scripts/validate-site.js --watch`
+- `bump-version` — `bash scripts/bump-version.sh`
+- `add-movie` / `add-book` / `add-podcast` — content catalog add scripts
+- `fred-fetch` — `python3 scripts/fetch_fred.py`
+- `kalshi-fetch` — `node scripts/kalshi-fetch.js`
 
 ## Big-picture architecture
 - This is a static site (HTML/CSS/JS + JSON data files) with Vercel routing/caching config in `vercel.json`; there is no build pipeline.
@@ -61,24 +74,13 @@ This file provides guidance to WARP (warp.dev) when working with code in this re
 - `index.html` summary cards are aggregated by `js/one-pager.js`, which pulls latest items from journal/media/financials and links into full pages via query params.
 
 ### Content and automation flows
-- Journal-first publishing is the default: add new routine items to `json/journal.json` first; long-form lives in `article/` and is linked from journal entries.
-- Every journal entry should include a YouTube video embed (`<iframe ... src="https://www.youtube.com/embed/...">`), using the primary or official YouTube upload when available.
-- For file-backed journal entries, tags are canonical in the markdown frontmatter. `npm run generate:content` writes them to `json/journal-tags.json`; `json/journal.json` does not duplicate them.
-- Article pages are rendered by one page, not one file per article:
-  - `article.html?slug=<slug>` loads `json/article-index.json`, fetches the markdown source, and renders it with `js/markdown.js`.
-  - `scripts/build-article-index.js` writes that manifest from every `article/**/*.md` (excluding `article/draft/`).
-  - `scripts/generate-rss.js` reads the same sources to build `news-feed.xml`, `news-sitemap.xml`, and `sitemap.xml`; every emitted URL must resolve to a real page.
-  - Run `npm run generate:content` after any article or journal edit. `npm run publish` already does.
-  - Article slugs come from the source file basename so URLs stay stable when a title is edited.
-- World Cup automation:
-  - Data fetcher: `scripts/fetch_world_cup.py` -> `json/world-cup.json`
-  - Scheduled updater: `.github/workflows/fetch-world-cup.yml` (records `json/fetch-status.json`; commits via `.github/actions/commit-changes`)
+
 - Earnings automation:
   - Fetcher: `scripts/fetch_earnings.py` (yfinance) + `scripts/fetch_sec_quarterly.py` (SEC EDGAR) -> `json/earnings.json`
   - Scheduled updater: `.github/workflows/fetch-earnings.yml` (5-min poll during Jan/Apr/Jul/Oct release windows, weekly otherwise; records `json/fetch-status.json`)
 - Financial indicators automation (every source here writes `json/financials-data.json`):
   - Single serialized updater: `.github/workflows/fetch-all.yml` runs all fetchers sequentially and commits once, under a shared `concurrency.group: financials-data`. Do NOT add per-source financials workflows; add the fetcher to `fetch-all.yml` instead (this is what prevents concurrent writers from racing on the file).
-  - Fetchers: `scripts/fetch_fred.py` (daily/weekly/monthly `--indicators` sets), `fetch_adp.py`, `fetch_bls.py`, `fetch_census.py`, `fetch_treasury.py`, `fetch_usda.py`, `fetch_other_indicators.py` (Polymarket/Kalshi), `fetch_manheim.py`, `fetch_housing_sentiment.py` (NAR PHSI + NAHB HMI). Same-day-release sources only; do not automate delayed/paywalled series.
+  - Fetchers: `scripts/fetch_fred.py` (daily/weekly/monthly `--indicators` sets), `fetch_adp.py`, `fetch_bls.py`, `fetch_census.py`, `fetch_treasury.py`, `fetch_usda.py`, `fetch_other_indicators.py` (Polymarket/Kalshi), `fetch_manheim.py`, `fetch_housing_sentiment.py` (NAR PHSI + NAHB HMI), `fetch_nfl_odds.py`, `fetch_cbp_encounters.py`, `fetch_challenger.py`, `fetch_crack_spread.py`, `fetch_sp500_pe.py`, `fetch_fec.py`, `fetch_workers_pay.py`, `fetch_sce.py`, `fetch_13f.py`. Same-day-release sources only; do not automate delayed/paywalled series.
   - Shared HTTP: `scripts/fetch_utils.py` `http_get` / `http_get_text` (consistent User-Agent + exponential backoff). Use these in new fetchers instead of per-script `requests`/tenacity.
   - Health + coverage: each run records `json/fetch-status.json` via `scripts/update_fetch_status.py`. `.github/workflows/fetch-health-check.yml` runs `scripts/check_fetch_health.py` (staleness watchdog: fails when a source's `lastRun` exceeds its cadence or last status is `failed`; seasonal workflows checked only in-season) and `scripts/check_fetch_coverage.py` (registry drift + clears stale `newMonth` badges older than 7 days).
   - Commit boilerplate lives in `.github/actions/commit-changes` (optional `npm run validate` + commit + `git_push_retry.sh`). Reuse it in any new workflow that writes repo data.
@@ -94,7 +96,5 @@ This file provides guidance to WARP (warp.dev) when working with code in this re
   - Keep `lastUpdated` timestamps and source URLs current.
   - For NFL markets, format matchup names as `AWAY @ HOME`.
 - Keep internal Numbers links query-param based (`financials.html?filter=...`, `financials.html?indicator=<exact name>`) rather than hash-only navigation.
-- Do not reintroduce per-source financials workflows or add a second writer to `json/financials-data.json`; extend `fetch-all.yml` and keep the shared `concurrency.group: financials-data`. Do not change `scripts/check_fetch_health.py` cadence thresholds or the `newMonth` 7-day window without explicit approval.
-- Article bodies live in `article/**/*.md`; the browser renders them, so never hand-edit rendered article output.
 - Do not delete existing entries from JSON content files unless explicitly instructed.
 - Writing style for journal/posts: avoid em dashes in prose; use a spaced hyphen instead.

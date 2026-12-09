@@ -276,6 +276,17 @@
       "filingDate": "2026-11-16",
       "description": "BRIDGEWATER ASSOCIATES, LP is an investment management firm. The holdings shown are based on their most recent 13F filing with the SEC (period: 2026-09-30). <a href='https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1350694&type=13F-HR&dateb=&owner=include&count=10' target='_blank' style='color: var(--accent-primary); text-decoration: none;'>View SEC filings →</a>",
       "lastUpdated": "2026-12-08"
+    },
+    {
+      "name": "PERSHING SQUARE INC",
+      "shortName": "Pershing Square",
+      "firmIndex": 26,
+      "cik": 2026053,
+      "period": "2026-09-30",
+      "previousPeriod": "2026-06-30",
+      "filingDate": "2026-11-16",
+      "description": "PERSHING SQUARE INC is an investment management firm. The holdings shown are based on their most recent 13F filing with the SEC (period: 2026-09-30). <a href='https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2026053&type=13F-HR&dateb=&owner=include&count=10' target='_blank' style='color: var(--accent-primary); text-decoration: none;'>View SEC filings →</a>",
+      "lastUpdated": "2026-12-08"
     }
   ],
   "holdings": [
@@ -156066,9 +156077,185 @@
       "link": "https://www.perplexity.ai/finance/UA",
       "cusip": "904311206",
       "shares": 14635
+    },
+    {
+      "ticker": "PS",
+      "name": "PERSHING SQUARE INC",
+      "value": 10309165762,
+      "pct": 33.5,
+      "firm": "PERSHING SQUARE INC",
+      "firmIndex": 26,
+      "link": "https://www.perplexity.ai/finance/PS",
+      "cusip": "71531U102",
+      "shares": 184289699
+    },
+    {
+      "ticker": "UBER",
+      "name": "UBER TECHNOLOGIES INC",
+      "value": 2347719794,
+      "pct": 7.6,
+      "firm": "PERSHING SQUARE INC",
+      "firmIndex": 26,
+      "link": "https://www.perplexity.ai/finance/UBER",
+      "cusip": "90353T100",
+      "shares": 34268279
+    },
+    {
+      "ticker": "AMZN",
+      "name": "AMAZON COM INC",
+      "value": 2119214838,
+      "pct": 6.9,
+      "firm": "PERSHING SQUARE INC",
+      "firmIndex": 26,
+      "link": "https://www.perplexity.ai/finance/AMZN",
+      "cusip": "023135106",
+      "shares": 8505779
+    },
+    {
+      "ticker": "MSFT",
+      "name": "MICROSOFT CORP",
+      "value": 2084825149,
+      "pct": 6.8,
+      "firm": "PERSHING SQUARE INC",
+      "firmIndex": 26,
+      "link": "https://www.perplexity.ai/finance/MSFT",
+      "cusip": "594918104",
+      "shares": 4064779
+    },
+    {
+      "ticker": "META",
+      "name": "META PLATFORMS INC",
+      "value": 2054651769,
+      "pct": 6.7,
+      "firm": "PERSHING SQUARE INC",
+      "firmIndex": 26,
+      "link": "https://www.perplexity.ai/finance/META",
+      "cusip": "30303M102",
+      "shares": 2833299
+    },
+    {
+      "ticker": "HHH",
+      "name": "HOWARD HUGHES HOLDINGS INC",
+      "value": 2050468952,
+      "pct": 6.7,
+      "firm": "PERSHING SQUARE INC",
+      "firmIndex": 26,
+      "link": "https://www.perplexity.ai/finance/HHH",
+      "cusip": "44267T102",
+      "shares": 27852064
+    },
+    {
+      "ticker": "BN",
+      "name": "BROOKFIELD CORP",
+      "value": 1871531870,
+      "pct": 6.1,
+      "firm": "PERSHING SQUARE INC",
+      "firmIndex": 26,
+      "link": "https://www.perplexity.ai/finance/BN",
+      "cusip": "11271J107",
+      "shares": 51331099
+    },
+    {
+      "ticker": "QSR",
+      "name": "RESTAURANT BRANDS INTL INC",
+      "value": 1564263175,
+      "pct": 5.1,
+      "firm": "PERSHING SQUARE INC",
+      "firmIndex": 26,
+      "link": "https://www.perplexity.ai/finance/QSR",
+      "cusip": "76131D103",
+      "shares": 22007079
+    },
+    {
+      "ticker": "NFLX",
+      "name": "NETFLIX INC.",
+      "value": 1072418728,
+      "pct": 3.5,
+      "firm": "PERSHING SQUARE INC",
+      "firmIndex": 26,
+      "link": "https://www.perplexity.ai/finance/NFLX",
+      "cusip": "64110L106",
+      "shares": 15412744
+    },
+    {
+      "ticker": "MA",
+      "name": "MASTERCARD INCORPORATED",
+      "value": 1041406426,
+      "pct": 3.4,
+      "firm": "PERSHING SQUARE INC",
+      "firmIndex": 26,
+      "link": "https://www.perplexity.ai/finance/MA",
+      "cusip": "57636Q104",
+      "shares": 1888419
+    },
+    {
+      "ticker": "V",
+      "name": "VISA INC",
+      "value": 1031535818,
+      "pct": 3.3,
+      "firm": "PERSHING SQUARE INC",
+      "firmIndex": 26,
+      "link": "https://www.perplexity.ai/finance/V",
+      "cusip": "92826C839",
+      "shares": 2870720
+    },
+    {
+      "ticker": "SPGI",
+      "name": "S&P GLOBAL INC",
+      "value": 1022921853,
+      "pct": 3.3,
+      "firm": "PERSHING SQUARE INC",
+      "firmIndex": 26,
+      "link": "https://www.perplexity.ai/finance/SPGI",
+      "cusip": "78409V104",
+      "shares": 2593155
+    },
+    {
+      "ticker": "ICE",
+      "name": "INTERCONTINENTAL EXCHANGE IN",
+      "value": 1008855725,
+      "pct": 3.3,
+      "firm": "PERSHING SQUARE INC",
+      "firmIndex": 26,
+      "link": "https://www.perplexity.ai/finance/ICE",
+      "cusip": "45866F104",
+      "shares": 6635899
+    },
+    {
+      "ticker": "ALC",
+      "name": "ALCON AG",
+      "value": 954175943,
+      "pct": 3.1,
+      "firm": "PERSHING SQUARE INC",
+      "firmIndex": 26,
+      "link": "https://www.perplexity.ai/finance/ALC",
+      "cusip": "H01301128",
+      "shares": 14736308
+    },
+    {
+      "ticker": "PSQ",
+      "name": "PERSHING SQUARE USA LTD",
+      "value": 148400000,
+      "pct": 0.5,
+      "firm": "PERSHING SQUARE INC",
+      "firmIndex": 26,
+      "link": "https://www.perplexity.ai/finance/PSQ",
+      "cusip": "71531T105",
+      "shares": 4000000
+    },
+    {
+      "ticker": "SEG",
+      "name": "SEAPORT ENTMT GROUP INC",
+      "value": 114994324,
+      "pct": 0.4,
+      "firm": "PERSHING SQUARE INC",
+      "firmIndex": 26,
+      "link": "https://www.perplexity.ai/finance/SEG",
+      "cusip": "812215200",
+      "shares": 5023780
     }
   ],
-  "lastUpdated": "2026-12-08",
+  "lastUpdated": "2026-12-09",
   "previous": {
     "ABBINGTON INVESTMENT GROUP": {
       "period": "2026-06-30",
@@ -170449,6 +170636,18 @@
           "value": 720772,
           "pct": 0.0,
           "shares": 317
+        }
+      }
+    },
+    "PERSHING SQUARE INC": {
+      "period": "2026-06-30",
+      "total": 6055759509,
+      "holdings": {
+        "71531U102": {
+          "ticker": "PS",
+          "value": 6055759509,
+          "pct": 100.0,
+          "shares": 184289699
         }
       }
     }

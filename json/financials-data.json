@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-09T20:38:22Z",
+  "lastUpdated": "2026-12-09T21:04:06Z",
   "indices": [
     {
       "id": "fomc-rate-decision-december-2026",
@@ -7,16 +7,16 @@
       "color": "#e74c3c",
       "agency": "Polymarket",
       "name": "FOMC Rate Decision - December",
-      "lastUpdated": "2026-12-08T12:44:41.745435Z",
+      "lastUpdated": "2026-12-09T21:02:20.161632Z",
       "meeting_date": "Dec 8-9, 2026",
       "announcement_time": "2:00 PM ET",
       "announcement_time_iso": "2026-12-09T14:00:00-05:00",
       "url": "https://polymarket.com/event/fed-decision-in-december-20260729232808632",
       "kalshi_url": "https://kalshi.com/markets/kxfeddecision/fed-meeting/kxfeddecision-26dec",
       "polymarket_url": "https://polymarket.com/event/fed-decision-in-december-20260729232808632",
-      "rate_hold_odds": "1¢",
+      "rate_hold_odds": "0¢",
       "rate_cut_odds": "0¢",
-      "rate_hike_odds": "98¢",
+      "rate_hike_odds": "100¢",
       "change": "",
       "probabilities": {
         "2026-11-06": {
@@ -249,6 +249,13 @@
           "rate_hold_odds": "1¢",
           "rate_hike_odds": "98¢",
           "rate_hike_50_bps_odds": "1¢"
+        },
+        "2026-12-09": {
+          "rate_cut_50_bps_odds": "0¢",
+          "rate_cut_odds": "0¢",
+          "rate_hold_odds": "0¢",
+          "rate_hike_odds": "100¢",
+          "rate_hike_50_bps_odds": "0¢"
         }
       },
       "explanation": "Polymarket prediction on the December 8-9, 2026 FOMC rate decision. Market-implied odds assign 78% to a 25 bps increase, 20% to no change, and <1% to 25 bps decrease / 50+ bps increase. Current federal funds target range 3.75%-4.00%. Volume: $14.9M.",
@@ -256,7 +263,7 @@
       "releaseTimeZone": "America/New_York",
       "newMonth": true,
       "rate_cut_50_bps_odds": "0¢",
-      "rate_hike_50_bps_odds": "1¢"
+      "rate_hike_50_bps_odds": "0¢"
     },
     {
       "id": "trump-impeachment",
@@ -519,7 +526,8 @@
         "july": "4.06M",
         "august": "3.93M",
         "september": "3.97M",
-        "october": "3.75M"
+        "october": "3.75M",
+        "november": "3.49M"
       },
       "2025": {
         "march": "",
@@ -537,13 +545,14 @@
       "color": "#e67e22",
       "agency": "NAR",
       "name": "Existing Home Sales",
-      "lastUpdated": "2026-11-12T15:00:00Z",
+      "lastUpdated": "2026-12-09T15:00:00Z",
       "releaseDay": 22,
       "url": "https://tradingeconomics.com/united-states/existing-home-sales",
       "change": "",
       "explanation": "The seasonally adjusted annual rate of previously owned single-family homes, townhomes, condominiums, and co-ops that closed escrow during the month, as reported by the National Association of Realtors (NAR). Existing home sales account for about 85-90% of total home sales and are a key indicator of housing market conditions. The data includes both cash and mortgage-financed transactions. The report also provides information on inventory levels (measured in months of supply), median and average sales prices, and the share of first-time and all-cash buyers. Existing home sales are recorded at closing, making them a lagging indicator compared to new home sales and pending home sales.",
       "releaseTimeISO": "2026-11-12T15:00:00Z",
-      "releaseTimeZone": "America/New_York"
+      "releaseTimeZone": "America/New_York",
+      "newMonth": true
     },
     {
       "id": "shipping-container-rate",

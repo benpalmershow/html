@@ -30,7 +30,8 @@ Usage:
 """
 
 import json
-from fetch_utils import atomic_write_json
+import re
+from fetch_utils import atomic_write_json, http_get
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -184,6 +185,54 @@ def fetch_kalshi(ticker, max_retries=3):
     return {"outcomes": outcomes, "updatedAt": updated_at}
 
 
+def fetch_tradingeconomics(url):
+    """Fetch Existing Home Sales from Trading Economics calendar table.
+
+    Parses the latest released calendar row (release date, reference month,
+    actual value) from the page's HTML table.
+
+    Returns (release_date_str, month_name, actual_value_str) or None.
+    """
+    resp = http_get(url)
+    html = resp.text
+
+    ROW_RE = re.compile(
+        r"<tr[^>]*>\s*"
+        r"<td[^>]*>(\d{4}-\d{2}-\d{2})</td>\s*"
+        r"<td[^>]*>\s*\d{2}:\d{2}\s*(?:AM|PM)</td>\s*"
+        r"<td>\s*<div class='d-none'>\s*Existing Home Sales\s*</div>\s*</td>\s*"
+        r"<td id=\"reference\"[^>]*>\s*([A-Za-z]{3})\s*</span>\s*</td>\s*"
+        r"<td id=\"actual\"[^>]*>\s*([\d.]+M?)\s*</td>",
+        re.DOTALL,
+    )
+
+    matches = ROW_RE.findall(html)
+    if not matches:
+        return None
+
+    month_map = {
+        "Jan": "january", "Feb": "february", "Mar": "march",
+        "Apr": "april", "May": "may", "Jun": "june",
+        "Jul": "july", "Aug": "august", "Sep": "september",
+        "Oct": "october", "Nov": "november", "Dec": "december",
+    }
+
+    # Collect all rows with a non-empty actual value, then return the newest
+    # by release date (rows are not guaranteed to be newest-first in HTML).
+    newest = None
+    for release_date, month_abbr, actual in matches:
+        actual = actual.strip()
+        if not actual:
+            continue
+        month = month_map.get(month_abbr)
+        if not month:
+            continue
+        if newest is None or release_date > newest[0]:
+            newest = (release_date, month, actual)
+
+    return newest
+
+
 # ---------------------------------------------------------------------------
 # Indicator registry. Each entry maps an indicator id to its fetch config.
 # ---------------------------------------------------------------------------
@@ -234,10 +283,10 @@ SOURCE_REGISTRY = {
     # --- Not yet implemented: no verified public API / source URL ---
     "existing-home-sales": {
         "agency": "NAR",
-        "source": "nar",
-        "api_id": None,
-        "implemented": False,
-        "note": "NAR Existing Home Sales is released as a monthly PDF/press release, no clean public API identified. Need source URL + parse logic.",
+        "source": "tradingeconomics",
+        "api_id": "https://tradingeconomics.com/united-states/existing-home-sales",
+        "implemented": True,
+        "note": "Fetched from Trading Economics calendar table (same-day release; webhook: release-published -> fetch-all).",
     },
     "pending-home-sales-index": {
         "agency": "NAR",
@@ -510,6 +559,26 @@ def main(dry_run=False):
             elif source == "kalshi":
                 result = fetch_kalshi(api_id)
                 fetch_outcome_map = outcome_map
+            elif source == "tradingeconomics":
+                parsed = fetch_tradingeconomics(api_id)
+                if not parsed:
+                    print(f"  No data returned for {indicator_id}")
+                    continue
+                release_date, month, actual = parsed
+                year = int(release_date.split("-")[0])
+                year_key = str(year)
+                bucket = indicator.setdefault(year_key, {})
+                if bucket.get(month) == actual:
+                    indicator["newMonth"] = False
+                    print(f"  {indicator_id}: {year} {month} already {actual}; no change")
+                    continue
+                is_new_month = month not in bucket
+                bucket[month] = actual
+                indicator["newMonth"] = is_new_month
+                indicator["lastUpdated"] = f"{release_date}T15:00:00Z"
+                indicator["releaseTimeISO"] = f"{release_date}T15:00:00Z"
+                changes.append(f"{indicator_id}: {year} {month} = {actual}")
+                continue
             else:
                 print(f"  Unknown source type '{source}' for {indicator_id}")
                 continue

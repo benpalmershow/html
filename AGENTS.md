@@ -61,7 +61,7 @@ This file provides guidance to WARP (warp.dev) when working with code in this re
 - `index.html` summary cards are aggregated by `js/one-pager.js`, which pulls latest items from journal/media/financials and links into full pages via query params.
 
 ### Content and automation flows
-- Journal-first publishing is the default (`documentation/posts-prd.md`): add new routine items to `json/journal.json` first; long-form lives in `article/` and is linked from journal entries.
+- Journal-first publishing is the default: add new routine items to `json/journal.json` first; long-form lives in `article/` and is linked from journal entries.
 - Every journal entry should include a YouTube video embed (`<iframe ... src="https://www.youtube.com/embed/...">`), using the primary or official YouTube upload when available.
 - For file-backed journal entries, tags are canonical in the markdown frontmatter. `npm run generate:content` writes them to `json/journal-tags.json`; `json/journal.json` does not duplicate them.
 - Article pages are rendered by one page, not one file per article:

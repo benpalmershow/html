@@ -5,18 +5,20 @@ category: economy
 tags: ["economy", "markets", "fed", "inflation", "retail"]
 ---
 
- 📉 [SCE Inflation Expectations (1-Year)](financials.html?indicator=SCE%20Inflation%20Expectations%20(1-Year))
-Nov reading: **3.5%** — down from 3.9% in Oct cooling from the 2022 peak of 6.8% (June).
 
+
+ 📉 [SCE Inflation Expectations (1-Year)](financials.html?indicator=SCE%20Inflation%20Expectations%20(1-Year))
+Nov reading: **3.5%** — down from 3.9% in Oct/Sept. MoM -10.3%, YoY +9.4%. Cooled from 6.8% peak (June 2022) to near pre-pandemic levels.
+ 
  🛍️ [Johnson Redbook Retail Sales](financials.html?indicator=Johnson%20Redbook%20Retail%20Sales)
 Weekly same-store sales: **Dec 9.6%** YoY, down from Nov's 10.1%. MoM -5.0%.
-
+ 
  🏪 [Small Business Optimism Index](financials.html?indicator=Small%20Business%20Optimism%20Index)
-Nov: **95.2** — down from 97.8 in Oct. MoM -2.7%, YoY -3.8%. The NFIB index has slipped below 96 for the first time since May, with the "expectations" component dragging it lower.
-
+ Nov: **95.2** — down from 97.8 in Oct. MoM -2.7%, YoY -3.8%. Slipped below 96 for first time since May.
+ 
  📊 [FOMC Rate Decision - December](financials.html?indicator=FOMC%20Rate%20Decision%20-%20December)
-A 98¢ chance of a 25 bps hike (to 4.00-4.25%), with just 1¢ on hold. Hike odds climbed from 78¢ on Nov 6.
+Fed meets Dec 8-9. 98¢ chance of 25 bps hike (to 4.00-4.25%), 1¢ hold. Hike odds climbed from 78¢ Nov 6. Volume: $14.9M.
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/Z0wKZVkN9Yw" title="YouTube video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/U7RWcLJSkYs" title="YouTube video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 <br><br>

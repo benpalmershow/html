@@ -104,6 +104,32 @@ For entries backed by a markdown file (longer notes, essays, dispatches):
 - Emojis are acceptable in journal titles because the journal feed already uses them extensively.
 - No em dashes in prose. Use a hyphen with spaces instead.
 
+### YouTube video requirements
+
+Every journal entry should include a YouTube video embed that is:
+
+1. **Recent** — published within the last 7 days (ideally same day as the data release)
+2. **Applicable** — directly covers the specific indicator, survey, or event being discussed
+3. **Relevant** — from an authoritative source (Fed, major financial news, official agency channels)
+4. **Informative** — adds context, explanation, or visual analysis beyond the written summary
+5. **Specific** — not a generic channel trailer or unrelated content; must match the entry's topic
+
+Preferred sources (in order):
+- Federal Reserve / regional Fed banks official channels
+- Bloomberg, CNBC, Fox Business, Reuters, WSJ, Axios financial desks
+- New York Fed, Cleveland Fed, Atlanta Fed, St. Louis Fed video explainers
+- Official agency channels (BLS, BEA, Census, EIA, USDA, Treasury)
+- Major economics commentators with verifiable credentials
+
+Avoid: random/old videos, generic explainers from years ago, shorts unrelated to the specific data release, non-authoritative channels.
+
+Embed format:
+```html
+<iframe width="560" height="315" src="https://www.youtube.com/embed/VIDEO_ID" title="Descriptive title" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+<br><br>
+```
+
 ---
 
 ## When To Create A Longer Page

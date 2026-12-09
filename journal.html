@@ -520,12 +520,6 @@ footer.classList.add('has-source');
         }
         const metaEl = document.createElement('span');
         metaEl.className = 'entry-meta';
-        if (entry.time) {
-          const time = document.createElement('span');
-          time.className = 'entry-time';
-          time.textContent = entry.time;
-          metaEl.appendChild(time);
-        }
         if (newEntryKeys.has(entryKey(entry))) {
           const dot = document.createElement('span');
           dot.className = 'entry-new-dot';

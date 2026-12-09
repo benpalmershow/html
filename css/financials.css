@@ -254,7 +254,6 @@
     transform: translateY(-1px);
 }
 
-
 /* Entrance animation for cards */
 .indicator-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; position: relative; z-index: 1; }
 
@@ -400,102 +399,6 @@
 .earnings-card .funding-timeline-header,
 .earnings-card .funding-timeline-item { min-inline-size: 0; }
 
-.earnings-company { font-size: 1.05rem; font-weight: 700; color: var(--text-primary); line-height: 1.2; }
-
-.earnings-ticker { display: inline-flex; align-items: center; padding: 2px 6px; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.04em; border-radius: 4px; background: rgba(var(--border-color-rgb), 0.18); color: var(--text-muted); vertical-align: middle; margin-inline-start: 6px; }
-
-/* Ticker as subtle subtitle in agency line */
-.earnings-ticker-sub { display: inline-flex; align-items: center; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.05em; color: var(--text-muted); margin-inline-start: 8px; padding-inline-start: 8px; border-inline-start: 1px solid rgba(var(--border-color-rgb), 0.3); }
-
-/* Pre-IPO badge for S-1 filings */
-.pre-ipo-badge {
-    display: inline-block;
-    font-size: 0.55rem;
-    font-weight: 600;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    padding: 1px 4px;
-    border-radius: 3px;
-    background: rgba(var(--border-color-rgb), 0.15);
-    color: var(--text-muted);
-    border: 1px solid rgba(var(--border-color-rgb), 0.25);
-    white-space: nowrap;
-}
-
-/* Enhanced price row with better visual hierarchy */
-.earnings-price-row { background: rgba(var(--border-color-rgb), 0.25); border-left: 2px solid var(--border-color); padding: 6px 8px; margin: 4px 0; border-radius: 0 4px 4px 0; overflow: visible; }
-.earnings-price-row .month-value { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 4px 6px; }
-.earnings-price-value { font-size: 1.1rem; font-weight: 700; letter-spacing: -0.01em; }
-
-.earnings-day-change { font-size: 0.8rem; font-weight: 700; font-variant-numeric: tabular-nums; margin-inline-start: 0; padding: 2px 6px; border-radius: 4px; background: rgba(var(--border-color-rgb), 0.12); }
-
-/* Price context badge */
-.price-context-badge {
-    display: inline-flex;
-    align-items: center;
-    font-size: 0.65rem;
-    font-weight: 600;
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
-    padding: 2px 6px;
-    border-radius: 4px;
-    margin-inline-start: 0;
-    white-space: normal;
-}
-
-.price-context-high {
-    background: rgba(34, 197, 94, 0.15);
-    color: #16a34a;
-    border: 1px solid rgba(34, 197, 94, 0.3);
-}
-
-/* Compact layout for tighter grids (e.g., Latest Updates view) */
-@media (max-width: 900px) {
-    .earnings-price-row { padding: 5px 6px; }
-    .earnings-price-value { font-size: 1.05rem; }
-    .earnings-day-change { font-size: 0.75rem; margin-inline-start: 6px; }
-    .earnings-eps-row { padding: 4px 6px; }
-    .earnings-actual { font-size: 0.9rem; }
-    .earnings-surprise-pill { font-size: 0.65rem; padding: 1px 4px; }
-}
-
-.earnings-pill { display: inline-block; padding: 1px 5px; font-size: 0.65rem; font-weight: 600; border-radius: 4px; background: rgba(var(--border-color-rgb), 0.18); color: var(--text-secondary); margin-inline-start: 4px; vertical-align: middle; }
-
-/* Enhanced EPS row with better visual emphasis */
-.earnings-eps-row { background: rgba(var(--border-color-rgb), 0.25); padding: 5px 8px; margin: 3px 0; }
-.earnings-actual { font-weight: 800; font-size: 0.95rem; white-space: nowrap; }
-.earnings-vs { white-space: nowrap; }
-.earnings-surprise-pill { white-space: nowrap; }
-
-/* Company row with sector badge */
-.earnings-company-row { background: rgba(var(--border-color-rgb), 0.2); padding: 5px 8px; margin: 3px 0; }
-.earnings-company-name { font-weight: 600; font-size: 0.85rem; }
-/* Sector badge */
-.earnings-sector { display: inline-block; margin-inline-start: 8px; padding: 1px 4px; font-size: 0.55rem; font-weight: 600; letter-spacing: 0.05em; border-radius: 3px; background: rgba(var(--border-color-rgb), 0.15); color: var(--text-muted); text-transform: uppercase; }
-
-.earnings-surprise-pill { display: inline-flex; align-items: center; gap: 2px; padding: 2px 6px; font-size: 0.7rem; font-weight: 700; border-radius: 4px; font-variant-numeric: tabular-nums; margin-inline-start: 6px; }
-
-.surprise-positive { background: rgba(34, 197, 94, 0.15); color: #16a34a; border: 1px solid rgba(34, 197, 94, 0.3); }
-.surprise-negative { background: rgba(239, 68, 68, 0.15); color: #dc2626; border: 1px solid rgba(239, 68, 68, 0.3); }
-
-.sec-filing-tag { color: var(--logo-teal); text-decoration: none; font-weight: 600; font-size: 0.7rem; transition: color var(--transition-fast); }
-
-.sec-filing-tag:hover { color: var(--logo-orange); text-decoration: underline; }
-
-.new-filing-badge { display: inline-flex; align-items: center; gap: 4px; padding: 1px 5px; font-size: 0.6rem; font-weight: 700; border-radius: 3px; background: rgba(34, 197, 94, 0.15); color: #16a34a; border: 1px solid rgba(34, 197, 94, 0.3); }
-
-.form-badge { display: inline-block; font-size: 0.58rem; font-weight: 700; padding: 0px 3px; border-radius: 3px; background: rgba(var(--border-color-rgb), 0.2); color: var(--text-secondary); text-transform: uppercase; margin-inline-start: 2px; }
-
-.earnings-vs { font-size: 0.68rem; color: var(--text-muted); font-weight: 400; }
-
-.earnings-sep { color: var(--text-muted); opacity: 0.5; margin: 0 2px; }
-
-.earnings-subheading { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin: 12px 0 6px; padding-bottom: 4px; border-bottom: 1px solid rgba(var(--border-color-rgb), 0.25); }
-
-.earnings-positive, .earnings-negative { font-weight: 700; padding: 1px 4px; border-radius: 3px; }
-.earnings-positive { color: #16a34a; background: rgba(34, 197, 94, 0.1); }
-.earnings-negative { color: #dc2626; background: rgba(239, 68, 68, 0.1); }
-
 /* QUARTERLY FINANCIALS TABLE */
 .quarterly-section {
     margin: 8px 0 12px;
@@ -592,22 +495,6 @@
     font-weight: 700;
 }
 
-/* Trend indicators in quarterly table */
-.trend-indicator {
-    font-size: 0.65rem;
-    font-weight: 700;
-    margin-inline-start: 4px;
-    opacity: 0.8;
-}
-
-.trend-positive {
-    color: #16a34a;
-}
-
-.trend-negative {
-    color: #dc2626;
-}
-
 .quarterly-section .quarterly-table tbody tr:last-child th,
 .quarterly-section .quarterly-table tbody tr:last-child td { border-bottom: none; }
 
@@ -642,316 +529,6 @@
     margin-inline-start: 6px;
     white-space: nowrap;
 }
-
-/* Quarterly Revenue Growth Highlights */
-.earnings-growth-header {
-    display: grid;
-    grid-template-columns: 1.4fr 1fr 0.7fr 0.7fr;
-    gap: 4px;
-    font-size: 0.6rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--text-muted);
-    padding: 0 4px 4px;
-    border-bottom: 1px solid rgba(var(--border-color-rgb), 0.2);
-}
-
-.earnings-growth-row {
-    display: grid;
-    grid-template-columns: 1.4fr 1fr 0.7fr 0.7fr;
-    gap: 4px;
-    align-items: center;
-    padding: 3px 4px;
-    font-size: 0.72rem;
-    font-variant-numeric: tabular-nums;
-    border-bottom: 1px solid rgba(var(--border-color-rgb), 0.1);
-}
-
-.earnings-growth-row:last-child { border-bottom: none; }
-
-.earnings-growth-row:hover { background: rgba(var(--logo-teal-rgb), 0.04); }
-
-.growth-quarter { font-weight: 600; }
-
-.growth-rev { text-align: right; }
-
-.growth-qoq,
-.growth-yoy { text-align: right; }
-
-/* Quick action links (now in explanation section) */
-.quick-action-link {
-    text-decoration: none;
-    font-size: 0.7rem;
-    font-weight: 600;
-    padding: 2px 6px;
-    border-radius: 3px;
-    background: rgba(var(--logo-teal-rgb), 0.08);
-    transition: background-color var(--transition-fast), color var(--transition-fast);
-    white-space: nowrap;
-}
-
-.quick-action-link:hover {
-    background: rgba(var(--logo-teal-rgb), 0.15);
-    color: var(--logo-orange);
-}
-
-.quick-action-sep {
-    color: var(--text-muted);
-    font-size: 0.7rem;
-    opacity: 0.5;
-    margin: 0 4px;
-}
-
-.sec-filing-link { color: var(--logo-teal); text-decoration: none; font-size: 0.68rem; font-weight: 600; transition: color var(--transition-fast); }
-
-.sec-filing-link:hover { color: var(--logo-orange); text-decoration: underline; }
-
-.earnings-surprise-list { display: flex; flex-direction: column; gap: 4px; margin: 8px 0 12px; padding: 8px 10px; background: rgba(var(--border-color-rgb), 0.12); border-radius: 8px; border: 1px solid rgba(var(--border-color-rgb), 0.2); }
-
-.earnings-surprise-item { display: flex; justify-content: space-between; align-items: center; font-size: 0.7rem; padding: 4px 0; border-bottom: 1px solid rgba(var(--border-color-rgb), 0.08); transition: background-color var(--transition-fast); }
-
-.earnings-surprise-item:last-child { border-bottom: none; }
-
-.earnings-surprise-item:hover { background-color: rgba(var(--border-color-rgb), 0.08); border-radius: 4px; padding-left: 4px; padding-right: 4px; }
-
-.surprise-date { color: var(--text-muted); font-size: 0.68rem; font-weight: 500; }
-
-.surprise-values { color: var(--text-secondary); font-variant-numeric: tabular-nums; font-weight: 600; }
-
-.surprise-badge { font-weight: 700; font-size: 0.7rem; font-variant-numeric: tabular-nums; padding: 2px 6px; border-radius: 4px; }
-
-.surprise-badge.surprise-positive { background: rgba(34, 197, 94, 0.15); color: #16a34a; border: 1px solid rgba(34, 197, 94, 0.3); }
-
-.surprise-badge.surprise-negative { background: rgba(239, 68, 68, 0.15); color: #dc2626; border: 1px solid rgba(239, 68, 68, 0.3); }
-
-.earnings-stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; margin: 8px 0 12px; padding: 10px 12px; background: rgba(var(--border-color-rgb), 0.12); border-radius: 8px; border: 1px solid rgba(var(--border-color-rgb), 0.2); }
-
-/* S-1 metrics grid gets a purple accent to distinguish from regular stats */
-.earnings-stats-grid.s1-metrics-grid {
-    background: rgba(var(--border-color-rgb), 0.12);
-    border-color: rgba(var(--border-color-rgb), 0.2);
-}
-
-/* Revenue Growth Timeline */
-.growth-timeline {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    margin: 8px 0 12px;
-    padding: 10px 12px;
-    background: rgba(var(--border-color-rgb), 0.12);
-    border-radius: 8px;
-    border: 1px solid rgba(var(--border-color-rgb), 0.2);
-}
-
-.growth-timeline-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 4px 0;
-    border-bottom: 1px solid rgba(var(--border-color-rgb), 0.08);
-    font-size: 0.72rem;
-}
-
-.growth-timeline-item:last-child {
-    border-bottom: none;
-}
-
-.growth-timeline-label {
-    color: var(--text-muted);
-    font-weight: 500;
-}
-
-.growth-timeline-value {
-    color: var(--text-primary);
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-}
-
-/* Accounting Artifact Note */
-.accounting-note {
-    margin: 12px 0;
-    padding: 12px 14px;
-    background: rgba(251, 191, 36, 0.08);
-    border: 1px solid rgba(251, 191, 36, 0.25);
-    border-radius: 8px;
-    border-left: 4px solid rgba(251, 191, 36, 0.5);
-}
-
-.accounting-note-header {
-    font-size: 0.7rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: #d97706;
-    margin-bottom: 6px;
-}
-
-.accounting-note-body {
-    font-size: 0.8rem;
-    color: var(--text-secondary);
-    line-height: 1.5;
-}
-
-/* Funding History Timeline */
-.funding-timeline {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    margin: 8px 0 12px;
-    padding: 10px 12px;
-    background: rgba(var(--border-color-rgb), 0.12);
-    border-radius: 8px;
-    border: 1px solid rgba(var(--border-color-rgb), 0.2);
-}
-
-.funding-timeline-header {
-    display: grid;
-    grid-template-columns: 1fr 0.8fr 1fr 1fr;
-    gap: 8px;
-    padding-bottom: 6px;
-    border-bottom: 1px solid rgba(var(--border-color-rgb), 0.25);
-    font-size: 0.65rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--text-muted);
-}
-
-.funding-timeline-item {
-    display: grid;
-    grid-template-columns: 1fr 0.8fr 1fr 1fr;
-    gap: 8px;
-    padding: 4px 0;
-    border-bottom: 1px solid rgba(var(--border-color-rgb), 0.08);
-    font-size: 0.7rem;
-}
-
-.funding-timeline-item:last-child {
-    border-bottom: none;
-}
-
-.funding-round {
-    color: var(--text-primary);
-    font-weight: 600;
-}
-
-.funding-date {
-    color: var(--text-muted);
-    font-weight: 500;
-}
-
-.funding-amount {
-    color: var(--text-primary);
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-    text-align: right;
-}
-
-.funding-valuation {
-    color: var(--text-secondary);
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
-    text-align: right;
-}
-
-/* Competitors Section */
-.competitors-section {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 8px 0 12px;
-    padding: 10px 12px;
-    background: rgba(var(--border-color-rgb), 0.12);
-    border-radius: 8px;
-    border: 1px solid rgba(var(--border-color-rgb), 0.2);
-    font-size: 0.75rem;
-}
-
-.competitors-label {
-    color: var(--text-muted);
-    font-weight: 600;
-}
-
-.competitors-list {
-    color: var(--text-primary);
-    font-weight: 500;
-}
-
-/* S-1 Quick Links */
-.s1-links-section {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 8px 0 12px;
-    padding: 8px 10px;
-    background: rgba(var(--border-color-rgb), 0.12);
-    border-radius: 6px;
-    border: 1px solid rgba(var(--border-color-rgb), 0.2);
-}
-
-.s1-link {
-    color: var(--text-secondary);
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 0.7rem;
-    padding: 1px 6px;
-    border-radius: 3px;
-    background: rgba(var(--border-color-rgb), 0.12);
-    transition: background-color var(--transition-fast), color var(--transition-fast);
-}
-
-.s1-link:hover {
-    background: rgba(var(--logo-teal-rgb), 0.15);
-    color: var(--logo-orange);
-}
-
-.s1-link-sep {
-    color: var(--text-muted);
-    opacity: 0.5;
-}
-
-.stat-item { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.7rem; padding: 4px 0; border-bottom: 1px solid rgba(var(--border-color-rgb), 0.08); min-inline-size: 0; }
-
-.stat-item:nth-last-child(-n+2) { border-bottom: none; }
-
-.earnings-stats-grid:has(.stat-item-full) .stat-item:not(.stat-item-full) { border-bottom: 1px solid rgba(var(--border-color-rgb), 0.08); }
-
-.stat-item.stat-item-full {
-    grid-column: 1 / -1;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 3px;
-    padding: 6px 0 2px;
-    border-bottom: none;
-}
-
-.stat-item.stat-item-full .stat-label {
-    color: var(--text-muted);
-    font-size: 0.65rem;
-    font-weight: 600;
-}
-
-.stat-item.stat-item-full .stat-value {
-    color: var(--text-primary);
-    font-weight: 500;
-    font-size: 0.72rem;
-    line-height: 1.4;
-    white-space: normal;
-    text-align: left;
-}
-
-.stat-label { color: var(--text-muted); font-size: 0.65rem; font-weight: 500; flex-shrink: 0; }
-
-.stat-value { color: var(--text-primary); font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
-
-.earnings-metrics { display: flex; align-items: center; gap: 8px; flex: 1; justify-content: flex-end; }
-
-.earnings-metric { font-size: 0.75rem; font-weight: 600; color: var(--text-primary); font-variant-numeric: tabular-nums; white-space: nowrap; }
-
-.month-change, .job-change-inline { font-size: 0.85rem; font-weight: 600; }
 
 /* Keep metric chips on one row; narrow cards can scroll rather than clip or wrap. */
 .change-indicators { margin: 8px 0 10px; padding: 4px 6px 10px; display: flex; flex-wrap: nowrap; gap: 10px; justify-content: flex-start; align-items: center; border-bottom: 1px solid rgba(var(--border-color-rgb), 0.55); overflow-x: auto; overflow-y: hidden; min-inline-size: 0; position: relative; z-index: 1; scrollbar-width: thin; }
@@ -1098,7 +675,6 @@
   text-decoration: underline;
 }
 
-
 /* CHART OVERLAY */
 .chart-overlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: var(--bg-primary); -webkit-border-radius: var(--card-radius); border-radius: var(--card-radius); display: none; flex-direction: column; z-index: 100; opacity: 0; transform: scale(0.95); transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1), transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), 0 8px 32px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.1); border: 1px solid var(--border-color); overflow: clip; will-change: opacity, transform; }
 .chart-overlay.show { display: flex; opacity: 1; transform: scale(1); }
@@ -1202,7 +778,6 @@
 .info-btn-ownership { margin-bottom: 8px; align-self: flex-start; }
 .explanation-text-ownership { margin-top: 8px; padding: 12px 16px; font-size: 0.85rem; }
 .explanation-text-ownership .explanation-body + .explanation-header { margin-top: 12px; }
-
 
 /* RESPONSIVE */
 @media (max-width: 768px) { .indicators-grid { gap: 0.85rem; } .indicator { padding: 0.7rem; } .month-label { font-size: 0.63rem; } .month-value { font-size: 0.68rem; gap: 2px; } .month-value.game-title { font-size: 0.63rem; } .category-title { font-size: clamp(1rem, 4vw, 1.4rem); gap: 6px; } .category-icon { width: 1.25em; height: 1.25em; } .data-row { padding: 4px 0; gap: 4px; } .latest-data-row { padding: 3px 4px; } .latest-data-row .month-value, .last-data-row .month-value { font-size: 0.95rem; } .latest-data-row.long-value .month-value, .last-data-row.long-value .month-value { font-size: 0.75rem; } .search-wrapper { max-width: 240px; } #essay-filters { padding: 0.5rem 0 0; } }
@@ -1727,7 +1302,6 @@ html[data-initial-filter="Elections"] #categories #world-cup { display: none; }
 .indicator:hover .sparkline-container canvas {
   opacity: 0.7;
 }
-
 
 /* Skeleton loading cards */
 .skeleton-card {

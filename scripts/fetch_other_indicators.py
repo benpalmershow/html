@@ -188,10 +188,10 @@ def fetch_kalshi(ticker, max_retries=3):
 def fetch_tradingeconomics(url):
     """Fetch Existing Home Sales from Trading Economics calendar table.
 
-    Parses the latest released calendar row (release date, reference month,
+    Parses all released calendar rows (release date, reference month,
     actual value) from the page's HTML table.
 
-    Returns (release_date_str, month_name, actual_value_str) or None.
+    Returns list of (release_date_str, month_name, actual_value_str) tuples.
     """
     resp = http_get(url)
     html = resp.text
@@ -217,9 +217,8 @@ def fetch_tradingeconomics(url):
         "Oct": "october", "Nov": "november", "Dec": "december",
     }
 
-    # Collect all rows with a non-empty actual value, then return the newest
-    # by release date (rows are not guaranteed to be newest-first in HTML).
-    newest = None
+    # Return all rows with non-empty actual values, newest-first by release date
+    rows = []
     for release_date, month_abbr, actual in matches:
         actual = actual.strip()
         if not actual:
@@ -227,10 +226,10 @@ def fetch_tradingeconomics(url):
         month = month_map.get(month_abbr)
         if not month:
             continue
-        if newest is None or release_date > newest[0]:
-            newest = (release_date, month, actual)
+        rows.append((release_date, month, actual))
 
-    return newest
+    rows.sort(key=lambda x: x[0], reverse=True)
+    return rows
 
 
 # ---------------------------------------------------------------------------

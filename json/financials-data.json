@@ -533,7 +533,7 @@
         "july": "4.06M",
         "august": "3.93M",
         "september": "3.97M",
-        "october": "3.75M",
+        "october": "3.72M",
         "november": "3.49M"
       },
       "2025": {
@@ -545,19 +545,19 @@
         "august": "4.00M",
         "september": "4.05M",
         "october": "4.11M",
-        "november": "4.14M",
+        "november": "4.09M",
         "december": "4.27M"
       },
       "category": "Housing Market",
       "color": "#e67e22",
       "agency": "NAR",
       "name": "Existing Home Sales",
-      "lastUpdated": "2026-12-09T15:00:00Z",
+      "lastUpdated": "2026-12-10T15:00:00Z",
       "releaseDay": 22,
       "url": "https://tradingeconomics.com/united-states/existing-home-sales",
       "change": "",
       "explanation": "The seasonally adjusted annual rate of previously owned single-family homes, townhomes, condominiums, and co-ops that closed escrow during the month, as reported by the National Association of Realtors (NAR). Existing home sales account for about 85-90% of total home sales and are a key indicator of housing market conditions. The data includes both cash and mortgage-financed transactions. The report also provides information on inventory levels (measured in months of supply), median and average sales prices, and the share of first-time and all-cash buyers. Existing home sales are recorded at closing, making them a lagging indicator compared to new home sales and pending home sales.",
-      "releaseTimeISO": "2026-11-12T15:00:00Z",
+      "releaseTimeISO": "2026-12-10T15:00:00Z",
       "releaseTimeZone": "America/New_York",
       "newMonth": false
     },

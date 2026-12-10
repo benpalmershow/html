@@ -187,7 +187,13 @@ A comprehensive tracking and analysis system for Supreme Court oral arguments, c
 - **Podcast URL:** Format: `https://podcasts.apple.com/us/podcast/oral-arguments-for-the-supreme-court-of-the-united-states/id1187748137?i={episodeID}`
   - Episode IDs vary by case; verify on Apple Podcasts
 - **Ensure consistent ordering:** Docket → Transcript → Audio MP3 → Podcast → Analysis/Commentary
-- **Update both:** Markdown article frontmatter AND json/articles.json must include same resources for consistency
+
+### CourtListener MCP
+CourtListener (mcp.courtlistener.com) exposes the CourtListener legal research API via the Model Context Protocol. Use it as a research aid for SCOTUS entries when available:
+
+- **Not directly callable from client-side JS** — it's an MCP server, not a browser REST endpoint. Query it from this agent session to research dockets/opinions, then write verified data into markdown/JSON.
+- **For automated site fetching**, prefer CourtListener's public REST API (`api.courtlistener.com`) from a Python fetcher script following the pattern in `scripts/fetch_*.py` + `scripts/fetch_utils.py`, writing into `json/financials-data.json` or a SCOTUS-specific JSON, registered in `.github/workflows/fetch-all.yml` (single serialized job).
+- CourtListener coverage includes dockets, opinions, oral arguments, RECAP dockets, and judges — useful for locating lower-court opinions (e.g., Alaska Supreme Court *Jouppi*, 566 P.3d 943) and confirming docket numbers/citations before linking.
 
 ---
 

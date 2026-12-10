@@ -344,7 +344,6 @@ def main():
 
     indices.extend(appended)
 
-    remove_ids = set(incomplete_odds_ids)
     if args.week is not None:
         # NOTE: deliberately do NOT remove week-N indicators that are missing
         # from the YAML here. The YAML may be incomplete (discovery is

@@ -923,7 +923,7 @@ function initializeDashboard() {
     const urlParams = new URLSearchParams(window.location.search);
     let initialFilter = urlParams.get('filter') || 'all';
     const indicatorParam = urlParams.get('indicator');
-    const isLatest = initialFilter === 'all' || initialFilter === 'latest';
+    let isLatest = initialFilter === 'all' || initialFilter === 'latest';
 
     if (window.location.hash === '#latest-13f-filings-anchor') {
         initialFilter = '13F Holdings';
@@ -931,6 +931,19 @@ function initializeDashboard() {
 
     if (window.location.hash === '#fec-campaign-anchor') {
         initialFilter = 'Elections';
+    }
+
+    // Earnings and Sports cards are excluded from the Latest view, so a bare
+    // ?indicator= deep link must activate their filter for the card to render.
+    if (indicatorParam && isLatest) {
+        const match = (financialData.indices || []).find(ind => ind.name === indicatorParam);
+        if (match && match.category === 'Earnings') {
+            initialFilter = 'Earnings';
+            isLatest = false;
+        } else if (match && match.category === 'Prediction Markets' && match.game_time_iso) {
+            initialFilter = 'Sports';
+            isLatest = false;
+        }
     }
 
     const cat = isLatest ? 'latest' : initialFilter;

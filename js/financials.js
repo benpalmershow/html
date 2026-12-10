@@ -442,10 +442,11 @@ function isNewBadgeCard(indicator) {
 }
 
 function renderLatestUpdatesView(financialData) {
-    // Exclude NFL prediction-market games from Latest Updates; they live under
-    // the dedicated Sports filter instead.
+    // Exclude NFL prediction-market games (they live under the dedicated
+    // Sports filter) and earnings cards (they live under the Earnings filter).
     const filteredIndicators = financialData.indices.filter(
         ind => !(ind.category === 'Prediction Markets' && ind.game_time_iso)
+            && ind.category !== 'Earnings'
     );
     // Sort by lastUpdated descending; fall back to original order if missing
     filteredIndicators.sort((a, b) => {

@@ -1,0 +1,909 @@
+// Earnings card rendering - extracted from indicators.js.
+// Registered as the 'earnings' renderer in IndicatorRenderers.registry.
+
+const EarningsCards = (function () {
+    'use strict';
+
+    const EARNINGS_TOOLTIP_MAP = {
+        marketCap: 'Total market capitalization (share price × shares outstanding). Formula: marketCap = price × sharesOutstanding.',
+        enterpriseValue: 'Enterprise value = marketCap + totalDebt – totalCash. Formula: EV = marketCap + totalDebt - totalCash.',
+        trailingPE: 'Trailing price‑to‑earnings ratio (last 12 months). Formula: trailingPE = price / EPS (where EPS = netIncome / sharesOutstanding).',
+        forwardPE: 'Forward P/E based on projected earnings. Formula: forwardPE = price / forwardEPS.',
+        pegRatio: 'Price/Earnings to Growth ratio; lower is better. Formula: PEG = PE / earningsGrowth (%).',
+        priceToSalesTrailing12Months: 'Price divided by revenue per share over the last year. Formula: P/S = price / (totalRevenue / sharesOutstanding).',
+        priceToBook: 'Price divided by book value per share. Formula: P/B = price / bookValue.',
+        grossMargins: 'Gross profit ÷ revenue. Formula: grossMargin = grossProfits / totalRevenue.',
+        operatingMargins: 'Operating profit ÷ revenue. Formula: operatingMargin = operatingIncome / totalRevenue.',
+        profitMargins: 'Net profit ÷ revenue. Formula: profitMargin = netIncome / totalRevenue.',
+        returnOnAssets: 'Net income ÷ total assets. Formula: ROA = netIncome / totalAssets.',
+        returnOnEquity: 'Net income ÷ shareholder equity. Formula: ROE = netIncome / (bookValue × sharesOutstanding).',
+        revenueGrowth: 'Year‑over‑year revenue growth rate. Formula: (currentRevenue - previousRevenue) / previousRevenue.',
+        earningsGrowth: 'Year‑over‑year earnings growth rate. Formula: (currentEarnings - previousEarnings) / previousEarnings.',
+        revenuePerShare: 'Revenue divided by number of shares. Formula: revenuePerShare = totalRevenue / sharesOutstanding.',
+        freeCashflow: 'Cash generated after capital expenditures. Approximation: freeCashflow = operatingCashflow - capex (capex not provided).',
+        operatingCashflow: 'Cash from operating activities (as reported).',
+        grossProfits: 'Revenue minus cost of goods sold. Formula: grossProfits = totalRevenue - COGS (COGS not provided).',
+        totalCash: 'Total cash and cash equivalents (as reported).',
+        totalCashPerShare: 'Cash per share. Formula: totalCashPerShare = totalCash / sharesOutstanding.',
+        totalDebt: 'Total debt obligations (as reported).',
+        totalRevenue: 'Total revenue (top line).',
+        debtToEquity: 'Debt ÷ shareholder equity. Formula: debtToEquity = totalDebt / (bookValue * sharesOutstanding).',
+        currentRatio: 'Current assets ÷ current liabilities. (Values not provided; formula shown for reference).',
+        quickRatio: 'Liquidity ratio excluding inventories. Formula: quickRatio = (currentAssets - inventories) / currentLiabilities.',
+        bookValue: 'Shareholder equity per share. Formula: bookValue = (totalAssets - totalLiabilities) / sharesOutstanding (approximated by provided bookValue).',
+        sharesOutstanding: 'Number of shares currently issued.',
+        floatShares: 'Shares available for public trading.',
+        impliedSharesOutstanding: 'Calculated shares based on market cap. Formula: impliedShares = marketCap / price.'
+    };
+    function getEarningsTooltip(key, info) {
+        switch (key) {
+            case 'marketCap':
+                if (info.sharesOutstanding) {
+                    const price = (info.marketCap / info.sharesOutstanding).toFixed(2);
+                    return `Market cap = price × sharesOutstanding = $${price} × ${info.sharesOutstanding.toLocaleString()} = $${info.marketCap.toLocaleString()}`;
+                }
+                return 'Total market capitalization (share price × shares outstanding).';
+            case 'enterpriseValue':
+                if (info.marketCap && info.totalDebt && info.totalCash) {
+                    const ev = info.marketCap + info.totalDebt - info.totalCash;
+                    return `Enterprise value = marketCap + totalDebt – totalCash = $${info.marketCap.toLocaleString()} + $${info.totalDebt.toLocaleString()} – $${info.totalCash.toLocaleString()} = $${ev.toLocaleString()}`;
+                }
+                return 'Enterprise value = marketCap + totalDebt – totalCash.';
+            case 'debtToEquity':
+                if (info.totalDebt && info.bookValue && info.sharesOutstanding) {
+                    const equity = info.bookValue * info.sharesOutstanding;
+                    const ratio = (info.totalDebt / equity).toFixed(2);
+                    return `Debt‑to‑equity = totalDebt / (bookValue × sharesOutstanding) = $${info.totalDebt.toLocaleString()} / (${info.bookValue} × ${info.sharesOutstanding.toLocaleString()}) = ${ratio}`;
+                }
+                return 'Debt ÷ shareholder equity.';
+            default:
+                return EARNINGS_TOOLTIP_MAP[key] || '';
+        }
+    }
+
+    function renderEarnings(indicator) {
+        const recent = indicator.recentEarnings || [];
+        const quarterly = indicator.quarterlyFinancials || [];
+        let hasHistory = false;
+
+        // Detect if this is an S-1 filing (pre-IPO). Do not infer pre-IPO from
+        // missing scraped data alone: manual/OTC entries can lack price/market cap.
+        const isS1Filing = quarterly.length > 0 && (quarterly[0].form === 'S-1' || quarterly[0].form === 'S-1/A' || (quarterly[0].form && quarterly[0].form.startsWith('S-1')));
+        const hasS1Signals = isS1Filing || /pre-ipo|not yet publicly traded/i.test(String(indicator.explanation || indicator.notes || ''));
+        const isPreIPO = hasS1Signals && indicator.latestPrice == null && indicator.marketCap == null;
+
+        const formatAmount = (value) => {
+            if (value === null || value === undefined || Number.isNaN(value)) return '\u2014';
+            const abs = Math.abs(value);
+            const sign = value < 0 ? '-' : '';
+            if (abs >= 1e12) return `${sign}$${(abs / 1e12).toFixed(2)}T`;
+            if (abs >= 1e9) return `${sign}$${(abs / 1e9).toFixed(2)}B`;
+            if (abs >= 1e6) return `${sign}$${(abs / 1e6).toFixed(1)}M`;
+            if (abs >= 1e3) return `${sign}$${(abs / 1e3).toFixed(1)}K`;
+            return `${sign}$${abs.toFixed(0)}`;
+        };
+
+        const formatQuarterLabel = (quarterEnd) => {
+            if (!quarterEnd) return '';
+            const date = new Date(quarterEnd + 'T00:00:00Z');
+            const month = date.getUTCMonth();
+            const year = date.getUTCFullYear();
+            const quarterNum = Math.floor(month / 3) + 1;
+            const yearShort = year.toString().slice(-2);
+            return `Q${quarterNum} '${yearShort}`;
+        };
+
+        const quarterLabelForReport = (entry) => {
+            if (!entry) return '';
+            const match = quarterly.find(q => q.filingDate === entry.reportedDate || q.acceptedDate === entry.reportedDate);
+            return match ? formatQuarterLabel(match.quarterEnd) : '';
+        };
+
+        // --- Card Front: who / when / print / beat ---
+        const latestItems = [];
+
+        // Add pre-IPO badge if applicable
+        if (isPreIPO) {
+            latestItems.push(`<div class="latest-data-row"><span class="month-label"></span><span class="month-value"><span class="pre-ipo-badge" title="Pre-IPO filing - not yet publicly traded">Pre-IPO</span></span></div>`);
+        }
+
+        // Only show price row if not pre-IPO
+        if (!isPreIPO) {
+            const price = indicator.latestPrice != null ? `$${indicator.latestPrice.toFixed ? indicator.latestPrice.toFixed(2) : indicator.latestPrice}` : '\u2014';
+            latestItems.push(`<div class="latest-data-row earnings-price-row earnings-wide"><span class="month-label"><span style="font-weight: 700; margin-right: 4px;">$</span>Price:</span><span class="month-value earnings-price-value">${price}</span></div>`);
+        }
+
+        if (quarterly.length > 0) {
+            const latestQ = quarterly[0];
+            const qLabel = formatQuarterLabel(latestQ.quarterEnd) || 'Latest';
+            const form = latestQ.form || '10-Q';
+            const filingUrl = latestQ.exhibitUrl || latestQ.filingUrl;
+            const rev = latestQ.totalRevenue != null ? formatAmount(latestQ.totalRevenue) : null;
+            const net = latestQ.netIncome != null ? formatAmount(latestQ.netIncome) : null;
+            const netClass = latestQ.netIncome != null ? (latestQ.netIncome >= 0 ? 'earnings-positive' : 'earnings-negative') : '';
+
+            const filingStats = [];
+            if (rev) {
+                filingStats.push(`<span class="filing-stat"><span class="filing-stat-label">Revenue</span><span class="filing-stat-value">${rev}</span></span>`);
+            }
+            // For S-1 filings, show adjusted operating income instead of net income
+            if (isS1Filing && latestQ.adjustedOperatingIncome != null) {
+                const adjOi = formatAmount(latestQ.adjustedOperatingIncome);
+                const adjOiClass = latestQ.adjustedOperatingIncome >= 0 ? 'earnings-positive' : 'earnings-negative';
+                filingStats.push(`<span class="filing-stat"><span class="filing-stat-label">Adj OI</span><span class="filing-stat-value ${adjOiClass}" title="Adjusted Operating Income (excludes SBC and noncash charitable contributions)">${adjOi}</span></span>`);
+            } else if (net) {
+                filingStats.push(`<span class="filing-stat"><span class="filing-stat-label">Net Inc</span><span class="filing-stat-value ${netClass}">${net}</span></span>`);
+            }
+            // Filing date for the latest quarter (important for new 10-Q/K filings)
+            let filedRowHtml = '';
+            let filedHtml = '';
+            let newFilingBadgeHtml = '';
+            let filingStripRendered = false;
+            if (!isS1Filing) {
+                const filingDate = latestQ.filingDate || latestQ.acceptedDate;
+                if (filingDate) {
+                    const filedOn = new Date(filingDate + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+                    const daysSinceFiling = (Date.now() - new Date(filingDate + 'T00:00:00Z').getTime()) / (1000 * 60 * 60 * 24);
+                    const isNewFiling = daysSinceFiling <= 7;
+                    const filedValue = `${filedOn}${isNewFiling ? ' <span class="new-filing-badge" title="New SEC filing">New</span>' : ''}`;
+                    filedRowHtml = `<div class="latest-data-row"><span class="month-label">Filed:</span><span class="month-value">${filedValue}</span></div>`;
+                    filedHtml = `<span class="filing-filed" title="Date the SEC filing was accepted">Filed ${filedOn}</span>`;
+                    if (isNewFiling) newFilingBadgeHtml = '<span class="new-filing-badge" title="New SEC filing">New</span>';
+                }
+            }
+
+            if (filingStats.length) {
+                filingStripRendered = true;
+                const filingTag = filingUrl
+                    ? `<a href="${filingUrl}" target="_blank" rel="noopener noreferrer" class="sec-filing-tag earnings-filing-tag" title="View official SEC ${form} filing">${qLabel} · ${form}</a>`
+                    : `<span class="earnings-filing-tag">${qLabel} · ${form}</span>`;
+                latestItems.push(`<div class="latest-data-row earnings-wide earnings-filing-head"><span class="month-label">Latest Filing</span><span class="month-value">${filedHtml}${newFilingBadgeHtml}</span></div>`);
+                latestItems.push(`<div class="latest-data-row earnings-filing-row earnings-wide earnings-filing-data">${filingTag}<span class="filing-stats">${filingStats.join('')}</span></div>`);
+            }
+
+            // Add S-1 specific operating metrics for the card front
+            if (isS1Filing) {
+                const s1Metrics = [];
+                if (latestQ.customerCountOver1M != null) {
+                    s1Metrics.push(`<span title="Customers with $1M+ annualized revenue">${latestQ.customerCountOver1M.toLocaleString()} customers</span>`);
+                }
+                if (latestQ.revenuePerComputeDollar != null) {
+                    s1Metrics.push(`<span title="Revenue per dollar of compute spend">$${latestQ.revenuePerComputeDollar.toFixed(2)}/$1 compute</span>`);
+                }
+                if (s1Metrics.length) {
+                    latestItems.push(`<div class="latest-data-row long-value earnings-wide"><span class="month-label">Operating Metrics:</span><span class="month-value">${s1Metrics.join('<span class="earnings-sep"> · </span>')}</span></div>`);
+                }
+
+                // Add compute commitments summary on card front
+                if (latestQ.computeCommitments && latestQ.computeCommitments.aggregateCommittedSpend != null) {
+                    const cc = latestQ.computeCommitments;
+                    const ccParts = [];
+                    ccParts.push(`<span title="Aggregate committed compute and infrastructure spend">${formatAmount(cc.aggregateCommittedSpend)} committed</span>`);
+                    if (cc.dueBefore2030 != null) {
+                        ccParts.push(`<span title="Due before 2030">${formatAmount(cc.dueBefore2030)} by 2030</span>`);
+                    }
+                    latestItems.push(`<div class="latest-data-row long-value earnings-wide"><span class="month-label">Compute Commitments:</span><span class="month-value">${ccParts.join('<span class="earnings-sep"> · </span>')}</span></div>`);
+                }
+
+                // Add YoY revenue growth for card front (2025 vs 2024)
+                if (latestQ.revenueHistory) {
+                    const revHistory = latestQ.revenueHistory;
+                    const y2025 = revHistory.find(r => r.year === 2025);
+                    const y2024 = revHistory.find(r => r.year === 2024);
+                    if (y2025 && y2024 && y2025.revenue && y2024.revenue && y2024.revenue > 0) {
+                        const growthPct = ((y2025.revenue - y2024.revenue) / Math.abs(y2024.revenue)) * 100;
+                        const growthSign = growthPct >= 0 ? '+' : '';
+                        const growthClass = growthPct >= 0 ? 'earnings-positive' : 'earnings-negative';
+                        latestItems.push(`<div class="latest-data-row"><span class="month-label">YoY Growth:</span><span class="month-value">Revenue <span class="${growthClass}">${growthSign}${growthPct.toFixed(0)}%</span> (2024 → 2025)</span></div>`);
+                    }
+                }
+
+                // Add quick-access unit economics on card front
+                if (latestQ.unitEconomics) {
+                    const ue = latestQ.unitEconomics;
+                    const quickMetrics = [];
+
+                    if (ue.grossMargins != null) {
+                        quickMetrics.push(`<span title="Gross margins">GM ${(ue.grossMargins * 100).toFixed(0)}%</span>`);
+                    }
+                    if (ue.cashRunwayMonths != null) {
+                        const years = (ue.cashRunwayMonths / 12).toFixed(1);
+                        quickMetrics.push(`<span title="Cash runway">Runway ${years}y</span>`);
+                    }
+
+                    if (quickMetrics.length) {
+                        latestItems.push(`<div class="latest-data-row"><span class="month-label">Unit Economics:</span><span class="month-value">${quickMetrics.join('<span class="earnings-sep"> · </span>')}</span></div>`);
+                    }
+                }
+            } else {
+                // For non-S-1 filings (like NVDA 10-Q), show key margins and filing date
+                const marginParts = [];
+                if (indicator.grossMargins != null) {
+                    marginParts.push(`<span title="Gross profit margin">Gross ${(indicator.grossMargins * 100).toFixed(0)}%</span>`);
+                }
+                if (indicator.operatingMargins != null) {
+                    marginParts.push(`<span title="Operating margin">Operating ${(indicator.operatingMargins * 100).toFixed(0)}%</span>`);
+                }
+                if (indicator.profitMargins != null) {
+                    marginParts.push(`<span title="Net profit margin">Net ${(indicator.profitMargins * 100).toFixed(0)}%</span>`);
+                }
+                if (marginParts.length) {
+                    latestItems.push(`<div class="latest-data-row earnings-wide"><span class="month-label">Margins:</span><span class="month-value">${marginParts.join('<span class="earnings-sep"> · </span>')}</span></div>`);
+                }
+
+                // Filing date normally lives in the filing strip above;
+                // fall back to its own row only when the strip can't render.
+                if (!filingStripRendered && filedRowHtml) {
+                    latestItems.push(filedRowHtml);
+                }
+
+                // Show R&D/SG&A and operating/free cash flow for the latest quarter.
+                // Combined into one full-width row so the card front stays compact.
+                const expenseParts = [];
+                if (latestQ.rdExpense != null) {
+                    expenseParts.push(`<span title="Research & Development">R&D ${formatAmount(latestQ.rdExpense)}</span>`);
+                }
+                if (latestQ.sgaExpense != null) {
+                    expenseParts.push(`<span title="Selling, General & Administrative">SG&A ${formatAmount(latestQ.sgaExpense)}</span>`);
+                }
+                const cashFlowParts = [];
+                if (latestQ.operatingCashFlow != null) {
+                    cashFlowParts.push(`<span title="Operating Cash Flow">OCF ${formatAmount(latestQ.operatingCashFlow)}</span>`);
+                }
+                if (latestQ.freeCashFlow != null) {
+                    cashFlowParts.push(`<span title="Free Cash Flow">FCF ${formatAmount(latestQ.freeCashFlow)}</span>`);
+                }
+                const opsParts = [...expenseParts, ...cashFlowParts];
+                if (opsParts.length) {
+                    const opsLabel = expenseParts.length && cashFlowParts.length ? 'Expenses / Cash Flow:' : (expenseParts.length ? 'Expenses:' : 'Cash Flow:');
+                    latestItems.push(`<div class="latest-data-row earnings-wide"><span class="month-label">${opsLabel}</span><span class="month-value">${opsParts.join('<span class="earnings-sep"> · </span>')}</span></div>`);
+                }
+            }
+        }
+
+        const reportedRecent = recent.filter(entry => entry.actualEPS != null && entry.surprisePercent != null && !Number.isNaN(parseFloat(entry.surprisePercent)));
+        const latestBeat = reportedRecent[0];
+        if (latestBeat) {
+            const surprise = parseFloat(latestBeat.surprisePercent);
+            const sign = surprise >= 0 ? '+' : '';
+            const surpriseClass = surprise >= 0 ? 'surprise-positive' : 'surprise-negative';
+            const beatIcon = surprise >= 0 ? '✓' : '✗';
+            const epsQuarter = quarterLabelForReport(latestBeat);
+            const epsLabel = epsQuarter ? `${epsQuarter} EPS` : 'EPS';
+            const est = latestBeat.estimatedEPS != null ? `$${latestBeat.estimatedEPS.toFixed(2)}` : '\u2014';
+            latestItems.push(`<div class="latest-data-row earnings-eps-row earnings-wide"><span class="month-label">${epsLabel}:</span><span class="month-value"><span class="earnings-actual">$${latestBeat.actualEPS.toFixed(2)}</span> <span class="earnings-vs">vs Est ${est}</span> <span class="earnings-surprise-pill ${surpriseClass}" title="EPS surprise">${beatIcon} ${sign}${surprise.toFixed(1)}%</span></span></div>`);
+        } else if (indicator.revenueGrowth != null) {
+            const growthSign = indicator.revenueGrowth >= 0 ? '+' : '';
+            latestItems.push(`<div class="latest-data-row"><span class="month-label">Rev Growth:</span><span class="month-value">YoY ${growthSign}${(indicator.revenueGrowth * 100).toFixed(1)}%</span></div>`);
+        }
+
+        if (latestItems.length === 0) {
+            const pendingParts = [];
+            if (indicator.exchange) pendingParts.push(indicator.exchange);
+            if (indicator.sector) pendingParts.push(indicator.sector);
+            if (indicator.industry && indicator.industry !== indicator.sector) pendingParts.push(indicator.industry);
+            if (pendingParts.length) {
+                latestItems.push(`<div class="latest-data-row long-value earnings-wide"><span class="month-label">Listing:</span><span class="month-value">${pendingParts.join(' · ')}</span></div>`);
+            }
+            if (indicator.notes) {
+                latestItems.push(`<div class="latest-data-row long-value earnings-wide"><span class="month-label">Data:</span><span class="month-value">${indicator.notes}</span></div>`);
+            } else if (quarterly.length === 0 && reportedRecent.length === 0 && indicator.latestPrice == null) {
+                latestItems.push(`<div class="latest-data-row long-value earnings-wide"><span class="month-label">Data:</span><span class="month-value">Financial figures pending verification.</span></div>`);
+            }
+        }
+
+        const latestDataHtml = latestItems.join('');
+
+        // --- Card Expanded: Historical table & Key Fundamentals ---
+        let historyDataHtml = '';
+
+        // 0. Next scheduled report (date is on the face; expand keeps Est. EPS)
+        if (indicator.nextEarningsDate) {
+            hasHistory = true;
+            const nextDate = new Date(indicator.nextEarningsDate + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+            const nextStats = [{ label: 'Date', value: nextDate, tip: 'Next scheduled earnings report' }];
+            if (indicator.estimatedNextEPS != null) {
+                nextStats.push({ label: 'Est. EPS', value: `$${indicator.estimatedNextEPS.toFixed(2)}`, tip: 'Consensus EPS estimate for the next report' });
+            }
+            if (quarterly.length > 0 && !isS1Filing) {
+                const latestQ = quarterly[0];
+                const filingDate = latestQ.filingDate || latestQ.acceptedDate;
+                if (filingDate) {
+                    const filedOn = new Date(filingDate + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+                    const daysSinceFiling = (Date.now() - new Date(filingDate + 'T00:00:00Z').getTime()) / (1000 * 60 * 60 * 24);
+                    const isNewFiling = daysSinceFiling <= 7;
+                    nextStats.push({ label: 'Filed', value: `${filedOn}${isNewFiling ? ' <span class="new-filing-badge" title="New SEC filing">New</span>' : ''}`, tip: 'Date the latest SEC filing was accepted' });
+                }
+            }
+            const nextStatsHtml = nextStats.map(s => `
+                <div class="stat-item" title="${s.tip}">
+                    <span class="stat-label">${s.label}</span>
+                    <span class="stat-value">${s.value}</span>
+                </div>
+            `).join('');
+            historyDataHtml += `<div class="earnings-subheading">Earnings Schedule</div><div class="earnings-stats-grid">${nextStatsHtml}</div>`;
+        }
+
+        // 1. Quarterly financials table (SEC filings)
+        if (quarterly.length > 0) {
+            hasHistory = true;
+            const tableId = `earnings-qtr-${String(indicator.ticker || indicator.name || 'x').replace(/[^a-z0-9]/gi, '').toLowerCase()}`;
+
+            const quarterRows = quarterly.map((q, index) => {
+                const dateLabel = formatQuarterLabel(q.quarterEnd) || q.quarterEnd || '';
+                const filingForm = q.form || '10-Q';
+                const isEvent = filingForm !== '10-Q' && filingForm !== '10-K';
+                const filingDate = q.filingDate || q.quarterEnd || '';
+                const filedOn = filingDate ? new Date(filingDate + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }) : '';
+                const filingUrl = q.exhibitUrl || q.filingUrl;
+                const rowTitle = isEvent
+                    ? `View ${filingForm} Exhibit 99.1 (${filedOn})`
+                    : `View SEC ${filingForm} filing (${filedOn})`;
+
+                const netIncomeClass = q.netIncome === undefined || q.netIncome === null
+                    ? ''
+                    : (q.netIncome >= 0 ? 'earnings-positive' : 'earnings-negative');
+
+                const operatingIncomeClass = q.operatingIncome === undefined || q.operatingIncome === null
+                    ? ''
+                    : (q.operatingIncome >= 0 ? 'earnings-positive' : 'earnings-negative');
+
+                const freeCashFlowClass = q.freeCashFlow === undefined || q.freeCashFlow === null
+                    ? ''
+                    : (q.freeCashFlow >= 0 ? 'earnings-positive' : 'earnings-negative');
+
+                const filingLink = filingUrl
+                    ? `<a href="${filingUrl}" target="_blank" rel="noopener noreferrer" class="sec-filing-link" title="${rowTitle}">${dateLabel} <span class="form-badge">${filingForm}</span></a>`
+                    : `${dateLabel} <span class="form-badge">${filingForm}</span>`;
+
+                let qoqHtml = '\u2014';
+                if (q.totalRevenue != null && index < quarterly.length - 1) {
+                    const prev = quarterly[index + 1].totalRevenue;
+                    if (prev != null && prev !== 0) {
+                        const pct = ((q.totalRevenue - prev) / Math.abs(prev)) * 100;
+                        const sign = pct >= 0 ? '+' : '';
+                        const cls = pct >= 0 ? 'earnings-positive' : 'earnings-negative';
+                        qoqHtml = `<span class="${cls}">${sign}${pct.toFixed(1)}%</span>`;
+                    }
+                }
+
+                let yoyHtml = '\u2014';
+                if (q.totalRevenue != null && q.quarterEnd) {
+                    const qDate = new Date(q.quarterEnd + 'T00:00:00Z');
+                    if (!Number.isNaN(qDate.getTime())) {
+                        const targetMonth = qDate.getUTCMonth();
+                        const targetYear = qDate.getUTCFullYear() - 1;
+                        const match = quarterly.find(pq => {
+                            if (!pq.quarterEnd || pq.totalRevenue == null) return false;
+                            const pd = new Date(pq.quarterEnd + 'T00:00:00Z');
+                            return !Number.isNaN(pd.getTime()) && pd.getUTCMonth() === targetMonth && pd.getUTCFullYear() === targetYear;
+                        });
+                        if (match && match.totalRevenue !== 0) {
+                            const pct = ((q.totalRevenue - match.totalRevenue) / Math.abs(match.totalRevenue)) * 100;
+                            const sign = pct >= 0 ? '+' : '';
+                            const cls = pct >= 0 ? 'earnings-positive' : 'earnings-negative';
+                            yoyHtml = `<span class="${cls}">${sign}${pct.toFixed(1)}%</span>`;
+                        }
+                    }
+                }
+
+                const isLatest = index === 0;
+                const rowClass = isLatest ? 'quarterly-latest' : '';
+
+                return `<tr class="${rowClass}">
+                    <th scope="row">${filingLink}</th>
+                    <td>${formatAmount(q.totalRevenue)}</td>
+                    <td>${qoqHtml}</td>
+                    <td>${yoyHtml}</td>
+                    <td class="${netIncomeClass}">${formatAmount(q.netIncome)}</td>
+                    <td class="${operatingIncomeClass}">${formatAmount(q.operatingIncome)}</td>
+                    <td>${formatAmount(q.capitalExpenditures)}</td>
+                    <td class="${freeCashFlowClass}">${formatAmount(q.freeCashFlow)}</td>
+                </tr>`;
+            }).join('');
+
+            historyDataHtml += `<div class="quarterly-section" tabindex="0" role="region" aria-labelledby="${tableId}">
+                <table class="quarterly-table">
+                    <caption id="${tableId}" class="earnings-subheading">Quarterly Financials</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Qtr</th>
+                            <th scope="col">Revenue</th>
+                            <th scope="col">QoQ</th>
+                            <th scope="col">YoY</th>
+                            <th scope="col">Net Inc.</th>
+                            <th scope="col">Op. Inc.</th>
+                            <th scope="col">CapEx</th>
+                            <th scope="col">FCF</th>
+                        </tr>
+                    </thead>
+                    <tbody>${quarterRows}</tbody>
+                </table>
+            </div>`;
+
+            // Add S-1 specific metrics section
+            if (isS1Filing && quarterly[0]) {
+                const latestQ = quarterly[0];
+
+                // Section 1: Operating Metrics
+                const s1Metrics = [];
+
+                if (latestQ.adjustedOperatingIncome != null) {
+                    s1Metrics.push({ label: 'Adj. Operating Income', value: formatAmount(latestQ.adjustedOperatingIncome), tip: 'Excludes stock-based compensation and noncash charitable contributions' });
+                }
+                if (latestQ.customerCountOver100K != null) {
+                    s1Metrics.push({ label: '$100K+ ARR Customers', value: latestQ.customerCountOver100K.toLocaleString(), tip: 'Customers generating at least $100K in annualized revenue' });
+                }
+                if (latestQ.customerCountOver1M != null) {
+                    s1Metrics.push({ label: '$1M+ ARR Customers', value: latestQ.customerCountOver1M.toLocaleString(), tip: 'Customers generating at least $1M in annualized revenue' });
+                }
+                if (latestQ.customerCountOver10M != null) {
+                    s1Metrics.push({ label: '$10M+ ARR Customers', value: latestQ.customerCountOver10M.toLocaleString(), tip: 'Customers generating at least $10M in annualized revenue' });
+                }
+                if (latestQ.revenuePerComputeDollar != null) {
+                    s1Metrics.push({ label: 'Revenue/Compute', value: `$${latestQ.revenuePerComputeDollar.toFixed(2)}/$1`, tip: 'Revenue generated per dollar spent on computing power' });
+                }
+
+                if (s1Metrics.length > 0) {
+                    const s1StatsHtml = s1Metrics.map(s => `
+                        <div class="stat-item" title="${s.tip}">
+                            <span class="stat-label">${s.label}</span>
+                            <span class="stat-value">${s.value}</span>
+                        </div>
+                    `).join('');
+                    historyDataHtml += `<div class="earnings-subheading">S-1 Metrics</div><div class="earnings-stats-grid s1-metrics-grid">${s1StatsHtml}</div>`;
+                }
+
+                // Section 2: Revenue Growth Timeline
+                if (latestQ.revenueHistory && latestQ.revenueHistory.length > 0) {
+                    const growthTimeline = latestQ.revenueHistory.map(entry => {
+                        const rev = formatAmount(entry.revenue);
+                        const label = entry.year ? `${entry.year}` : entry.period;
+                        return `<div class="growth-timeline-item">
+                            <span class="growth-timeline-label">${label}</span>
+                            <span class="growth-timeline-value">${rev}</span>
+                        </div>`;
+                    }).join('');
+                    historyDataHtml += `<div class="earnings-subheading">Revenue Growth</div><div class="growth-timeline">${growthTimeline}</div>`;
+                }
+
+                // Section 3: Valuation & Context
+                if (latestQ.valuationContext) {
+                    const ctx = latestQ.valuationContext;
+                    const ctxMetrics = [];
+
+                    if (ctx.seriesHValuation != null) {
+                        ctxMetrics.push({ label: 'Series H Valuation', value: formatAmount(ctx.seriesHValuation), tip: `${ctx.seriesHRound} raised in ${ctx.seriesHDate}` });
+                    }
+                    if (ctx.ipoStatus) {
+                        ctxMetrics.push({ label: 'IPO Status', value: 'Filed S-1', tip: ctx.ipoStatus });
+                    }
+
+                    if (ctxMetrics.length > 0) {
+                        const ctxStatsHtml = ctxMetrics.map(s => `
+                            <div class="stat-item" title="${s.tip}">
+                                <span class="stat-label">${s.label}</span>
+                                <span class="stat-value">${s.value}</span>
+                            </div>
+                        `).join('');
+                        historyDataHtml += `<div class="earnings-subheading">Valuation & Context</div><div class="earnings-stats-grid s1-metrics-grid">${ctxStatsHtml}</div>`;
+                    }
+
+                    // Add funding history timeline
+                    if (ctx.fundingHistory && ctx.fundingHistory.length > 0) {
+                        const fundingTimeline = ctx.fundingHistory.map(entry => {
+                            const amount = formatAmount(entry.amount);
+                            const valuation = entry.valuation ? formatAmount(entry.valuation) : '—';
+                            return `<div class="funding-timeline-item">
+                                <span class="funding-round">${entry.round}</span>
+                                <span class="funding-date">${entry.date}</span>
+                                <span class="funding-amount">${amount}</span>
+                                <span class="funding-valuation">${valuation}</span>
+                            </div>`;
+                        }).join('');
+                        historyDataHtml += `<div class="earnings-subheading">Funding History</div><div class="funding-timeline"><div class="funding-timeline-header"><span class="funding-round">Round</span><span class="funding-date">Date</span><span class="funding-amount">Raised</span><span class="funding-valuation">Valuation</span></div>${fundingTimeline}</div>`;
+                    }
+                }
+
+                // Section 4: Unit Economics
+                if (latestQ.unitEconomics) {
+                    const ue = latestQ.unitEconomics;
+                    const ueMetrics = [];
+
+                    if (ue.grossMargins != null) {
+                        ueMetrics.push({ label: 'Gross Margins', value: `${(ue.grossMargins * 100).toFixed(0)}%`, tip: 'Gross profit as percentage of revenue' });
+                    }
+                    if (ue.monthlyBurnRate != null) {
+                        ueMetrics.push({ label: 'Monthly Burn', value: formatAmount(ue.monthlyBurnRate), tip: 'Monthly cash burn rate' });
+                    }
+                    if (ue.cashRunwayMonths != null) {
+                        const years = (ue.cashRunwayMonths / 12).toFixed(1);
+                        ueMetrics.push({ label: 'Cash Runway', value: `${years} years`, tip: `${ue.cashRunwayMonths} months at current burn rate` });
+                    }
+                    if (ue.ltvCacRatio != null) {
+                        ueMetrics.push({ label: 'LTV/CAC', value: ue.ltvCacRatio.toFixed(1) + 'x', tip: 'Lifetime value to customer acquisition cost ratio' });
+                    }
+                    if (ue.netDollarRetention != null) {
+                        ueMetrics.push({ label: 'NDR', value: `${ue.netDollarRetention}%`, tip: 'Net dollar retention rate' });
+                    }
+
+                    if (ueMetrics.length > 0) {
+                        const ueStatsHtml = ueMetrics.map(s => `
+                            <div class="stat-item" title="${s.tip}">
+                                <span class="stat-label">${s.label}</span>
+                                <span class="stat-value">${s.value}</span>
+                            </div>
+                        `).join('');
+                        historyDataHtml += `<div class="earnings-subheading">Unit Economics</div><div class="earnings-stats-grid s1-metrics-grid">${ueStatsHtml}</div>`;
+                    }
+                }
+
+                // Section 5: Compute Commitments
+                if (latestQ.computeCommitments) {
+                    const cc = latestQ.computeCommitments;
+                    const ccMetrics = [];
+
+                    if (cc.aggregateCommittedSpend != null) {
+                        ccMetrics.push({ label: 'Committed Spend', value: formatAmount(cc.aggregateCommittedSpend), tip: `Aggregate committed compute and infrastructure purchase and lease commitments as of ${cc.asOf || 'latest'}` });
+                    }
+                    if (cc.dueBefore2030 != null) {
+                        ccMetrics.push({ label: 'Due by 2030', value: formatAmount(cc.dueBefore2030), tip: 'Expected to be incurred before December 31, 2030' });
+                    }
+                    if (cc.dueNext12Months != null) {
+                        ccMetrics.push({ label: 'Due Next 12 Mo', value: formatAmount(cc.dueNext12Months), tip: 'Due in the 12 months following the reporting date' });
+                    }
+                    if (cc.performanceObligations != null) {
+                        ccMetrics.push({ label: 'Perf. Obligations', value: formatAmount(cc.performanceObligations), tip: 'Remaining performance obligations' });
+                    }
+
+                    if (ccMetrics.length > 0) {
+                        const ccStatsHtml = ccMetrics.map(s => `
+                            <div class="stat-item" title="${s.tip}">
+                                <span class="stat-label">${s.label}</span>
+                                <span class="stat-value">${s.value}</span>
+                            </div>
+                        `).join('');
+                        historyDataHtml += `<div class="earnings-subheading">Compute Commitments</div><div class="earnings-stats-grid s1-metrics-grid">${ccStatsHtml}</div>`;
+                    }
+                }
+
+                // Section 6: Market Context
+                if (latestQ.marketContext) {
+                    const mc = latestQ.marketContext;
+                    const mcMetrics = [];
+
+                    if (mc.marketSegment) {
+                        mcMetrics.push({ label: 'Market Segment', value: mc.marketSegment, tip: 'Primary market segment' });
+                    }
+                    if (mc.marketSize) {
+                        mcMetrics.push({ label: 'TAM', value: mc.marketSize, tip: 'Total addressable market' });
+                    }
+                    if (mc.differentiation) {
+                        mcMetrics.push({ label: 'Differentiation', value: mc.differentiation, tip: 'Key competitive advantages' });
+                    }
+
+                    if (mcMetrics.length > 0) {
+                        const mcStatsHtml = mcMetrics.map(s => {
+                            const isFull = s.label === 'Differentiation' || (s.value && String(s.value).length > 30);
+                            return `
+                            <div class="stat-item${isFull ? ' stat-item-full' : ''}" title="${s.tip}">
+                                <span class="stat-label">${s.label}</span>
+                                <span class="stat-value">${s.value}</span>
+                            </div>
+                        `;
+                        }).join('');
+                        historyDataHtml += `<div class="earnings-subheading">Market Context</div><div class="earnings-stats-grid s1-metrics-grid">${mcStatsHtml}</div>`;
+
+                        // Add competitors list
+                        if (mc.competitors && mc.competitors.length > 0) {
+                            const competitorsList = mc.competitors.join(', ');
+                            historyDataHtml += `<div class="competitors-section"><span class="competitors-label">Key Competitors:</span><span class="competitors-list">${competitorsList}</span></div>`;
+                        }
+                    }
+                }
+
+                // Section 6: S-1 Quick Links
+                if (latestQ.s1SectionLinks) {
+                    const links = latestQ.s1SectionLinks;
+                    const linkItems = [];
+
+                    if (links.business) {
+                        linkItems.push(`<a href="${links.business}" target="_blank" rel="noopener noreferrer" class="s1-link">Business</a>`);
+                    }
+                    if (links.management) {
+                        linkItems.push(`<a href="${links.management}" target="_blank" rel="noopener noreferrer" class="s1-link">Management</a>`);
+                    }
+                    if (links.riskFactors) {
+                        linkItems.push(`<a href="${links.riskFactors}" target="_blank" rel="noopener noreferrer" class="s1-link">Risk Factors</a>`);
+                    }
+                    if (links.financials) {
+                        linkItems.push(`<a href="${links.financials}" target="_blank" rel="noopener noreferrer" class="s1-link">Financials</a>`);
+                    }
+
+                    if (linkItems.length > 0) {
+                        historyDataHtml += `<div class="earnings-subheading">S-1 Quick Links</div><div class="s1-links-section">${linkItems.join('<span class="s1-link-sep"> · </span>')}</div>`;
+                    }
+                }
+
+                // Section 4: Accounting Artifact Explanation
+                if (latestQ.netLossAccountingArtifact != null) {
+                    const artifactValue = formatAmount(latestQ.netLossAccountingArtifact);
+                    const headlineLoss = latestQ.netIncome != null ? formatAmount(latestQ.netIncome) : '';
+                    historyDataHtml += `<div class="accounting-note">
+                        <div class="accounting-note-header">Net Loss Explained</div>
+                        <div class="accounting-note-body">
+                            The headline ${headlineLoss} net loss is primarily an accounting artifact: ${artifactValue} stems from changes in the fair value of convertible notes and other financing instruments as Anthropic's enterprise valuation rose. This does not reflect operating performance.
+                        </div>
+                    </div>`;
+                }
+            }
+        }
+
+        // 1c. Quarterly Operating Metrics (compute intensity, operating margin)
+        if (quarterly.length > 0) {
+            const metricRows = quarterly.map((q) => {
+                const dateLabel = formatQuarterLabel(q.quarterEnd) || q.quarterEnd || '';
+                const rev = q.totalRevenue;
+                if (rev == null || rev === 0) return '';
+                if (q.computeInfrastructure == null && q.operatingMargin == null) return '';
+
+                const computeCost = q.computeInfrastructure;
+                const computePerDollar = computeCost != null
+                    ? `<span class="${computeCost > rev ? 'earnings-negative' : 'earnings-positive'}">$${(computeCost / rev).toFixed(2)}</span>`
+                    : '\u2014';
+
+                const opMargin = q.operatingMargin != null
+                    ? `<span class="${q.operatingMargin >= 0 ? 'earnings-positive' : 'earnings-negative'}">${(q.operatingMargin * 100).toFixed(1)}%</span>`
+                    : '\u2014';
+
+                return `<div class="earnings-growth-row">
+                    <span class="growth-quarter">${dateLabel}</span>
+                    <span class="growth-rev">${computePerDollar}</span>
+                    <span class="growth-qoq">${opMargin}</span>
+                    <span class="growth-yoy"></span>
+                </div>`;
+            }).filter(Boolean).join('');
+
+            if (metricRows) {
+                historyDataHtml += `<div class="earnings-subheading">Compute & Margins</div>
+                    <div class="earnings-growth-header">
+                        <span>Quarter</span><span>Compute / $1 Rev</span><span>Op. Margin</span><span></span>
+                    </div>
+                    <div class="earnings-growth-list">${metricRows}</div>`;
+            }
+        }
+
+        // 1d. Revenue Mix (consumption-based vs subscription-based)
+        if (indicator.revenueMix) {
+            const mix = indicator.revenueMix;
+            const mixRows = Object.entries(mix)
+                .filter(([key]) => key !== 'source' && key !== 'notes')
+                .map(([period, data]) => {
+                    const label = period === 'h1_2026' ? 'H1 2026' : period;
+                    const cb = data.consumptionBased != null ? formatAmount(data.consumptionBased) : '\u2014';
+                    const sb = data.subscriptionBased != null ? formatAmount(data.subscriptionBased) : '\u2014';
+                    const cbPct = data.consumptionPct != null ? `${data.consumptionPct}%` : '';
+                    const sbPct = data.subscriptionPct != null ? `${data.subscriptionPct}%` : '';
+                    return `<div class="earnings-growth-row">
+                        <span class="growth-quarter">${label}</span>
+                        <span class="growth-rev">${cb} <span style="font-size:0.6rem;color:var(--text-muted)">${cbPct}</span></span>
+                        <span class="growth-qoq">${sb} <span style="font-size:0.6rem;color:var(--text-muted)">${sbPct}</span></span>
+                        <span class="growth-yoy"></span>
+                    </div>`;
+                }).join('');
+
+            if (mixRows) {
+                historyDataHtml += `<div class="earnings-subheading">Revenue Mix</div>
+                    <div class="earnings-growth-header">
+                        <span>Period</span><span>Consumption</span><span>Subscription</span><span></span>
+                    </div>
+                    <div class="earnings-growth-list">${mixRows}</div>`;
+            }
+        }
+
+        // 2. Recent earnings surprises (EPS beat/miss track record)
+        if (reportedRecent.length > 0) {
+            hasHistory = true;
+            const surpriseRows = reportedRecent.map(entry => {
+                const val = parseFloat(entry.surprisePercent);
+                const sign = val >= 0 ? '+' : '';
+                const dateLabel = entry.reportedDate ? new Date(entry.reportedDate + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }) : '';
+                const surpriseClass = val >= 0 ? 'surprise-positive' : 'surprise-negative';
+                const act = entry.actualEPS != null ? `$${entry.actualEPS.toFixed(2)}` : '\u2014';
+                const est = entry.estimatedEPS != null ? `$${entry.estimatedEPS.toFixed(2)}` : '\u2014';
+                return `<div class="earnings-surprise-item">
+                    <span class="surprise-date">${dateLabel}</span>
+                    <span class="surprise-values">Act: <strong>${act}</strong> vs Est: ${est}</span>
+                    <span class="surprise-badge ${surpriseClass}">${sign}${val.toFixed(1)}%</span>
+                </div>`;
+            }).join('');
+            historyDataHtml += `<div class="earnings-subheading">EPS Surprises</div><div class="earnings-surprise-list">${surpriseRows}</div>`;
+        }
+
+        // 3. Key Fundamentals (Grouped by category)
+        const valuationStats = [];
+        const profitabilityStats = [];
+        const cashFlowStats = [];
+        const otherStats = [];
+
+        // Valuation metrics
+        if (indicator.marketCap) {
+            valuationStats.push({ label: 'Mkt Cap', value: formatAmount(indicator.marketCap), tip: 'Share price times shares outstanding' });
+        }
+        if (indicator.forwardPE != null) {
+            valuationStats.push({ label: 'Fwd P/E', value: indicator.forwardPE.toFixed(1), tip: 'Forward price-to-earnings ratio' });
+        }
+        if (indicator.targetMeanPrice != null) {
+            const rec = indicator.recommendationKey ? ` ${indicator.recommendationKey.toUpperCase()}` : '';
+            valuationStats.push({ label: 'Target', value: `$${indicator.targetMeanPrice.toFixed(0)}${rec}`, tip: 'Consensus analyst price target and recommendation' });
+        }
+
+        // Profitability metrics
+        if (indicator.profitMargins != null) {
+            profitabilityStats.push({ label: 'Profit Marg', value: `${(indicator.profitMargins * 100).toFixed(1)}%`, tip: 'Net profit divided by revenue' });
+        }
+        if (indicator.grossMargins != null) {
+            profitabilityStats.push({ label: 'Gross Marg', value: `${(indicator.grossMargins * 100).toFixed(1)}%`, tip: 'Gross profit divided by revenue' });
+        }
+
+        // Cash Flow metrics
+        if (indicator.freeCashflow != null) {
+            cashFlowStats.push({ label: 'FCF', value: formatAmount(indicator.freeCashflow), tip: 'Operating cash flow minus capital expenditures' });
+        }
+        if (indicator.totalCash != null && indicator.totalDebt != null) {
+            cashFlowStats.push({ label: 'Cash/Debt', value: `${formatAmount(indicator.totalCash)} / ${formatAmount(indicator.totalDebt)}`, tip: 'Total cash vs total debt on balance sheet' });
+        }
+
+        // Other metrics
+        if (indicator.fiftyTwoWeekLow != null && indicator.fiftyTwoWeekHigh != null) {
+            otherStats.push({ label: '52W Range', value: `$${indicator.fiftyTwoWeekLow.toFixed(0)}–$${indicator.fiftyTwoWeekHigh.toFixed(0)}`, tip: '52-week low and high stock price' });
+        }
+        if (indicator.dividendYield != null && indicator.dividendYield > 0) {
+            otherStats.push({ label: 'Div Yield', value: `${indicator.dividendYield.toFixed(2)}%`, tip: 'Annual dividend yield' });
+        }
+
+        const renderStatsGroup = (stats, groupName) => {
+            if (stats.length === 0) return '';
+            const statsHtml = stats.map(s => `
+                <div class="stat-item" title="${s.tip}">
+                    <span class="stat-label">${s.label}</span>
+                    <span class="stat-value">${s.value}</span>
+                </div>
+            `).join('');
+            return `<div class="earnings-subheading">${groupName}</div><div class="earnings-stats-grid">${statsHtml}</div>`;
+        };
+
+        if (valuationStats.length > 0 || profitabilityStats.length > 0 || cashFlowStats.length > 0 || otherStats.length > 0) {
+            hasHistory = true;
+            historyDataHtml += renderStatsGroup(valuationStats, 'Valuation');
+            historyDataHtml += renderStatsGroup(profitabilityStats, 'Profitability');
+            historyDataHtml += renderStatsGroup(cashFlowStats, 'Cash Flow');
+            historyDataHtml += renderStatsGroup(otherStats, 'Other');
+        }
+
+        return { latestDataHtml, historyDataHtml, hasHistory };
+    }
+
+    // --- Card-level hooks used by indicators.js ---
+    // indicators.js owns the shared card shell; everything earnings-specific
+    // (detection, badges, sparkline, change buttons, links, naming) lives here.
+
+    function handles(indicator) {
+        return !!(indicator && indicator.category === 'Earnings');
+    }
+
+    function isNew(indicator) {
+        return indicator.isNew;
+    }
+
+    function sparklineValues(indicator) {
+        if (!Array.isArray(indicator.priceHistory)) return [];
+        return indicator.priceHistory
+            .map(entry => entry && parseFloat(entry.close))
+            .filter(value => !Number.isNaN(value));
+    }
+
+    function changeIndicators(indicator) {
+        const quarterly = indicator.quarterlyFinancials || [];
+        let result = '';
+        if (quarterly.length >= 2 && quarterly[0].totalRevenue && quarterly[1].totalRevenue) {
+            const r0 = quarterly[0].totalRevenue;
+            const r1 = quarterly[1].totalRevenue;
+            const qoq = ((r0 - r1) / Math.abs(r1)) * 100;
+            const qoqInfo = formatChangeIndicator(qoq);
+            result += buildChangeMetricButton('QoQ', qoqInfo, 'Quarter-over-Quarter Revenue (SEC)');
+        }
+        if (quarterly.length >= 1 && quarterly[0].quarterEnd && quarterly[0].totalRevenue) {
+            const d0 = new Date(quarterly[0].quarterEnd + 'T00:00:00Z');
+            const r0 = quarterly[0].totalRevenue;
+            let yoyPast = null;
+            for (let i = 1; i < quarterly.length; i++) {
+                const past = quarterly[i];
+                if (past.quarterEnd && past.totalRevenue) {
+                    const dp = new Date(past.quarterEnd + 'T00:00:00Z');
+                    const diffDays = Math.abs((d0.getTime() - dp.getTime()) / (24 * 3600 * 1000) - 365);
+                    if (diffDays <= 50) {
+                        yoyPast = past;
+                        break;
+                    }
+                }
+            }
+            // A quarter taken from an earnings release carries its own
+            // prior-year comparative, because no 10-Q exists for it yet.
+            if (!yoyPast && quarterly[0].priorYear && quarterly[0].priorYear.totalRevenue) {
+                yoyPast = quarterly[0].priorYear;
+            }
+            if (yoyPast) {
+                const yoy = ((r0 - yoyPast.totalRevenue) / Math.abs(yoyPast.totalRevenue)) * 100;
+                const yoyInfo = formatChangeIndicator(yoy);
+                result += buildChangeMetricButton('YoY', yoyInfo, 'Year-over-Year Revenue (SEC)');
+            }
+        }
+        return result;
+    }
+
+    function cleanCompanyName(name) {
+        if (!name) return '';
+        if (name.includes('Space') && name.includes('Exploration')) return 'SpaceX';
+        let c = name.replace(/,?\s*(?:Inc\.?|Corp\.?|Corporation|Co\.?|Company|Holdings|Technologies|LLC|Ltd\.?)\b.*$/i, '').trim();
+        c = c.replace(/^The\s+/i, '');
+        return c;
+    }
+
+    function displayName(indicator) {
+        return cleanCompanyName(indicator.company);
+    }
+
+    function whyHtml(indicator, explanation) {
+        return indicator.company
+            ? `<div class="indicator-explanation-header">About</div><div class="indicator-explanation-body">${explanation}</div>`
+            : '';
+    }
+
+    function quickLinksHtml(indicator, url, sourceLinks) {
+        const quickActions = [];
+        if (indicator.ticker) {
+            quickActions.push(`<a href="https://www.perplexity.ai/finance/${indicator.ticker}" target="_blank" rel="noopener noreferrer" class="quick-action-link">Perplexity</a>`);
+        }
+        if (url) {
+            quickActions.push(`<a href="${url}" target="_blank" rel="noopener noreferrer" class="quick-action-link">Yahoo</a>`);
+        }
+        if (indicator.ticker) {
+            const googleUrl = indicator.googleFinanceUrl || `https://www.google.com/finance/quote/${indicator.ticker}`;
+            quickActions.push(`<a href="${googleUrl}" target="_blank" rel="noopener noreferrer" class="quick-action-link">Google</a>`);
+        }
+        // SEC link: use CIK browse page (shows all filings, including latest) when available,
+        // otherwise fall back to the latest quarterly filing URL
+        if (indicator.cik) {
+            const secUrl = `https://www.sec.gov/edgar/browse/?CIK=${indicator.cik.padStart(10, '0')}`;
+            quickActions.push(`<a href="${secUrl}" target="_blank" rel="noopener noreferrer" class="quick-action-link">SEC</a>`);
+        } else if (indicator.quarterlyFinancials && indicator.quarterlyFinancials.length > 0 && indicator.quarterlyFinancials[0].filingUrl) {
+            quickActions.push(`<a href="${indicator.quarterlyFinancials[0].filingUrl}" target="_blank" rel="noopener noreferrer" class="quick-action-link">SEC</a>`);
+        }
+
+        const actionsHtml = quickActions.length > 0 ? quickActions.join('<span class="quick-action-sep">·</span>') : sourceLinks;
+        return `<div class="indicator-explanation-body">${actionsHtml}</div>`;
+    }
+
+    function wrapFrontRows(html) {
+        return `<div class="earnings-front-grid">${html}</div>`;
+    }
+
+    function cardClass() {
+        return ' earnings-card';
+    }
+
+    return {
+        render: renderEarnings,
+        handles,
+        isNew,
+        sparklineValues,
+        changeIndicators,
+        displayName,
+        whyHtml,
+        quickLinksHtml,
+        wrapFrontRows,
+        cardClass,
+        suppressMonthBadge: true
+    };
+})();

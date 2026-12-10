@@ -83,6 +83,15 @@ const EarningsCards = (function () {
             return `${sign}$${abs.toFixed(0)}`;
         };
 
+        const formatCount = (value) => {
+            if (value === null || value === undefined || Number.isNaN(value)) return '—';
+            const abs = Math.abs(value);
+            if (abs >= 1e9) return `${(abs / 1e9).toFixed(1)}B`;
+            if (abs >= 1e6) return `${(abs / 1e6).toFixed(1)}M`;
+            if (abs >= 1e3) return `${(abs / 1e3).toFixed(0)}K`;
+            return value.toLocaleString('en-US');
+        };
+
         const formatQuarterLabel = (quarterEnd) => {
             if (!quarterEnd) return '';
             const date = new Date(quarterEnd + 'T00:00:00Z');
@@ -110,7 +119,25 @@ const EarningsCards = (function () {
         // Only show price row if not pre-IPO
         if (!isPreIPO) {
             const price = indicator.latestPrice != null ? `$${indicator.latestPrice.toFixed ? indicator.latestPrice.toFixed(2) : indicator.latestPrice}` : '\u2014';
-            latestItems.push(`<div class="latest-data-row earnings-price-row earnings-wide"><span class="month-label"><span style="font-weight: 700; margin-right: 4px;">$</span>Price:</span><span class="month-value earnings-price-value">${price}</span></div>`);
+            const priceExtras = [];
+            if (indicator.latestPrice != null && indicator.previousClose != null && indicator.previousClose !== 0) {
+                const dayDiff = indicator.latestPrice - indicator.previousClose;
+                const dayPct = (dayDiff / Math.abs(indicator.previousClose)) * 100;
+                const daySign = dayDiff >= 0 ? '+' : '';
+                const dayClass = dayDiff >= 0 ? 'earnings-positive' : 'earnings-negative';
+                priceExtras.push(`<span class="earnings-day-change ${dayClass}" title="vs previous close $${indicator.previousClose.toFixed(2)}">${daySign}$${Math.abs(dayDiff).toFixed(2)} (${daySign}${dayPct.toFixed(1)}%)</span>`);
+            }
+            if (indicator.marketCap != null) {
+                priceExtras.push(`<span class="earnings-pill" title="Market capitalization">${formatAmount(indicator.marketCap)} mcap</span>`);
+            }
+            if (indicator.latestPrice != null && indicator.fiftyTwoWeekHigh != null && indicator.fiftyTwoWeekLow != null) {
+                if (indicator.latestPrice >= indicator.fiftyTwoWeekHigh * 0.95) {
+                    priceExtras.push(`<span class="price-context-badge price-context-high" title="Within 5% of 52-week high ($${indicator.fiftyTwoWeekHigh.toFixed(2)})">52W High</span>`);
+                } else if (indicator.latestPrice <= indicator.fiftyTwoWeekLow * 1.05) {
+                    priceExtras.push(`<span class="price-context-badge price-context-low" title="Within 5% of 52-week low ($${indicator.fiftyTwoWeekLow.toFixed(2)})">52W Low</span>`);
+                }
+            }
+            latestItems.push(`<div class="latest-data-row earnings-price-row earnings-wide"><span class="month-label"><span class="price-sigil">$</span>Price:</span><span class="month-value earnings-price-value">${price}${priceExtras.join('')}</span></div>`);
         }
 
         if (quarterly.length > 0) {
@@ -272,9 +299,25 @@ const EarningsCards = (function () {
             const epsLabel = epsQuarter ? `${epsQuarter} EPS` : 'EPS';
             const est = latestBeat.estimatedEPS != null ? `$${latestBeat.estimatedEPS.toFixed(2)}` : '\u2014';
             latestItems.push(`<div class="latest-data-row earnings-eps-row earnings-wide"><span class="month-label">${epsLabel}:</span><span class="month-value"><span class="earnings-actual">$${latestBeat.actualEPS.toFixed(2)}</span> <span class="earnings-vs">vs Est ${est}</span> <span class="earnings-surprise-pill ${surpriseClass}" title="EPS surprise">${beatIcon} ${sign}${surprise.toFixed(1)}%</span></span></div>`);
-        } else if (indicator.revenueGrowth != null) {
-            const growthSign = indicator.revenueGrowth >= 0 ? '+' : '';
-            latestItems.push(`<div class="latest-data-row"><span class="month-label">Rev Growth:</span><span class="month-value">YoY ${growthSign}${(indicator.revenueGrowth * 100).toFixed(1)}%</span></div>`);
+        } else if (indicator.revenueGrowth != null || indicator.earningsGrowth != null) {
+            const growthParts = [];
+            if (indicator.revenueGrowth != null) {
+                const revSign = indicator.revenueGrowth >= 0 ? '+' : '';
+                growthParts.push(`Rev ${revSign}${(indicator.revenueGrowth * 100).toFixed(1)}%`);
+            }
+            if (indicator.earningsGrowth != null) {
+                const epsSign = indicator.earningsGrowth >= 0 ? '+' : '';
+                growthParts.push(`EPS ${epsSign}${(indicator.earningsGrowth * 100).toFixed(0)}%`);
+            }
+            latestItems.push(`<div class="latest-data-row"><span class="month-label">YoY Growth:</span><span class="month-value">${growthParts.join('<span class="earnings-sep"> · </span>')}</span></div>`);
+        }
+
+        // Next scheduled report: the date earns a spot on the face; the
+        // expanded schedule keeps Est. EPS and filing details.
+        if (indicator.nextEarningsDate) {
+            const nextDate = new Date(indicator.nextEarningsDate + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+            const estPart = indicator.estimatedNextEPS != null ? ` · Est $${indicator.estimatedNextEPS.toFixed(2)}` : '';
+            latestItems.push(`<div class="latest-data-row earnings-wide earnings-next-row"><span class="month-label">Next Report:</span><span class="month-value">${nextDate}${estPart}</span></div>`);
         }
 
         if (latestItems.length === 0) {
@@ -304,16 +347,6 @@ const EarningsCards = (function () {
             const nextStats = [{ label: 'Date', value: nextDate, tip: 'Next scheduled earnings report' }];
             if (indicator.estimatedNextEPS != null) {
                 nextStats.push({ label: 'Est. EPS', value: `$${indicator.estimatedNextEPS.toFixed(2)}`, tip: 'Consensus EPS estimate for the next report' });
-            }
-            if (quarterly.length > 0 && !isS1Filing) {
-                const latestQ = quarterly[0];
-                const filingDate = latestQ.filingDate || latestQ.acceptedDate;
-                if (filingDate) {
-                    const filedOn = new Date(filingDate + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
-                    const daysSinceFiling = (Date.now() - new Date(filingDate + 'T00:00:00Z').getTime()) / (1000 * 60 * 60 * 24);
-                    const isNewFiling = daysSinceFiling <= 7;
-                    nextStats.push({ label: 'Filed', value: `${filedOn}${isNewFiling ? ' <span class="new-filing-badge" title="New SEC filing">New</span>' : ''}`, tip: 'Date the latest SEC filing was accepted' });
-                }
             }
             const nextStatsHtml = nextStats.map(s => `
                 <div class="stat-item" title="${s.tip}">
@@ -724,42 +757,124 @@ const EarningsCards = (function () {
         const valuationStats = [];
         const profitabilityStats = [];
         const cashFlowStats = [];
+        const marketStats = [];
         const otherStats = [];
 
         // Valuation metrics
         if (indicator.marketCap) {
             valuationStats.push({ label: 'Mkt Cap', value: formatAmount(indicator.marketCap), tip: 'Share price times shares outstanding' });
         }
+        if (indicator.trailingPE != null) {
+            valuationStats.push({ label: 'Trail P/E', value: indicator.trailingPE.toFixed(1), tip: 'Trailing price-to-earnings ratio (last 12 months)' });
+        }
         if (indicator.forwardPE != null) {
             valuationStats.push({ label: 'Fwd P/E', value: indicator.forwardPE.toFixed(1), tip: 'Forward price-to-earnings ratio' });
+        }
+        if (indicator.pegRatio != null) {
+            valuationStats.push({ label: 'PEG', value: indicator.pegRatio.toFixed(2), tip: 'Price/Earnings to Growth ratio; lower is better' });
+        }
+        if (indicator.priceToSalesTrailing12Months != null) {
+            valuationStats.push({ label: 'P/S', value: indicator.priceToSalesTrailing12Months.toFixed(1), tip: 'Price divided by revenue per share over the last year' });
+        }
+        if (indicator.priceToBook != null) {
+            valuationStats.push({ label: 'P/B', value: indicator.priceToBook.toFixed(1), tip: 'Price divided by book value per share' });
         }
         if (indicator.targetMeanPrice != null) {
             const rec = indicator.recommendationKey ? ` ${indicator.recommendationKey.toUpperCase()}` : '';
             valuationStats.push({ label: 'Target', value: `$${indicator.targetMeanPrice.toFixed(0)}${rec}`, tip: 'Consensus analyst price target and recommendation' });
         }
+        if (indicator.targetLowPrice != null && indicator.targetHighPrice != null) {
+            valuationStats.push({ label: 'Target Range', value: `$${indicator.targetLowPrice.toFixed(0)}–$${indicator.targetHighPrice.toFixed(0)}`, tip: 'Lowest and highest analyst price targets' });
+        }
+        if (indicator.targetMedianPrice != null) {
+            valuationStats.push({ label: 'Target Median', value: `$${indicator.targetMedianPrice.toFixed(0)}`, tip: 'Median analyst price target' });
+        }
+        if (indicator.latestPrice != null && indicator.targetMeanPrice != null && indicator.targetMeanPrice !== 0) {
+            const upside = ((indicator.targetMeanPrice - indicator.latestPrice) / indicator.latestPrice) * 100;
+            valuationStats.push({ label: 'To Target', value: `${upside >= 0 ? '+' : ''}${upside.toFixed(0)}%`, tip: 'Upside/downside to the consensus mean price target' });
+        }
+        if (indicator.numberOfAnalystOpinions != null) {
+            const recLabels = { 1: 'Strong Buy', 2: 'Buy', 3: 'Hold', 4: 'Sell', 5: 'Strong Sell' };
+            const recLabel = indicator.recommendationMean != null
+                ? (recLabels[Math.round(indicator.recommendationMean)] || '')
+                : (indicator.recommendationKey && indicator.recommendationKey !== 'none' ? indicator.recommendationKey.toUpperCase() : '');
+            const analystValue = recLabel ? `${indicator.numberOfAnalystOpinions} · ${recLabel}` : `${indicator.numberOfAnalystOpinions}`;
+            valuationStats.push({ label: 'Analysts', value: analystValue, tip: 'Number of analyst opinions and the consensus recommendation' });
+        }
 
         // Profitability metrics
+        if (indicator.grossMargins != null) {
+            profitabilityStats.push({ label: 'Gross Marg', value: `${(indicator.grossMargins * 100).toFixed(1)}%`, tip: 'Gross profit divided by revenue' });
+        }
+        if (indicator.operatingMargins != null) {
+            profitabilityStats.push({ label: 'Op Marg', value: `${(indicator.operatingMargins * 100).toFixed(1)}%`, tip: 'Operating profit divided by revenue' });
+        }
         if (indicator.profitMargins != null) {
             profitabilityStats.push({ label: 'Profit Marg', value: `${(indicator.profitMargins * 100).toFixed(1)}%`, tip: 'Net profit divided by revenue' });
         }
-        if (indicator.grossMargins != null) {
-            profitabilityStats.push({ label: 'Gross Marg', value: `${(indicator.grossMargins * 100).toFixed(1)}%`, tip: 'Gross profit divided by revenue' });
+        if (indicator.returnOnEquity != null) {
+            profitabilityStats.push({ label: 'ROE', value: `${(indicator.returnOnEquity * 100).toFixed(1)}%`, tip: 'Net income divided by shareholder equity' });
+        }
+        if (indicator.returnOnAssets != null) {
+            profitabilityStats.push({ label: 'ROA', value: `${(indicator.returnOnAssets * 100).toFixed(1)}%`, tip: 'Net income divided by total assets' });
         }
 
         // Cash Flow metrics
         if (indicator.freeCashflow != null) {
             cashFlowStats.push({ label: 'FCF', value: formatAmount(indicator.freeCashflow), tip: 'Operating cash flow minus capital expenditures' });
         }
+        if (indicator.operatingCashflow != null) {
+            cashFlowStats.push({ label: 'Op CF', value: formatAmount(indicator.operatingCashflow), tip: 'Cash generated from operating activities' });
+        }
         if (indicator.totalCash != null && indicator.totalDebt != null) {
             cashFlowStats.push({ label: 'Cash/Debt', value: `${formatAmount(indicator.totalCash)} / ${formatAmount(indicator.totalDebt)}`, tip: 'Total cash vs total debt on balance sheet' });
         }
+        if (indicator.debtToEquity != null) {
+            cashFlowStats.push({ label: 'D/E', value: indicator.debtToEquity.toFixed(1), tip: 'Total debt divided by shareholder equity, as reported' });
+        }
+
+        // Market data
+        if (indicator.fiftyDayAverage != null) {
+            marketStats.push({ label: '50D Avg', value: `$${indicator.fiftyDayAverage.toFixed(2)}`, tip: '50-day moving average share price' });
+        }
+        if (indicator.twoHundredDayAverage != null) {
+            marketStats.push({ label: '200D Avg', value: `$${indicator.twoHundredDayAverage.toFixed(2)}`, tip: '200-day moving average share price' });
+        }
+        if (indicator.beta != null) {
+            marketStats.push({ label: 'Beta', value: indicator.beta.toFixed(2), tip: '5-year monthly beta versus the market' });
+        }
+        if (indicator.averageVolume != null) {
+            marketStats.push({ label: 'Avg Vol', value: formatCount(indicator.averageVolume), tip: 'Average daily share volume' });
+        }
+        if (indicator.sharesShort != null) {
+            marketStats.push({ label: 'Short Int', value: `${formatCount(indicator.sharesShort)} sh`, tip: 'Shares currently sold short' });
+        }
+        if (indicator.fullTimeEmployees != null) {
+            marketStats.push({ label: 'Employees', value: indicator.fullTimeEmployees.toLocaleString('en-US'), tip: 'Full-time employees' });
+        }
+        if (indicator.fiftyTwoWeekLow != null && indicator.fiftyTwoWeekHigh != null) {
+            marketStats.push({ label: '52W Range', value: `$${indicator.fiftyTwoWeekLow.toFixed(0)}–$${indicator.fiftyTwoWeekHigh.toFixed(0)}`, tip: '52-week low and high stock price' });
+        }
 
         // Other metrics
-        if (indicator.fiftyTwoWeekLow != null && indicator.fiftyTwoWeekHigh != null) {
-            otherStats.push({ label: '52W Range', value: `$${indicator.fiftyTwoWeekLow.toFixed(0)}–$${indicator.fiftyTwoWeekHigh.toFixed(0)}`, tip: '52-week low and high stock price' });
+        if (indicator.currentRatio != null) {
+            otherStats.push({ label: 'Curr Ratio', value: indicator.currentRatio.toFixed(2), tip: 'Current assets divided by current liabilities' });
+        }
+        if (indicator.quickRatio != null) {
+            otherStats.push({ label: 'Quick Ratio', value: indicator.quickRatio.toFixed(2), tip: 'Liquidity ratio excluding inventories' });
         }
         if (indicator.dividendYield != null && indicator.dividendYield > 0) {
             otherStats.push({ label: 'Div Yield', value: `${indicator.dividendYield.toFixed(2)}%`, tip: 'Annual dividend yield' });
+        }
+        if (indicator.dividendRate != null) {
+            otherStats.push({ label: 'Div Rate', value: `$${indicator.dividendRate.toFixed(2)}/sh`, tip: 'Annual dividend per share' });
+        }
+        if (indicator.payoutRatio != null) {
+            otherStats.push({ label: 'Payout', value: `${(indicator.payoutRatio * 100).toFixed(0)}%`, tip: 'Proportion of earnings paid out as dividends' });
+        }
+        if (indicator.exDividendDate) {
+            const exDate = new Date(indicator.exDividendDate + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+            otherStats.push({ label: 'Ex-Div', value: exDate, tip: 'Ex-dividend date' });
         }
 
         const renderStatsGroup = (stats, groupName) => {
@@ -773,15 +888,42 @@ const EarningsCards = (function () {
             return `<div class="earnings-subheading">${groupName}</div><div class="earnings-stats-grid">${statsHtml}</div>`;
         };
 
-        if (valuationStats.length > 0 || profitabilityStats.length > 0 || cashFlowStats.length > 0 || otherStats.length > 0) {
+        if (valuationStats.length > 0 || profitabilityStats.length > 0 || cashFlowStats.length > 0 || marketStats.length > 0 || otherStats.length > 0) {
             hasHistory = true;
             historyDataHtml += renderStatsGroup(valuationStats, 'Valuation');
             historyDataHtml += renderStatsGroup(profitabilityStats, 'Profitability');
             historyDataHtml += renderStatsGroup(cashFlowStats, 'Cash Flow');
+            historyDataHtml += renderStatsGroup(marketStats, 'Market Data');
             historyDataHtml += renderStatsGroup(otherStats, 'Other');
         }
 
         return { latestDataHtml, historyDataHtml, hasHistory };
+    }
+
+    /* Expanded sections (quarterly table, S-1 blocks, fundamentals) are heavy
+       and hidden until the card is expanded, so render() returns a placeholder
+       and the built HTML is injected on first expand via ensureHistory(). */
+    const pendingHistoryHtml = new Map();
+    const LAZY_HISTORY_HTML = '<div class="earnings-lazy-history" data-lazy-history="1"></div>';
+
+    function render(indicator) {
+        const { latestDataHtml, historyDataHtml, hasHistory } = renderEarnings(indicator);
+        if (hasHistory) pendingHistoryHtml.set(indicator.name, historyDataHtml);
+        return {
+            latestDataHtml,
+            historyDataHtml: hasHistory ? LAZY_HISTORY_HTML : '',
+            hasHistory
+        };
+    }
+
+    function ensureHistory(cardEl) {
+        if (!cardEl || !cardEl.querySelector('[data-lazy-history]')) return;
+        const name = cardEl.getAttribute('data-indicator-name');
+        const html = name ? pendingHistoryHtml.get(name) : null;
+        if (html == null) return;
+        const container = cardEl.querySelector('.data-rows-container');
+        if (container) container.innerHTML = html;
+        pendingHistoryHtml.delete(name);
     }
 
     // --- Card-level hooks used by indicators.js ---
@@ -798,9 +940,18 @@ const EarningsCards = (function () {
 
     function sparklineValues(indicator) {
         if (!Array.isArray(indicator.priceHistory)) return [];
-        return indicator.priceHistory
+        const closes = indicator.priceHistory
             .map(entry => entry && parseFloat(entry.close))
             .filter(value => !Number.isNaN(value));
+        // ~250 daily closes serialize into every card's data attribute; the
+        // canvas sparkline is visually identical at ~64 points.
+        const MAX_POINTS = 64;
+        if (closes.length <= MAX_POINTS) return closes;
+        const step = closes.length / MAX_POINTS;
+        const sampled = [];
+        for (let i = 0; i < MAX_POINTS; i++) sampled.push(closes[Math.floor(i * step)]);
+        sampled.push(closes[closes.length - 1]);
+        return sampled;
     }
 
     function changeIndicators(indicator) {
@@ -894,7 +1045,8 @@ const EarningsCards = (function () {
     }
 
     return {
-        render: renderEarnings,
+        render,
+        ensureHistory,
         handles,
         isNew,
         sparklineValues,

@@ -184,6 +184,9 @@ function setupExpandHandlers(SELECTORS) {
         const indicator = this.closest(SELECTORS.INDICATOR);
         const isExpanded = indicator.classList.toggle('expanded');
         this.setAttribute('aria-expanded', isExpanded ? 'true' : 'false');
+        if (isExpanded && typeof EarningsCards !== 'undefined' && typeof EarningsCards.ensureHistory === 'function') {
+            EarningsCards.ensureHistory(indicator);
+        }
     });
 }
 

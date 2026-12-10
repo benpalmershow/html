@@ -24,6 +24,7 @@
 
 .earnings-price-row { background: rgba(var(--border-color-rgb), 0.25); border-left: 2px solid var(--border-color); padding: 6px 8px; margin: 4px 0; border-radius: 0 4px 4px 0; overflow: visible; }
 .earnings-price-row .month-value { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 4px 6px; }
+.earnings-price-row .price-sigil { font-weight: 700; margin-inline-end: 4px; }
 .earnings-price-value { font-size: 1.1rem; font-weight: 700; letter-spacing: -0.01em; }
 
 .earnings-day-change { font-size: 0.8rem; font-weight: 700; font-variant-numeric: tabular-nums; margin-inline-start: 0; padding: 2px 6px; border-radius: 4px; background: rgba(var(--border-color-rgb), 0.12); }
@@ -47,6 +48,12 @@
     border: 1px solid rgba(34, 197, 94, 0.3);
 }
 
+.price-context-low {
+    background: rgba(239, 68, 68, 0.15);
+    color: #dc2626;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
 @media (max-width: 900px) {
     .earnings-price-row { padding: 5px 6px; }
     .earnings-price-value { font-size: 1.05rem; }
@@ -59,6 +66,7 @@
 .earnings-pill { display: inline-block; padding: 1px 5px; font-size: 0.65rem; font-weight: 600; border-radius: 4px; background: rgba(var(--border-color-rgb), 0.18); color: var(--text-secondary); margin-inline-start: 4px; vertical-align: middle; }
 
 .earnings-eps-row { background: rgba(var(--border-color-rgb), 0.25); padding: 5px 8px; margin: 3px 0; }
+.earnings-next-row { background: rgba(var(--border-color-rgb), 0.18); padding: 5px 8px; margin: 3px 0; }
 .earnings-actual { font-weight: 800; font-size: 0.95rem; white-space: nowrap; }
 .earnings-vs { white-space: nowrap; }
 .earnings-surprise-pill { white-space: nowrap; }
@@ -453,6 +461,7 @@ html.dark-mode .earnings-card {
     background: var(--term-panel);
 }
 .earnings-front-grid .earnings-eps-row { background: rgba(var(--term-amber-rgb), 0.05); }
+.earnings-front-grid .earnings-next-row { background: rgba(var(--term-amber-rgb), 0.04); }
 
 /* Day change / surprise / filing chips */
 .earnings-card .earnings-day-change { font-size: 0.62rem; }
@@ -478,6 +487,11 @@ html.dark-mode .earnings-card {
     color: var(--term-amber);
     background: rgba(var(--term-amber-rgb), 0.12);
     border-color: rgba(var(--term-amber-rgb), 0.3);
+}
+.earnings-card .price-context-low {
+    color: var(--term-red);
+    background: rgba(var(--term-red-rgb), 0.12);
+    border-color: rgba(var(--term-red-rgb), 0.3);
 }
 
 /* Filing strip: SEC tag on the left, labeled stats on the right */

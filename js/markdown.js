@@ -20,7 +20,7 @@
     'images/arrivals-of-ships.png': [1200, 800],
     'images/U.S. Department-small.png': [300, 220],
     'images/Zeekr.png': [1516, 1220],
-    'images/2026-12-nvda-earnings-card.webp': [1420, 363]
+    'images/2026-12-nvda-earnings-card.webp': [733, 792]
   };
 
   const YT_ID_RE = /(?:youtube\.com\/(?:watch\?v=|embed\/|v\/|shorts\/|live\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;

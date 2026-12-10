@@ -188,10 +188,10 @@ def fetch_kalshi(ticker, max_retries=3):
 def fetch_tradingeconomics(url):
     """Fetch Existing Home Sales from Trading Economics calendar table.
 
-    Parses all released calendar rows (release date, reference month,
+    Parses the latest released calendar row (release date, reference month,
     actual value) from the page's HTML table.
 
-    Returns list of (release_date_str, month_name, actual_value_str) tuples.
+    Returns (release_date_str, month_name, actual_value_str) or None.
     """
     resp = http_get(url)
     html = resp.text
@@ -217,8 +217,8 @@ def fetch_tradingeconomics(url):
         "Oct": "october", "Nov": "november", "Dec": "december",
     }
 
-    # Return all rows with non-empty actual values, newest-first by release date
-    rows = []
+    # Return the newest row by release date (rows not guaranteed newest-first)
+    newest = None
     for release_date, month_abbr, actual in matches:
         actual = actual.strip()
         if not actual:
@@ -226,10 +226,10 @@ def fetch_tradingeconomics(url):
         month = month_map.get(month_abbr)
         if not month:
             continue
-        rows.append((release_date, month, actual))
+        if newest is None or release_date > newest[0]:
+            newest = (release_date, month, actual)
 
-    rows.sort(key=lambda x: x[0], reverse=True)
-    return rows
+    return newest
 
 
 # ---------------------------------------------------------------------------
@@ -559,30 +559,24 @@ def main(dry_run=False):
                 result = fetch_kalshi(api_id)
                 fetch_outcome_map = outcome_map
             elif source == "tradingeconomics":
-                parsed_rows = fetch_tradingeconomics(api_id)
-                if not parsed_rows:
+                parsed = fetch_tradingeconomics(api_id)
+                if not parsed:
                     print(f"  No data returned for {indicator_id}")
                     continue
-                any_change = False
-                latest_release_date = None
-                for release_date, month, actual in parsed_rows:
-                    year = int(release_date.split("-")[0])
-                    year_key = str(year)
-                    bucket = indicator.setdefault(year_key, {})
-                    if bucket.get(month) == actual:
-                        continue
-                    is_new_month = month not in bucket
-                    bucket[month] = actual
-                    indicator["newMonth"] = is_new_month
-                    any_change = True
-                    changes.append(f"{indicator_id}: {year} {month} = {actual} (revised)" if not is_new_month else f"{indicator_id}: {year} {month} = {actual}")
-                    if latest_release_date is None or release_date > latest_release_date:
-                        latest_release_date = release_date
-                if any_change and latest_release_date:
-                    indicator["lastUpdated"] = f"{latest_release_date}T15:00:00Z"
-                    indicator["releaseTimeISO"] = f"{latest_release_date}T15:00:00Z"
-                elif not any_change:
-                    print(f"  {indicator_id}: all months up to date")
+                release_date, month, actual = parsed
+                year = int(release_date.split("-")[0])
+                year_key = str(year)
+                bucket = indicator.setdefault(year_key, {})
+                if bucket.get(month) == actual:
+                    indicator["newMonth"] = False
+                    print(f"  {indicator_id}: {year} {month} already {actual}; no change")
+                    continue
+                is_new_month = month not in bucket
+                bucket[month] = actual
+                indicator["newMonth"] = is_new_month
+                indicator["lastUpdated"] = f"{release_date}T15:00:00Z"
+                indicator["releaseTimeISO"] = f"{release_date}T15:00:00Z"
+                changes.append(f"{indicator_id}: {year} {month} = {actual}")
                 continue
             else:
                 print(f"  Unknown source type '{source}' for {indicator_id}")

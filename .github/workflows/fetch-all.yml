@@ -32,6 +32,7 @@ jobs:
       BLS_API_KEY: ${{ secrets.BLS_API_KEY }}
       CENSUS_API_KEY: ${{ secrets.CENSUS_API_KEY }}
       NASS_API_KEY: ${{ secrets.NASS_API_KEY }}
+      EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
     steps:
       - uses: actions/checkout@v5
 
@@ -62,7 +63,7 @@ jobs:
           }
 
           run fetch-fred-daily python3 scripts/fetch_fred.py --indicators "10-yr Treasury Yield,Oil (WTI),Oil (Brent),Dollar Value Index,Natural Gas,Lumber (PPI)"
-          run fetch-fred-weekly python3 scripts/fetch_fred.py --indicators "Jobless Claims,30-yr Mortgage Rate,U.S. Petroleum Exports"
+          run fetch-fred-weekly python3 scripts/fetch_fred.py --indicators "Jobless Claims,30-yr Mortgage Rate"
           run fetch-fred-monthly python3 scripts/fetch_fred.py --indicators "Unemployment Rate,Jobs,Average Hourly Earnings,GDP,CPI,PPI,Monthly Retail Sales,Housing Starts,Building Permits,Industrial Production Index,Capacity Utilization,Small Business Optimism Index,Affordability Index,JOLTS Quits Rate,Personal Consumption Expenditures (PCE),Case-Shiller National Home Price Index,New Home Sales,Consumer Sentiment,FHFA House Price Index"
           run fetch-adp python3 scripts/fetch_adp.py
           run fetch-challenger python3 scripts/fetch_challenger.py
@@ -72,12 +73,14 @@ jobs:
           run fetch-usda python3 scripts/fetch_usda.py
           run fetch-other-indicators python3 scripts/fetch_other_indicators.py
           run fetch-crack-spread python3 scripts/fetch_crack_spread.py
+          run fetch-petroleum-exports python3 scripts/fetch_petroleum_exports.py
           run fetch-cbp-encounters python3 scripts/fetch_cbp_encounters.py
           run fetch-manheim python3 scripts/fetch_manheim.py
           run fetch-housing-sentiment python3 scripts/fetch_housing_sentiment.py
           run fetch-zillow-days-on-market python3 scripts/fetch_zillow_days_on_market.py
           run fetch-sp500-pe python3 scripts/fetch_sp500_pe.py
           run fetch-sce python3 scripts/fetch_sce.py
+          run fetch-consumer-confidence python3 scripts/fetch_consumer_confidence.py
 
           echo "failed=$FAILED" >> "$GITHUB_OUTPUT"
 

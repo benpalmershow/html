@@ -284,6 +284,23 @@ CSV omits it.
 Preview changes without writing using `python3 scripts/fetch_cbp_encounters.py
 --dry-run`.
 
+#### Step 0d: U.S. Petroleum Exports (EIA)
+The U.S. Petroleum Exports series (Total Crude Oil and Products) is automatically
+fetched by `scripts/fetch_petroleum_exports.py` from the EIA Open Data API v2
+(endpoint `/v2/petroleum/sum/sndw/data`, series `WTTEXUS2`). The fetcher runs as
+part of the serialized `fetch-all.yml` workflow and computes monthly averages
+from the weekly observations.
+
+**Source page:** https://www.eia.gov/dnav/pet/pet_move_wkly_dc_NUS-Z00_mbblpd_w.htm
+
+**API endpoint:** https://api.eia.gov/v2/petroleum/sum/sndw/data/?frequency=weekly&data[0]=value&facets[series][]=WTTEXUS2
+
+**Requires:** `EIA_API_KEY` repository secret (free key at
+https://www.eia.gov/opendata/register.php).
+
+Preview changes without writing using `python3 scripts/fetch_petroleum_exports.py
+--dry-run` (not yet implemented, add if needed).
+
 #### Step 1: Data Sources
 **Primary Sources by Indicator:**
 - **Federal Reserve**: Industrial Production, Capacity Utilization
@@ -293,7 +310,7 @@ Preview changes without writing using `python3 scripts/fetch_cbp_encounters.py
 - **Census**: Housing Starts, New Home Sales
 - **ADP**: Private Employment
 - **FRED**: Various economic series
-- **EIA**: Oil prices, energy commodities
+- **EIA**: Oil prices, energy commodities, petroleum exports
 - **NYMEX/CME**: Oil futures, commodities pricing
 - **Treasury Fiscal Data API**: Debt level, budget receipts/outlays, interest on debt, tariff revenue (see Treasury automation below)
 
@@ -410,7 +427,7 @@ const categoryIcons = {
 ## Automation Opportunities
 
 ### Live (automated via `.github/workflows/fetch-all.yml`)
-- FRED (daily/weekly/monthly sets), BLS, Census, Treasury, USDA, ADP, Polymarket/Kalshi (other indicators), Manheim Used Vehicle Value Index, NAR Pending Home Sales, and NAHB HMI are all fetched on release day by the single serialized `fetch-all.yml` job (one commit, shared `concurrency.group: financials-data`). Health/coverage: `fetch-health-check.yml` + `scripts/check_fetch_health.py` / `scripts/check_fetch_coverage.py`.
+- FRED (daily/weekly/monthly sets), BLS, Census, Treasury, USDA, ADP, Polymarket/Kalshi (other indicators), Manheim Used Vehicle Value Index, NAR Pending Home Sales, NAHB HMI, **EIA Petroleum Exports**, and **EIA Crack Spread** are all fetched on release day by the single serialized `fetch-all.yml` job (one commit, shared `concurrency.group: financials-data`). Health/coverage: `fetch-health-check.yml` + `scripts/check_fetch_health.py` / `scripts/check_fetch_coverage.py`.
 - The items below are still manual or only partially automated.
 
 ### Scheduled Updates

@@ -98,7 +98,6 @@ INDICATOR_MAP = {
     "Affordability Index": "FIXHAI",  # NSA
     "Oil (WTI)": "DCOILWTICO",  # spot; not SA
     "Natural Gas": "DHHNGSP",  # spot; not SA
-    "U.S. Petroleum Exports": "PAUELS",  # weekly
     "Oil (Brent)": "DCOILBRENTEU",  # spot; not SA
     "Personal Consumption Expenditures (PCE)": "PCE",  # SA in level? PCE is nominal; check - but keep existing series; values stored as formatted
     "GDP": "A191RL1Q225SBEA",  # Real GDP, percent change from preceding period, SAAR quarterly, BEA via FRED
@@ -161,7 +160,6 @@ VOLATILE_INDICATORS = {
     "Lumber (PPI)",
     "Urea",
     "Crack Margin",
-    "U.S. Petroleum Exports",
 }
 
 MONTH_MAP = {

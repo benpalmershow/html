@@ -190,6 +190,15 @@ function setupExpandHandlers(SELECTORS) {
     });
 }
 
+function setupInfoHandlers(SELECTORS) {
+    setupIconHandlers(SELECTORS.INFO_TOGGLE, function () {
+        const indicator = this.closest(SELECTORS.INDICATOR);
+        const isOpen = indicator.classList.toggle('explanation-open');
+        this.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        this.classList.toggle('active', isOpen);
+    });
+}
+
 /* =========================================
    Modal & Search (SRP: separated concerns)
    ========================================= */

@@ -576,6 +576,7 @@
 .expand-toggle i { width: 16px; height: 16px; transition: transform var(--transition-slow); }
 
 .indicator.expanded .expand-toggle i { transform: rotate(180deg); }
+.indicator.expanded .info-btn i { transform: none; }
 
 .prediction-toggle-container { margin: 1rem 0; text-align: center }
 
@@ -928,7 +929,7 @@
   font-size: 0.85rem;
 }
 
-.indicator.expanded .indicator-explanation {
+.indicator.explanation-open .indicator-explanation {
   display: block;
 }
 

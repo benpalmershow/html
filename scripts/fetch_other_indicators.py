@@ -333,8 +333,8 @@ SOURCE_REGISTRY = {
         "agency": "EIA",
         "source": "eia",
         "api_id": None,
-        "implemented": False,
-        "note": "EIA 3:2:1 crack spread needs EIA API key + series ID; see https://www.eia.gov/opendata/.",
+        "implemented": True,
+        "note": "Now covered by fetch-all.yml / scripts/fetch_crack_spread.py (scrapes EIA Today in Energy page; EIA_API_KEY available if migrating to API).",
     },
     "copper-futures": {
         "agency": "CME",
@@ -460,7 +460,7 @@ SOURCE_REGISTRY = {
         "source": "usda",
         "api_id": None,
         "implemented": False,
-        "note": "USDA Urea source is an AMS PDF (ams_3621.pdf), not a NASS text file. Not in fetch_usda.py INDICATOR_URLS; needs a separate fetch approach.",
+        "note": "USDA Urea source is an AMS PDF (ams_3621.pdf). Endpoint currently unreachable (connection reset); manual entry remains. Revisit when endpoint is accessible.",
     },
 }
 

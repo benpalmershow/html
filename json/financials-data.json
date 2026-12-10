@@ -3568,6 +3568,7 @@
       "source_url": "https://www.bls.gov/cpi/data.htm",
       "change": "",
       "newMonth": true,
+      "explanation": "The Consumer Price Index (CPI) measures the average change over time in prices paid by urban consumers for a market basket of consumer goods and services, published by the U.S. Bureau of Labor Statistics (FRED series CPIAUCSL). It is the most widely watched gauge of U.S. consumer inflation. The index uses a 1982-84 base period of 100. Rising CPI signals inflation; falling CPI signals disinflation or deflation. Core CPI excludes volatile food and energy components and is closely watched by the Federal Reserve, which targets a 2% inflation rate.",
       "releaseTimeISO": "2026-12-10T13:30:00Z",
       "releaseTimeZone": "America/New_York",
       "2024": {

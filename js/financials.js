@@ -25,6 +25,7 @@ const SELECTORS = {
     CHART_BTN: '.chart-btn',
     CATEGORY_FILTER_BTN: '.category-filter-btn',
     EXPAND_TOGGLE: '.expand-toggle',
+    INFO_TOGGLE: '.info-btn',
     INDICATOR: '.indicator',
     CHART_OVERLAY: '.chart-overlay',
     CATEGORIES: '#categories',
@@ -955,6 +956,7 @@ function initializeDashboard() {
     setupChartIconHandlers(SELECTORS, DATA_ATTRS);
     setupCategoryFilterHandlers(SELECTORS);
     setupExpandHandlers(SELECTORS);
+    setupInfoHandlers(SELECTORS);
     setupCategorySortHandlers();
     setupSportsWeekFilter();
 

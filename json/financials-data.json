@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-09T21:04:06Z",
+  "lastUpdated": "2026-12-10T09:01:13Z",
   "indices": [
     {
       "id": "fomc-rate-decision-december-2026",
@@ -7,7 +7,7 @@
       "color": "#e74c3c",
       "agency": "Polymarket",
       "name": "FOMC Rate Decision - December",
-      "lastUpdated": "2026-12-09T21:02:20.161632Z",
+      "lastUpdated": "2026-12-10T08:53:41.742983Z",
       "meeting_date": "Dec 8-9, 2026",
       "announcement_time": "2:00 PM ET",
       "announcement_time_iso": "2026-12-09T14:00:00-05:00",
@@ -256,6 +256,13 @@
           "rate_hold_odds": "0¢",
           "rate_hike_odds": "100¢",
           "rate_hike_50_bps_odds": "0¢"
+        },
+        "2026-12-10": {
+          "rate_cut_50_bps_odds": "0¢",
+          "rate_cut_odds": "0¢",
+          "rate_hold_odds": "0¢",
+          "rate_hike_odds": "100¢",
+          "rate_hike_50_bps_odds": "0¢"
         }
       },
       "explanation": "Polymarket prediction on the December 8-9, 2026 FOMC rate decision. Market-implied odds assign 78% to a 25 bps increase, 20% to no change, and <1% to 25 bps decrease / 50+ bps increase. Current federal funds target range 3.75%-4.00%. Volume: $14.9M.",
@@ -329,13 +336,13 @@
       "color": "#9b59b6",
       "agency": "FRED",
       "name": "Consumer Sentiment",
-      "lastUpdated": "2026-12-04T15:45:38Z",
+      "lastUpdated": "2026-12-10T09:00:32Z",
       "releaseDay": 15,
       "url": "https://fred.stlouisfed.org/series/UMCSENT",
       "source_url": "https://www.sca.isr.umich.edu",
       "change": "",
       "explanation": "Monthly survey by the University of Michigan (500+ phone interviews) assessing consumer attitudes about personal finances, business conditions, and buying conditions. The index is benchmarked to 100 (1966=100). Values above 90 suggest economic expansion, while values below 80 may indicate economic stress. The survey includes current conditions (40% weight) and expectations (60% weight) components. The expectations component is particularly important as it can predict future consumer spending patterns. The index is a leading indicator of consumer spending, which accounts for about 70% of U.S. economic activity.",
-      "newMonth": true,
+      "newMonth": false,
       "releaseTimeISO": "2026-10-23T15:00:00Z",
       "releaseTimeZone": "America/New_York"
     },
@@ -552,7 +559,7 @@
       "explanation": "The seasonally adjusted annual rate of previously owned single-family homes, townhomes, condominiums, and co-ops that closed escrow during the month, as reported by the National Association of Realtors (NAR). Existing home sales account for about 85-90% of total home sales and are a key indicator of housing market conditions. The data includes both cash and mortgage-financed transactions. The report also provides information on inventory levels (measured in months of supply), median and average sales prices, and the share of first-time and all-cash buyers. Existing home sales are recorded at closing, making them a lagging indicator compared to new home sales and pending home sales.",
       "releaseTimeISO": "2026-11-12T15:00:00Z",
       "releaseTimeZone": "America/New_York",
-      "newMonth": true
+      "newMonth": false
     },
     {
       "id": "shipping-container-rate",
@@ -702,7 +709,7 @@
         "september": "97.18",
         "october": "107.56",
         "november": "83",
-        "december": "87"
+        "december": "84"
       },
       "2025": {
         "january": "75.74",
@@ -722,7 +729,7 @@
       "color": "#f39c12",
       "agency": "FRED",
       "name": "Oil (WTI)",
-      "lastUpdated": "2026-12-02T23:54:32Z",
+      "lastUpdated": "2026-12-10T09:00:11Z",
       "releaseDay": 0,
       "url": "https://fred.stlouisfed.org/series/DCOILWTICO",
       "source_url": "https://www.eia.gov/dnav/pet/pet_pri_spt_s1_m.htm",
@@ -746,13 +753,13 @@
         "september": "115.91",
         "october": "120.15",
         "november": "99",
-        "december": "98"
+        "december": "101"
       },
       "category": "Commodities",
       "color": "#f39c12",
       "agency": "FRED",
       "name": "Oil (Brent)",
-      "lastUpdated": "2026-12-02T23:54:32Z",
+      "lastUpdated": "2026-12-10T09:00:11Z",
       "releaseDay": 0,
       "url": "https://fred.stlouisfed.org/series/DCOILBRENTEU",
       "source_url": "https://www.eia.gov/dnav/pet/pet_pri_spt_s1_m.htm",
@@ -2012,7 +2019,7 @@
       "url": "https://fred.stlouisfed.org/series/DTWEXBGS",
       "change": "",
       "explanation": "The U.S. Dollar Index (DXY) measures the value of the U.S. dollar relative to a basket of foreign currencies, including the euro, Japanese yen, British pound, Canadian dollar, Swedish krona, and Swiss franc. A higher index value indicates a stronger dollar, which makes U.S. exports more expensive and imports cheaper. The index is influenced by interest rate differentials, economic growth, and global risk appetite. A strong dollar can reduce inflation by making imports cheaper but can hurt U.S. exporters and multinational companies' overseas earnings when converted back to dollars.",
-      "newMonth": true,
+      "newMonth": false,
       "releaseTimeISO": "2026-10-15T15:00:00Z",
       "releaseTimeZone": "America/New_York"
     },
@@ -2595,7 +2602,8 @@
         "july": "102.7",
         "august": "103.7",
         "september": "105.2",
-        "october": "100.7"
+        "october": "101.4",
+        "november": "104.3"
       },
       "2025": {
         "march": "104.2",
@@ -2613,12 +2621,12 @@
       "color": "#e67e22",
       "agency": "FRED",
       "name": "Affordability Index",
-      "lastUpdated": "2026-11-12T17:51:24Z",
+      "lastUpdated": "2026-12-10T09:00:32Z",
       "releaseDay": 0,
       "url": "https://fred.stlouisfed.org/series/FIXHAI",
       "change": "",
       "explanation": "A composite measure of housing affordability that considers home prices, mortgage interest rates, and median family income. The National Association of Realtors (NAR) Housing Affordability Index is set to 100, representing the point at which a median-income family has exactly enough income to qualify for a mortgage on a median-priced home. Values above 100 indicate greater affordability (a family with the median income has more than enough income to qualify), while values below 100 indicate declining affordability. The index assumes a 20% down payment and a 30-year fixed-rate mortgage. Regional variations can be significant due to differences in home prices and local incomes.",
-      "newMonth": false,
+      "newMonth": true,
       "releaseTimeISO": "2026-10-15T15:00:00Z",
       "releaseTimeZone": "America/New_York"
     },
@@ -3057,7 +3065,7 @@
       "explanation": "Job Openings and Labor Turnover Survey (JOLTS): Job Openings, Total Nonfarm, level. Sourced from the BLS JOLTS release (series JTSJOL).",
       "releaseTimeISO": "2026-11-03T15:00:00Z",
       "releaseTimeZone": "America/New_York",
-      "newMonth": true,
+      "newMonth": false,
       "source_url": "https://www.bls.gov/jlt/"
     },
     {
@@ -3100,7 +3108,7 @@
       "explanation": "The Challenger Job Cuts Report tracks monthly announcements of job cuts by U.S.-based employers. It provides insights into corporate restructuring, economic conditions, and labor market trends. The report includes reasons for layoffs and year-over-year comparisons, serving as an early indicator of labor market challenges.",
       "releaseTimeISO": "2026-12-03T04:19:30Z",
       "releaseTimeZone": "America/New_York",
-      "newMonth": true
+      "newMonth": false
     },
     {
       "id": "jobless-claims",

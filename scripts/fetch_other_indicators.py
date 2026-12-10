@@ -232,6 +232,9 @@ def fetch_tradingeconomics(url):
     return newest
 
 
+
+
+
 # ---------------------------------------------------------------------------
 # Indicator registry. Each entry maps an indicator id to its fetch config.
 # ---------------------------------------------------------------------------
@@ -287,33 +290,12 @@ SOURCE_REGISTRY = {
         "implemented": True,
         "note": "Fetched from Trading Economics calendar table (same-day release; webhook: release-published -> fetch-all).",
     },
-    "pending-home-sales-index": {
-        "agency": "NAR",
-        "source": "nar",
-        "api_id": None,
-        "implemented": False,
-        "note": "Now covered by fetch-all.yml / scripts/fetch_housing_sentiment.py (NAR Pending Home Sales Snapshot page). Remove from this registry.",
-    },
-    "median-home-price": {
-        "agency": "NAR",
-        "source": "nar",
-        "api_id": None,
-        "implemented": False,
-        "note": "NAR Median Home Price is released as a monthly PDF/press release, no clean public API identified.",
-    },
     "shipping-container-rate": {
         "agency": "Freightos",
         "source": "freightos",
         "api_id": None,
         "implemented": False,
         "note": "Freightos FBX container rate may require a partner API key; no public endpoint identified.",
-    },
-    "days-on-market": {
-        "agency": "Zillow",
-        "source": "zillow",
-        "api_id": None,
-        "implemented": True,
-        "note": "Now covered by fetch-all.yml / scripts/fetch_zillow_days_on_market.py (Zillow Research med_doz_pending CSV, no key required).",
     },
     "port-teu-volume": {
         "agency": "Port of LA/Long Beach",
@@ -329,13 +311,6 @@ SOURCE_REGISTRY = {
         "implemented": False,
         "note": "Chicago Fed real-time unemployment forecast needs source URL + parse logic.",
     },
-    "crack-margin": {
-        "agency": "EIA",
-        "source": "eia",
-        "api_id": None,
-        "implemented": True,
-        "note": "Now covered by fetch-all.yml / scripts/fetch_crack_spread.py (scrapes EIA Today in Energy page; EIA_API_KEY available if migrating to API).",
-    },
     "copper-futures": {
         "agency": "CME",
         "source": "cme",
@@ -350,33 +325,12 @@ SOURCE_REGISTRY = {
         "implemented": False,
         "note": "USCIS TPS applications data needs source URL + parse logic.",
     },
-    "southern-border-encounters": {
-        "agency": "CBP",
-        "source": "cbp",
-        "api_id": None,
-        "implemented": False,
-        "note": "Now covered by fetch-all.yml / scripts/fetch_cbp_encounters.py (CBP public data portal CSV).",
-    },
-    "used-vehicle-value-index": {
-        "agency": "Manheim",
-        "source": "manheim",
-        "api_id": None,
-        "implemented": False,
-        "note": "Now covered by fetch-all.yml / scripts/fetch_manheim.py (Cox Automotive monthly insights article). Remove from this registry.",
-    },
     "strait-of-hormuz-daily-transits": {
         "agency": "Windward",
         "source": "windward",
         "api_id": None,
         "implemented": False,
         "note": "Windward Strait of Hormuz daily transits is commercial maritime intelligence data; likely requires API key.",
-    },
-    "housing-market-index": {
-        "agency": "NAHB",
-        "source": "nahb",
-        "api_id": None,
-        "implemented": False,
-        "note": "Now covered by fetch-all.yml / scripts/fetch_housing_sentiment.py (NAHB HMI page). Remove from this registry.",
     },
     "employment-trends-index": {
         "agency": "The Conference Board",
@@ -405,20 +359,6 @@ SOURCE_REGISTRY = {
         "api_id": "ADPMNUSNERNSA",
         "implemented": True,
         "note": "Fetched via scripts/fetch_adp.py from FRED series ADPMNUSNERNSA (no API key).",
-    },
-    "job-openings": {
-        "agency": "BLS",
-        "source": "bls",
-        "api_id": None,
-        "implemented": False,
-        "note": "Now covered by fetch-all.yml / scripts/fetch_bls.py (JTSJOL series added). Remove from this registry.",
-    },
-    "job-cuts-report": {
-        "agency": "Challenger Gray & Christmas",
-        "source": "challenger",
-        "api_id": None,
-        "implemented": False,
-        "note": "Now covered by fetch-all.yml / scripts/fetch_challenger.py (Challenger Gray WordPress REST API).",
     },
     "manufacturing-pmi": {
         "agency": "ISM",

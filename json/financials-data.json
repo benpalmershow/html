@@ -278,10 +278,14 @@
       "color": "#e74c3c",
       "agency": "Kalshi",
       "name": "Will Trump be impeached?",
-      "lastUpdated": "2026-10-04T14:44:00Z",
+      "lastUpdated": "2026-12-10T20:08:14Z",
       "releaseDay": 0,
       "url": "https://kalshi.com/markets/kximpeach/president-impeached/kximpeach",
       "probabilities": {
+        "2026-12-10": {
+          "Before Jan 1, 2027": "0.5¢",
+          "Before Jan 1, 2028": "59¢"
+        },
         "2026-08-29": {
           "Before Jan 1, 2027": "20¢",
           "Before Jan 1, 2028": "61¢"
@@ -300,7 +304,7 @@
         }
       },
       "change": "",
-      "explanation": "Kalshi prediction market on whether President Trump will be impeached before the specified dates. Market shows 66% probability of impeachment before Jan 1, 2028, 4.4% before Jan 1, 2027, and 28% before Mar 1, 2027. Volume: $4.8M. Resolution verified from Library of Congress records.",
+      "explanation": "Kalshi prediction market on whether President Trump will be impeached before the specified dates. Market shows 59% probability of impeachment before Jan 1, 2028, 9% before Mar 1, 2027, and 0.5% before Jan 1, 2027. Volume: $8.1M. Resolution verified from Library of Congress records.",
       "releaseTimeISO": "2026-10-15T15:00:00Z",
       "releaseTimeZone": "America/New_York"
     },
@@ -624,7 +628,7 @@
       "color": "#e67e22",
       "agency": "Zillow",
       "name": "Mean Days to Pending",
-      "lastUpdated": "2026-12-10T18:09:02Z",
+  "lastUpdated": "2026-12-10T20:08:14Z",
       "url": "https://www.zillow.com/research/data/",
       "change": "",
       "explanation": "How long it takes homes in a region to change to pending status on Zillow.com after first being shown as for sale. The reported figure indicates the number of days (mean or median) that it took for homes that went pending during the week being reported, to go pending. This differs from the old “Days on Zillow” metric in that it excludes the in-contract period before a home sells.",

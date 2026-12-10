@@ -1,0 +1,34 @@
+name: Fetch CPI on Release
+
+on:
+  schedule:
+    - cron: '35 13 11 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: financials-data
+  cancel-in-progress: false
+
+jobs:
+  fetch-cpi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install requests python-dotenv
+      - name: Fetch CPI
+        run: python3 scripts/fetch_fred.py --indicators "CPI"
+      - uses: ./.github/actions/commit-changes
+        with:
+          message: "Update CPI"
+          files: json/
+          validate: "false"

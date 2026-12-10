@@ -559,24 +559,30 @@ def main(dry_run=False):
                 result = fetch_kalshi(api_id)
                 fetch_outcome_map = outcome_map
             elif source == "tradingeconomics":
-                parsed = fetch_tradingeconomics(api_id)
-                if not parsed:
+                parsed_rows = fetch_tradingeconomics(api_id)
+                if not parsed_rows:
                     print(f"  No data returned for {indicator_id}")
                     continue
-                release_date, month, actual = parsed
-                year = int(release_date.split("-")[0])
-                year_key = str(year)
-                bucket = indicator.setdefault(year_key, {})
-                if bucket.get(month) == actual:
-                    indicator["newMonth"] = False
-                    print(f"  {indicator_id}: {year} {month} already {actual}; no change")
-                    continue
-                is_new_month = month not in bucket
-                bucket[month] = actual
-                indicator["newMonth"] = is_new_month
-                indicator["lastUpdated"] = f"{release_date}T15:00:00Z"
-                indicator["releaseTimeISO"] = f"{release_date}T15:00:00Z"
-                changes.append(f"{indicator_id}: {year} {month} = {actual}")
+                any_change = False
+                latest_release_date = None
+                for release_date, month, actual in parsed_rows:
+                    year = int(release_date.split("-")[0])
+                    year_key = str(year)
+                    bucket = indicator.setdefault(year_key, {})
+                    if bucket.get(month) == actual:
+                        continue
+                    is_new_month = month not in bucket
+                    bucket[month] = actual
+                    indicator["newMonth"] = is_new_month
+                    any_change = True
+                    changes.append(f"{indicator_id}: {year} {month} = {actual} (revised)" if not is_new_month else f"{indicator_id}: {year} {month} = {actual}")
+                    if latest_release_date is None or release_date > latest_release_date:
+                        latest_release_date = release_date
+                if any_change and latest_release_date:
+                    indicator["lastUpdated"] = f"{latest_release_date}T15:00:00Z"
+                    indicator["releaseTimeISO"] = f"{latest_release_date}T15:00:00Z"
+                elif not any_change:
+                    print(f"  {indicator_id}: all months up to date")
                 continue
             else:
                 print(f"  Unknown source type '{source}' for {indicator_id}")

@@ -134,44 +134,81 @@ const IndicatorRenderers = (function () {
     // --- Individual Type Renderers ---
 
     function renderFOMC(indicator) {
-        const rows = [];
-        if (indicator.meeting_date) rows.push(`<span class="month-label">Meeting:</span> <span class="month-value">${indicator.meeting_date}</span>`);
         let latestDataHtml = '', historyDataHtml = '', hasHistory = false;
 
-        let sortedProbabilities = null;
+        // Ordered rate outcomes: [probability key, label, bar class]
+        const FOMC_OUTCOMES = [
+            ['rate_hold_odds', 'Hold', 'fomc-hold'],
+            ['rate_hike_odds', 'Hike', 'fomc-hike'],
+            ['rate_hike_50_bps_odds', 'Hike 50+', 'fomc-hike'],
+            ['rate_cut_odds', 'Cut', 'fomc-cut'],
+            ['rate_cut_50_bps_odds', 'Cut 50+', 'fomc-cut'],
+        ];
+
+        const buildFOMCBars = (probs, prevProbs, large) => {
+            const entries = FOMC_OUTCOMES
+                .map(([key, label, barClass]) => ({ key, label, barClass, value: probs[key] }))
+                .filter(e => e.value !== undefined && e.value !== null && e.value !== '')
+                .sort((a, b) => parseFloat(b.value) - parseFloat(a.value));
+            if (!entries.length) return '';
+            const fontSize = large ? '12px' : '11px';
+            const labelWidth = large ? '70px' : '90px';
+            let html = '<div class="prediction-bar-container">';
+            entries.forEach(({ key, label, barClass, value }) => {
+                let changeIndicator = '';
+                if (prevProbs && prevProbs[key] !== undefined) {
+                    const change = parseFloat(value) - parseFloat(prevProbs[key]);
+                    if (change > 0) changeIndicator = `<span class="prediction-change positive" title="+${change.toFixed(0)}¢">↑</span>`;
+                    else if (change < 0) changeIndicator = `<span class="prediction-change negative" title="${change.toFixed(0)}¢">↓</span>`;
+                }
+                html += predictionBarRow(label, value + changeIndicator, barClass, labelWidth, fontSize);
+            });
+            return html + '</div>';
+        };
+
+        const snapshotLabel = (dateKey) => {
+            const hasTime = dateKey.includes('T');
+            const d = new Date(hasTime ? dateKey : dateKey + 'T00:00:00');
+            const timeSource = hasTime ? d : (indicator.lastUpdated ? new Date(indicator.lastUpdated) : null);
+            return d.toLocaleDateString('en-US', { month: 'long', day: 'numeric' }) +
+                (timeSource ? ', ' + timeSource.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) : '');
+        };
+
+        let snapshots = [];
         if (indicator.probabilities && typeof indicator.probabilities === 'object') {
-            sortedProbabilities = Object.entries(indicator.probabilities).sort(([a], [b]) => new Date(b) - new Date(a));
+            snapshots = Object.entries(indicator.probabilities)
+                .sort(([a], [b]) => snapshotSortTime(b, indicator) - snapshotSortTime(a, indicator));
         }
-        const latestEntry = sortedProbabilities && sortedProbabilities.length ? sortedProbabilities[0][1] : null;
-        const holdOdds = indicator.rate_hold_odds || (latestEntry && latestEntry.rate_hold_odds);
-        const cutOdds = indicator.rate_cut_odds || (latestEntry && latestEntry.rate_cut_odds);
-        const hikeOdds = indicator.rate_hike_odds || (latestEntry && latestEntry.rate_hike_odds);
 
-        if (holdOdds && cutOdds && hikeOdds) {
-            const holdProb = parseFloat(holdOdds), cutProb = parseFloat(cutOdds), hikeProb = parseFloat(hikeOdds);
-
-            if (indicator.week) latestDataHtml += `<div class="latest-data-row"><span class="month-label">Week:</span> <span class="month-value">${indicator.week}</span></div>`;
-            latestDataHtml = `
-                <div class="prediction-bar-container" style="margin-top: 4px;">
-                    ${predictionBarRow('Hold', holdOdds, 'fomc-hold', '50px', '12px')}
-                    ${predictionBarRow('Hike', hikeOdds, 'fomc-hike', '50px', '12px')}
-                    ${predictionBarRow('Cut', cutOdds, 'fomc-cut', '50px', '12px')}
-                </div>`;
-
-            if (sortedProbabilities && sortedProbabilities.length > 1) {
+        if (snapshots.length) {
+            // Top-level rate_*_odds fields are the freshest snapshot; overlay them
+            // onto the latest probabilities entry in case it is newer.
+            const latestProbs = { ...snapshots[0][1] };
+            FOMC_OUTCOMES.forEach(([key]) => {
+                if (indicator[key] !== undefined) latestProbs[key] = indicator[key];
+            });
+            const prevProbs = snapshots.length > 1 ? snapshots[1][1] : null;
+            const bars = buildFOMCBars(latestProbs, prevProbs, true);
+            if (bars) {
+                latestDataHtml = bars;
+            }
+            if (snapshots.length > 1) {
                 hasHistory = true;
-                historyDataHtml = sortedProbabilities.slice(1).map(([date, probs]) => {
-                    const dateLabel = HtmlUtils.formatDateShort(date);
-                    const hold = probs.rate_hold_odds || '—', cut = probs.rate_cut_odds || '—', hike = probs.rate_hike_odds || '—';
-                    return `<div class="prediction-history-row prediction-history-row-inline"><span class="prediction-history-date prediction-history-date-inline">${dateLabel}</span><div class="prediction-history-content"><div class="prediction-history-item"><span class="prediction-hold-value">${hold}</span></div><div class="prediction-history-item"><span class="prediction-hike-value">${hike}</span></div><div class="prediction-history-item"><span class="prediction-cut-value">${cut}</span></div></div></div>`;
+                // Daily snapshots accumulate indefinitely; cap the expanded
+                // bar history to the most recent groups to keep the card lean.
+                historyDataHtml = snapshots.slice(1, 21).map(([date, probs]) => {
+                    const bars = buildFOMCBars(probs, null, false);
+                    return bars ? `<div class="prediction-date-label">${snapshotLabel(date)}</div>${bars}` : '';
                 }).join('');
             }
         } else {
-            if (holdOdds) rows.push(`<span class="month-label">Hold:</span> <span class="month-value">${holdOdds}</span>`);
-            if (cutOdds) rows.push(`<span class="month-label">Cut:</span> <span class="month-value">${cutOdds}</span>`);
-            if (hikeOdds) rows.push(`<span class="month-label">Hike:</span> <span class="month-value">${hikeOdds}</span>`);
-            rows.forEach((row, i) => { if (i < 2) latestDataHtml += `<div class="latest-data-row">${row}</div>`; else historyDataHtml += `<div class="data-row">${row}</div>`; });
-            hasHistory = rows.length > 2;
+            // No probabilities history: fall back to the top-level odds fields.
+            const topLevel = {};
+            FOMC_OUTCOMES.forEach(([key]) => { if (indicator[key] !== undefined) topLevel[key] = indicator[key]; });
+            const bars = buildFOMCBars(topLevel, null, true);
+            if (bars) {
+                latestDataHtml = bars;
+            }
         }
 
         return { latestDataHtml, historyDataHtml, hasHistory };

@@ -86,8 +86,7 @@
   <link rel="stylesheet" href="css/nav.css?v=20261128-icons">
   <script src="js/nav-scroll.js?v=20261204a" defer></script>
   <link rel="stylesheet" href="css/filter-bar.css?v=20261204">
-  <link rel="stylesheet" href="css/financials.css?v=20261208">
-  <link rel="stylesheet" href="css/prediction-bars.css?v=20261208">
+  <link rel="stylesheet" href="css/financials.css?v=20261210">
   <link rel="stylesheet" href="css/components/13f-holdings.css?v=20261208">
   <link rel="stylesheet" href="css/components/earnings-cards.css?v=20261209o">
   <!-- Force a style resolution so the @view-transition opt-in is set before first paint (avoids aborted-transition console errors) -->
@@ -96,12 +95,10 @@
 
 
   <!-- Non-critical CSS - deferred loading -->
-  <link rel="preload" href="css/worldcup.css?v=20260816" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <link rel="preload" href="css/components/tables.css?v=20260816" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <link rel="preload" href="css/components/alerts.css?v=20260816" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <link rel="preload" href="css/components/footer.css?v=20260816" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <noscript>
-    <link rel="stylesheet" href="css/worldcup.css?v=20260816">
     <link rel="stylesheet" href="css/components/tables.css?v=20260816">
     <link rel="stylesheet" href="css/components/alerts.css?v=20260816">
     <link rel="stylesheet" href="css/components/footer.css?v=20260816">
@@ -276,11 +273,6 @@
   <script>
     (function() {
       const loadNonCriticalScripts = () => {
-        const worldCupScript = document.createElement('script');
-        worldCupScript.src = 'js/world-cup.js?v=20260816';
-        worldCupScript.defer = true;
-        document.head.appendChild(worldCupScript);
-
         // Back to top - non-critical
         const backToTopScript = document.createElement('script');
         backToTopScript.src = 'js/back-to-top.js?v=20260816';

@@ -47,7 +47,7 @@ jobs:
           node-version: "20"
 
       - name: Install dependencies
-        run: pip install requests tenacity python-dotenv
+        run: pip install requests tenacity python-dotenv openpyxl pdfplumber
 
       - name: Run all fetchers
         id: fetch

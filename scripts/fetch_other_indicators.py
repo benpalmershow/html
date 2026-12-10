@@ -258,10 +258,10 @@ SOURCE_REGISTRY = {
     # FOMC switched from Kalshi to Polymarket: Kalshi's public API returns a
     # Cloudflare challenge (429) for unauthenticated requests and cannot be
     # polled from GitHub Actions. Polymarket's gamma API is public and works.
-    "fomc-rate-decision-december-2026": {
+    "fomc-rate-decision-january-2027": {
         "agency": "Polymarket",
         "source": "polymarket",
-        "api_id": "fed-decision-in-december-20260729232808632",
+        "api_id": "fed-decision-in-january-20260729233815502",
         "market_configs": [
             {"question_contains": "decrease interest rates by 50+ bps", "outcome_map": {"Yes": "rate_cut_50_bps_odds"}},
             {"question_contains": "decrease interest rates by 25 bps", "outcome_map": {"Yes": "rate_cut_odds"}},

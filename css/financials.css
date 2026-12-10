@@ -42,8 +42,6 @@
    handles scrolling cleanly without nested scrollbars. */
 .category[data-category="13F Holdings"] .indicator .data-rows-container { max-height: none; overflow: visible; }
 
-.category[data-category="13F Holdings"] .indicator.expanded .data-rows-container { max-height: none; overflow: visible; }
-
 /* PAGE HEADER */
 
 .categories { display: grid; grid-template-columns: minmax(0, 1fr); gap: 15px; content-visibility: auto; contain-intrinsic-size: auto 1200px; scrollbar-gutter: stable; }
@@ -76,10 +74,6 @@
     color: inherit;
     cursor: pointer;
     text-align: left;
-    font-family: inherit;
-    font-size: inherit;
-    font-weight: inherit;
-    line-height: inherit;
     letter-spacing: inherit;
     text-transform: inherit;
     display: inline;
@@ -108,12 +102,11 @@
 
 .indicators-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
     gap: 1rem;
     align-items: start;
     align-content: start;
     overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
     scrollbar-gutter: stable;
     padding-bottom: 4px;
     content-visibility: auto;
@@ -152,7 +145,6 @@
     container: indicator / inline-size;
     min-inline-size: 0;
     inline-size: 100%;
-    box-sizing: border-box;
 }
 
 .indicator:nth-child(n+12) {
@@ -161,8 +153,6 @@
 }
 
 .indicator:hover {
-    box-shadow: none;
-    transform: none;
     border-color: color-mix(in srgb, var(--category-accent, var(--logo-teal)) 50%, transparent);
 }
 
@@ -259,8 +249,6 @@
 
 .indicator-name { font-size: 0.95rem; font-weight: 700; color: var(--text-primary); line-height: 1.2; flex: 1; min-inline-size: 0; word-break: normal; overflow-wrap: break-word; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
 
-.indicator-record { width: 100%; font-size: 0.68rem; color: var(--text-secondary); font-weight: 600; margin-top: 3px; line-height: 1.2; letter-spacing: 0.02em; }
-
 .indicator-title-main { display: inline; }
 .indicator-title-paren {
     display: block;
@@ -277,10 +265,6 @@
 
 /* Earnings cards get larger, more prominent company name */
 .category[data-category="Earnings"] .indicator-name { font-size: 1.0rem; font-weight: 700; letter-spacing: -0.01em; }
-
-.indicator-name-link { color: var(--text-primary); text-decoration: none; transition: color var(--transition-fast); }
-
-.indicator-name-link:hover { color: var(--logo-teal); text-decoration: underline; }
 
 /* Accent rail removed */
 
@@ -305,12 +289,6 @@
 .badge-link { cursor: pointer; text-decoration: none; color: inherit; }
 .badge-link:hover { opacity: 0.85; }
 
-.data-headers { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; padding-bottom: 4px; }
-
-.data-header-left, .data-header-right { font-size: 0.65rem; font-weight: 500; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.4px; }
-
-.data-header-right { text-align: right; margin-inline-start: auto; }
-
 .indicator-actions { display: flex; gap: 4px; flex-shrink: 0; }
 
 .indicator-agency { font-size: 0.70rem; color: var(--text-muted); font-weight: 500; margin-top: 2px; margin-bottom: 2px; display: block; position: relative; z-index: 1; }
@@ -318,9 +296,6 @@
 .indicator-agency a { color: var(--text-muted); text-decoration: underline; }
 
 .indicator-date { color: var(--category-accent); font-weight: 600; display: inline-flex; align-items: baseline; gap: 0.35em; flex-wrap: wrap; }
-.indicator-date-time-el { font-style: normal; }
-.indicator-date-time { font-weight: 400; font-size: 0.85em; opacity: 0.85; }
-.indicator-date-ago { font-weight: 400; font-size: 0.8em; opacity: 0.7; }
 
 .indicator.expanded .data-rows-container { max-height: 1200px; height: auto; margin-top: 0; }
 
@@ -329,11 +304,11 @@
 
 .latest-data-row { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; margin-bottom: 0; min-inline-size: 0; overflow: visible; gap: 8px; }
 
-.latest-data-row, .last-data-row { background: rgba(var(--border-color-rgb), 0.28); border-radius: 4px; padding: 5px 8px; margin: 3px 0; }
+.latest-data-row { background: rgba(var(--border-color-rgb), 0.28); border-radius: 4px; padding: 5px 8px; margin: 3px 0; }
 
-.latest-data-row .month-label, .last-data-row .month-label { color: var(--text-secondary); font-weight: 600; font-size: 0.72rem; flex-shrink: 0; }
-.latest-data-row .month-value, .last-data-row .month-value { color: var(--text-primary); font-weight: 700; font-size: 1rem; letter-spacing: -0.01em; }
-.latest-data-row.long-value .month-value, .last-data-row.long-value .month-value { font-size: 0.85rem; letter-spacing: 0; }
+.latest-data-row .month-label { color: var(--text-secondary); font-weight: 600; font-size: 0.72rem; flex-shrink: 0; }
+.latest-data-row .month-value { color: var(--text-primary); font-weight: 700; font-size: 1rem; letter-spacing: -0.01em; }
+.latest-data-row.long-value .month-value { font-size: 0.85rem; letter-spacing: 0; }
 
 .latest-data-row:has(.commodity-part), .data-row:has(.commodity-part) { display: grid; grid-template-columns: 4.5em 1fr; align-items: start; column-gap: 8px; }
 .latest-data-row:has(.commodity-part) .month-label, .data-row:has(.commodity-part) .month-label { width: auto; }
@@ -343,7 +318,7 @@
 .commodity-name { color: var(--text-secondary); font-weight: 600; font-size: 0.72rem; text-align: left; }
 .commodity-value { justify-self: end; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
-.commodity-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.commodity-table-wrap { overflow-x: auto; }
 .commodity-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.72rem; font-variant-numeric: tabular-nums; }
 .commodity-table th, .commodity-table td { padding: 4px 6px; border-bottom: 1px solid rgba(var(--border-color-rgb), 0.12); white-space: nowrap; }
 .commodity-table thead th { font-size: 0.62rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); text-align: right; background: var(--bg-secondary); position: sticky; top: 0; }
@@ -365,11 +340,6 @@
 .month-value .mv-compact { display: none; }
 .month-value .mv-compact-forced { display: inline; }
 
-/* Matchup titles are long (e.g. "New England Patriots @ Seattle Seahawks");
-   render on ONE line instead of wrapping or truncating. The indicators-grid
-   already has overflow-x: auto, so a long title just widens the scroll row. */
-.month-value.game-title { white-space: nowrap; overflow: visible; text-overflow: unset; text-align: left; font-size: 0.8rem; line-height: 1.3; }
-
 .indicator.earnings-card {
     contain: layout style;
     overflow: visible;
@@ -379,14 +349,14 @@
 .earnings-card .data-rows-container { max-height: 0; overflow: clip; scrollbar-gutter: stable; }
 .earnings-card.expanded .data-rows-container { max-height: none; overflow: visible; }
 .earnings-card .month-value { white-space: normal; overflow-wrap: anywhere; text-overflow: clip; }
+.earnings-card .stat-value { white-space: normal; overflow-wrap: anywhere; }
 .earnings-card .latest-data-row,
 .earnings-card .data-row { align-items: flex-start; flex-wrap: wrap; row-gap: 2px; }
 .earnings-card .latest-data-row .month-label,
 .earnings-card .data-row .month-label { min-inline-size: 0; }
 .earnings-card .latest-data-row .month-value,
 .earnings-card .data-row .month-value { flex: 1 1 8rem; justify-content: flex-end; text-align: end; min-inline-size: 0; }
-.earnings-card .earnings-metrics { flex-wrap: wrap; justify-content: flex-end; min-inline-size: 0; }
-.earnings-card .stat-value { white-space: normal; overflow-wrap: anywhere; }
+.earnings-card .earnings-growth-header,
 .earnings-card .quarterly-section,
 .earnings-card .earnings-surprise-list,
 .earnings-card .earnings-stats-grid,
@@ -413,7 +383,6 @@
     overflow: auto;
     max-inline-size: 100%;
     border: 1px solid rgba(var(--border-color-rgb), 0.2);
-    -webkit-overflow-scrolling: touch;
 }
 
 .quarterly-section:focus-visible { outline: 2px solid var(--logo-teal); outline-offset: 1px; }
@@ -516,30 +485,12 @@
     color: var(--text-primary);
 }
 
-.latest-badge {
-    display: inline-block;
-    font-size: 0.55rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    background: var(--logo-teal);
-    color: white;
-    padding: 1px 4px;
-    border-radius: 3px;
-    margin-inline-start: 6px;
-    white-space: nowrap;
-}
-
 /* Keep metric chips on one row; narrow cards can scroll rather than clip or wrap. */
 .change-indicators { margin: 8px 0 10px; padding: 4px 6px 10px; display: flex; flex-wrap: nowrap; gap: 10px; justify-content: flex-start; align-items: center; border-bottom: 1px solid rgba(var(--border-color-rgb), 0.55); overflow-x: auto; overflow-y: hidden; min-inline-size: 0; position: relative; z-index: 1; scrollbar-width: thin; }
 
 .change-metric-block { display: flex; justify-content: center; align-items: center; padding: 0; flex-shrink: 0; }
 
 .change-metric-title { color: var(--text-muted); font-size: 0.58rem; font-weight: 700; letter-spacing: 0.07em; line-height: 1; text-transform: uppercase; white-space: nowrap; pointer-events: none; }
-
-.change-metric-title-icon { display: inline-flex; align-items: center; justify-content: center; width: 8px; height: 8px; flex-shrink: 0; }
-
-.change-metric-title-icon i { width: 8px; height: 8px; stroke-width: 2.1px; }
 
 .change-metric-btn { flex: 0 0 auto; inline-size: fit-content; min-inline-size: 58px; max-inline-size: none; border: 1px solid var(--border-color); border-radius: 8px; min-block-size: 40px; margin: 0; padding: 6px 9px; display: inline-flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 3px; white-space: nowrap; overflow: visible; box-sizing: border-box; position: relative; color: var(--text-secondary); font-family: inherit; font-weight: 600; font-size: 0.7rem; letter-spacing: 0; cursor: default; transition: background-color var(--transition-fast), border-color var(--transition-fast); }
 
@@ -560,14 +511,10 @@
 .change-metric-btn.change-neutral { background: rgba(209, 213, 219, 0.12); border-color: rgba(209, 213, 219, 0.26); }
 .change-metric-btn.change-neutral:hover { background: rgba(209, 213, 219, 0.2); }
 
-.change-metric-title-icon.change-positive { color: var(--signal-positive, #15803d); }
-.change-metric-title-icon.change-negative { color: var(--signal-negative, #c81e1e); }
-.change-metric-title-icon.change-neutral { color: #d1d5db; }
-
 @media (pointer: coarse) {
     .change-metric-btn { min-block-size: 44px; }
 }
-.expand-toggle { display: inline-flex; align-items: center; justify-content: center; padding: 4px; background: transparent; border: none; color: var(--text-muted); cursor: pointer; transition: background-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast); border-radius: 6px; width: 24px; height: 24px; will-change: transform, background-color; }
+.expand-toggle { display: inline-flex; align-items: center; justify-content: center; padding: 4px; background: transparent; border: none; color: var(--text-muted); cursor: pointer; transition: background-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast); border-radius: 6px; width: 24px; height: 24px; }
 
 .expand-toggle:hover { background: var(--bg-secondary); color: var(--logo-teal); transform: scale(1.1); }
 
@@ -578,32 +525,31 @@
 .indicator.expanded .expand-toggle i { transform: rotate(180deg); }
 .indicator.expanded .info-btn i { transform: none; }
 
-.prediction-toggle-container { margin: 1rem 0; text-align: center }
+.prediction-bar-track { flex: 1; height: 8px; background: var(--bg-tertiary); overflow: hidden; position: relative; }
 
-.prediction-toggle-btn { background: var(--bg-secondary); color: var(--text-secondary); border: 2px solid var(--border-color); padding: 8px 16px; border-radius: var(--control-radius); font-size: 0.9rem; font-weight: 500; display: inline-flex; align-items: center; gap: 8px }
+.prediction-bar-fill { height: 100%; border-radius: 4px; transition: width 0.4s ease; }
 
-.prediction-toggle-btn:hover { background: var(--logo-orange); color: var(--color-white); border-color: var(--logo-orange); transform: translateY(-1px) }
+.prediction-dual-bar .prediction-bar-track { height: 12px; }
+.prediction-dual-bar .bar-yes { border-radius: 4px 0 0 4px; }
+.prediction-dual-bar .bar-no { border-radius: 0 4px 4px 0; }
 
-.prediction-toggle-btn i { width: 16px; height: 16px }
-
-.prediction-markets-hidden { display: none !important }
-
+/* PREDICTION BARS (merged from css/prediction-bars.css) */
 .prediction-bar-container { margin: 6px 0 8px; display: flex; flex-direction: column; gap: 4px; }
 
 .prediction-bar-row { display: flex; align-items: center; gap: 8px; }
 
+.prediction-bar-row-inline {
+    display: flex;
+    align-items: center;
+}
+
 .prediction-bar-label { font-size: 0.7rem; font-weight: 600; color: var(--text-secondary); min-width: 50px; flex-shrink: 0; }
 
-.prediction-section-label { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-top: 10px; margin-bottom: 4px; padding-bottom: 2px; border-bottom: 1px solid var(--border-color); cursor: pointer; user-select: none; display: flex; align-items: center; gap: 4px; }
-.prediction-section-label::before { content: ''; display: inline-block; width: 6px; height: 6px; border-right: 1.5px solid var(--text-muted); border-bottom: 1.5px solid var(--text-muted); transform: rotate(45deg); transition: transform 0.2s ease; flex-shrink: 0; }
-.prediction-section-label.collapsed::before { transform: rotate(-45deg); }
-.metric-section-body { overflow: clip; height: auto; interpolate-size: allow-keywords; transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1), height 0.3s cubic-bezier(0.4, 0, 0.2, 1); padding: 4px 0; }
-.metric-section.collapsed .metric-section-body { max-height: 0; }
-.metric-section.collapsed .prediction-section-label { margin-bottom: 0; border-bottom-color: transparent; }
-
-.prediction-bar-track { flex: 1; height: 8px; background: var(--bg-tertiary); border-radius: 0px; overflow: hidden; position: relative; }
-
-.prediction-bar-fill { height: 100%; border-radius: 4px; transition: width 0.4s ease; }
+.prediction-bar-track-inline {
+    height: 10px;
+    flex: 1;
+    position: relative;
+}
 
 .prediction-bar-fill.yes-bar { background: linear-gradient(90deg, #22c55e 0%, #4ade80 100%); }
 .prediction-bar-fill.no-bar { background: linear-gradient(90deg, #ef4444 0%, #f87171 100%); }
@@ -614,75 +560,148 @@
 .prediction-bar-fill.fomc-hike { background: linear-gradient(90deg, #f59e0b 0%, #fbbf24 100%); }
 .prediction-bar-fill.fomc-cut { background: linear-gradient(90deg, #ef4444 0%, #f87171 100%); }
 
-.bar-dem { background: linear-gradient(90deg, #3498db 0%, #5dade2 100%) !important; }
-.bar-gop { background: linear-gradient(90deg, #e74c3c 0%, #f1948a 100%) !important; }
 .bar-yes { background: linear-gradient(90deg, #22c55e 0%, #4ade80 100%) !important; }
 .bar-no { background: linear-gradient(90deg, #ef4444 0%, #f87171 100%) !important; }
 
+/* SPORTS PREDICTION BARS - NFL team colors via --team-color CSS variable */
+.prediction-bar-fill.bar-away { background: var(--team-color); position: absolute; top: 0; left: 0; }
+.prediction-bar-fill.bar-home { background: var(--team-color); position: absolute; top: 0; left: 0; }
+
 .prediction-bar-value { font-size: 0.75rem; font-weight: 700; min-width: 32px; text-align: right; }
+
+.prediction-value {
+    font-size: 12px;
+    margin-right: 4px;
+    font-weight: bold;
+}
+
+.prediction-value-left {
+    font-size: 12px;
+    margin-left: 4px;
+    font-weight: bold;
+}
 
 .prediction-bar-value.yes-value { color: #22c55e; }
 .prediction-bar-value.no-value { color: #ef4444; }
-.prediction-change { font-size: 0.65rem; margin-inline-start: 4px; font-weight: 600; }
+.prediction-change { font-size: 0.65rem; margin-left: 4px; font-weight: 600; }
 .prediction-change.positive { color: #22c55e; }
 .prediction-change.negative { color: #ef4444; }
 
-.prediction-dual-bar .prediction-bar-track { height: 12px; }
-.prediction-dual-bar .bar-yes { border-radius: 4px 0 0 4px; }
-.prediction-dual-bar .bar-no { border-radius: 0 4px 4px 0; }
-
-/* FOMC STACKED BAR */
-.fomc-stacked-bar-row { margin-bottom: 8px; }
-.fomc-stacked-bar-track { display: flex; height: 24px; background: var(--bg-tertiary); border-radius: 6px; overflow: hidden; position: relative; }
-.fomc-segment { display: flex; align-items: center; justify-content: center; height: 100%; transition: width 0.4s ease; position: relative; min-width: 0; }
-.fomc-segment-label { font-size: 11px; font-weight: 700; color: white; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 4px; }
-.fomc-hold { background: linear-gradient(90deg, #3b82f6 0%, #60a5fa 100%); }
-.fomc-hike { background: linear-gradient(90deg, #f59e0b 0%, #fbbf24 100%); }
-.fomc-cut { background: linear-gradient(90deg, #ef4444 0%, #f87171 100%); }
-.fomc-legend { display: flex; gap: 12px; margin-top: 6px; justify-content: center; }
-.fomc-legend-item { display: flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 600; color: var(--text-secondary); }
-.fomc-legend-color { width: 8px; height: 8px; border-radius: 2px; }
+/* SPORTS TEAM LABELS */
+.sports-team-label.sports-away { color: var(--team-color); }
+.sports-team-label.sports-home { color: var(--team-color); }
+.sports-even { font-weight: 600; }
+/* Bold the winning team after a final match */
+.sports-winner { font-weight: 700; }
 
 /* PREDICTION HISTORY */
 .prediction-history-row { transition: background-color 0.2s ease; }
 .prediction-history-row:hover { background-color: rgba(var(--logo-teal-rgb), 0.05); }
 .prediction-history-date { cursor: help; }
 
+.prediction-history-row-inline {
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    padding: 4px 0;
+    border-bottom: 1px solid rgba(var(--border-color-rgb), 0.15);
+}
+
+.prediction-history-date-inline {
+    min-width: 70px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.prediction-history-content {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    row-gap: 4px;
+    flex: 1;
+    min-width: 0;
+    justify-content: space-around;
+}
+
+.prediction-yes-value {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--signal-positive, #15803d);
+}
+
+.prediction-no-value {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--signal-negative, #c81e1e);
+}
+
+.prediction-hold-value {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--signal-blue, #1d4ed8);
+}
+
+.prediction-hike-value {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--signal-amber, #92400e);
+}
+
+.prediction-cut-value {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--signal-negative, #c81e1e);
+}
+
+.prediction-history-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+}
+
+.prediction-history-team {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    min-width: 52px;
+    white-space: nowrap;
+}
+
+.prediction-history-value {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-primary);
+    white-space: nowrap;
+    word-break: normal;
+    overflow-wrap: normal;
+    font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 520px) {
+    .prediction-history-row-inline {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 2px;
+    }
+
+    .prediction-history-date-inline {
+        min-width: 0;
+    }
+
+    .prediction-history-content {
+        justify-content: space-between;
+    }
+}
+
 .category[data-category="Financial Markets"] .indicator { max-width: 100%; min-width: 0; }
 .category[data-category="Financial Markets"] .indicator-name { overflow-wrap: break-word; word-break: break-word; font-size: 0.8rem; }
 .category[data-category="Financial Markets"] .month-value { font-size: 0.75rem; }
 
-.category[data-category="World Cup"] .indicator {
-  min-width: 0;
-  position: relative;
-  overflow: visible;
-}
-
-.category[data-category="World Cup"] .indicator.expanded {
-  overflow: visible;
-}
-
-.category[data-category="World Cup"] .indicator.expanded .explanation-text {
-  display: block;
-}
-
-.category[data-category="World Cup"] .explanation-text {
-  font-size: 0.75rem;
-  color: var(--text-secondary);
-}
-
-.category[data-category="World Cup"] .explanation-text a {
-  color: var(--logo-teal);
-  text-decoration: underline;
-}
-
 /* CHART OVERLAY */
-.chart-overlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: var(--bg-primary); -webkit-border-radius: var(--card-radius); border-radius: var(--card-radius); display: none; flex-direction: column; z-index: 100; opacity: 0; transform: scale(0.95); transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1), transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), 0 8px 32px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.1); border: 1px solid var(--border-color); overflow: clip; will-change: opacity, transform; }
+.chart-overlay { position: absolute; inset: 0; background: var(--bg-primary); border-radius: var(--card-radius); display: none; flex-direction: column; z-index: 100; opacity: 0; transform: scale(0.95); transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1), transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), 0 8px 32px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.1); border: 1px solid var(--border-color); overflow: clip; will-change: opacity, transform; }
 .chart-overlay.show { display: flex; opacity: 1; transform: scale(1); }
-.chart-overlay-header { display: none; }
-.chart-overlay-title { font-size: 0.85rem; font-weight: 600; color: var(--text-primary); display: flex; align-items: center; gap: 6px; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.chart-overlay-title i { width: 18px; height: 18px; color: var(--color-primary); }
-.chart-overlay-title-floating { position: absolute; bottom: 6px; left: 6px; right: 40px; margin: 0; font-size: 0.8rem; font-weight: 600; color: var(--text-primary); z-index: 10; pointer-events: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .chart-overlay-close { padding: 2px 8px; border: 1px solid var(--border-color); border-radius: 6px; background: transparent; color: var(--text-muted); font-size: 0.7rem; font-weight: 500; line-height: 1; cursor: pointer; transition: all 0.15s ease; flex-shrink: 0; }
 .chart-overlay-close:hover { background: var(--logo-teal); color: var(--color-white); border-color: var(--logo-teal); }
 .chart-overlay-range-picker { display: flex; align-items: center; gap: 4px; padding: 8px 8px 4px 8px; justify-content: flex-start; }
@@ -781,88 +800,38 @@
 .explanation-text-ownership .explanation-body + .explanation-header { margin-top: 12px; }
 
 /* RESPONSIVE */
-@media (max-width: 768px) { .indicators-grid { gap: 0.85rem; } .indicator { padding: 0.7rem; } .month-label { font-size: 0.63rem; } .month-value { font-size: 0.68rem; gap: 2px; } .month-value.game-title { font-size: 0.63rem; } .category-title { font-size: clamp(1rem, 4vw, 1.4rem); gap: 6px; } .category-icon { width: 1.25em; height: 1.25em; } .data-row { padding: 4px 0; gap: 4px; } .latest-data-row { padding: 3px 4px; } .latest-data-row .month-value, .last-data-row .month-value { font-size: 0.95rem; } .latest-data-row.long-value .month-value, .last-data-row.long-value .month-value { font-size: 0.75rem; } .search-wrapper { max-width: 240px; } #essay-filters { padding: 0.5rem 0 0; } }
+@media (max-width: 768px) {
+  .indicators-grid { gap: 0.85rem; }
+  .indicator { padding: 0.7rem; }
+  .month-label { font-size: 0.63rem; }
+  .month-value { font-size: 0.68rem; gap: 2px; }
+  .category-title { font-size: clamp(1rem, 4vw, 1.4rem); gap: 6px; }
+  .category-icon { width: 1.25em; height: 1.25em; }
+  .data-row { padding: 4px 0; gap: 4px; }
+  .latest-data-row { padding: 3px 4px; }
+  .latest-data-row .month-value { font-size: 0.95rem; }
+  .latest-data-row.long-value .month-value { font-size: 0.75rem; }
+}
 
+/* Earnings card overrides live in css/components/earnings-cards.css. */
 @media (max-width: 600px) {
   .indicators-grid { gap: 0.75rem; min-height: auto; }
   .indicator { padding: 0.65rem; }
-  .category[data-category="Earnings"] .earnings-price-row { padding: 5px 6px; }
-  .category[data-category="Earnings"] .earnings-price-value { font-size: 1rem; }
-  .category[data-category="Earnings"] .earnings-day-change { font-size: 0.7rem; margin-inline-start: 0; }
-  .category[data-category="Earnings"] .earnings-eps-row { padding: 4px 6px; }
-  .category[data-category="Earnings"] .earnings-actual { font-size: 0.85rem; }
-  .category[data-category="Earnings"] .earnings-surprise-pill { font-size: 0.6rem; padding: 1px 4px; }
-  .category[data-category="Earnings"] .earnings-company-row { padding: 4px 6px; }
-  .category[data-category="Earnings"] .earnings-company-name { font-size: 0.8rem; }
-  .category[data-category="Earnings"] .earnings-sector { font-size: 0.5rem; padding: 1px 3px; }
-  .category[data-category="Earnings"] .earnings-stats-grid { grid-template-columns: 1fr; gap: 4px; padding: 8px 10px; }
-  .category[data-category="Earnings"] .stat-item { font-size: 0.65rem; padding: 3px 0; }
-  .category[data-category="Earnings"] .quarterly-section { padding: 6px; }
-  .category[data-category="Earnings"] .quarterly-section .quarterly-table { font-size: 0.62rem; }
-  .category[data-category="Earnings"] .quarterly-section .quarterly-table th,
-  .category[data-category="Earnings"] .quarterly-section .quarterly-table td { padding: 4px 5px; }
-  .category[data-category="Earnings"] .growth-timeline { padding: 8px 10px; gap: 4px; }
-  .category[data-category="Earnings"] .growth-timeline-item { font-size: 0.65rem; }
-  .category[data-category="Earnings"] .funding-timeline { padding: 8px 10px; gap: 4px; }
-  .category[data-category="Earnings"] .funding-timeline-header { font-size: 0.6rem; gap: 4px; }
-  .category[data-category="Earnings"] .funding-timeline-item { font-size: 0.62rem; gap: 4px; }
-  .category[data-category="Earnings"] .competitors-section { padding: 8px 10px; font-size: 0.68rem; }
-  .category[data-category="Earnings"] .s1-links-section { padding: 6px 8px; gap: 6px; }
-  .category[data-category="Earnings"] .s1-link { font-size: 0.62rem; padding: 1px 4px; }
-  .category[data-category="Earnings"] .earnings-growth-header { font-size: 0.55rem; gap: 3px; padding: 0 3px 3px; }
-  .category[data-category="Earnings"] .earnings-growth-row { font-size: 0.65rem; gap: 3px; padding: 2px 3px; }
-  .category[data-category="Earnings"] .earnings-subheading { font-size: 0.6rem; margin: 8px 0 4px; }
-  .category[data-category="Earnings"] .accounting-note { padding: 8px 10px; font-size: 0.7rem; }
-  .category[data-category="Earnings"] .accounting-note-header { font-size: 0.62rem; margin-bottom: 4px; }
-  .category[data-category="Earnings"] .accounting-note-body { font-size: 0.72rem; line-height: 1.4; }
 }
 
-@media (max-width: 480px) { 
-  .page-title { padding-left: 0.5rem; padding-right: 0.5rem; } 
-  .indicators-grid { gap: 0.65rem; min-height: auto; } 
-  .indicator { padding: 0.6rem; gap: 0.3rem; } 
-  .indicator-name { font-size: 0.85rem; } 
-  .indicator-header { gap: 4px; } 
-  .indicator-agency { font-size: 0.7rem; } 
-  .latest-data-row { padding: 3px 4px; } 
-  .data-label, .data-value { font-size: 0.75rem; } 
-  .data-row { padding: 3px 0; gap: 4px; } 
-  .month-label { font-size: 0.62rem; } 
-  .month-value { font-size: 0.7rem; gap: 2px; } 
-  .month-value.game-title { font-size: 0.7rem; } 
-  .category { padding: 0.75rem 0.5rem; } 
-  .latest-data-row .month-value, .last-data-row .month-value { font-size: 0.85rem; } 
-  .latest-data-row.long-value .month-value, .last-data-row.long-value .month-value { font-size: 0.72rem; } 
-  .month-value.game-title { white-space: normal; overflow-wrap: break-word; text-overflow: unset; line-height: 1.25; }
-  .category[data-category="Earnings"] .earnings-price-row { padding: 4px 5px; }
-  .category[data-category="Earnings"] .earnings-price-value { font-size: 0.95rem; }
-  .category[data-category="Earnings"] .earnings-day-change { font-size: 0.65rem; margin-inline-start: 0; }
-  .category[data-category="Earnings"] .earnings-eps-row { padding: 3px 5px; }
-  .category[data-category="Earnings"] .earnings-actual { font-size: 0.8rem; }
-  .category[data-category="Earnings"] .earnings-surprise-pill { font-size: 0.55rem; padding: 1px 3px; }
-  .category[data-category="Earnings"] .earnings-company-row { padding: 3px 5px; }
-  .category[data-category="Earnings"] .earnings-company-name { font-size: 0.75rem; }
-  .category[data-category="Earnings"] .earnings-sector { font-size: 0.48rem; padding: 1px 3px; }
-  .category[data-category="Earnings"] .earnings-stats-grid { grid-template-columns: 1fr; gap: 3px; padding: 6px 8px; }
-  .category[data-category="Earnings"] .stat-item { font-size: 0.6rem; padding: 2px 0; }
-  .category[data-category="Earnings"] .quarterly-section { padding: 5px; }
-  .category[data-category="Earnings"] .quarterly-section .quarterly-table { font-size: 0.58rem; }
-  .category[data-category="Earnings"] .quarterly-section .quarterly-table th,
-  .category[data-category="Earnings"] .quarterly-section .quarterly-table td { padding: 3px 4px; }
-  .category[data-category="Earnings"] .growth-timeline { padding: 6px 8px; gap: 3px; }
-  .category[data-category="Earnings"] .growth-timeline-item { font-size: 0.6rem; }
-  .category[data-category="Earnings"] .funding-timeline { padding: 6px 8px; gap: 3px; }
-  .category[data-category="Earnings"] .funding-timeline-header { font-size: 0.55rem; gap: 3px; }
-  .category[data-category="Earnings"] .funding-timeline-item { font-size: 0.58rem; gap: 3px; }
-  .category[data-category="Earnings"] .competitors-section { padding: 6px 8px; font-size: 0.62rem; }
-  .category[data-category="Earnings"] .s1-links-section { padding: 5px 6px; gap: 5px; }
-  .category[data-category="Earnings"] .s1-link { font-size: 0.58rem; padding: 1px 3px; }
-  .category[data-category="Earnings"] .earnings-growth-header { font-size: 0.5rem; gap: 2px; padding: 0 2px 2px; }
-  .category[data-category="Earnings"] .earnings-growth-row { font-size: 0.6rem; gap: 2px; padding: 2px 2px; }
-  .category[data-category="Earnings"] .earnings-subheading { font-size: 0.55rem; margin: 6px 0 3px; }
-  .category[data-category="Earnings"] .accounting-note { padding: 6px 8px; font-size: 0.65rem; }
-  .category[data-category="Earnings"] .accounting-note-header { font-size: 0.58rem; margin-bottom: 3px; }
-  .category[data-category="Earnings"] .accounting-note-body { font-size: 0.68rem; line-height: 1.35; }
+@media (max-width: 480px) {
+  .indicators-grid { gap: 0.65rem; min-height: auto; }
+  .indicator { padding: 0.6rem; gap: 0.3rem; }
+  .indicator-name { font-size: 0.85rem; }
+  .indicator-header { gap: 4px; }
+  .indicator-agency { font-size: 0.7rem; }
+  .latest-data-row { padding: 3px 4px; }
+  .data-row { padding: 3px 0; gap: 4px; }
+  .month-label { font-size: 0.62rem; }
+  .month-value { font-size: 0.7rem; gap: 2px; }
+  .category { padding: 0.75rem 0.5rem; }
+  .latest-data-row .month-value { font-size: 0.85rem; }
+  .latest-data-row.long-value .month-value { font-size: 0.72rem; }
 }
 
 /* Small screens: rely on container queries for grid columns; keep spacing consistent. */
@@ -878,7 +847,7 @@
 
 @container category (inline-size >= 300px) and (inline-size < 560px) {
   .indicators-grid {
-    grid-template-columns: repeat(2, minmax(min(100%, 130px), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
     gap: 0.7rem;
   }
 }
@@ -888,13 +857,13 @@
   .month-value .mv-compact { display: inline; }
   .month-value { flex-wrap: wrap; row-gap: 0; white-space: normal; overflow-wrap: anywhere; }
   .month-value .month-change-inline { margin-inline-start: 4px; }
-  .latest-data-row .month-value, .last-data-row .month-value { font-size: 0.85rem; }
-  .latest-data-row.long-value .month-value, .last-data-row.long-value .month-value { font-size: 0.75rem; }
+  .latest-data-row .month-value { font-size: 0.85rem; }
+  .latest-data-row.long-value .month-value { font-size: 0.75rem; }
 }
 
 @container category (inline-size >= 560px) {
   .indicators-grid {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
     gap: 1rem;
   }
 }
@@ -916,8 +885,17 @@
   }
 }
 
+/* Narrow cards (phones): keep the action buttons pinned to the top-right
+   corner of the card; only the prediction bars need to stack so long
+   outcome labels can't crush the bar track. */
+@container indicator (inline-size < 240px) {
+  .prediction-bar-row { flex-wrap: wrap; row-gap: 2px; }
+  .prediction-bar-row .prediction-bar-label { flex: 1 1 100%; min-inline-size: 0; font-size: 0.62rem; }
+  .prediction-bar-row .prediction-bar-track { flex: 1; min-inline-size: 0; }
+  .prediction-bar-row .prediction-bar-value { flex-shrink: 0; }
+}
+
 /* EXPLANATION MODAL */
-.indicator { position: relative; }
 .indicator-explanation {
   display: none;
   margin-top: 0.25rem;
@@ -1020,12 +998,10 @@
 .range-btn.active { background: var(--logo-teal); color: #fff; border-color: var(--logo-teal); }
 
 @media (max-width: 400px) {
-  .chart-overlay-title { display: none; }
   .chart-overlay-range-picker { justify-content: center; }
 }
 
 @media (max-width: 420px) {
-  .indicator { padding: 0.6rem; }
   .category { padding: 0.6rem 0.5rem; }
   .category-title { font-size: 1rem; gap: 6px; }
 }
@@ -1073,8 +1049,6 @@
 .indicator:focus-visible { outline: 2px solid var(--logo-teal); outline-offset: 2px; }
 .indicator-deep-link { outline: 2px solid var(--logo-teal); outline-offset: 2px; }
 
-#world-cup { min-height: 500px; }
-
 /* =========================================
    Filter-driven section visibility
    All show/hide is handled via data-filter on #categories.
@@ -1084,34 +1058,23 @@
 #latest-13f-filings-anchor { display: block; pointer-events: none; }
 #fec-campaign-anchor { display: block; pointer-events: none; }
 #categories #latest-13f-filings,
-#categories #world-cup,
 #categories #fec-campaign { display: block; }
 
 html[data-initial-filter="Elections"] #categories #indicator-categories,
-html[data-initial-filter="Elections"] #categories #latest-13f-filings,
-html[data-initial-filter="Elections"] #categories #world-cup { display: none; }
+html[data-initial-filter="Elections"] #categories #latest-13f-filings { display: none; }
 
-/* When a specific data category is active: hide 13F, World Cup, and FEC */
-#categories[data-filter]:not([data-filter="all"]):not([data-filter="latest"]):not([data-filter="13F Holdings"]):not([data-filter="World Cup"]):not([data-filter="Elections"]) #latest-13f-filings,
- #categories[data-filter]:not([data-filter="all"]):not([data-filter="latest"]):not([data-filter="13F Holdings"]):not([data-filter="World Cup"]):not([data-filter="Elections"]) #world-cup,
- #categories[data-filter]:not([data-filter="all"]):not([data-filter="latest"]):not([data-filter="13F Holdings"]):not([data-filter="World Cup"]):not([data-filter="Elections"]) #fec-campaign { display: none; }
+/* When a specific data category is active: hide 13F and FEC */
+#categories[data-filter]:not([data-filter="all"]):not([data-filter="latest"]):not([data-filter="13F Holdings"]):not([data-filter="Elections"]) #latest-13f-filings,
+ #categories[data-filter]:not([data-filter="all"]):not([data-filter="latest"]):not([data-filter="13F Holdings"]):not([data-filter="Elections"]) #fec-campaign { display: none; }
 
 /* When 13F filter is active: show only 13F, hide everything else */
 #categories[data-filter="13F Holdings"] #indicator-categories,
-#categories[data-filter="13F Holdings"] #world-cup,
 #categories[data-filter="13F Holdings"] #fec-campaign { display: none; }
 #categories[data-filter="13F Holdings"] #latest-13f-filings { display: block; }
 
-/* When World Cup filter is active: show only World Cup, hide everything else */
-#categories[data-filter="World Cup"] #indicator-categories,
-#categories[data-filter="World Cup"] #latest-13f-filings,
-#categories[data-filter="World Cup"] #fec-campaign { display: none; }
-#categories[data-filter="World Cup"] #world-cup { display: block; }
-
 /* When FEC filter is active: show only FEC, hide everything else */
 #categories[data-filter="Elections"] #indicator-categories,
- #categories[data-filter="Elections"] #latest-13f-filings,
- #categories[data-filter="Elections"] #world-cup { display: none; }
+ #categories[data-filter="Elections"] #latest-13f-filings { display: none; }
  #categories[data-filter="Elections"] #fec-campaign { display: block; }
 
 /* ========================================
@@ -1190,87 +1153,6 @@ html[data-initial-filter="Elections"] #categories #world-cup { display: none; }
     margin-bottom: 4px;
     padding-bottom: 2px;
     border-bottom: 1px solid var(--border-color);
-}
-
-/* Inline style replacements */
-.trend-arrow, .trend-arrow-small { font-size: 11px; }
-.trend-arrow { margin-inline-start: 4px; }
-.trend-arrow-small { margin-inline-start: 2px; }
-
-.prediction-bar-row-inline {
-    display: flex;
-    align-items: center;
-}
-
-.prediction-value, .prediction-value-left { font-size: 12px; font-weight: bold; }
-.prediction-value { margin-inline-end: 4px; }
-.prediction-value-left { margin-inline-start: 4px; }
-
-.prediction-bar-track-inline {
-    height: 10px;
-    flex: 1;
-    position: relative;
-}
-
-.prediction-history-row-inline {
-    margin-bottom: 6px;
-    display: flex;
-    align-items: center;
-    padding: 4px 0;
-    border-bottom: 1px solid rgba(var(--border-color-rgb), 0.15);
-}
-
-.prediction-history-date-inline {
-    min-width: 70px;
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--text-secondary);
-}
-
-.prediction-history-content {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    row-gap: 4px;
-    flex: 1;
-    min-width: 0;
-    justify-content: space-around;
-}
-
-.prediction-yes-value, .prediction-no-value, .prediction-hold-value, .prediction-hike-value, .prediction-cut-value {
-    font-size: 11px;
-    font-weight: 700;
-}
-
-.prediction-yes-value { color: var(--signal-positive, #15803d); }
-.prediction-no-value { color: var(--signal-negative, #c81e1e); }
-.prediction-hold-value { color: var(--signal-blue, #1d4ed8); }
-.prediction-hike-value { color: var(--signal-amber, #92400e); }
-.prediction-cut-value { color: var(--signal-negative, #c81e1e); }
-
-.prediction-history-item {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    min-width: 0;
-}
-
-.prediction-history-team {
-    font-size: 10px;
-    font-weight: 600;
-    color: var(--text-secondary);
-    min-width: 52px;
-    white-space: nowrap;
-}
-
-.prediction-history-value {
-    font-size: 11px;
-    font-weight: 700;
-    color: var(--text-primary);
-    white-space: nowrap;
-    word-break: normal;
-    overflow-wrap: normal;
-    font-variant-numeric: tabular-nums;
 }
 
 .month-change-inline {
@@ -1372,59 +1254,6 @@ html[data-initial-filter="Elections"] #categories #world-cup { display: none; }
 @keyframes skeleton-fade-in {
   from { opacity: 0; }
   to { opacity: 1; }
-}
-
-/* ========================================
-   WORLD CUP SCORE CARD
-   ======================================== */
-.match-score-display {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding: 8px 0;
-}
-
-.match-team {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  flex: 1;
-}
-
-.team-flag {
-  font-size: 1.8rem;
-  line-height: 1;
-}
-
-.team-name {
-  font-size: 0.7rem;
-  font-weight: 600;
-  color: var(--text-primary);
-  text-align: center;
-}
-
-.match-score {
-  font-size: 1.4rem;
-  font-weight: 700;
-  color: var(--logo-teal);
-  letter-spacing: 1px;
-  padding: 0 8px;
-}
-
-.match-meta {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.65rem;
-  color: var(--text-muted);
-  padding-top: 4px;
-  border-top: 1px solid var(--border-color);
-}
-
-.match-time {
-  font-weight: 600;
-  color: #ef4444;
 }
 
 /* 13F styles moved to css/components/13f-holdings.css */
@@ -1677,22 +1506,13 @@ html[data-initial-filter="Elections"] #categories #world-cup { display: none; }
     flex-shrink: 0;
 }
 
-/* Reserve space for async-injected footer to prevent layout shift (CLS) */
-#footer-container {
-    min-height: 96px;
-}
-
 /* Keep dense financial metadata readable while tables retain their scroll behavior. */
 #categories .indicator :is(
-    .data-header-left,
-    .data-header-right,
     .month-label,
     .commodity-name,
     .commodity-table thead th,
     .commodity-table tbody th,
     .indicator-agency,
-    .earnings-ticker-sub,
-    .earnings-sector,
     .earnings-pill,
     .form-badge,
     .earnings-vs,
@@ -1702,7 +1522,6 @@ html[data-initial-filter="Elections"] #categories #world-cup { display: none; }
     .stat-label,
     .quarterly-section .quarterly-table th,
     .quarterly-section .quarterly-table td,
-    .prediction-section-label,
     .polymarket-label,
     .polymarket-value,
     .hormuz-capacity-text,
@@ -1713,6 +1532,6 @@ html[data-initial-filter="Elections"] #categories #world-cup { display: none; }
     font-size: var(--type-data-label);
 }
 
-#categories .indicator .month-value:not(.game-title) {
+#categories .indicator .month-value {
     font-size: var(--type-data-value);
 }

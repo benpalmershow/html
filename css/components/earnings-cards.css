@@ -2,11 +2,7 @@
    Earnings Cards Styles
    ========================================= */
 
-.earnings-company { font-size: 1.05rem; font-weight: 700; color: var(--text-primary); line-height: 1.2; }
-
 .earnings-ticker { display: inline-flex; align-items: center; padding: 2px 6px; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.04em; border-radius: 4px; background: rgba(var(--border-color-rgb), 0.18); color: var(--text-muted); vertical-align: middle; margin-inline-start: 6px; }
-
-.earnings-ticker-sub { display: inline-flex; align-items: center; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.05em; color: var(--text-muted); margin-inline-start: 8px; padding-inline-start: 8px; border-inline-start: 1px solid rgba(var(--border-color-rgb), 0.3); }
 
 .pre-ipo-badge {
     display: inline-block;
@@ -70,10 +66,6 @@
 .earnings-actual { font-weight: 800; font-size: 0.95rem; white-space: nowrap; }
 .earnings-vs { white-space: nowrap; }
 .earnings-surprise-pill { white-space: nowrap; }
-
-.earnings-company-row { background: rgba(var(--border-color-rgb), 0.2); padding: 5px 8px; margin: 3px 0; }
-.earnings-company-name { font-weight: 600; font-size: 0.85rem; }
-.earnings-sector { display: inline-block; margin-inline-start: 8px; padding: 1px 4px; font-size: 0.55rem; font-weight: 600; letter-spacing: 0.05em; border-radius: 3px; background: rgba(var(--border-color-rgb), 0.15); color: var(--text-muted); text-transform: uppercase; }
 
 .earnings-surprise-pill { display: inline-flex; align-items: center; gap: 2px; padding: 2px 6px; font-size: 0.7rem; font-weight: 700; border-radius: 4px; font-variant-numeric: tabular-nums; margin-inline-start: 6px; }
 
@@ -205,9 +197,6 @@
 .earnings-front-grid .latest-data-row.earnings-wide { grid-column: 1 / -1; }
 .earnings-front-grid .latest-data-row .earnings-day-change { margin-inline-start: 4px; }
 
-.earnings-metrics { display: flex; align-items: center; gap: 8px; flex: 1; justify-content: flex-end; }
-.earnings-metric { font-size: 0.75rem; font-weight: 600; color: var(--text-primary); font-variant-numeric: tabular-nums; white-space: nowrap; }
-
 /* Contained-grid (Latest Updates) compact styles */
 .contained-grid .indicator.earnings-card {
     padding: 0.6rem 0.7rem;
@@ -247,9 +236,6 @@
   .category[data-category="Earnings"] .earnings-eps-row { padding: 4px 6px; }
   .category[data-category="Earnings"] .earnings-actual { font-size: 0.85rem; }
   .category[data-category="Earnings"] .earnings-surprise-pill { font-size: 0.6rem; padding: 1px 4px; }
-  .category[data-category="Earnings"] .earnings-company-row { padding: 4px 6px; }
-  .category[data-category="Earnings"] .earnings-company-name { font-size: 0.8rem; }
-  .category[data-category="Earnings"] .earnings-sector { font-size: 0.5rem; padding: 1px 3px; }
   .category[data-category="Earnings"] .earnings-stats-grid { grid-template-columns: 1fr; gap: 4px; padding: 8px 10px; }
   .category[data-category="Earnings"] .stat-item { font-size: 0.65rem; padding: 3px 0; }
   .category[data-category="Earnings"] .quarterly-section { padding: 6px; }
@@ -283,9 +269,6 @@
   .category[data-category="Earnings"] .earnings-eps-row { padding: 3px 5px; }
   .category[data-category="Earnings"] .earnings-actual { font-size: 0.8rem; }
   .category[data-category="Earnings"] .earnings-surprise-pill { font-size: 0.55rem; padding: 1px 3px; }
-  .category[data-category="Earnings"] .earnings-company-row { padding: 3px 5px; }
-  .category[data-category="Earnings"] .earnings-company-name { font-size: 0.75rem; }
-  .category[data-category="Earnings"] .earnings-sector { font-size: 0.48rem; padding: 1px 3px; }
   .category[data-category="Earnings"] .earnings-stats-grid { grid-template-columns: 1fr; gap: 3px; padding: 6px 8px; }
   .category[data-category="Earnings"] .stat-item { font-size: 0.6rem; padding: 2px 0; }
   .category[data-category="Earnings"] .quarterly-section { padding: 5px; }
@@ -746,14 +729,12 @@ html.dark-mode .earnings-card {
   .earnings-card .sec-filing-link,
   .earnings-card .s1-link { color: #1d4ed8 !important; }
   .earnings-ticker,
-  .earnings-ticker-sub,
   .pre-ipo-badge,
   .earnings-day-change,
   .price-context-badge,
   .earnings-pill,
   .earnings-surprise-pill,
   .form-badge,
-  .earnings-sector,
   .sec-filing-tag,
   .new-filing-badge {
     background: none !important;
@@ -764,7 +745,6 @@ html.dark-mode .earnings-card {
   }
   .earnings-price-row,
   .earnings-eps-row,
-  .earnings-company-row,
   .earnings-stats-grid,
   .growth-timeline,
   .funding-timeline,

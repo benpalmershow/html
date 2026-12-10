@@ -1085,22 +1085,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const categoriesEl = document.getElementById('categories');
     if (categoriesEl) {
-        categoriesEl.addEventListener('click', function (e) {
-            const label = e.target.closest('.prediction-section-label');
-            if (!label) return;
-            const section = label.parentElement;
-            if (!section || !section.classList.contains('metric-section')) return;
-            const isCollapsed = section.classList.toggle('collapsed');
-            label.setAttribute('aria-expanded', String(!isCollapsed));
-        });
-        categoriesEl.addEventListener('keydown', function (e) {
-            if (e.key === 'Enter' || e.key === ' ') {
-                const label = e.target.closest('.prediction-section-label');
-                if (!label) return;
-                e.preventDefault();
-                label.click();
-            }
-        });
         setupBadgeLinkHandlers();
     }
 });

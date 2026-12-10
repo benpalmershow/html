@@ -62,7 +62,7 @@ This file is the main guidance for any prompt working with code in this reposito
   - Indicator cards are rendered in `js/indicators.js`.
   - Chart strategy/overlay rendering is in `js/charts.js`.
   - Category/search filtering is in `js/filters.js` + `js/search.js`.
-  - World Cup and 13F sections are appended by `js/world-cup.js` and `js/13f-holdings.js`.
+  - The 13F section is appended by `js/13f-holdings.js`. (`json/world-cup.json` only feeds the one-pager latest-matches card via `js/one-pager.js`.)
   - Deep links use `financials.html?indicator=<exact indicator name>`; `scrollToIndicatorByName()` in `js/financials.js` resolves the card.
 - `json/journal.json`: primary publishing feed.
   - `journal.html` renders entries inline, loads markdown from `entry.file`, and links each file-backed entry to its standalone page via `.entry-permalink`.

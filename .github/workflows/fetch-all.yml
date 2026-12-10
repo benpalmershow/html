@@ -75,6 +75,7 @@ jobs:
           run fetch-cbp-encounters python3 scripts/fetch_cbp_encounters.py
           run fetch-manheim python3 scripts/fetch_manheim.py
           run fetch-housing-sentiment python3 scripts/fetch_housing_sentiment.py
+          run fetch-zillow-days-on-market python3 scripts/fetch_zillow_days_on_market.py
           run fetch-sp500-pe python3 scripts/fetch_sp500_pe.py
           run fetch-sce python3 scripts/fetch_sce.py
 

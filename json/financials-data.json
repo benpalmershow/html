@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-10T16:12:05Z",
+  "lastUpdated": "2026-12-10T18:09:02Z",
   "indices": [
     {
       "id": "fomc-rate-decision-december-2026",
@@ -601,7 +601,10 @@
         "april": "60",
         "may": "53",
         "june": "50",
-        "july": "51"
+        "july": "51",
+        "august": "53",
+        "september": "56",
+        "october": "58"
       },
       "2025": {
         "march": "60",
@@ -613,18 +616,117 @@
         "september": "54",
         "october": "56",
         "november": "59",
-        "december": "65"
+        "december": "65",
+        "january": "61",
+        "february": "63"
       },
       "category": "Housing Market",
       "color": "#e67e22",
       "agency": "Zillow",
-      "name": "Number of Days on Market (Median)",
-      "lastUpdated": "2026-08-28T23:00:00Z",
+      "name": "Mean Days to Pending",
+      "lastUpdated": "2026-12-10T18:09:02Z",
       "url": "https://www.zillow.com/research/data/",
       "change": "",
       "explanation": "How long it takes homes in a region to change to pending status on Zillow.com after first being shown as for sale. The reported figure indicates the number of days (mean or median) that it took for homes that went pending during the week being reported, to go pending. This differs from the old “Days on Zillow” metric in that it excludes the in-contract period before a home sells.",
-      "releaseTimeISO": "2026-08-15T15:00:00Z",
-      "releaseTimeZone": "America/New_York"
+      "releaseTimeISO": "2026-12-10T18:09:02Z",
+      "releaseTimeZone": "America/New_York",
+      "2018": {
+        "march": "51",
+        "april": "48",
+        "may": "45",
+        "june": "43",
+        "july": "44",
+        "august": "46",
+        "september": "50",
+        "october": "54",
+        "november": "59",
+        "december": "66"
+      },
+      "newMonth": true,
+      "2019": {
+        "january": "72",
+        "february": "73",
+        "march": "70",
+        "april": "63",
+        "may": "57",
+        "june": "53",
+        "july": "52",
+        "august": "54",
+        "september": "56",
+        "october": "59",
+        "november": "62",
+        "december": "67"
+      },
+      "2020": {
+        "january": "72",
+        "february": "72",
+        "march": "65",
+        "april": "58",
+        "may": "54",
+        "june": "54",
+        "july": "53",
+        "august": "50",
+        "september": "47",
+        "october": "44",
+        "november": "43",
+        "december": "43"
+      },
+      "2021": {
+        "january": "46",
+        "february": "47",
+        "march": "42",
+        "april": "34",
+        "may": "28",
+        "june": "24",
+        "july": "22",
+        "august": "22",
+        "september": "24",
+        "october": "26",
+        "november": "28",
+        "december": "31"
+      },
+      "2022": {
+        "january": "33",
+        "february": "32",
+        "march": "29",
+        "april": "24",
+        "may": "20",
+        "june": "19",
+        "july": "20",
+        "august": "24",
+        "september": "29",
+        "october": "33",
+        "november": "37",
+        "december": "42"
+      },
+      "2023": {
+        "january": "49",
+        "february": "51",
+        "march": "49",
+        "april": "43",
+        "may": "37",
+        "june": "33",
+        "july": "32",
+        "august": "33",
+        "september": "35",
+        "october": "36",
+        "november": "39",
+        "december": "44"
+      },
+      "2024": {
+        "january": "49",
+        "february": "52",
+        "march": "49",
+        "april": "43",
+        "may": "39",
+        "june": "37",
+        "july": "38",
+        "august": "41",
+        "september": "44",
+        "october": "46",
+        "november": "50",
+        "december": "55"
+      }
     },
     {
       "id": "port-teu-volume",

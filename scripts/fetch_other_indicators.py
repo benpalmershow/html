@@ -19,7 +19,7 @@ Implemented sources:
   - Polymarket (public gamma API, no key): https://gamma-api.polymarket.com/events?slug=<slug>
   - Kalshi (public trade API, no key): https://api.elections.kalshi.com/trade/api/v2/markets/<ticker>
 
-Unimplemented sources (NAR, Freightos, Zillow, Port of LA/Long Beach, Chicago
+Unimplemented sources (NAR, Freightos, Port of LA/Long Beach, Chicago
 Fed, EIA, CME, USCIS, CBP, Manheim, Windward, NAHB, Conference Board, ADP,
 Challenger Gray, ISM, S&P Global, Robotaxi Tracker, USDA Urea) are listed in
 SOURCE_REGISTRY with ``implemented: False`` and a ``note`` explaining what is
@@ -312,8 +312,8 @@ SOURCE_REGISTRY = {
         "agency": "Zillow",
         "source": "zillow",
         "api_id": None,
-        "implemented": False,
-        "note": "Zillow days-on-market data is behind Zillow Research API which may require a key; no public endpoint identified.",
+        "implemented": True,
+        "note": "Now covered by fetch-all.yml / scripts/fetch_zillow_days_on_market.py (Zillow Research med_doz_pending CSV, no key required).",
     },
     "port-teu-volume": {
         "agency": "Port of LA/Long Beach",

@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-11T19:58:25.394520Z",
+  "lastUpdated": "2026-12-11T22:31:24.871007Z",
   "indices": [
     {
       "id": "fomc-rate-decision-january-2027",
@@ -10722,7 +10722,7 @@
       "url": "https://polymarket.com/sports/nfl/nfl-chi-mia-2026-12-13",
       "away": "CHI",
       "home": "MIA",
-      "lastUpdated": "2026-12-11T19:52:05.403941Z",
+      "lastUpdated": "2026-12-11T22:26:02.247443Z",
       "away_record": "10-2",
       "home_record": "1-11",
       "week": 14,
@@ -10766,7 +10766,7 @@
       "url": "https://polymarket.com/sports/nfl/nfl-den-nyj-2026-12-13",
       "away": "DEN",
       "home": "NYJ",
-      "lastUpdated": "2026-12-11T19:52:05.403941Z",
+      "lastUpdated": "2026-12-11T22:30:01.629682Z",
       "away_record": "9-3",
       "home_record": "4-8",
       "week": 14,
@@ -10810,7 +10810,7 @@
       "url": "https://polymarket.com/sports/nfl/nfl-hou-was-2026-12-13",
       "away": "HOU",
       "home": "WAS",
-      "lastUpdated": "2026-12-11T19:52:05.403941Z",
+      "lastUpdated": "2026-12-11T22:26:02.247443Z",
       "away_record": "5-7",
       "home_record": "5-6",
       "week": 14,
@@ -10854,7 +10854,7 @@
       "url": "https://polymarket.com/sports/nfl/nfl-kc-cin-2026-12-13",
       "away": "KC",
       "home": "CIN",
-      "lastUpdated": "2026-12-11T19:52:05.403941Z",
+      "lastUpdated": "2026-12-11T22:26:02.247443Z",
       "away_record": "9-3",
       "home_record": "8-4",
       "week": 14,
@@ -10898,7 +10898,7 @@
       "url": "https://polymarket.com/sports/nfl/nfl-min-ne-2026-12-11",
       "away": "MIN",
       "home": "NE",
-      "lastUpdated": "2026-12-11T19:54:09.087142Z",
+      "lastUpdated": "2026-12-11T22:24:09.168805Z",
       "away_record": "9-3",
       "home_record": "7-5",
       "week": 14,
@@ -10948,7 +10948,7 @@
       "url": "https://polymarket.com/sports/nfl/nfl-tb-bal-2026-12-13",
       "away": "TB",
       "home": "BAL",
-      "lastUpdated": "2026-12-11T19:52:05.403941Z",
+      "lastUpdated": "2026-12-11T22:28:01.805193Z",
       "away_record": "4-8",
       "home_record": "4-8",
       "week": 14,
@@ -10992,7 +10992,7 @@
       "url": "https://polymarket.com/sports/nfl/nfl-ten-det-2026-12-13",
       "away": "TEN",
       "home": "DET",
-      "lastUpdated": "2026-12-11T19:52:05.403941Z",
+      "lastUpdated": "2026-12-11T22:26:02.247443Z",
       "away_record": "2-10",
       "home_record": "9-3",
       "week": 14,
@@ -11036,7 +11036,7 @@
       "url": "https://polymarket.com/sports/nfl/nfl-atl-cle-2026-12-13",
       "away": "ATL",
       "home": "CLE",
-      "lastUpdated": "2026-12-11T19:52:05.403941Z",
+      "lastUpdated": "2026-12-11T22:26:02.247443Z",
       "away_record": "3-9",
       "home_record": "7-5",
       "week": 14,
@@ -11050,24 +11050,24 @@
           "CLE_win_odds": "62"
         },
         "2026-12-11": {
-          "ATL_win_odds": "40",
-          "CLE_win_odds": "60"
+          "ATL_win_odds": "38",
+          "CLE_win_odds": "62"
         },
         "2026-12-06": {
-          "ATL_win_odds": "43",
-          "CLE_win_odds": "57"
-        },
-        "2026-12-12": {
           "ATL_win_odds": "41",
           "CLE_win_odds": "59"
         },
+        "2026-12-12": {
+          "ATL_win_odds": "39",
+          "CLE_win_odds": "61"
+        },
         "2026-12-13": {
-          "ATL_win_odds": "40",
-          "CLE_win_odds": "60"
+          "ATL_win_odds": "38",
+          "CLE_win_odds": "62"
         }
       },
-      "ATL_win_odds": "40",
-      "CLE_win_odds": "60"
+      "ATL_win_odds": "38",
+      "CLE_win_odds": "62"
     },
     {
       "id": "buf-gb-2026-12-14",
@@ -11080,7 +11080,7 @@
       "url": "https://polymarket.com/sports/nfl/nfl-buf-gb-2026-12-14",
       "away": "BUF",
       "home": "GB",
-      "lastUpdated": "2026-12-11T19:52:05.403941Z",
+      "lastUpdated": "2026-12-11T22:28:01.805193Z",
       "away_record": "10-2",
       "home_record": "7-5",
       "week": 14,
@@ -11094,32 +11094,32 @@
           "GB_win_odds": "42"
         },
         "2026-12-11": {
-          "BUF_win_odds": "58",
-          "GB_win_odds": "42"
-        },
-        "2026-12-07": {
-          "BUF_win_odds": "61",
-          "GB_win_odds": "39"
-        },
-        "2026-12-09": {
           "BUF_win_odds": "56",
           "GB_win_odds": "44"
         },
-        "2026-12-12": {
-          "BUF_win_odds": "57",
-          "GB_win_odds": "43"
-        },
-        "2026-12-13": {
+        "2026-12-07": {
           "BUF_win_odds": "59",
           "GB_win_odds": "41"
         },
+        "2026-12-09": {
+          "BUF_win_odds": "54",
+          "GB_win_odds": "46"
+        },
+        "2026-12-12": {
+          "BUF_win_odds": "55",
+          "GB_win_odds": "45"
+        },
+        "2026-12-13": {
+          "BUF_win_odds": "57",
+          "GB_win_odds": "43"
+        },
         "2026-12-14": {
-          "BUF_win_odds": "58",
-          "GB_win_odds": "42"
+          "BUF_win_odds": "56",
+          "GB_win_odds": "44"
         }
       },
-      "BUF_win_odds": "58",
-      "GB_win_odds": "42"
+      "BUF_win_odds": "56",
+      "GB_win_odds": "44"
     },
     {
       "id": "ind-phi-2026-12-13",
@@ -11132,7 +11132,7 @@
       "url": "https://polymarket.com/sports/nfl/nfl-ind-phi-2026-12-13",
       "away": "IND",
       "home": "PHI",
-      "lastUpdated": "2026-12-11T19:52:05.403941Z",
+      "lastUpdated": "2026-12-11T22:30:01.629682Z",
       "away_record": "3-9",
       "home_record": "4-8",
       "week": 14,
@@ -11176,7 +11176,7 @@
       "url": "https://polymarket.com/sports/nfl/nfl-la-sf-2026-12-13",
       "away": "LAR",
       "home": "SF",
-      "lastUpdated": "2026-12-11T19:54:03.135031Z",
+      "lastUpdated": "2026-12-11T22:30:01.629682Z",
       "away_record": "7-5",
       "home_record": "11-1",
       "week": 14,
@@ -11220,7 +11220,7 @@
       "url": "https://polymarket.com/sports/nfl/nfl-lac-lv-2026-12-13",
       "away": "LAC",
       "home": "LV",
-      "lastUpdated": "2026-12-11T19:52:05.403941Z",
+      "lastUpdated": "2026-12-11T22:28:01.805193Z",
       "away_record": "1-11",
       "home_record": "5-7",
       "week": 14,
@@ -11264,7 +11264,7 @@
       "url": "https://polymarket.com/sports/nfl/nfl-no-car-2026-12-13",
       "away": "NO",
       "home": "CAR",
-      "lastUpdated": "2026-12-11T19:52:05.403941Z",
+      "lastUpdated": "2026-12-11T22:28:01.805193Z",
       "away_record": "3-9",
       "home_record": "6-6",
       "week": 14,
@@ -11308,7 +11308,7 @@
       "url": "https://polymarket.com/sports/nfl/nfl-nyg-sea-2026-12-13",
       "away": "NYG",
       "home": "SEA",
-      "lastUpdated": "2026-12-11T19:52:05.403941Z",
+      "lastUpdated": "2026-12-11T22:28:01.805193Z",
       "away_record": "7-4",
       "home_record": "6-5",
       "week": 14,
@@ -11322,24 +11322,24 @@
           "SEA_win_odds": "76"
         },
         "2026-12-11": {
-          "NYG_win_odds": "22",
-          "SEA_win_odds": "78"
+          "NYG_win_odds": "20",
+          "SEA_win_odds": "80"
         },
         "2026-12-06": {
-          "NYG_win_odds": "25",
-          "SEA_win_odds": "75"
-        },
-        "2026-12-12": {
           "NYG_win_odds": "23",
           "SEA_win_odds": "77"
         },
+        "2026-12-12": {
+          "NYG_win_odds": "21",
+          "SEA_win_odds": "79"
+        },
         "2026-12-13": {
-          "NYG_win_odds": "22",
-          "SEA_win_odds": "78"
+          "NYG_win_odds": "20",
+          "SEA_win_odds": "80"
         }
       },
-      "NYG_win_odds": "22",
-      "SEA_win_odds": "78"
+      "NYG_win_odds": "20",
+      "SEA_win_odds": "80"
     },
     {
       "id": "pit-jax-2026-12-15",
@@ -11352,7 +11352,7 @@
       "url": "https://polymarket.com/sports/nfl/nfl-pit-jax-2026-12-15",
       "away": "PIT",
       "home": "JAX",
-      "lastUpdated": "2026-12-11T19:52:05.403941Z",
+      "lastUpdated": "2026-12-11T22:30:01.629682Z",
       "week": 14,
       "probabilities": {
         "2026-12-08": {

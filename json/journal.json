@@ -1,43 +1,43 @@
 [
-{
+  {
     "date": "12/11/26",
     "entries": [
-       {
+      {
         "title": "📦 China Ships a Record 10 Million Vehicles in 2026",
         "file": "article/posts/2026-12-11-china-auto-exports-record.md",
         "collapsed": true,
         "category": "economy",
         "time": "7:05 PM"
       },
-       {
+      {
         "title": "🚗 House Bans Chinese Cars Through at Least 2042",
         "file": "article/posts/2026-12-11-china-car-ban-2042.md",
         "collapsed": true,
         "category": "policy",
         "time": "6:00 PM"
       },
-       {
+      {
         "title": "🥧 American Pie",
         "file": "article/posts/2026-12-11-don-mclean-dies-american-pie.md",
         "collapsed": true,
         "category": "society",
         "time": "12:45 PM"
       },
-       {
+      {
         "title": "🎅 The Kinks' \"Father Christmas\" Mugs Santa for Money",
         "file": "article/posts/2026-12-11-kinks-father-christmas.md",
         "collapsed": true,
         "category": "society",
         "time": "12:38 PM"
       },
-       {
+      {
         "title": "🎞️ Kodak Revives Microfilm for 500-Year Records Preservation",
         "file": "article/posts/2026-12-11-kodak-revives-microfilm.md",
         "collapsed": true,
         "category": "society",
         "time": "12:26 PM"
       },
-       {
+      {
         "title": "🚗 $14 Waymo vs $100+ Uber at 4 A.M.",
         "file": "article/posts/2026-12-11-waymo-miami-art-basel-swarm.md",
         "collapsed": true,
@@ -46,10 +46,10 @@
       }
     ]
   },
-{
+  {
     "date": "12/10/26",
     "entries": [
-       {
+      {
         "title": "🌿 Orchard Robotics Puts AI Cameras on Every Tree",
         "file": "article/posts/2026-12-10-orchard-ai-farming.md",
         "collapsed": true,
@@ -58,10 +58,10 @@
       }
     ]
   },
-{
+  {
     "date": "12/09/26",
     "entries": [
-       {
+      {
         "title": "📄 NVIDIA Files Delayed 10-Q: Federal Investigations, $116B Quarter",
         "file": "article/posts/2026-12-09-nvda-q3-earnings.md",
         "collapsed": true,
@@ -110,10 +110,9 @@
         "category": "policy",
         "time": "2:00 PM"
       }
-     
     ]
   },
-{
+  {
     "date": "12/08/26",
     "entries": [
       {
@@ -5345,6 +5344,15 @@
         "file": "article/posts/2025-11-26-government-fiscal-update.md",
         "collapsed": true,
         "time": "14:30"
+      },
+      {
+        "title": "💼 Jobless Claims",
+        "file": "article/posts/2025-11-26-jobless-claims-november.md",
+        "collapsed": true,
+        "time": "18:00",
+        "category": "economy",
+        "subcategory": "labor",
+        "type": "essay"
       }
     ]
   },
@@ -5687,10 +5695,6 @@
     ]
   },
   {
-    "date": "11/02/25",
-    "entries": []
-  },
-  {
     "date": "10/31/25",
     "entries": [
       {
@@ -5717,6 +5721,14 @@
         "title": "📰 Today's Updates",
         "file": "article/archive/posts/2025-10-29.md",
         "collapsed": true
+      },
+      {
+        "title": "📉 Consumer Confidence",
+        "file": "article/posts/2025-10-29-consumer-confidence.md",
+        "collapsed": true,
+        "category": "economy",
+        "subcategory": "indicators",
+        "type": "essay"
       }
     ]
   },
@@ -5777,6 +5789,14 @@
         "title": "🚗 used vehicle value index",
         "file": "article/posts/2025-10-24-used-vehicle-value-index.md",
         "collapsed": true
+      },
+      {
+        "title": "📊 New Indicator: Chicago Fed Survey",
+        "file": "article/posts/2025-10-24-chicago-fed-survey.md",
+        "collapsed": true,
+        "category": "economy",
+        "subcategory": "indicators",
+        "type": "essay"
       }
     ]
   },
@@ -5862,6 +5882,18 @@
         "title": "📚 new books added",
         "file": "article/posts/2025-10-15-new-books-added.md",
         "collapsed": true
+      }
+    ]
+  },
+  {
+    "date": "10/14/25",
+    "entries": [
+      {
+        "title": "🚔 Urban Crime Analysis",
+        "file": "article/posts/2025-10-14-urban-crime-analysis.md",
+        "collapsed": true,
+        "category": "policy",
+        "type": "essay"
       }
     ]
   },
@@ -6297,6 +6329,14 @@
         "title": "🚴 peloton upgrade",
         "file": "article/posts/2025-08-07-peloton-upgrade.md",
         "collapsed": true
+      },
+      {
+        "title": "🛠️ Site Update",
+        "file": "article/posts/2025-08-07-site-update.md",
+        "collapsed": true,
+        "category": "dispatches",
+        "subcategory": "personal",
+        "type": "essay"
       }
     ]
   },

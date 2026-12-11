@@ -3,10 +3,13 @@
 Fetch S&P 500 P/E Ratio from historyofmarket.com API and update the
 "sp500-pe-ratio" indicator in json/financials-data.json.
 
-Source: https://historyofmarket.com/api/sp500/pe.json
-- Monthly trailing P/E data from Robert Shiller's dataset
-- Updated monthly with a lag (latest reading is typically previous month)
-- The API returns monthly observations; we store as monthly keys (january, february, etc.)
+Source: https://historyofmarket.com/api/sp500/forward-pe.json
+- The `trailing` array is a cap-weighted trailing P/E computed daily from the
+  500 constituents, seeded with a long-run monthly series back to 1871.
+- The older /api/sp500/pe.json monthly series stopped updating in March 2026;
+  the `trailing` series continues the same methodology and matches it on
+  overlapping months, so we take the last (month-end) value per month.
+- We store monthly keys (january, february, etc.).
 
 Usage:
   python3 scripts/fetch_sp500_pe.py            # fetch and update the JSON
@@ -29,7 +32,7 @@ except ImportError:
 ROOT = Path(__file__).resolve().parent.parent
 FINANCIALS_PATH = ROOT / "json" / "financials-data.json"
 
-API_URL = "https://historyofmarket.com/api/sp500/pe.json"
+API_URL = "https://historyofmarket.com/api/sp500/forward-pe.json"
 
 MONTH_KEYS = [
     "january", "february", "march", "april", "may", "june",
@@ -50,10 +53,10 @@ def fetch_pe_data():
 
 def parse_monthly(data):
     """
-    Extract monthly values from the monthly data.
+    Extract monthly values from the trailing P/E series.
     Returns dict: {year_str: {month_key: value_str}}
     """
-    monthly = data.get("pe", [])
+    monthly = data.get("trailing", [])
     if not monthly:
         return {}
 

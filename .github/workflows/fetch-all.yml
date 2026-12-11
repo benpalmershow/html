@@ -47,7 +47,7 @@ jobs:
           node-version: "20"
 
       - name: Install dependencies
-        run: pip install requests tenacity python-dotenv openpyxl pdfplumber
+        run: pip install requests tenacity python-dotenv openpyxl pdfplumber xlrd
 
       - name: Run all fetchers
         id: fetch
@@ -66,6 +66,9 @@ jobs:
           run fetch-fred-weekly python3 scripts/fetch_fred.py --indicators "Jobless Claims,30-yr Mortgage Rate"
           run fetch-fred-monthly python3 scripts/fetch_fred.py --indicators "Unemployment Rate,Jobs,Average Hourly Earnings,GDP,CPI,PPI,Monthly Retail Sales,Housing Starts,Building Permits,Industrial Production Index,Capacity Utilization,Small Business Optimism Index,Affordability Index,JOLTS Quits Rate,Personal Consumption Expenditures (PCE),Case-Shiller National Home Price Index,New Home Sales,Consumer Sentiment,FHFA House Price Index"
           run fetch-adp python3 scripts/fetch_adp.py
+          # Quarterly scraper that historically got skipped when the job
+          # neared its timeout; run it early so its status always records.
+          run fetch-transunion-ciir python3 scripts/fetch_transunion_ciir.py
           run fetch-challenger python3 scripts/fetch_challenger.py
           run fetch-bls python3 scripts/fetch_bls.py
           run fetch-census python3 scripts/fetch_census.py --indicators "trade-deficit,new-orders,construction-spending"
@@ -81,7 +84,6 @@ jobs:
           run fetch-sp500-pe python3 scripts/fetch_sp500_pe.py
           run fetch-sce python3 scripts/fetch_sce.py
           run fetch-consumer-confidence python3 scripts/fetch_consumer_confidence.py
-          run fetch-transunion-ciir python3 scripts/fetch_transunion_ciir.py
 
           echo "failed=$FAILED" >> "$GITHUB_OUTPUT"
 

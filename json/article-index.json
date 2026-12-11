@@ -6606,58 +6606,6 @@
     "journalSlug": "lucifer-on-the-subway"
   },
   {
-    "id": "2025-08-07-site-update",
-    "url": "/article.html?slug=2025-08-07-site-update",
-    "source": "article/posts/2025-08-07-site-update.md",
-    "title": "Site Update",
-    "date": "2026-04-16",
-    "dateTime": "2026-04-16T00:05:00Z",
-    "category": "journal",
-    "tags": [],
-    "wordCount": 38,
-    "readingMinutes": 1,
-    "journalSlug": "site-update"
-  },
-  {
-    "id": "2025-10-14-urban-crime-analysis",
-    "url": "/article.html?slug=2025-10-14-urban-crime-analysis",
-    "source": "article/posts/2025-10-14-urban-crime-analysis.md",
-    "title": "New Crime Analysis: Hidden Urban Crime",
-    "date": "2026-04-16",
-    "dateTime": "2026-04-16T00:05:00Z",
-    "category": "political",
-    "tags": [],
-    "wordCount": 66,
-    "readingMinutes": 1,
-    "journalSlug": "new-crime-analysis-hidden-urban-crime"
-  },
-  {
-    "id": "2025-10-24-chicago-fed-survey",
-    "url": "/article.html?slug=2025-10-24-chicago-fed-survey",
-    "source": "article/posts/2025-10-24-chicago-fed-survey.md",
-    "title": "New Indicator: Chicago Fed Survey of Economic Conditions",
-    "date": "2026-04-16",
-    "dateTime": "2026-04-16T00:05:00Z",
-    "category": "economic",
-    "tags": [],
-    "wordCount": 40,
-    "readingMinutes": 1,
-    "journalSlug": "new-indicator-chicago-fed-survey-of-economic-conditions"
-  },
-  {
-    "id": "2025-10-29-consumer-confidence",
-    "url": "/article.html?slug=2025-10-29-consumer-confidence",
-    "source": "article/posts/2025-10-29-consumer-confidence.md",
-    "title": "Confidence down 1.0 pts",
-    "date": "2026-04-16",
-    "dateTime": "2026-04-16T00:05:00Z",
-    "category": "consumer",
-    "tags": [],
-    "wordCount": 54,
-    "readingMinutes": 1,
-    "journalSlug": "confidence-down-10-pts"
-  },
-  {
     "id": "2026-04-15-ari-matti-for-theo-von-jelly-roll",
     "url": "/article.html?slug=2026-04-15-ari-matti-for-theo-von-jelly-roll",
     "source": "article/posts/2026-04-15-ari-matti-for-theo-von-jelly-roll.md",
@@ -13275,6 +13223,19 @@
     "journalSlug": "oversight-committee-report"
   },
   {
+    "id": "2025-10-29-consumer-confidence",
+    "url": "/article.html?slug=2025-10-29-consumer-confidence",
+    "source": "article/posts/2025-10-29-consumer-confidence.md",
+    "title": "Consumer Confidence",
+    "date": "2025-10-29",
+    "dateTime": "2025-10-29T00:00:00Z",
+    "category": "consumer",
+    "tags": [],
+    "wordCount": 54,
+    "readingMinutes": 1,
+    "journalSlug": "consumer-confidence"
+  },
+  {
     "id": "2025-10-28-bookmark",
     "url": "/article.html?slug=2025-10-28-bookmark",
     "source": "article/posts/2025-10-28-bookmark.md",
@@ -13339,6 +13300,19 @@
     "wordCount": 41,
     "readingMinutes": 1,
     "journalSlug": "cpi-update"
+  },
+  {
+    "id": "2025-10-24-chicago-fed-survey",
+    "url": "/article.html?slug=2025-10-24-chicago-fed-survey",
+    "source": "article/posts/2025-10-24-chicago-fed-survey.md",
+    "title": "New Indicator: Chicago Fed Survey",
+    "date": "2025-10-24",
+    "dateTime": "2025-10-24T00:00:00Z",
+    "category": "economic",
+    "tags": [],
+    "wordCount": 40,
+    "readingMinutes": 1,
+    "journalSlug": "new-indicator-chicago-fed-survey"
   },
   {
     "id": "2025-10-24-housing-market-indicators",
@@ -13605,6 +13579,19 @@
     "wordCount": 518,
     "readingMinutes": 2,
     "journalSlug": "urban-crime"
+  },
+  {
+    "id": "2025-10-14-urban-crime-analysis",
+    "url": "/article.html?slug=2025-10-14-urban-crime-analysis",
+    "source": "article/posts/2025-10-14-urban-crime-analysis.md",
+    "title": "Urban Crime Analysis",
+    "date": "2025-10-14",
+    "dateTime": "2025-10-14T00:00:00Z",
+    "category": "political",
+    "tags": [],
+    "wordCount": 66,
+    "readingMinutes": 1,
+    "journalSlug": "urban-crime-analysis"
   },
   {
     "id": "2025-10-10-eagles-giants",
@@ -14566,6 +14553,19 @@
     "wordCount": 17,
     "readingMinutes": 1,
     "journalSlug": "peloton-upgrade"
+  },
+  {
+    "id": "2025-08-07-site-update",
+    "url": "/article.html?slug=2025-08-07-site-update",
+    "source": "article/posts/2025-08-07-site-update.md",
+    "title": "Site Update",
+    "date": "2025-08-07",
+    "dateTime": "2025-08-07T00:00:00Z",
+    "category": "journal",
+    "tags": [],
+    "wordCount": 38,
+    "readingMinutes": 1,
+    "journalSlug": "site-update"
   },
   {
     "id": "bullish-ipo",

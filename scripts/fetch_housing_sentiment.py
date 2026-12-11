@@ -39,9 +39,9 @@ except ImportError:
     pdfplumber = None
 
 try:
-    import pandas as pd
+    import xlrd
 except ImportError:
-    pd = None
+    xlrd = None
 
 ROOT = Path(__file__).resolve().parent.parent
 FINANCIALS_PATH = ROOT / "json" / "financials-data.json"
@@ -194,31 +194,41 @@ def parse_nahb(html):
 def parse_nahb_history_xls(xls_bytes):
     """Parse the NAHB 'Table 2' history workbook.
 
-    Returns a list of (year, month_name, value_str) rows. The sheet is a
+    Returns a list of (month_name, year, value_str) rows. The sheet is a
     year-by-month grid (columns Jan..Dec), so every month's latest (revised)
     value is available, not just the current release month.
     """
-    if pd is None:
-        logger.warning("pandas not installed; skipping NAHB history workbook")
+    if xlrd is None:
+        logger.warning("xlrd not installed; skipping NAHB history workbook")
         return []
     try:
-        df = pd.read_excel(io.BytesIO(xls_bytes), header=None, engine="xlrd")
+        book = xlrd.open_workbook(file_contents=xls_bytes)
+        sheet = book.sheet_by_index(0)
     except Exception as e:
         logger.warning("Could not parse NAHB history workbook: %s", e)
         return []
 
+    def cell(row, col):
+        if row >= sheet.nrows or col >= sheet.ncols:
+            return None
+        value = sheet.cell_value(row, col)
+        # xlrd returns '' for blank cells and floats for numbers.
+        if value == "":
+            return None
+        return value
+
     # Locate the header row containing Jan..Dec column labels.
+    header_row = None
     col_months = None
-    for i in range(min(10, len(df))):
-        row = [str(v).strip().lower() if pd.notna(v) else "" for v in df.iloc[i].tolist()]
-        if row[1:4] == ["jan", "feb", "mar"]:
-            col_months = row
-            header_idx = i
+    for r in range(min(10, sheet.nrows)):
+        labels = [str(cell(r, c) or "").strip().lower() for c in range(sheet.ncols)]
+        if labels[1:4] == ["jan", "feb", "mar"]:
+            header_row = r
+            col_months = labels
             break
     if col_months is None:
         return []
 
-    results = []
     month_cols = {}
     for col_idx in range(1, len(col_months)):
         label = col_months[col_idx]
@@ -227,19 +237,21 @@ def parse_nahb_history_xls(xls_bytes):
                 month_cols[col_idx] = m
                 break
 
-    for _, row in df.iloc[header_idx + 1:].iterrows():
-        year_val = row.iloc[0]
-        if pd.isna(year_val):
-            continue
+    results = []
+    for r in range(header_row + 1, sheet.nrows):
+        year_val = cell(r, 0)
         try:
-            year = int(year_val)
+            year = int(float(year_val))
         except (TypeError, ValueError):
             continue
         for col_idx, month in month_cols.items():
-            v = row.iloc[col_idx]
-            if pd.isna(v):
+            v = cell(r, col_idx)
+            if v is None:
                 continue
-            fval = float(v)
+            try:
+                fval = float(v)
+            except (TypeError, ValueError):
+                continue
             value = str(int(fval)) if fval == int(fval) else str(fval)
             results.append((month, year, value))
     return results

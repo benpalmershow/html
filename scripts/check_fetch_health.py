@@ -51,6 +51,50 @@ SEASONAL = {
     "fetch-world-cup": lambda m: 6 <= m <= 7,
 }
 
+MONTH_INDEX = {
+    "january": 1, "february": 2, "march": 3, "april": 4,
+    "may": 5, "june": 6, "july": 7, "august": 8,
+    "september": 9, "october": 10, "november": 11, "december": 12,
+}
+
+# indicator_id -> max allowed months between the latest data month stored in
+# json/financials-data.json and the current month. Only automated monthly
+# sources belong here; manual, paywalled, quarterly, and legitimately lagged
+# series are intentionally excluded to avoid false positives. A value of 2
+# means the indicator may lag one full release cycle before it is flagged.
+EXPECTED_DATA = {
+    "consumer-confidence": 2,
+    "used-vehicle-value-index": 2,
+    "pending-home-sales-index": 2,
+    "housing-market-index": 2,
+    "median-home-price": 2,
+    "private-employment": 2,
+    "unemployment-rate": 2,
+    "total-nonfarm-employment": 2,
+    "average-hourly-earnings": 2,
+    "job-cuts-report": 2,
+    "trade-deficit": 2,
+    "new-orders": 2,
+    "construction-spending": 2,
+    "treasury-debt-level": 2,
+    "monthly-budget-deficit": 2,
+    "interest-on-debt": 2,
+    "tariff-revenue": 2,
+    "crack-margin": 2,
+    "sp500-pe-ratio": 2,
+    "sce-inflation-1yr": 2,
+    "days-on-market": 2,
+    "us-petroleum-exports": 2,
+    # USDA NASS and CBP publishes irregularly / with longer lags.
+    "beef-price": 3,
+    "soybeans-price": 3,
+    "wheat-price": 3,
+    "urea-price": 3,
+    "southern-border-encounters": 3,
+}
+
+FINANCIALS_PATH = ROOT / "json" / "financials-data.json"
+
 
 def parse_iso(value):
     if not value:
@@ -92,6 +136,36 @@ def main():
             stale.append(f"{name}: last run {age_h:.1f}h ago (> {max_hours}h)")
         if entry.get("status") == "failed":
             stale.append(f"{name}: last run status=failed")
+
+    # Data-recency sweep: catch indicators whose fetcher reports ok but whose
+    # upstream source has silently stopped publishing (e.g. a dead API).
+    if FINANCIALS_PATH.exists():
+        financials = json.loads(FINANCIALS_PATH.read_text())
+        by_id = {idx.get("id"): idx for idx in financials.get("indices", [])}
+        current_month_idx = now.year * 12 + now.month
+        for indicator_id, max_behind in EXPECTED_DATA.items():
+            indicator = by_id.get(indicator_id)
+            if indicator is None:
+                stale.append(f"data:{indicator_id}: indicator missing from financials-data.json")
+                continue
+            latest = None
+            for year_key, months in indicator.items():
+                if not year_key.isdigit() or not isinstance(months, dict):
+                    continue
+                for month_key in months:
+                    if month_key in MONTH_INDEX:
+                        candidate = int(year_key) * 12 + MONTH_INDEX[month_key]
+                        if latest is None or candidate > latest:
+                            latest = candidate
+            if latest is None:
+                stale.append(f"data:{indicator_id}: no monthly data found")
+                continue
+            behind = current_month_idx - latest
+            if behind > max_behind:
+                stale.append(
+                    f"data:{indicator_id}: latest data month is {behind} months old "
+                    f"(> {max_behind})"
+                )
 
     if stale:
         print("Fetch health: STALE")

@@ -81,6 +81,7 @@ jobs:
           run fetch-sp500-pe python3 scripts/fetch_sp500_pe.py
           run fetch-sce python3 scripts/fetch_sce.py
           run fetch-consumer-confidence python3 scripts/fetch_consumer_confidence.py
+          run fetch-transunion-ciir python3 scripts/fetch_transunion_ciir.py
 
           echo "failed=$FAILED" >> "$GITHUB_OUTPUT"
 

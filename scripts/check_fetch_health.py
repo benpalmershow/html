@@ -37,6 +37,7 @@ EXPECTED = {
     "fetch-cbp-encounters": 26,
     "fetch-manheim": 960,
     "fetch-housing-sentiment": 960,
+    "fetch-transunion-ciir": 960,
     "fetch-earnings": 240,
     "fetch-13f": 2400,
     "fetch-fec": 300,

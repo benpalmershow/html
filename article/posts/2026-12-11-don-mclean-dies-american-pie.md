@@ -4,7 +4,7 @@ category: society
 tags: ["music", "obituary", "don-mclean", "american-pie"]
 ---
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/iX_TFkut1PM" title="YouTube video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/PRpiBpDy7MQ" title="YouTube video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 Don McLean, the singer-songwriter behind "American Pie," died on Thursday, December 10, in California of cardiac arrest brought on by complications of heart disease. He was 81.
 

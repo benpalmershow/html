@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-11T18:39:54Z",
+  "lastUpdated": "2026-12-11T18:57:53Z",
   "indices": [
     {
       "id": "fomc-rate-decision-january-2027",
@@ -2420,6 +2420,40 @@
       "newMonth": false,
       "releaseTimeISO": "2026-11-10T15:00:00Z",
       "releaseTimeZone": "America/New_York"
+    },
+    {
+      "id": "average-credit-card-balance",
+      "2026": {
+        "q1": "6,519",
+        "q2": "6,610",
+        "q3": "6,678"
+      },
+      "2025": {
+        "q1": "6,371",
+        "q2": "6,473",
+        "q3": "6,523",
+        "q4": "6,715"
+      },
+      "2024": {
+        "q4": "6,580",
+        "q3": "6,380"
+      },
+      "category": "Consumer Indicators",
+      "color": "#9b59b6",
+      "agency": "TransUnion",
+      "name": "Average Credit Card Balance",
+      "lastUpdated": "2026-12-11T18:57:53Z",
+      "releaseDay": 0,
+      "url": "https://newsroom.transunion.com/q3-2026-ciir/",
+      "change": "",
+      "explanation": "The average credit card balance per consumer carrying a balance, as reported quarterly by TransUnion's Credit Industry Insights Report (CIIR). The Q3 2026 report showed the average balance rose to $6,678, up 1.0% quarter-over-quarter from $6,610 in Q2 2026 and up 2.4% year-over-year from $6,523 in Q3 2025. This metric reflects the typical debt burden among consumers who carry a credit card balance, and tends to rise during holiday spending periods (Q4) and fall during tax refund season (Q1). Rising balances combined with elevated interest rates (averaging above 22% APR) increase the monthly cost of carrying debt.",
+      "newMonth": true,
+      "quarterly_levels": true,
+      "releaseTimeISO": "2026-11-04T12:00:00Z",
+      "releaseTimeZone": "America/Chicago",
+      "2023": {
+        "q3": "6,088"
+      }
     },
     {
       "id": "pending-home-sales-index",

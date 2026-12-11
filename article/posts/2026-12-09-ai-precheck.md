@@ -8,4 +8,6 @@ tags: ["ai", "proptech", "development-assessment"]
 
 Archistar's AI PreCheck is AI-assisted development assessment software that checks building plans clause-by-clause against local planning controls and zoning, returning a pass/fail report with code references. Used by 30+ cities and local governments worldwide, it aims to cut development application cycles by up to 55% and lift first-submission quality to 90%.
 
+Numbers to watch: [Building Permits](financials.html?indicator=Building%20Permits) · [Housing Starts](financials.html?indicator=Housing%20Starts)
+
 [Source](https://www.archistar.ai/aiprecheck/)

@@ -29,4 +29,6 @@ A KEI truck is cheap with no subscription. Americans love it. Corporations don't
 - [Nimble Kei](article.html?slug=oregon-kei-trucks-sb1213)
 
 
+Numbers to watch: [U.S. Autonomous Rides (Robotaxi)](financials.html?indicator=U.S.%20Autonomous%20Rides%20%28Robotaxi%29)
+
 <iframe width="560" height="315" src="https://www.youtube.com/embed/grdt05okn3Q" title="The Future Has Arrived | Cybercab" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>

@@ -8,4 +8,4 @@ Added a new Numbers indicator tracking compensation of employees (wages, salarie
 
 {{chart:Workers Pay % of Gross Domestic Income|all}}
 
-[Source](financials.html?filter=latest)
+[View Workers Pay % of Gross Domestic Income indicator](financials.html?indicator=Workers%20Pay%20%25%20of%20Gross%20Domestic%20Income)

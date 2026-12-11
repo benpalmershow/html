@@ -12,5 +12,9 @@ The price difference helps explain why riders accepted the detour. Reporting on 
 
 In its response, Waymo apologized to residents, noted that earlier service for the event during the week had proceeded normally, and said it had extended its operating area to cover the venue. Residents reported being told by support that the vehicles could not be moved immediately, and that the address would be dropped from future pickups.
 
+### Numbers to watch: 
+- [Waymo Trips per Week](financials.html?indicator=Waymo%20Trips%20per%20Week)
+- [U.S. Autonomous Rides (Robotaxi)](financials.html?indicator=U.S.%20Autonomous%20Rides%20%28Robotaxi%29)
+
 [Source](https://www.tampabay.com/news/florida/2026/12/10/waymo-cars-swarm-miami-home-art-basel/)
 [Source](https://www.techspot.com/news/114906-dozens-waymos-swarmed-miami-street-2-after-app.html)

@@ -23,6 +23,8 @@ Investors had pushed the stock down roughly 44% from its October record ahead of
 
 Next earnings are scheduled for February 24, 2027, with consensus EPS of $2.88.
 
+Valuation context: [P/E ratio](financials.html?indicator=S%26P%20500%20P%2FE%20Ratio)
+
 [Read the 10-Q](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/0001045810-26-000101-index.htm)
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/l5Bcra-69XU" title="Nvidia Files Delayed 10-Q Report Before Final SEC Deadline" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>

@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-11T13:23:35.675377Z",
+  "lastUpdated": "2026-12-11T18:39:54Z",
   "indices": [
     {
       "id": "fomc-rate-decision-january-2027",
@@ -7,16 +7,16 @@
       "color": "#e74c3c",
       "agency": "Polymarket",
       "name": "FOMC Rate Decision - January",
-      "lastUpdated": "2026-12-11T02:32:03.705669Z",
+      "lastUpdated": "2026-12-11T18:36:01.534793Z",
       "meeting_date": "Jan 26-27, 2027",
       "announcement_time": "2:00 PM ET",
       "announcement_time_iso": "2027-01-27T14:00:00-05:00",
       "url": "https://polymarket.com/event/fed-decision-in-january-20260729233815502",
       "kalshi_url": "https://kalshi.com/markets/kxfeddecision/fed-meeting/kxfeddecision-27jan",
       "polymarket_url": "https://polymarket.com/event/fed-decision-in-january-20260729233815502",
-      "rate_hold_odds": "32¢",
+      "rate_hold_odds": "28¢",
       "rate_cut_odds": "1¢",
-      "rate_hike_odds": "66¢",
+      "rate_hike_odds": "70¢",
       "change": "",
       "probabilities": {
         "2026-12-10": {
@@ -29,9 +29,9 @@
         "2026-12-11": {
           "rate_cut_50_bps_odds": "1¢",
           "rate_cut_odds": "1¢",
-          "rate_hold_odds": "32¢",
-          "rate_hike_odds": "66¢",
-          "rate_hike_50_bps_odds": "1¢"
+          "rate_hold_odds": "28¢",
+          "rate_hike_odds": "70¢",
+          "rate_hike_50_bps_odds": "2¢"
         }
       },
       "explanation": "Polymarket prediction on the January 26-27, 2027 FOMC rate decision. Market-implied odds assign 68% to a 25 bps increase, 30% to no change, and ~2% to 25 bps decrease / 50+ bps moves. Current federal funds target range 4.00%-4.25%. Volume: $10.8M.",
@@ -39,7 +39,7 @@
       "releaseTimeZone": "America/New_York",
       "newMonth": true,
       "rate_cut_50_bps_odds": "1¢",
-      "rate_hike_50_bps_odds": "1¢"
+      "rate_hike_50_bps_odds": "2¢"
     },
     {
       "id": "trump-impeachment",
@@ -652,17 +652,17 @@
         "september": "58.43",
         "october": "41.93",
         "november": "31.42",
-        "december": "23.99"
+        "december": "22.71"
       },
       "category": "Commodities",
       "color": "#f39c12",
       "agency": "EIA",
       "name": "3:2:1 Crack Spread",
-      "lastUpdated": "2026-12-11T02:00:00Z",
+      "lastUpdated": "2026-12-11T18:00:00Z",
       "releaseDay": 0,
       "url": "https://www.eia.gov/todayinenergy/prices.php",
       "change": "",
-      "explanation": "The 3:2:1 crack spread measures the difference between the purchase price of crude oil and the selling price of finished products (gasoline and distillate fuel) that a refinery produces from the crude oil. It approximates the product yield at a typical U.S. refinery: for every three barrels of crude oil processed, the refinery makes two barrels of gasoline and one barrel of distillate fuel. The crack spread is an indicator of short-term refinery profit margins. Current Gulf Coast (LLS) 3:2:1 crack spread: $23.99/barrel.",
+      "explanation": "The 3:2:1 crack spread measures the difference between the purchase price of crude oil and the selling price of finished products (gasoline and distillate fuel) that a refinery produces from the crude oil. It approximates the product yield at a typical U.S. refinery: for every three barrels of crude oil processed, the refinery makes two barrels of gasoline and one barrel of distillate fuel. The crack spread is an indicator of short-term refinery profit margins. Current Gulf Coast (LLS) 3:2:1 crack spread: $22.71/barrel.",
       "releaseTimeISO": "2026-10-15T15:00:00Z",
       "releaseTimeZone": "America/New_York"
     },
@@ -1541,7 +1541,7 @@
       "url": "https://www.census.gov/economic-indicators/",
       "change": "",
       "explanation": "The New Orders indicator measures the value of new orders placed with domestic manufacturers for both durable and non-durable goods. It's a leading indicator of manufacturing activity and future production. The data, published by the U.S. Census Bureau, is adjusted for seasonal variation and trading day differences. A rising trend in new orders typically signals increased production and employment in the manufacturing sector, while declining orders may indicate an economic slowdown. The report breaks down orders by industry and includes data on unfilled orders and inventories, providing insights into supply chain conditions and future manufacturing activity.",
-      "newMonth": true,
+      "newMonth": false,
       "releaseTimeISO": "2026-10-03T15:00:00Z",
       "releaseTimeZone": "America/New_York"
     },
@@ -3143,7 +3143,7 @@
       "url": "https://fred.stlouisfed.org/series/PAYEMS",
       "change": "",
       "explanation": "Total nonfarm payroll employment from the Current Employment Statistics (CES) survey, seasonally adjusted. Published monthly in the BLS Employment Situation report. The key measure of net job creation in the U.S. economy.",
-      "newMonth": true,
+      "newMonth": false,
       "releaseTimeISO": "2026-10-05T12:00:00Z",
       "releaseTimeZone": "America/New_York",
       "2024": {
@@ -3937,7 +3937,7 @@
       "url": "https://fred.stlouisfed.org/series/UNRATE",
       "change": "",
       "explanation": "The official unemployment rate (U-3) from the Current Population Survey (CPS), seasonally adjusted. Published monthly in the BLS Employment Situation report. Represents the percentage of the labor force that is jobless and actively seeking work.",
-      "newMonth": true,
+      "newMonth": false,
       "releaseTimeISO": "2026-10-07T12:00:00Z",
       "releaseTimeZone": "America/New_York",
       "2025": {
@@ -4072,7 +4072,7 @@
       "url": "https://fred.stlouisfed.org/series/CES0500000003",
       "change": "",
       "explanation": "Average hourly earnings of all employees on private nonfarm payrolls, seasonally adjusted. Published monthly in the BLS Employment Situation report. A key indicator of wage growth and labor market tightness.",
-      "newMonth": true,
+      "newMonth": false,
       "releaseTimeISO": "2026-10-07T12:00:00Z",
       "releaseTimeZone": "America/New_York",
       "2025": {

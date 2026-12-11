@@ -1,6 +1,7 @@
 {
-  "lastUpdated": "2026-12-07T17:37:46.943430Z",
+  "lastUpdated": "2026-12-11T19:20:02.327994Z",
   "tickers": [
+    "ABNB",
     "NVDA",
     "TSLA",
     "NYT",
@@ -11,22 +12,1199 @@
     "DAL",
     "ANT",
     "BYDIF",
-    "NYC"
+    "NYC",
+    "IREN"
   ],
   "earnings": [
     {
+      "ticker": "ABNB",
+      "fetchedAt": "2026-12-11T19:20:02.328517Z",
+      "source": "Yahoo Finance",
+      "company": "Airbnb, Inc.",
+      "sector": "Consumer Cyclical",
+      "marketCap": 112396394496.0,
+      "enterpriseValue": 98073894912.0,
+      "trailingPE": 35.67,
+      "forwardPE": 29.71,
+      "pegRatio": 4.02,
+      "priceToSalesTrailing12Months": 8.07,
+      "priceToBook": 11.91,
+      "grossMargins": 0.83,
+      "operatingMargins": 0.22,
+      "profitMargins": 0.23,
+      "returnOnAssets": 0.08,
+      "returnOnEquity": 0.36,
+      "revenueGrowth": 0.19,
+      "earningsGrowth": 0.43,
+      "revenuePerShare": 23.39,
+      "freeCashflow": 3249999872.0,
+      "operatingCashflow": 5011999744.0,
+      "grossProfits": 11580999680.0,
+      "totalCash": 12590000128.0,
+      "totalCashPerShare": 21.43,
+      "totalDebt": 2515000064.0,
+      "totalRevenue": 13932999680.0,
+      "debtToEquity": 27.01,
+      "currentRatio": 1.73,
+      "quickRatio": 1.05,
+      "bookValue": 15.81,
+      "sharesOutstanding": 424579862.0,
+      "floatShares": 409781305.0,
+      "impliedSharesOutstanding": 596742197.0,
+      "dividendRate": null,
+      "dividendYield": 0.0,
+      "payoutRatio": 0.0,
+      "fiveYearAvgDividendYield": null,
+      "targetHighPrice": 245.0,
+      "targetLowPrice": 164.0,
+      "targetMeanPrice": 208.38,
+      "targetMedianPrice": 213.0,
+      "recommendationMean": 1.86,
+      "numberOfAnalystOpinions": 40.0,
+      "beta": 1.23,
+      "fiftyTwoWeekHigh": 197.87,
+      "fiftyTwoWeekLow": 115.53,
+      "fiftyDayAverage": 174.7,
+      "twoHundredDayAverage": 154.15,
+      "averageVolume": 4627561.0,
+      "averageDailyVolume10Day": 4918560.0,
+      "previousClose": 184.07,
+      "open": 189.18,
+      "regularMarketOpen": 189.18,
+      "dayHigh": 190.78,
+      "dayLow": 186.61,
+      "regularMarketDayHigh": 190.78,
+      "regularMarketDayLow": 186.61,
+      "regularMarketVolume": 2128562.0,
+      "averageVolume10days": 4918560.0,
+      "sharesShort": 13573792.0,
+      "sharesShortPreviousMonthDate": 1793318400.0,
+      "sharesShortPriorMonth": 12974996.0,
+      "dateShortInterest": 1795996800.0,
+      "fullTimeEmployees": 8200.0,
+      "industry": "Travel Services",
+      "currency": "USD",
+      "recommendationKey": "buy",
+      "latestPrice": 188.35,
+      "priceHistory": [
+        {
+          "date": "2025-12-11",
+          "close": 128.0
+        },
+        {
+          "date": "2025-12-12",
+          "close": 128.39
+        },
+        {
+          "date": "2025-12-15",
+          "close": 131.81
+        },
+        {
+          "date": "2025-12-16",
+          "close": 132.01
+        },
+        {
+          "date": "2025-12-17",
+          "close": 133.78
+        },
+        {
+          "date": "2025-12-18",
+          "close": 133.99
+        },
+        {
+          "date": "2025-12-19",
+          "close": 135.28
+        },
+        {
+          "date": "2025-12-22",
+          "close": 136.95
+        },
+        {
+          "date": "2025-12-23",
+          "close": 136.49
+        },
+        {
+          "date": "2025-12-24",
+          "close": 136.78
+        },
+        {
+          "date": "2025-12-26",
+          "close": 136.82
+        },
+        {
+          "date": "2025-12-29",
+          "close": 136.62
+        },
+        {
+          "date": "2025-12-30",
+          "close": 136.91
+        },
+        {
+          "date": "2025-12-31",
+          "close": 135.72
+        },
+        {
+          "date": "2026-01-02",
+          "close": 133.01
+        },
+        {
+          "date": "2026-01-05",
+          "close": 135.87
+        },
+        {
+          "date": "2026-01-06",
+          "close": 138.02
+        },
+        {
+          "date": "2026-01-07",
+          "close": 137.04
+        },
+        {
+          "date": "2026-01-08",
+          "close": 138.66
+        },
+        {
+          "date": "2026-01-09",
+          "close": 139.27
+        },
+        {
+          "date": "2026-01-12",
+          "close": 138.51
+        },
+        {
+          "date": "2026-01-13",
+          "close": 140.07
+        },
+        {
+          "date": "2026-01-14",
+          "close": 132.79
+        },
+        {
+          "date": "2026-01-15",
+          "close": 132.6
+        },
+        {
+          "date": "2026-01-16",
+          "close": 130.66
+        },
+        {
+          "date": "2026-01-20",
+          "close": 130.73
+        },
+        {
+          "date": "2026-01-21",
+          "close": 133.59
+        },
+        {
+          "date": "2026-01-22",
+          "close": 133.8
+        },
+        {
+          "date": "2026-01-23",
+          "close": 132.15
+        },
+        {
+          "date": "2026-01-26",
+          "close": 133.39
+        },
+        {
+          "date": "2026-01-27",
+          "close": 132.22
+        },
+        {
+          "date": "2026-01-28",
+          "close": 131.55
+        },
+        {
+          "date": "2026-01-29",
+          "close": 131.77
+        },
+        {
+          "date": "2026-01-30",
+          "close": 129.37
+        },
+        {
+          "date": "2026-02-02",
+          "close": 131.31
+        },
+        {
+          "date": "2026-02-03",
+          "close": 122.07
+        },
+        {
+          "date": "2026-02-04",
+          "close": 124.61
+        },
+        {
+          "date": "2026-02-05",
+          "close": 121.27
+        },
+        {
+          "date": "2026-02-06",
+          "close": 122.18
+        },
+        {
+          "date": "2026-02-09",
+          "close": 121.31
+        },
+        {
+          "date": "2026-02-10",
+          "close": 120.32
+        },
+        {
+          "date": "2026-02-11",
+          "close": 119.55
+        },
+        {
+          "date": "2026-02-12",
+          "close": 115.96
+        },
+        {
+          "date": "2026-02-13",
+          "close": 121.35
+        },
+        {
+          "date": "2026-02-17",
+          "close": 124.23
+        },
+        {
+          "date": "2026-02-18",
+          "close": 124.27
+        },
+        {
+          "date": "2026-02-19",
+          "close": 125.81
+        },
+        {
+          "date": "2026-02-20",
+          "close": 127.89
+        },
+        {
+          "date": "2026-02-23",
+          "close": 122.96
+        },
+        {
+          "date": "2026-02-24",
+          "close": 125.66
+        },
+        {
+          "date": "2026-02-25",
+          "close": 132.02
+        },
+        {
+          "date": "2026-02-26",
+          "close": 136.97
+        },
+        {
+          "date": "2026-02-27",
+          "close": 135.11
+        },
+        {
+          "date": "2026-03-02",
+          "close": 133.26
+        },
+        {
+          "date": "2026-03-03",
+          "close": 133.04
+        },
+        {
+          "date": "2026-03-04",
+          "close": 135.54
+        },
+        {
+          "date": "2026-03-05",
+          "close": 135.85
+        },
+        {
+          "date": "2026-03-06",
+          "close": 133.23
+        },
+        {
+          "date": "2026-03-09",
+          "close": 134.03
+        },
+        {
+          "date": "2026-03-10",
+          "close": 132.44
+        },
+        {
+          "date": "2026-03-11",
+          "close": 133.39
+        },
+        {
+          "date": "2026-03-12",
+          "close": 127.7
+        },
+        {
+          "date": "2026-03-13",
+          "close": 126.3
+        },
+        {
+          "date": "2026-03-16",
+          "close": 128.32
+        },
+        {
+          "date": "2026-03-17",
+          "close": 131.95
+        },
+        {
+          "date": "2026-03-18",
+          "close": 131.13
+        },
+        {
+          "date": "2026-03-19",
+          "close": 130.79
+        },
+        {
+          "date": "2026-03-20",
+          "close": 128.52
+        },
+        {
+          "date": "2026-03-23",
+          "close": 132.59
+        },
+        {
+          "date": "2026-03-24",
+          "close": 130.0
+        },
+        {
+          "date": "2026-03-25",
+          "close": 131.81
+        },
+        {
+          "date": "2026-03-26",
+          "close": 131.06
+        },
+        {
+          "date": "2026-03-27",
+          "close": 122.87
+        },
+        {
+          "date": "2026-03-30",
+          "close": 123.1
+        },
+        {
+          "date": "2026-03-31",
+          "close": 126.28
+        },
+        {
+          "date": "2026-04-01",
+          "close": 125.19
+        },
+        {
+          "date": "2026-04-02",
+          "close": 124.95
+        },
+        {
+          "date": "2026-04-06",
+          "close": 126.81
+        },
+        {
+          "date": "2026-04-07",
+          "close": 124.97
+        },
+        {
+          "date": "2026-04-08",
+          "close": 131.4
+        },
+        {
+          "date": "2026-04-09",
+          "close": 129.16
+        },
+        {
+          "date": "2026-04-10",
+          "close": 128.96
+        },
+        {
+          "date": "2026-04-13",
+          "close": 130.32
+        },
+        {
+          "date": "2026-04-14",
+          "close": 133.85
+        },
+        {
+          "date": "2026-04-15",
+          "close": 137.51
+        },
+        {
+          "date": "2026-04-16",
+          "close": 137.81
+        },
+        {
+          "date": "2026-04-17",
+          "close": 141.55
+        },
+        {
+          "date": "2026-04-20",
+          "close": 143.59
+        },
+        {
+          "date": "2026-04-21",
+          "close": 142.65
+        },
+        {
+          "date": "2026-04-22",
+          "close": 144.18
+        },
+        {
+          "date": "2026-04-23",
+          "close": 141.87
+        },
+        {
+          "date": "2026-04-24",
+          "close": 142.82
+        },
+        {
+          "date": "2026-04-27",
+          "close": 141.06
+        },
+        {
+          "date": "2026-04-28",
+          "close": 139.04
+        },
+        {
+          "date": "2026-04-29",
+          "close": 140.28
+        },
+        {
+          "date": "2026-04-30",
+          "close": 140.36
+        },
+        {
+          "date": "2026-05-01",
+          "close": 141.66
+        },
+        {
+          "date": "2026-05-04",
+          "close": 138.86
+        },
+        {
+          "date": "2026-05-05",
+          "close": 139.73
+        },
+        {
+          "date": "2026-05-06",
+          "close": 139.88
+        },
+        {
+          "date": "2026-05-07",
+          "close": 140.46
+        },
+        {
+          "date": "2026-05-08",
+          "close": 141.49
+        },
+        {
+          "date": "2026-05-11",
+          "close": 137.05
+        },
+        {
+          "date": "2026-05-12",
+          "close": 135.48
+        },
+        {
+          "date": "2026-05-13",
+          "close": 132.97
+        },
+        {
+          "date": "2026-05-14",
+          "close": 133.67
+        },
+        {
+          "date": "2026-05-15",
+          "close": 132.85
+        },
+        {
+          "date": "2026-05-18",
+          "close": 134.3
+        },
+        {
+          "date": "2026-05-19",
+          "close": 131.16
+        },
+        {
+          "date": "2026-05-20",
+          "close": 135.55
+        },
+        {
+          "date": "2026-05-21",
+          "close": 134.25
+        },
+        {
+          "date": "2026-05-22",
+          "close": 132.35
+        },
+        {
+          "date": "2026-05-26",
+          "close": 132.68
+        },
+        {
+          "date": "2026-05-27",
+          "close": 132.1
+        },
+        {
+          "date": "2026-05-28",
+          "close": 134.5
+        },
+        {
+          "date": "2026-05-29",
+          "close": 133.31
+        },
+        {
+          "date": "2026-06-01",
+          "close": 137.87
+        },
+        {
+          "date": "2026-06-02",
+          "close": 134.35
+        },
+        {
+          "date": "2026-06-03",
+          "close": 133.59
+        },
+        {
+          "date": "2026-06-04",
+          "close": 133.72
+        },
+        {
+          "date": "2026-06-05",
+          "close": 133.54
+        },
+        {
+          "date": "2026-06-08",
+          "close": 134.43
+        },
+        {
+          "date": "2026-06-09",
+          "close": 131.35
+        },
+        {
+          "date": "2026-06-10",
+          "close": 129.1
+        },
+        {
+          "date": "2026-06-11",
+          "close": 130.87
+        },
+        {
+          "date": "2026-06-12",
+          "close": 132.28
+        },
+        {
+          "date": "2026-06-15",
+          "close": 138.96
+        },
+        {
+          "date": "2026-06-16",
+          "close": 141.2
+        },
+        {
+          "date": "2026-06-17",
+          "close": 140.54
+        },
+        {
+          "date": "2026-06-18",
+          "close": 142.41
+        },
+        {
+          "date": "2026-06-22",
+          "close": 139.19
+        },
+        {
+          "date": "2026-06-23",
+          "close": 138.85
+        },
+        {
+          "date": "2026-06-24",
+          "close": 144.4
+        },
+        {
+          "date": "2026-06-25",
+          "close": 141.88
+        },
+        {
+          "date": "2026-06-26",
+          "close": 145.56
+        },
+        {
+          "date": "2026-06-29",
+          "close": 147.17
+        },
+        {
+          "date": "2026-06-30",
+          "close": 143.1
+        },
+        {
+          "date": "2026-07-01",
+          "close": 147.31
+        },
+        {
+          "date": "2026-07-02",
+          "close": 148.93
+        },
+        {
+          "date": "2026-07-06",
+          "close": 147.65
+        },
+        {
+          "date": "2026-07-07",
+          "close": 148.8
+        },
+        {
+          "date": "2026-07-08",
+          "close": 142.95
+        },
+        {
+          "date": "2026-07-09",
+          "close": 146.89
+        },
+        {
+          "date": "2026-07-10",
+          "close": 148.62
+        },
+        {
+          "date": "2026-07-13",
+          "close": 146.33
+        },
+        {
+          "date": "2026-07-14",
+          "close": 146.54
+        },
+        {
+          "date": "2026-07-15",
+          "close": 148.38
+        },
+        {
+          "date": "2026-07-16",
+          "close": 147.8
+        },
+        {
+          "date": "2026-07-17",
+          "close": 145.98
+        },
+        {
+          "date": "2026-07-20",
+          "close": 144.94
+        },
+        {
+          "date": "2026-07-21",
+          "close": 144.1
+        },
+        {
+          "date": "2026-07-22",
+          "close": 140.05
+        },
+        {
+          "date": "2026-07-23",
+          "close": 137.57
+        },
+        {
+          "date": "2026-07-24",
+          "close": 141.1
+        },
+        {
+          "date": "2026-07-27",
+          "close": 146.86
+        },
+        {
+          "date": "2026-07-28",
+          "close": 153.11
+        },
+        {
+          "date": "2026-07-29",
+          "close": 153.01
+        },
+        {
+          "date": "2026-07-30",
+          "close": 152.08
+        },
+        {
+          "date": "2026-07-31",
+          "close": 151.52
+        },
+        {
+          "date": "2026-08-03",
+          "close": 150.64
+        },
+        {
+          "date": "2026-08-04",
+          "close": 149.92
+        },
+        {
+          "date": "2026-08-05",
+          "close": 152.49
+        },
+        {
+          "date": "2026-08-06",
+          "close": 151.64
+        },
+        {
+          "date": "2026-08-07",
+          "close": 178.07
+        },
+        {
+          "date": "2026-08-10",
+          "close": 184.7
+        },
+        {
+          "date": "2026-08-11",
+          "close": 184.98
+        },
+        {
+          "date": "2026-08-12",
+          "close": 180.1
+        },
+        {
+          "date": "2026-08-13",
+          "close": 185.13
+        },
+        {
+          "date": "2026-08-14",
+          "close": 184.06
+        },
+        {
+          "date": "2026-08-17",
+          "close": 179.29
+        },
+        {
+          "date": "2026-08-18",
+          "close": 183.25
+        },
+        {
+          "date": "2026-08-19",
+          "close": 186.39
+        },
+        {
+          "date": "2026-08-20",
+          "close": 185.0
+        },
+        {
+          "date": "2026-08-21",
+          "close": 187.3
+        },
+        {
+          "date": "2026-08-24",
+          "close": 190.21
+        },
+        {
+          "date": "2026-08-25",
+          "close": 190.5
+        },
+        {
+          "date": "2026-08-26",
+          "close": 188.07
+        },
+        {
+          "date": "2026-08-27",
+          "close": 184.4
+        },
+        {
+          "date": "2026-08-28",
+          "close": 189.43
+        },
+        {
+          "date": "2026-08-31",
+          "close": 183.22
+        },
+        {
+          "date": "2026-09-01",
+          "close": 182.54
+        },
+        {
+          "date": "2026-09-02",
+          "close": 183.26
+        },
+        {
+          "date": "2026-09-03",
+          "close": 185.25
+        },
+        {
+          "date": "2026-09-04",
+          "close": 181.94
+        },
+        {
+          "date": "2026-09-08",
+          "close": 174.54
+        },
+        {
+          "date": "2026-09-09",
+          "close": 169.63
+        },
+        {
+          "date": "2026-09-10",
+          "close": 167.65
+        },
+        {
+          "date": "2026-09-11",
+          "close": 170.19
+        },
+        {
+          "date": "2026-09-14",
+          "close": 170.65
+        },
+        {
+          "date": "2026-09-15",
+          "close": 168.32
+        },
+        {
+          "date": "2026-09-16",
+          "close": 167.51
+        },
+        {
+          "date": "2026-09-17",
+          "close": 165.93
+        },
+        {
+          "date": "2026-09-18",
+          "close": 166.22
+        },
+        {
+          "date": "2026-09-21",
+          "close": 166.84
+        },
+        {
+          "date": "2026-09-22",
+          "close": 161.81
+        },
+        {
+          "date": "2026-09-23",
+          "close": 149.58
+        },
+        {
+          "date": "2026-09-24",
+          "close": 151.39
+        },
+        {
+          "date": "2026-09-25",
+          "close": 157.47
+        },
+        {
+          "date": "2026-09-28",
+          "close": 156.08
+        },
+        {
+          "date": "2026-09-29",
+          "close": 156.96
+        },
+        {
+          "date": "2026-09-30",
+          "close": 160.65
+        },
+        {
+          "date": "2026-10-01",
+          "close": 160.47
+        },
+        {
+          "date": "2026-10-02",
+          "close": 162.43
+        },
+        {
+          "date": "2026-10-05",
+          "close": 164.07
+        },
+        {
+          "date": "2026-10-06",
+          "close": 160.39
+        },
+        {
+          "date": "2026-10-07",
+          "close": 160.63
+        },
+        {
+          "date": "2026-10-08",
+          "close": 163.23
+        },
+        {
+          "date": "2026-10-09",
+          "close": 165.87
+        },
+        {
+          "date": "2026-10-12",
+          "close": 163.5
+        },
+        {
+          "date": "2026-10-13",
+          "close": 165.58
+        },
+        {
+          "date": "2026-10-14",
+          "close": 167.06
+        },
+        {
+          "date": "2026-10-15",
+          "close": 174.28
+        },
+        {
+          "date": "2026-10-16",
+          "close": 173.7
+        },
+        {
+          "date": "2026-10-19",
+          "close": 175.46
+        },
+        {
+          "date": "2026-10-20",
+          "close": 176.94
+        },
+        {
+          "date": "2026-10-21",
+          "close": 173.69
+        },
+        {
+          "date": "2026-10-22",
+          "close": 175.76
+        },
+        {
+          "date": "2026-10-23",
+          "close": 172.01
+        },
+        {
+          "date": "2026-10-26",
+          "close": 171.05
+        },
+        {
+          "date": "2026-10-27",
+          "close": 168.82
+        },
+        {
+          "date": "2026-10-28",
+          "close": 166.04
+        },
+        {
+          "date": "2026-10-29",
+          "close": 166.45
+        },
+        {
+          "date": "2026-10-30",
+          "close": 164.39
+        },
+        {
+          "date": "2026-11-02",
+          "close": 171.11
+        },
+        {
+          "date": "2026-11-03",
+          "close": 166.96
+        },
+        {
+          "date": "2026-11-04",
+          "close": 176.37
+        },
+        {
+          "date": "2026-11-05",
+          "close": 170.13
+        },
+        {
+          "date": "2026-11-06",
+          "close": 189.99
+        },
+        {
+          "date": "2026-11-09",
+          "close": 190.29
+        },
+        {
+          "date": "2026-11-10",
+          "close": 186.9
+        },
+        {
+          "date": "2026-11-11",
+          "close": 181.13
+        },
+        {
+          "date": "2026-11-12",
+          "close": 181.13
+        },
+        {
+          "date": "2026-11-13",
+          "close": 186.78
+        },
+        {
+          "date": "2026-11-16",
+          "close": 186.19
+        },
+        {
+          "date": "2026-11-17",
+          "close": 180.94
+        },
+        {
+          "date": "2026-11-18",
+          "close": 180.21
+        },
+        {
+          "date": "2026-11-19",
+          "close": 172.79
+        },
+        {
+          "date": "2026-11-20",
+          "close": 170.36
+        },
+        {
+          "date": "2026-11-23",
+          "close": 173.96
+        },
+        {
+          "date": "2026-11-24",
+          "close": 173.39
+        },
+        {
+          "date": "2026-11-25",
+          "close": 172.15
+        },
+        {
+          "date": "2026-11-27",
+          "close": 179.16
+        },
+        {
+          "date": "2026-11-30",
+          "close": 178.11
+        },
+        {
+          "date": "2026-12-01",
+          "close": 184.54
+        },
+        {
+          "date": "2026-12-02",
+          "close": 184.32
+        },
+        {
+          "date": "2026-12-03",
+          "close": 182.18
+        },
+        {
+          "date": "2026-12-04",
+          "close": 180.46
+        },
+        {
+          "date": "2026-12-07",
+          "close": 184.18
+        },
+        {
+          "date": "2026-12-08",
+          "close": 185.76
+        },
+        {
+          "date": "2026-12-09",
+          "close": 189.58
+        },
+        {
+          "date": "2026-12-10",
+          "close": 184.07
+        },
+        {
+          "date": "2026-12-11",
+          "close": 188.35
+        }
+      ],
+      "nextEarningsDate": "2027-02-11",
+      "estimatedEPS": 0.8,
+      "recentEarnings": [
+        {
+          "reportedDate": "2026-11-05",
+          "actualEPS": 3.16,
+          "estimatedEPS": 2.85,
+          "surprisePercent": 10.99,
+          "source": "Yahoo Finance"
+        },
+        {
+          "reportedDate": "2026-08-06",
+          "actualEPS": 1.37,
+          "estimatedEPS": 1.25,
+          "surprisePercent": 9.48,
+          "source": "Yahoo Finance"
+        },
+        {
+          "reportedDate": "2026-05-07",
+          "actualEPS": 0.26,
+          "estimatedEPS": 0.3,
+          "surprisePercent": -14.13,
+          "source": "Yahoo Finance"
+        },
+        {
+          "reportedDate": "2026-02-12",
+          "actualEPS": 0.56,
+          "estimatedEPS": 0.66,
+          "surprisePercent": -15.65,
+          "source": "Yahoo Finance"
+        }
+      ],
+      "quarterlyFinancials": [
+        {
+          "quarterEnd": "2026-09-30",
+          "source": "SEC EDGAR",
+          "filingUrl": "https://www.sec.gov/Archives/edgar/data/1559720/000155972026000032/0001559720-26-000032-index.htm",
+          "accessionNumber": "0001559720-26-000032",
+          "filingDate": "2026-11-05",
+          "acceptedDate": "2026-11-05",
+          "form": "10-Q",
+          "totalRevenue": 4869000000.0,
+          "netIncome": 1890000000.0,
+          "operatingIncome": 2021000000.0,
+          "rdExpense": 664000000.0,
+          "sgaExpense": 378000000.0,
+          "operatingCashFlow": 1508000000.0
+        },
+        {
+          "quarterEnd": "2026-06-30",
+          "source": "SEC EDGAR",
+          "filingUrl": "https://www.sec.gov/Archives/edgar/data/1559720/000155972026000027/0001559720-26-000027-index.htm",
+          "accessionNumber": "0001559720-26-000027",
+          "filingDate": "2026-08-06",
+          "acceptedDate": "2026-08-06",
+          "form": "10-Q",
+          "totalRevenue": 3608000000.0,
+          "netIncome": 816000000.0,
+          "operatingIncome": 758000000.0,
+          "rdExpense": 672000000.0,
+          "sgaExpense": 309000000.0,
+          "operatingCashFlow": 1270000000.0
+        },
+        {
+          "quarterEnd": "2026-03-31",
+          "source": "SEC EDGAR",
+          "filingUrl": "https://www.sec.gov/Archives/edgar/data/1559720/000155972026000014/0001559720-26-000014-index.htm",
+          "accessionNumber": "0001559720-26-000014",
+          "filingDate": "2026-05-07",
+          "acceptedDate": "2026-05-07",
+          "form": "10-Q",
+          "totalRevenue": 2678000000.0,
+          "netIncome": 160000000.0,
+          "operatingIncome": 86000000.0,
+          "rdExpense": 638000000.0,
+          "sgaExpense": 296000000.0,
+          "operatingCashFlow": 1708000000.0
+        },
+        {
+          "quarterEnd": "2025-09-30",
+          "source": "SEC EDGAR",
+          "filingUrl": "https://www.sec.gov/Archives/edgar/data/1559720/000155972025000030/0001559720-25-000030-index.htm",
+          "accessionNumber": "0001559720-25-000030",
+          "filingDate": "2025-11-06",
+          "acceptedDate": "2025-11-06",
+          "form": "10-Q",
+          "totalRevenue": 4095000000.0,
+          "netIncome": 1374000000.0,
+          "operatingIncome": 1625000000.0,
+          "rdExpense": 587000000.0,
+          "sgaExpense": 330000000.0,
+          "operatingCashFlow": 1356000000.0
+        }
+      ],
+      "quarterlySource": "SEC EDGAR"
+    },
+    {
       "ticker": "NVDA",
-      "fetchedAt": "2026-12-07T17:37:46.943793Z",
+      "fetchedAt": "2026-12-11T19:20:04.546337Z",
       "source": "Yahoo Finance",
       "company": "NVIDIA Corporation",
       "sector": "Technology",
-      "marketCap": 3133556129792.0,
-      "enterpriseValue": 3286570893312.0,
-      "trailingPE": 13.94,
-      "forwardPE": 7.81,
-      "pegRatio": 0.17,
-      "priceToSalesTrailing12Months": 8.66,
-      "priceToBook": 11.73,
+      "marketCap": 3073319895040.0,
+      "enterpriseValue": 2954661986304.0,
+      "trailingPE": 13.75,
+      "forwardPE": 7.69,
+      "pegRatio": 0.15,
+      "priceToSalesTrailing12Months": 8.49,
+      "priceToBook": 11.56,
       "grossMargins": 0.75,
       "operatingMargins": 0.66,
       "profitMargins": 0.63,
@@ -35,70 +1213,58 @@
       "revenueGrowth": 1.03,
       "earningsGrowth": 1.08,
       "revenuePerShare": 14.94,
-      "freeCashflow": 99241377792.0,
+      "freeCashflow": 98337628160.0,
       "operatingCashflow": 158862999552.0,
       "grossProfits": 271069003776.0,
       "totalCash": 97731002368.0,
-      "totalCashPerShare": 4.05,
-      "totalDebt": 38148001792.0,
+      "totalCashPerShare": 4.07,
+      "totalDebt": 38712999936.0,
       "totalRevenue": 361808003072.0,
-      "debtToEquity": 14.31,
+      "debtToEquity": 14.52,
       "currentRatio": 4.08,
       "quickRatio": 3.29,
-      "bookValue": 11.06,
-      "sharesOutstanding": 24147000000.0,
-      "floatShares": 23188284580.0,
-      "impliedSharesOutstanding": 24147000000.0,
+      "bookValue": 11.08,
+      "sharesOutstanding": 24000000000.0,
+      "floatShares": 23086320000.0,
+      "impliedSharesOutstanding": 24000000000.0,
       "dividendRate": 1.0,
-      "dividendYield": 0.72,
-      "payoutRatio": 0.04,
+      "dividendYield": 0.8,
+      "payoutRatio": 0.06,
       "fiveYearAvgDividendYield": 0.03,
-      "targetHighPrice": 369.0,
+      "targetHighPrice": 350.0,
       "targetLowPrice": 130.0,
-      "targetMeanPrice": 238.25,
+      "targetMeanPrice": 232.6,
       "targetMedianPrice": 230.0,
-      "recommendationMean": 1.67,
-      "numberOfAnalystOpinions": 58.0,
+      "recommendationMean": 1.66,
+      "numberOfAnalystOpinions": 59.0,
       "beta": 2.32,
       "fiftyTwoWeekHigh": 243.37,
-      "fiftyTwoWeekLow": 124.5,
-      "fiftyDayAverage": 194.71,
-      "twoHundredDayAverage": 201.77,
-      "averageVolume": 196419653.0,
-      "averageDailyVolume10Day": 368425520.0,
-      "previousClose": 138.81,
-      "open": 129.6,
-      "regularMarketOpen": 129.6,
-      "dayHigh": 132.46,
-      "dayLow": 126.54,
-      "regularMarketDayHigh": 132.46,
-      "regularMarketDayLow": 126.54,
-      "regularMarketVolume": 211549068.0,
-      "averageVolume10days": 368425520.0,
-      "sharesShort": 305326286.0,
-      "sharesShortPreviousMonthDate": 1792022400.0,
-      "sharesShortPriorMonth": 301622687.0,
-      "dateShortInterest": 1794528000.0,
+      "fiftyTwoWeekLow": 123.88,
+      "fiftyDayAverage": 186.9,
+      "twoHundredDayAverage": 200.52,
+      "averageVolume": 207623995.0,
+      "averageDailyVolume10Day": 262207070.0,
+      "previousClose": 125.57,
+      "open": 125.33,
+      "regularMarketOpen": 125.33,
+      "dayHigh": 128.56,
+      "dayLow": 123.88,
+      "regularMarketDayHigh": 128.56,
+      "regularMarketDayLow": 123.88,
+      "regularMarketVolume": 177076164.0,
+      "averageVolume10days": 262207070.0,
+      "sharesShort": 333748482.0,
+      "sharesShortPreviousMonthDate": 1793318400.0,
+      "sharesShortPriorMonth": 279579505.0,
+      "dateShortInterest": 1795996800.0,
       "fullTimeEmployees": 42000.0,
       "industry": "Semiconductors",
       "currency": "USD",
       "recommendationKey": "buy",
       "exDividendDate": "2026-12-02",
       "lastDividendDate": "2026-12-02",
-      "latestPrice": 129.77,
+      "latestPrice": 128.06,
       "priceHistory": [
-        {
-          "date": "2025-12-08",
-          "close": 184.82
-        },
-        {
-          "date": "2025-12-09",
-          "close": 184.24
-        },
-        {
-          "date": "2025-12-10",
-          "close": 183.06
-        },
         {
           "date": "2025-12-11",
           "close": 180.22
@@ -1089,17 +2255,33 @@
         },
         {
           "date": "2026-12-07",
-          "close": 129.77
+          "close": 130.87
+        },
+        {
+          "date": "2026-12-08",
+          "close": 129.86
+        },
+        {
+          "date": "2026-12-09",
+          "close": 132.82
+        },
+        {
+          "date": "2026-12-10",
+          "close": 125.57
+        },
+        {
+          "date": "2026-12-11",
+          "close": 128.06
         }
       ],
       "nextEarningsDate": "2027-02-24",
-      "estimatedEPS": 2.88,
+      "estimatedEPS": 2.87,
       "recentEarnings": [
         {
           "reportedDate": "2026-11-17",
           "actualEPS": 2.68,
           "estimatedEPS": 2.48,
-          "surprisePercent": 8.27,
+          "surprisePercent": 8.28,
           "source": "Yahoo Finance"
         },
         {
@@ -1225,17 +2407,17 @@
     },
     {
       "ticker": "TSLA",
-      "fetchedAt": "2026-12-07T17:37:48.023027Z",
+      "fetchedAt": "2026-12-11T19:20:05.593565Z",
       "source": "Yahoo Finance",
       "company": "Tesla, Inc.",
       "sector": "Consumer Cyclical",
-      "marketCap": 1445653643264.0,
-      "enterpriseValue": 1594798112768.0,
-      "trailingPE": 401.9,
-      "forwardPE": 169.03,
-      "pegRatio": 41.87,
-      "priceToSalesTrailing12Months": 13.96,
-      "priceToBook": 16.19,
+      "marketCap": 1386976903168.0,
+      "enterpriseValue": 1346643951616.0,
+      "trailingPE": 389.88,
+      "forwardPE": 162.07,
+      "pegRatio": 35.95,
+      "priceToSalesTrailing12Months": 13.39,
+      "priceToBook": 15.53,
       "grossMargins": 0.19,
       "operatingMargins": 0.03,
       "profitMargins": 0.03,
@@ -1256,7 +2438,7 @@
       "quickRatio": 1.24,
       "bookValue": 22.59,
       "sharesOutstanding": 3952757946.0,
-      "floatShares": 2822427284.0,
+      "floatShares": 2822387756.0,
       "impliedSharesOutstanding": 3952757946.0,
       "dividendRate": null,
       "dividendYield": 0.0,
@@ -1264,48 +2446,36 @@
       "fiveYearAvgDividendYield": null,
       "targetHighPrice": 600.0,
       "targetLowPrice": 128.11,
-      "targetMeanPrice": 422.71,
-      "targetMedianPrice": 443.5,
-      "recommendationMean": 2.2,
-      "numberOfAnalystOpinions": 41.0,
+      "targetMeanPrice": 409.74,
+      "targetMedianPrice": 437.5,
+      "recommendationMean": 2.3,
+      "numberOfAnalystOpinions": 42.0,
       "beta": 1.71,
       "fiftyTwoWeekHigh": 498.83,
       "fiftyTwoWeekLow": 297.38,
-      "fiftyDayAverage": 382.28,
-      "twoHundredDayAverage": 381.15,
-      "averageVolume": 35887117.0,
-      "averageDailyVolume10Day": 34759570.0,
-      "previousClose": 410.65,
-      "open": 370.61,
-      "regularMarketOpen": 370.61,
-      "dayHigh": 371.6,
-      "dayLow": 357.69,
-      "regularMarketDayHigh": 371.6,
-      "regularMarketDayLow": 357.69,
-      "regularMarketVolume": 46276323.0,
-      "averageVolume10days": 34759570.0,
-      "sharesShort": 63648572.0,
-      "sharesShortPreviousMonthDate": 1792022400.0,
-      "sharesShortPriorMonth": 69350469.0,
-      "dateShortInterest": 1794528000.0,
+      "fiftyDayAverage": 382.13,
+      "twoHundredDayAverage": 380.11,
+      "averageVolume": 36570595.0,
+      "averageDailyVolume10Day": 37705920.0,
+      "previousClose": 347.87,
+      "open": 345.82,
+      "regularMarketOpen": 345.82,
+      "dayHigh": 352.95,
+      "dayLow": 343.6,
+      "regularMarketDayHigh": 352.95,
+      "regularMarketDayLow": 343.6,
+      "regularMarketVolume": 20437709.0,
+      "averageVolume10days": 37705920.0,
+      "sharesShort": 63279086.0,
+      "sharesShortPreviousMonthDate": 1793318400.0,
+      "sharesShortPriorMonth": 65956693.0,
+      "dateShortInterest": 1795996800.0,
       "fullTimeEmployees": 134785.0,
       "industry": "Auto Manufacturers",
       "currency": "USD",
       "recommendationKey": "buy",
-      "latestPrice": 365.73,
+      "latestPrice": 350.89,
       "priceHistory": [
-        {
-          "date": "2025-12-08",
-          "close": 439.58
-        },
-        {
-          "date": "2025-12-09",
-          "close": 445.17
-        },
-        {
-          "date": "2025-12-10",
-          "close": 451.45
-        },
         {
           "date": "2025-12-11",
           "close": 446.89
@@ -2296,7 +3466,23 @@
         },
         {
           "date": "2026-12-07",
-          "close": 365.73
+          "close": 368.12
+        },
+        {
+          "date": "2026-12-08",
+          "close": 364.7
+        },
+        {
+          "date": "2026-12-09",
+          "close": 349.02
+        },
+        {
+          "date": "2026-12-10",
+          "close": 347.87
+        },
+        {
+          "date": "2026-12-11",
+          "close": 350.89
         }
       ],
       "nextEarningsDate": "2027-01-27",
@@ -2409,17 +3595,17 @@
     },
     {
       "ticker": "NYT",
-      "fetchedAt": "2026-12-07T17:37:48.670307Z",
+      "fetchedAt": "2026-12-11T19:20:06.592553Z",
       "source": "Yahoo Finance",
       "company": "The New York Times Company",
       "sector": "Communication Services",
-      "marketCap": 11608328192.0,
-      "enterpriseValue": 10992228352.0,
-      "trailingPE": 29.04,
-      "forwardPE": 23.06,
-      "pegRatio": 1.35,
-      "priceToSalesTrailing12Months": 3.85,
-      "priceToBook": 5.69,
+      "marketCap": 11872971776.0,
+      "enterpriseValue": 11011417088.0,
+      "trailingPE": 29.7,
+      "forwardPE": 23.58,
+      "pegRatio": 1.37,
+      "priceToSalesTrailing12Months": 3.93,
+      "priceToBook": 5.82,
       "grossMargins": 0.51,
       "operatingMargins": 0.17,
       "profitMargins": 0.14,
@@ -2448,50 +3634,38 @@
       "fiveYearAvgDividendYield": 0.96,
       "targetHighPrice": 85.0,
       "targetLowPrice": 64.0,
-      "targetMeanPrice": 76.0,
+      "targetMeanPrice": 77.06,
       "targetMedianPrice": 76.0,
-      "recommendationMean": null,
+      "recommendationMean": 1.9,
       "numberOfAnalystOpinions": 9.0,
       "beta": 0.85,
       "fiftyTwoWeekHigh": 87.1,
       "fiftyTwoWeekLow": 58.87,
-      "fiftyDayAverage": 68.64,
-      "twoHundredDayAverage": 73.26,
-      "averageVolume": 2628849.0,
-      "averageDailyVolume10Day": 1851160.0,
-      "previousClose": 72.95,
-      "open": 73.79,
-      "regularMarketOpen": 73.79,
-      "dayHigh": 74.74,
-      "dayLow": 72.27,
-      "regularMarketDayHigh": 74.74,
-      "regularMarketDayLow": 72.27,
-      "regularMarketVolume": 263889.0,
-      "averageVolume10days": 1851160.0,
-      "sharesShort": 18419054.0,
-      "sharesShortPreviousMonthDate": 1792022400.0,
-      "sharesShortPriorMonth": 18693319.0,
-      "dateShortInterest": 1794528000.0,
+      "fiftyDayAverage": 69.42,
+      "twoHundredDayAverage": 73.19,
+      "averageVolume": 2620723.0,
+      "averageDailyVolume10Day": 1933690.0,
+      "previousClose": 73.07,
+      "open": 73.25,
+      "regularMarketOpen": 73.25,
+      "dayHigh": 74.79,
+      "dayLow": 73.34,
+      "regularMarketDayHigh": 74.79,
+      "regularMarketDayLow": 73.34,
+      "regularMarketVolume": 1499825.0,
+      "averageVolume10days": 1933690.0,
+      "sharesShort": 19360026.0,
+      "sharesShortPreviousMonthDate": 1793318400.0,
+      "sharesShortPriorMonth": 18606093.0,
+      "dateShortInterest": 1795996800.0,
       "fullTimeEmployees": 6000.0,
       "industry": "Publishing",
       "currency": "USD",
-      "recommendationKey": "none",
+      "recommendationKey": "buy",
       "exDividendDate": "2026-10-07",
       "lastDividendDate": "2026-10-07",
-      "latestPrice": 72.6,
+      "latestPrice": 74.25,
       "priceHistory": [
-        {
-          "date": "2025-12-08",
-          "close": 64.48
-        },
-        {
-          "date": "2025-12-09",
-          "close": 64.67
-        },
-        {
-          "date": "2025-12-10",
-          "close": 66.89
-        },
         {
           "date": "2025-12-11",
           "close": 66.94
@@ -3482,7 +4656,23 @@
         },
         {
           "date": "2026-12-07",
-          "close": 72.6
+          "close": 72.74
+        },
+        {
+          "date": "2026-12-08",
+          "close": 72.96
+        },
+        {
+          "date": "2026-12-09",
+          "close": 74.34
+        },
+        {
+          "date": "2026-12-10",
+          "close": 73.07
+        },
+        {
+          "date": "2026-12-11",
+          "close": 74.25
         }
       ],
       "nextEarningsDate": "2027-02-03",
@@ -3595,17 +4785,17 @@
     },
     {
       "ticker": "SPCX",
-      "fetchedAt": "2026-12-07T17:37:49.386564Z",
+      "fetchedAt": "2026-12-11T19:20:07.620218Z",
       "source": "Yahoo Finance",
       "company": "Space Exploration Technologies Corp.",
       "sector": "Industrials",
-      "marketCap": 1741364002816.0,
-      "enterpriseValue": 1742199193600.0,
-      "trailingPE": 557.48,
-      "forwardPE": 46.76,
+      "marketCap": 1914930069504.0,
+      "enterpriseValue": 1840118628352.0,
+      "trailingPE": 587.5,
+      "forwardPE": 51.42,
       "pegRatio": null,
-      "priceToSalesTrailing12Months": 54.34,
-      "priceToBook": 9.85,
+      "priceToSalesTrailing12Months": 59.76,
+      "priceToBook": 10.83,
       "grossMargins": 0.57,
       "operatingMargins": 0.02,
       "profitMargins": -0.09,
@@ -3626,7 +4816,7 @@
       "quickRatio": 2.94,
       "bookValue": 13.02,
       "sharesOutstanding": 8246541218.0,
-      "floatShares": 4344989712.0,
+      "floatShares": 4673515644.0,
       "impliedSharesOutstanding": 13581063709.0,
       "dividendRate": null,
       "dividendYield": 0.0,
@@ -3634,35 +4824,35 @@
       "fiveYearAvgDividendYield": null,
       "targetHighPrice": 800.0,
       "targetLowPrice": 70.0,
-      "targetMeanPrice": 255.19,
-      "targetMedianPrice": 247.5,
-      "recommendationMean": 1.68,
-      "numberOfAnalystOpinions": 38.0,
+      "targetMeanPrice": 252.42,
+      "targetMedianPrice": 245.0,
+      "recommendationMean": 1.74,
+      "numberOfAnalystOpinions": 39.0,
       "beta": null,
       "fiftyTwoWeekHigh": 225.64,
       "fiftyTwoWeekLow": 104.83,
-      "fiftyDayAverage": 144.78,
-      "twoHundredDayAverage": 143.86,
-      "averageVolume": 99741215.0,
-      "averageDailyVolume10Day": 90247980.0,
-      "previousClose": 132.01,
-      "open": 131.65,
-      "regularMarketOpen": 131.65,
-      "dayHigh": 132.72,
-      "dayLow": 126.88,
-      "regularMarketDayHigh": 132.72,
-      "regularMarketDayLow": 126.88,
-      "regularMarketVolume": 53757909.0,
-      "averageVolume10days": 90247980.0,
-      "sharesShort": 137068748.0,
-      "sharesShortPreviousMonthDate": 1792022400.0,
-      "sharesShortPriorMonth": 167294863.0,
-      "dateShortInterest": 1794528000.0,
+      "fiftyDayAverage": 143.7,
+      "twoHundredDayAverage": 143.59,
+      "averageVolume": 99345141.0,
+      "averageDailyVolume10Day": 80875740.0,
+      "previousClose": 139.22,
+      "open": 138.66,
+      "regularMarketOpen": 138.66,
+      "dayHigh": 142.45,
+      "dayLow": 136.6,
+      "regularMarketDayHigh": 142.45,
+      "regularMarketDayLow": 136.6,
+      "regularMarketVolume": 68778043.0,
+      "averageVolume10days": 80875740.0,
+      "sharesShort": 157505217.0,
+      "sharesShortPreviousMonthDate": 1793318400.0,
+      "sharesShortPriorMonth": 141051437.0,
+      "dateShortInterest": 1795996800.0,
       "fullTimeEmployees": 21000.0,
       "industry": "Aerospace & Defense",
       "currency": "USD",
       "recommendationKey": "buy",
-      "latestPrice": 128.22,
+      "latestPrice": 141.0,
       "priceHistory": [
         {
           "date": "2026-06-12",
@@ -4154,11 +5344,27 @@
         },
         {
           "date": "2026-12-07",
-          "close": 128.22
+          "close": 128.2
+        },
+        {
+          "date": "2026-12-08",
+          "close": 135.13
+        },
+        {
+          "date": "2026-12-09",
+          "close": 137.98
+        },
+        {
+          "date": "2026-12-10",
+          "close": 139.22
+        },
+        {
+          "date": "2026-12-11",
+          "close": 141.0
         }
       ],
       "nextEarningsDate": "2027-02-09",
-      "estimatedEPS": 0.41,
+      "estimatedEPS": 0.4,
       "recentEarnings": [
         {
           "reportedDate": "2026-10-20",
@@ -4209,17 +5415,17 @@
     },
     {
       "ticker": "CRWD",
-      "fetchedAt": "2026-12-07T17:37:50.078439Z",
+      "fetchedAt": "2026-12-11T19:20:08.590896Z",
       "source": "Yahoo Finance",
       "company": "CrowdStrike Holdings, Inc.",
       "sector": "Technology",
-      "marketCap": 252825944064.0,
-      "enterpriseValue": 270986543104.0,
-      "trailingPE": 2044.33,
-      "forwardPE": 147.85,
+      "marketCap": 238768603136.0,
+      "enterpriseValue": 237244809216.0,
+      "trailingPE": 1930.67,
+      "forwardPE": 139.63,
       "pegRatio": null,
-      "priceToSalesTrailing12Months": 44.01,
-      "priceToBook": 42.76,
+      "priceToSalesTrailing12Months": 41.56,
+      "priceToBook": 40.38,
       "grossMargins": 0.75,
       "operatingMargins": -0.01,
       "profitMargins": 0.02,
@@ -4240,7 +5446,7 @@
       "quickRatio": 1.38,
       "bookValue": 5.74,
       "sharesOutstanding": 1030596521.0,
-      "floatShares": 1014673805.0,
+      "floatShares": 1014694417.0,
       "impliedSharesOutstanding": 1030596521.0,
       "dividendRate": null,
       "dividendYield": 0.0,
@@ -4248,48 +5454,36 @@
       "fiveYearAvgDividendYield": null,
       "targetHighPrice": 320.0,
       "targetLowPrice": 174.0,
-      "targetMeanPrice": 252.55,
-      "targetMedianPrice": 254.0,
-      "recommendationMean": 1.6,
-      "numberOfAnalystOpinions": 47.0,
+      "targetMeanPrice": 254.99,
+      "targetMedianPrice": 257.5,
+      "recommendationMean": 1.59,
+      "numberOfAnalystOpinions": 48.0,
       "beta": 1.17,
       "fiftyTwoWeekHigh": 286.99,
       "fiftyTwoWeekLow": 85.68,
-      "fiftyDayAverage": 244.42,
-      "twoHundredDayAverage": 182.0,
-      "averageVolume": 10790330.0,
-      "averageDailyVolume10Day": 17037540.0,
-      "previousClose": 267.31,
-      "open": 268.14,
-      "regularMarketOpen": 268.14,
-      "dayHigh": 268.37,
-      "dayLow": 244.15,
-      "regularMarketDayHigh": 268.37,
-      "regularMarketDayLow": 244.15,
-      "regularMarketVolume": 6944176.0,
-      "averageVolume10days": 17037540.0,
-      "sharesShort": 22629556.0,
-      "sharesShortPreviousMonthDate": 1792022400.0,
-      "sharesShortPriorMonth": 24026908.0,
-      "dateShortInterest": 1794528000.0,
+      "fiftyDayAverage": 243.31,
+      "twoHundredDayAverage": 185.1,
+      "averageVolume": 11069066.0,
+      "averageDailyVolume10Day": 12834350.0,
+      "previousClose": 234.57,
+      "open": 233.53,
+      "regularMarketOpen": 233.53,
+      "dayHigh": 239.5,
+      "dayLow": 229.8,
+      "regularMarketDayHigh": 239.5,
+      "regularMarketDayLow": 229.8,
+      "regularMarketVolume": 4402073.0,
+      "averageVolume10days": 12834350.0,
+      "sharesShort": 29702089.0,
+      "sharesShortPreviousMonthDate": 1793318400.0,
+      "sharesShortPriorMonth": 21939047.0,
+      "dateShortInterest": 1795996800.0,
       "fullTimeEmployees": 12092.0,
       "industry": "Software - Infrastructure",
       "currency": "USD",
       "recommendationKey": "buy",
-      "latestPrice": 245.24,
+      "latestPrice": 231.7,
       "priceHistory": [
-        {
-          "date": "2025-12-08",
-          "close": 128.8
-        },
-        {
-          "date": "2025-12-09",
-          "close": 129.49
-        },
-        {
-          "date": "2025-12-10",
-          "close": 129.88
-        },
         {
           "date": "2025-12-11",
           "close": 129.41
@@ -5280,7 +6474,23 @@
         },
         {
           "date": "2026-12-07",
-          "close": 245.24
+          "close": 245.47
+        },
+        {
+          "date": "2026-12-08",
+          "close": 257.23
+        },
+        {
+          "date": "2026-12-09",
+          "close": 246.37
+        },
+        {
+          "date": "2026-12-10",
+          "close": 234.57
+        },
+        {
+          "date": "2026-12-11",
+          "close": 231.7
         }
       ],
       "nextEarningsDate": "2027-03-02",
@@ -5415,17 +6625,17 @@
     },
     {
       "ticker": "OKTA",
-      "fetchedAt": "2026-12-07T17:37:50.735519Z",
+      "fetchedAt": "2026-12-11T19:20:09.738706Z",
       "source": "Yahoo Finance",
       "company": "Okta, Inc.",
       "sector": "Technology",
-      "marketCap": 36650737664.0,
-      "enterpriseValue": 37763694592.0,
-      "trailingPE": 126.19,
-      "forwardPE": 47.81,
-      "pegRatio": 1.23,
-      "priceToSalesTrailing12Months": 11.58,
-      "priceToBook": 5.25,
+      "marketCap": 34200356864.0,
+      "enterpriseValue": 32142077952.0,
+      "trailingPE": 87.26,
+      "forwardPE": 44.61,
+      "pegRatio": 1.19,
+      "priceToSalesTrailing12Months": 10.81,
+      "priceToBook": 4.9,
       "grossMargins": 0.79,
       "operatingMargins": 0.1,
       "profitMargins": 0.12,
@@ -5452,50 +6662,38 @@
       "dividendYield": 0.0,
       "payoutRatio": 0.0,
       "fiveYearAvgDividendYield": null,
-      "targetHighPrice": 250.0,
+      "targetHighPrice": 260.0,
       "targetLowPrice": 177.0,
-      "targetMeanPrice": 225.31,
-      "targetMedianPrice": 229.0,
+      "targetMeanPrice": 226.61,
+      "targetMedianPrice": 230.0,
       "recommendationMean": 1.67,
       "numberOfAnalystOpinions": 42.0,
       "beta": 0.7,
       "fiftyTwoWeekHigh": 244.99,
       "fiftyTwoWeekLow": 62.66,
-      "fiftyDayAverage": 203.45,
-      "twoHundredDayAverage": 137.36,
-      "averageVolume": 4255380.0,
-      "averageDailyVolume10Day": 4417200.0,
-      "previousClose": 228.41,
-      "open": 231.69,
-      "regularMarketOpen": 231.69,
-      "dayHigh": 231.69,
-      "dayLow": 206.88,
-      "regularMarketDayHigh": 231.69,
-      "regularMarketDayLow": 206.88,
-      "regularMarketVolume": 1957940.0,
-      "averageVolume10days": 4417200.0,
-      "sharesShort": 6752829.0,
-      "sharesShortPreviousMonthDate": 1792022400.0,
-      "sharesShortPriorMonth": 6959996.0,
-      "dateShortInterest": 1794528000.0,
+      "fiftyDayAverage": 203.97,
+      "twoHundredDayAverage": 140.11,
+      "averageVolume": 4312609.0,
+      "averageDailyVolume10Day": 4868290.0,
+      "previousClose": 196.28,
+      "open": 193.35,
+      "regularMarketOpen": 193.35,
+      "dayHigh": 199.98,
+      "dayLow": 191.36,
+      "regularMarketDayHigh": 199.98,
+      "regularMarketDayLow": 191.36,
+      "regularMarketVolume": 1995902.0,
+      "averageVolume10days": 4868290.0,
+      "sharesShort": 7266922.0,
+      "sharesShortPreviousMonthDate": 1793318400.0,
+      "sharesShortPriorMonth": 6592564.0,
+      "dateShortInterest": 1795996800.0,
       "fullTimeEmployees": 6366.0,
       "industry": "Software - Infrastructure",
       "currency": "USD",
       "recommendationKey": "buy",
-      "latestPrice": 209.48,
+      "latestPrice": 195.47,
       "priceHistory": [
-        {
-          "date": "2025-12-08",
-          "close": 87.29
-        },
-        {
-          "date": "2025-12-09",
-          "close": 87.79
-        },
-        {
-          "date": "2025-12-10",
-          "close": 89.84
-        },
         {
           "date": "2025-12-11",
           "close": 90.59
@@ -6486,7 +7684,23 @@
         },
         {
           "date": "2026-12-07",
-          "close": 209.48
+          "close": 208.74
+        },
+        {
+          "date": "2026-12-08",
+          "close": 223.47
+        },
+        {
+          "date": "2026-12-09",
+          "close": 208.56
+        },
+        {
+          "date": "2026-12-10",
+          "close": 196.28
+        },
+        {
+          "date": "2026-12-11",
+          "close": 195.47
         }
       ],
       "nextEarningsDate": "2027-03-03",
@@ -6624,17 +7838,17 @@
     },
     {
       "ticker": "FOUR",
-      "fetchedAt": "2026-12-07T17:37:51.368450Z",
+      "fetchedAt": "2026-12-11T19:20:10.847421Z",
       "source": "Yahoo Finance",
       "company": "Shift4 Payments, Inc.",
       "sector": "Technology",
-      "marketCap": 3164133376.0,
-      "enterpriseValue": 8690298880.0,
-      "trailingPE": 51.49,
-      "forwardPE": 7.48,
-      "pegRatio": 0.83,
-      "priceToSalesTrailing12Months": 0.64,
-      "priceToBook": 6.8,
+      "marketCap": 3044222976.0,
+      "enterpriseValue": 8403263488.0,
+      "trailingPE": 49.54,
+      "forwardPE": 7.2,
+      "pegRatio": 0.81,
+      "priceToSalesTrailing12Months": 0.62,
+      "priceToBook": 6.54,
       "grossMargins": 0.35,
       "operatingMargins": 0.08,
       "profitMargins": 0.02,
@@ -6665,47 +7879,35 @@
       "targetLowPrice": 38.0,
       "targetMeanPrice": 49.18,
       "targetMedianPrice": 47.5,
-      "recommendationMean": null,
+      "recommendationMean": 2.15,
       "numberOfAnalystOpinions": 22.0,
       "beta": 1.42,
       "fiftyTwoWeekHigh": 70.74,
       "fiftyTwoWeekLow": 34.56,
-      "fiftyDayAverage": 40.53,
-      "twoHundredDayAverage": 44.22,
-      "averageVolume": 2184287.0,
-      "averageDailyVolume10Day": 1682830.0,
-      "previousClose": 43.73,
-      "open": 44.2,
-      "regularMarketOpen": 44.2,
-      "dayHigh": 44.45,
-      "dayLow": 41.52,
-      "regularMarketDayHigh": 44.45,
-      "regularMarketDayLow": 41.52,
-      "regularMarketVolume": 531851.0,
-      "averageVolume10days": 1682830.0,
-      "sharesShort": 15910698.0,
-      "sharesShortPreviousMonthDate": 1792022400.0,
-      "sharesShortPriorMonth": 13989027.0,
-      "dateShortInterest": 1794528000.0,
+      "fiftyDayAverage": 40.86,
+      "twoHundredDayAverage": 43.89,
+      "averageVolume": 2129068.0,
+      "averageDailyVolume10Day": 1460440.0,
+      "previousClose": 39.9,
+      "open": 40.0,
+      "regularMarketOpen": 40.0,
+      "dayHigh": 40.88,
+      "dayLow": 39.12,
+      "regularMarketDayHigh": 40.88,
+      "regularMarketDayLow": 39.12,
+      "regularMarketVolume": 488845.0,
+      "averageVolume10days": 1460440.0,
+      "sharesShort": 16054375.0,
+      "sharesShortPreviousMonthDate": 1793318400.0,
+      "sharesShortPriorMonth": 13987280.0,
+      "dateShortInterest": 1795996800.0,
       "fullTimeEmployees": 6300.0,
       "industry": "Software - Infrastructure",
       "currency": "USD",
-      "recommendationKey": "none",
+      "recommendationKey": "buy",
       "exDividendDate": "2026-10-15",
-      "latestPrice": 42.22,
+      "latestPrice": 40.62,
       "priceHistory": [
-        {
-          "date": "2025-12-08",
-          "close": 66.79
-        },
-        {
-          "date": "2025-12-09",
-          "close": 66.9
-        },
-        {
-          "date": "2025-12-10",
-          "close": 68.82
-        },
         {
           "date": "2025-12-11",
           "close": 68.99
@@ -7696,7 +8898,23 @@
         },
         {
           "date": "2026-12-07",
-          "close": 42.22
+          "close": 42.13
+        },
+        {
+          "date": "2026-12-08",
+          "close": 41.5
+        },
+        {
+          "date": "2026-12-09",
+          "close": 41.68
+        },
+        {
+          "date": "2026-12-10",
+          "close": 39.9
+        },
+        {
+          "date": "2026-12-11",
+          "close": 40.62
         }
       ],
       "nextEarningsDate": "2027-02-25",
@@ -7805,17 +9023,17 @@
     },
     {
       "ticker": "DAL",
-      "fetchedAt": "2026-12-07T17:37:52.205346Z",
+      "fetchedAt": "2026-12-11T19:20:11.927934Z",
       "source": "Yahoo Finance",
       "company": "Delta Air Lines, Inc.",
       "sector": "Industrials",
-      "marketCap": 53359984640.0,
-      "enterpriseValue": 70708461568.0,
-      "trailingPE": 15.84,
-      "forwardPE": 11.01,
-      "pegRatio": 1.87,
-      "priceToSalesTrailing12Months": 0.74,
-      "priceToBook": 2.36,
+      "marketCap": 56817315840.0,
+      "enterpriseValue": 68601425920.0,
+      "trailingPE": 16.9,
+      "forwardPE": 11.56,
+      "pegRatio": 1.77,
+      "priceToSalesTrailing12Months": 0.79,
+      "priceToBook": 2.51,
       "grossMargins": 0.18,
       "operatingMargins": 0.07,
       "profitMargins": 0.05,
@@ -7839,55 +9057,43 @@
       "floatShares": 650164675.0,
       "impliedSharesOutstanding": 657912380.0,
       "dividendRate": 0.86,
-      "dividendYield": 1.03,
+      "dividendYield": 1.07,
       "payoutRatio": 0.16,
       "fiveYearAvgDividendYield": 2.12,
       "targetHighPrice": 125.0,
       "targetLowPrice": 53.0,
-      "targetMeanPrice": 101.86,
-      "targetMedianPrice": 102.3,
+      "targetMeanPrice": 102.15,
+      "targetMedianPrice": 104.3,
       "recommendationMean": 1.32,
       "numberOfAnalystOpinions": 24.0,
       "beta": 1.39,
       "fiftyTwoWeekHigh": 95.68,
       "fiftyTwoWeekLow": 55.28,
-      "fiftyDayAverage": 82.93,
-      "twoHundredDayAverage": 78.59,
-      "averageVolume": 6619836.0,
-      "averageDailyVolume10Day": 4630000.0,
-      "previousClose": 83.38,
-      "open": 83.57,
-      "regularMarketOpen": 83.57,
-      "dayHigh": 83.5,
-      "dayLow": 81.09,
-      "regularMarketDayHigh": 83.5,
-      "regularMarketDayLow": 81.09,
-      "regularMarketVolume": 1413391.0,
-      "averageVolume10days": 4630000.0,
-      "sharesShort": 15421452.0,
-      "sharesShortPreviousMonthDate": 1792022400.0,
-      "sharesShortPriorMonth": 21112539.0,
-      "dateShortInterest": 1794528000.0,
+      "fiftyDayAverage": 82.63,
+      "twoHundredDayAverage": 78.82,
+      "averageVolume": 6614273.0,
+      "averageDailyVolume10Day": 4418380.0,
+      "previousClose": 80.16,
+      "open": 83.5,
+      "regularMarketOpen": 83.5,
+      "dayHigh": 87.08,
+      "dayLow": 83.06,
+      "regularMarketDayHigh": 87.08,
+      "regularMarketDayLow": 83.06,
+      "regularMarketVolume": 5707802.0,
+      "averageVolume10days": 4418380.0,
+      "sharesShort": 16245704.0,
+      "sharesShortPreviousMonthDate": 1793318400.0,
+      "sharesShortPriorMonth": 15990280.0,
+      "dateShortInterest": 1795996800.0,
       "fullTimeEmployees": 100000.0,
       "industry": "Airlines",
       "currency": "USD",
       "recommendationKey": "strong_buy",
       "exDividendDate": "2026-10-15",
       "lastDividendDate": "2026-10-15",
-      "latestPrice": 81.11,
+      "latestPrice": 86.36,
       "priceHistory": [
-        {
-          "date": "2025-12-08",
-          "close": 66.51
-        },
-        {
-          "date": "2025-12-09",
-          "close": 66.7
-        },
-        {
-          "date": "2025-12-10",
-          "close": 69.19
-        },
         {
           "date": "2025-12-11",
           "close": 69.81
@@ -8878,11 +10084,27 @@
         },
         {
           "date": "2026-12-07",
-          "close": 81.11
+          "close": 80.61
+        },
+        {
+          "date": "2026-12-08",
+          "close": 79.44
+        },
+        {
+          "date": "2026-12-09",
+          "close": 82.14
+        },
+        {
+          "date": "2026-12-10",
+          "close": 80.16
+        },
+        {
+          "date": "2026-12-11",
+          "close": 86.36
         }
       ],
       "nextEarningsDate": "2027-01-13",
-      "estimatedEPS": 1.44,
+      "estimatedEPS": 1.43,
       "recentEarnings": [
         {
           "reportedDate": "2026-10-09",
@@ -8979,17 +10201,17 @@
     },
     {
       "ticker": "ANT",
-      "fetchedAt": "2026-12-07T17:37:52.944976Z",
+      "fetchedAt": "2026-12-11T19:20:12.903127Z",
       "source": "Yahoo Finance",
       "company": "Anthropic, PBC Class A Common Stock",
       "sector": "Technology",
-      "marketCap": 1540104650752.0,
-      "enterpriseValue": 437779300352.0,
+      "marketCap": 1599051399168.0,
+      "enterpriseValue": 416224870400.0,
       "trailingPE": null,
-      "forwardPE": 230.98,
+      "forwardPE": 248.17,
       "pegRatio": null,
-      "priceToSalesTrailing12Months": 43.65,
-      "priceToBook": -1.69,
+      "priceToSalesTrailing12Months": 45.32,
+      "priceToBook": -1.76,
       "grossMargins": 0.22,
       "operatingMargins": -0.12,
       "profitMargins": 0.0,
@@ -9018,35 +10240,35 @@
       "fiveYearAvgDividendYield": null,
       "targetHighPrice": 300.0,
       "targetLowPrice": 90.0,
-      "targetMeanPrice": 131.09,
+      "targetMeanPrice": 133.5,
       "targetMedianPrice": 125.0,
-      "recommendationMean": 1.67,
-      "numberOfAnalystOpinions": 17.0,
+      "recommendationMean": 1.63,
+      "numberOfAnalystOpinions": 19.0,
       "beta": null,
       "fiftyTwoWeekHigh": 128.27,
       "fiftyTwoWeekLow": 73.85,
-      "fiftyDayAverage": 100.58,
-      "twoHundredDayAverage": 100.58,
-      "averageVolume": 301846200.0,
-      "averageDailyVolume10Day": 246299590.0,
-      "previousClose": 126.0,
-      "open": 118.79,
-      "regularMarketOpen": 118.79,
-      "dayHigh": 120.15,
-      "dayLow": 113.73,
-      "regularMarketDayHigh": 120.15,
-      "regularMarketDayLow": 113.73,
-      "regularMarketVolume": 75640786.0,
-      "averageVolume10days": 246299590.0,
-      "sharesShort": null,
+      "fiftyDayAverage": 104.9,
+      "twoHundredDayAverage": 104.9,
+      "averageVolume": 245961026.0,
+      "averageDailyVolume10Day": 157075450.0,
+      "previousClose": 116.2,
+      "open": 117.55,
+      "regularMarketOpen": 117.55,
+      "dayHigh": 121.05,
+      "dayLow": 114.55,
+      "regularMarketDayHigh": 121.05,
+      "regularMarketDayLow": 114.55,
+      "regularMarketVolume": 55626871.0,
+      "averageVolume10days": 157075450.0,
+      "sharesShort": 109931786.0,
       "sharesShortPreviousMonthDate": null,
       "sharesShortPriorMonth": null,
-      "dateShortInterest": null,
+      "dateShortInterest": 1795996800.0,
       "fullTimeEmployees": 5300.0,
       "industry": "Software - Application",
       "currency": "USD",
       "recommendationKey": "buy",
-      "latestPrice": 115.23,
+      "latestPrice": 119.63,
       "priceHistory": [
         {
           "date": "2026-11-19",
@@ -9094,7 +10316,23 @@
         },
         {
           "date": "2026-12-07",
-          "close": 115.23
+          "close": 115.68
+        },
+        {
+          "date": "2026-12-08",
+          "close": 116.8
+        },
+        {
+          "date": "2026-12-09",
+          "close": 118.47
+        },
+        {
+          "date": "2026-12-10",
+          "close": 116.2
+        },
+        {
+          "date": "2026-12-11",
+          "close": 119.63
         }
       ],
       "recentEarnings": [
@@ -9217,15 +10455,15 @@
     },
     {
       "ticker": "BYDIF",
-      "fetchedAt": "2026-12-07T17:37:53.613689Z",
+      "fetchedAt": "2026-12-11T19:20:13.917439Z",
       "source": "Yahoo Finance",
       "company": "BYD Electronic (International) Company Limited",
       "sector": "Technology",
       "marketCap": 5053744128.0,
-      "enterpriseValue": 91800944.0,
+      "enterpriseValue": -5762810.0,
       "trailingPE": 16.07,
       "forwardPE": null,
-      "pegRatio": 3.11,
+      "pegRatio": 3.13,
       "priceToSalesTrailing12Months": 0.03,
       "priceToBook": 0.98,
       "grossMargins": 0.05,
@@ -9251,7 +10489,7 @@
       "floatShares": 650567735.0,
       "impliedSharesOutstanding": 2246108500.0,
       "dividendRate": 0.02,
-      "dividendYield": 1.03,
+      "dividendYield": 1.06,
       "payoutRatio": 0.16,
       "fiveYearAvgDividendYield": 0.87,
       "targetHighPrice": null,
@@ -9262,20 +10500,20 @@
       "numberOfAnalystOpinions": null,
       "beta": 0.36,
       "fiftyTwoWeekHigh": 4.72,
-      "fiftyTwoWeekLow": 2.16,
-      "fiftyDayAverage": 2.66,
-      "twoHundredDayAverage": 3.19,
-      "averageVolume": 10747.0,
-      "averageDailyVolume10Day": 4770.0,
-      "previousClose": 2.24,
-      "open": 2.24,
-      "regularMarketOpen": 2.24,
+      "fiftyTwoWeekLow": 2.08,
+      "fiftyDayAverage": 2.61,
+      "twoHundredDayAverage": 3.15,
+      "averageVolume": 7568.0,
+      "averageDailyVolume10Day": 2870.0,
+      "previousClose": 2.25,
+      "open": 2.25,
+      "regularMarketOpen": 2.25,
       "dayHigh": 2.25,
-      "dayLow": 2.24,
+      "dayLow": 2.25,
       "regularMarketDayHigh": 2.25,
-      "regularMarketDayLow": 2.24,
-      "regularMarketVolume": 5500.0,
-      "averageVolume10days": 4770.0,
+      "regularMarketDayLow": 2.25,
+      "regularMarketVolume": 200.0,
+      "averageVolume10days": 2870.0,
       "sharesShort": null,
       "sharesShortPreviousMonthDate": null,
       "sharesShortPriorMonth": null,
@@ -9286,20 +10524,8 @@
       "recommendationKey": "none",
       "exDividendDate": "2026-06-11",
       "lastDividendDate": "2025-06-10",
-      "latestPrice": 2.21,
+      "latestPrice": 2.25,
       "priceHistory": [
-        {
-          "date": "2025-12-08",
-          "close": 4.36
-        },
-        {
-          "date": "2025-12-09",
-          "close": 4.36
-        },
-        {
-          "date": "2025-12-10",
-          "close": 4.37
-        },
         {
           "date": "2025-12-11",
           "close": 4.35
@@ -10287,6 +11513,26 @@
         {
           "date": "2026-12-04",
           "close": 2.21
+        },
+        {
+          "date": "2026-12-07",
+          "close": 2.25
+        },
+        {
+          "date": "2026-12-08",
+          "close": 2.25
+        },
+        {
+          "date": "2026-12-09",
+          "close": 2.15
+        },
+        {
+          "date": "2026-12-10",
+          "close": 2.17
+        },
+        {
+          "date": "2026-12-11",
+          "close": 2.25
         }
       ],
       "nextEarningsDate": "2027-03-31",
@@ -10333,17 +11579,17 @@
     },
     {
       "ticker": "NYC",
-      "fetchedAt": "2026-12-07T17:37:54.188892Z",
+      "fetchedAt": "2026-12-11T19:20:14.956507Z",
       "source": "Yahoo Finance",
       "company": "American Strategic Investment Co.",
       "sector": "Real Estate",
-      "marketCap": 17522070.0,
-      "enterpriseValue": 265841200.0,
+      "marketCap": 16808342.0,
+      "enterpriseValue": 266162384.0,
       "trailingPE": null,
-      "forwardPE": 3.51,
+      "forwardPE": 3.36,
       "pegRatio": null,
-      "priceToSalesTrailing12Months": 0.62,
-      "priceToBook": 0.35,
+      "priceToSalesTrailing12Months": 0.59,
+      "priceToBook": 0.33,
       "grossMargins": 0.15,
       "operatingMargins": -0.51,
       "profitMargins": -1.04,
@@ -10379,42 +11625,30 @@
       "beta": 0.19,
       "fiftyTwoWeekHigh": 13.97,
       "fiftyTwoWeekLow": 4.5,
-      "fiftyDayAverage": 5.67,
-      "twoHundredDayAverage": 7.5,
-      "averageVolume": 9496.0,
-      "averageDailyVolume10Day": 8140.0,
-      "previousClose": 4.81,
-      "open": 4.91,
-      "regularMarketOpen": 4.91,
-      "dayHigh": 4.91,
-      "dayLow": 4.91,
-      "regularMarketDayHigh": 4.91,
-      "regularMarketDayLow": 4.91,
-      "regularMarketVolume": 1033.0,
-      "averageVolume10days": 8140.0,
-      "sharesShort": 8366.0,
-      "sharesShortPreviousMonthDate": 1792022400.0,
-      "sharesShortPriorMonth": 9358.0,
-      "dateShortInterest": 1794528000.0,
+      "fiftyDayAverage": 5.56,
+      "twoHundredDayAverage": 7.42,
+      "averageVolume": 7622.0,
+      "averageDailyVolume10Day": 3670.0,
+      "previousClose": 4.9,
+      "open": 4.9,
+      "regularMarketOpen": 4.9,
+      "dayHigh": 4.9,
+      "dayLow": 4.71,
+      "regularMarketDayHigh": 4.9,
+      "regularMarketDayLow": 4.71,
+      "regularMarketVolume": 1207.0,
+      "averageVolume10days": 3670.0,
+      "sharesShort": 5675.0,
+      "sharesShortPreviousMonthDate": 1793318400.0,
+      "sharesShortPriorMonth": 9081.0,
+      "dateShortInterest": 1795996800.0,
       "industry": "Real Estate Services",
       "currency": "USD",
       "recommendationKey": "none",
       "exDividendDate": "2022-04-08",
       "lastDividendDate": "2022-04-08",
-      "latestPrice": 4.81,
+      "latestPrice": 4.71,
       "priceHistory": [
-        {
-          "date": "2025-12-08",
-          "close": 7.64
-        },
-        {
-          "date": "2025-12-09",
-          "close": 8.2
-        },
-        {
-          "date": "2025-12-10",
-          "close": 7.54
-        },
         {
           "date": "2025-12-11",
           "close": 7.9
@@ -11402,6 +12636,26 @@
         {
           "date": "2026-12-04",
           "close": 4.81
+        },
+        {
+          "date": "2026-12-07",
+          "close": 4.84
+        },
+        {
+          "date": "2026-12-08",
+          "close": 4.67
+        },
+        {
+          "date": "2026-12-09",
+          "close": 4.9
+        },
+        {
+          "date": "2026-12-10",
+          "close": 4.9
+        },
+        {
+          "date": "2026-12-11",
+          "close": 4.71
         }
       ],
       "nextEarningsDate": "2027-03-17",
@@ -11484,6 +12738,1192 @@
           "sgaExpense": 1754000.0,
           "operatingCashFlow": 777000.0,
           "depreciationAndAmortization": 3086000.0
+        }
+      ],
+      "quarterlySource": "SEC EDGAR"
+    },
+    {
+      "ticker": "IREN",
+      "fetchedAt": "2026-12-11T19:20:15.990430Z",
+      "source": "Yahoo Finance",
+      "company": "IREN Limited",
+      "sector": "Financial Services",
+      "marketCap": 5264153088.0,
+      "enterpriseValue": 12523670528.0,
+      "trailingPE": null,
+      "forwardPE": 45.94,
+      "pegRatio": null,
+      "priceToSalesTrailing12Months": 7.57,
+      "priceToBook": 0.99,
+      "grossMargins": 0.73,
+      "operatingMargins": -0.73,
+      "profitMargins": -1.94,
+      "returnOnAssets": -0.03,
+      "returnOnEquity": -0.34,
+      "revenueGrowth": -0.05,
+      "earningsGrowth": null,
+      "revenuePerShare": 2.0,
+      "freeCashflow": -8780918784.0,
+      "operatingCashflow": 2487418112.0,
+      "grossProfits": 510300992.0,
+      "totalCash": 3521999872.0,
+      "totalCashPerShare": 8.3,
+      "totalDebt": 10215000064.0,
+      "totalRevenue": 695006976.0,
+      "debtToEquity": 199.67,
+      "currentRatio": 1.6,
+      "quickRatio": 0.98,
+      "bookValue": 12.57,
+      "sharesOutstanding": 424357381.0,
+      "floatShares": 408134198.0,
+      "impliedSharesOutstanding": 424357381.0,
+      "dividendRate": null,
+      "dividendYield": 0.0,
+      "payoutRatio": 0.0,
+      "fiveYearAvgDividendYield": null,
+      "targetHighPrice": 80.0,
+      "targetLowPrice": 23.0,
+      "targetMeanPrice": 49.72,
+      "targetMedianPrice": 55.0,
+      "recommendationMean": 1.55,
+      "numberOfAnalystOpinions": 21.0,
+      "beta": 4.43,
+      "fiftyTwoWeekHigh": 70.71,
+      "fiftyTwoWeekLow": 11.34,
+      "fiftyDayAverage": 23.27,
+      "twoHundredDayAverage": 39.89,
+      "averageVolume": 63180349.0,
+      "averageDailyVolume10Day": 71396200.0,
+      "previousClose": 13.74,
+      "open": 13.96,
+      "regularMarketOpen": 13.96,
+      "dayHigh": 14.03,
+      "dayLow": 12.26,
+      "regularMarketDayHigh": 14.03,
+      "regularMarketDayLow": 12.26,
+      "regularMarketVolume": 63061899.0,
+      "averageVolume10days": 71396200.0,
+      "sharesShort": 129109018.0,
+      "sharesShortPreviousMonthDate": 1793318400.0,
+      "sharesShortPriorMonth": 94679895.0,
+      "dateShortInterest": 1795996800.0,
+      "fullTimeEmployees": 685.0,
+      "industry": "Capital Markets",
+      "currency": "USD",
+      "recommendationKey": "buy",
+      "latestPrice": 12.4,
+      "priceHistory": [
+        {
+          "date": "2025-12-11",
+          "close": 43.94
+        },
+        {
+          "date": "2025-12-12",
+          "close": 40.13
+        },
+        {
+          "date": "2025-12-15",
+          "close": 35.48
+        },
+        {
+          "date": "2025-12-16",
+          "close": 36.59
+        },
+        {
+          "date": "2025-12-17",
+          "close": 33.78
+        },
+        {
+          "date": "2025-12-18",
+          "close": 35.8
+        },
+        {
+          "date": "2025-12-19",
+          "close": 39.92
+        },
+        {
+          "date": "2025-12-22",
+          "close": 42.04
+        },
+        {
+          "date": "2025-12-23",
+          "close": 42.07
+        },
+        {
+          "date": "2025-12-24",
+          "close": 41.98
+        },
+        {
+          "date": "2025-12-26",
+          "close": 40.3
+        },
+        {
+          "date": "2025-12-29",
+          "close": 39.41
+        },
+        {
+          "date": "2025-12-30",
+          "close": 38.3
+        },
+        {
+          "date": "2025-12-31",
+          "close": 37.77
+        },
+        {
+          "date": "2026-01-02",
+          "close": 42.7
+        },
+        {
+          "date": "2026-01-05",
+          "close": 48.24
+        },
+        {
+          "date": "2026-01-06",
+          "close": 45.91
+        },
+        {
+          "date": "2026-01-07",
+          "close": 43.62
+        },
+        {
+          "date": "2026-01-08",
+          "close": 45.68
+        },
+        {
+          "date": "2026-01-09",
+          "close": 46.03
+        },
+        {
+          "date": "2026-01-12",
+          "close": 50.33
+        },
+        {
+          "date": "2026-01-13",
+          "close": 52.99
+        },
+        {
+          "date": "2026-01-14",
+          "close": 52.88
+        },
+        {
+          "date": "2026-01-15",
+          "close": 51.89
+        },
+        {
+          "date": "2026-01-16",
+          "close": 57.82
+        },
+        {
+          "date": "2026-01-20",
+          "close": 54.26
+        },
+        {
+          "date": "2026-01-21",
+          "close": 53.48
+        },
+        {
+          "date": "2026-01-22",
+          "close": 52.26
+        },
+        {
+          "date": "2026-01-23",
+          "close": 56.68
+        },
+        {
+          "date": "2026-01-26",
+          "close": 52.36
+        },
+        {
+          "date": "2026-01-27",
+          "close": 59.99
+        },
+        {
+          "date": "2026-01-28",
+          "close": 62.94
+        },
+        {
+          "date": "2026-01-29",
+          "close": 59.84
+        },
+        {
+          "date": "2026-01-30",
+          "close": 53.74
+        },
+        {
+          "date": "2026-02-02",
+          "close": 53.08
+        },
+        {
+          "date": "2026-02-03",
+          "close": 54.39
+        },
+        {
+          "date": "2026-02-04",
+          "close": 44.94
+        },
+        {
+          "date": "2026-02-05",
+          "close": 39.79
+        },
+        {
+          "date": "2026-02-06",
+          "close": 41.83
+        },
+        {
+          "date": "2026-02-09",
+          "close": 46.15
+        },
+        {
+          "date": "2026-02-10",
+          "close": 42.93
+        },
+        {
+          "date": "2026-02-11",
+          "close": 42.67
+        },
+        {
+          "date": "2026-02-12",
+          "close": 40.03
+        },
+        {
+          "date": "2026-02-13",
+          "close": 42.22
+        },
+        {
+          "date": "2026-02-17",
+          "close": 40.97
+        },
+        {
+          "date": "2026-02-18",
+          "close": 42.08
+        },
+        {
+          "date": "2026-02-19",
+          "close": 43.29
+        },
+        {
+          "date": "2026-02-20",
+          "close": 39.98
+        },
+        {
+          "date": "2026-02-23",
+          "close": 42.36
+        },
+        {
+          "date": "2026-02-24",
+          "close": 45.45
+        },
+        {
+          "date": "2026-02-25",
+          "close": 44.03
+        },
+        {
+          "date": "2026-02-26",
+          "close": 44.24
+        },
+        {
+          "date": "2026-02-27",
+          "close": 40.95
+        },
+        {
+          "date": "2026-03-02",
+          "close": 41.39
+        },
+        {
+          "date": "2026-03-03",
+          "close": 38.85
+        },
+        {
+          "date": "2026-03-04",
+          "close": 43.84
+        },
+        {
+          "date": "2026-03-05",
+          "close": 40.12
+        },
+        {
+          "date": "2026-03-06",
+          "close": 36.7
+        },
+        {
+          "date": "2026-03-09",
+          "close": 38.84
+        },
+        {
+          "date": "2026-03-10",
+          "close": 38.12
+        },
+        {
+          "date": "2026-03-11",
+          "close": 41.98
+        },
+        {
+          "date": "2026-03-12",
+          "close": 41.37
+        },
+        {
+          "date": "2026-03-13",
+          "close": 41.58
+        },
+        {
+          "date": "2026-03-16",
+          "close": 44.94
+        },
+        {
+          "date": "2026-03-17",
+          "close": 42.96
+        },
+        {
+          "date": "2026-03-18",
+          "close": 42.21
+        },
+        {
+          "date": "2026-03-19",
+          "close": 41.66
+        },
+        {
+          "date": "2026-03-20",
+          "close": 41.29
+        },
+        {
+          "date": "2026-03-23",
+          "close": 42.16
+        },
+        {
+          "date": "2026-03-24",
+          "close": 41.12
+        },
+        {
+          "date": "2026-03-25",
+          "close": 41.43
+        },
+        {
+          "date": "2026-03-26",
+          "close": 37.45
+        },
+        {
+          "date": "2026-03-27",
+          "close": 35.09
+        },
+        {
+          "date": "2026-03-30",
+          "close": 31.62
+        },
+        {
+          "date": "2026-03-31",
+          "close": 34.28
+        },
+        {
+          "date": "2026-04-01",
+          "close": 34.09
+        },
+        {
+          "date": "2026-04-02",
+          "close": 34.77
+        },
+        {
+          "date": "2026-04-06",
+          "close": 35.13
+        },
+        {
+          "date": "2026-04-07",
+          "close": 35.74
+        },
+        {
+          "date": "2026-04-08",
+          "close": 36.83
+        },
+        {
+          "date": "2026-04-09",
+          "close": 37.06
+        },
+        {
+          "date": "2026-04-10",
+          "close": 39.32
+        },
+        {
+          "date": "2026-04-13",
+          "close": 43.07
+        },
+        {
+          "date": "2026-04-14",
+          "close": 47.37
+        },
+        {
+          "date": "2026-04-15",
+          "close": 48.82
+        },
+        {
+          "date": "2026-04-16",
+          "close": 47.7
+        },
+        {
+          "date": "2026-04-17",
+          "close": 48.12
+        },
+        {
+          "date": "2026-04-20",
+          "close": 48.72
+        },
+        {
+          "date": "2026-04-21",
+          "close": 45.17
+        },
+        {
+          "date": "2026-04-22",
+          "close": 48.39
+        },
+        {
+          "date": "2026-04-23",
+          "close": 52.02
+        },
+        {
+          "date": "2026-04-24",
+          "close": 50.64
+        },
+        {
+          "date": "2026-04-27",
+          "close": 48.36
+        },
+        {
+          "date": "2026-04-28",
+          "close": 44.44
+        },
+        {
+          "date": "2026-04-29",
+          "close": 42.86
+        },
+        {
+          "date": "2026-04-30",
+          "close": 45.51
+        },
+        {
+          "date": "2026-05-01",
+          "close": 45.66
+        },
+        {
+          "date": "2026-05-04",
+          "close": 49.48
+        },
+        {
+          "date": "2026-05-05",
+          "close": 54.74
+        },
+        {
+          "date": "2026-05-06",
+          "close": 60.98
+        },
+        {
+          "date": "2026-05-07",
+          "close": 56.85
+        },
+        {
+          "date": "2026-05-08",
+          "close": 61.2
+        },
+        {
+          "date": "2026-05-11",
+          "close": 55.15
+        },
+        {
+          "date": "2026-05-12",
+          "close": 56.56
+        },
+        {
+          "date": "2026-05-13",
+          "close": 55.17
+        },
+        {
+          "date": "2026-05-14",
+          "close": 58.4
+        },
+        {
+          "date": "2026-05-15",
+          "close": 52.94
+        },
+        {
+          "date": "2026-05-18",
+          "close": 50.46
+        },
+        {
+          "date": "2026-05-19",
+          "close": 47.74
+        },
+        {
+          "date": "2026-05-20",
+          "close": 52.71
+        },
+        {
+          "date": "2026-05-21",
+          "close": 58.06
+        },
+        {
+          "date": "2026-05-22",
+          "close": 56.83
+        },
+        {
+          "date": "2026-05-26",
+          "close": 59.78
+        },
+        {
+          "date": "2026-05-27",
+          "close": 67.84
+        },
+        {
+          "date": "2026-05-28",
+          "close": 64.05
+        },
+        {
+          "date": "2026-05-29",
+          "close": 63.54
+        },
+        {
+          "date": "2026-06-01",
+          "close": 65.33
+        },
+        {
+          "date": "2026-06-02",
+          "close": 66.6
+        },
+        {
+          "date": "2026-06-03",
+          "close": 65.48
+        },
+        {
+          "date": "2026-06-04",
+          "close": 61.86
+        },
+        {
+          "date": "2026-06-05",
+          "close": 54.35
+        },
+        {
+          "date": "2026-06-08",
+          "close": 59.19
+        },
+        {
+          "date": "2026-06-09",
+          "close": 54.02
+        },
+        {
+          "date": "2026-06-10",
+          "close": 51.52
+        },
+        {
+          "date": "2026-06-11",
+          "close": 56.71
+        },
+        {
+          "date": "2026-06-12",
+          "close": 59.77
+        },
+        {
+          "date": "2026-06-15",
+          "close": 60.85
+        },
+        {
+          "date": "2026-06-16",
+          "close": 59.18
+        },
+        {
+          "date": "2026-06-17",
+          "close": 58.11
+        },
+        {
+          "date": "2026-06-18",
+          "close": 59.96
+        },
+        {
+          "date": "2026-06-22",
+          "close": 56.87
+        },
+        {
+          "date": "2026-06-23",
+          "close": 54.72
+        },
+        {
+          "date": "2026-06-24",
+          "close": 50.3
+        },
+        {
+          "date": "2026-06-25",
+          "close": 47.74
+        },
+        {
+          "date": "2026-06-26",
+          "close": 47.21
+        },
+        {
+          "date": "2026-06-29",
+          "close": 45.91
+        },
+        {
+          "date": "2026-06-30",
+          "close": 45.73
+        },
+        {
+          "date": "2026-07-01",
+          "close": 43.32
+        },
+        {
+          "date": "2026-07-02",
+          "close": 38.82
+        },
+        {
+          "date": "2026-07-06",
+          "close": 43.91
+        },
+        {
+          "date": "2026-07-07",
+          "close": 39.81
+        },
+        {
+          "date": "2026-07-08",
+          "close": 43.01
+        },
+        {
+          "date": "2026-07-09",
+          "close": 41.72
+        },
+        {
+          "date": "2026-07-10",
+          "close": 41.14
+        },
+        {
+          "date": "2026-07-13",
+          "close": 38.98
+        },
+        {
+          "date": "2026-07-14",
+          "close": 38.59
+        },
+        {
+          "date": "2026-07-15",
+          "close": 38.28
+        },
+        {
+          "date": "2026-07-16",
+          "close": 34.83
+        },
+        {
+          "date": "2026-07-17",
+          "close": 33.62
+        },
+        {
+          "date": "2026-07-20",
+          "close": 40.2
+        },
+        {
+          "date": "2026-07-21",
+          "close": 41.29
+        },
+        {
+          "date": "2026-07-22",
+          "close": 41.28
+        },
+        {
+          "date": "2026-07-23",
+          "close": 40.58
+        },
+        {
+          "date": "2026-07-24",
+          "close": 37.07
+        },
+        {
+          "date": "2026-07-27",
+          "close": 36.29
+        },
+        {
+          "date": "2026-07-28",
+          "close": 33.93
+        },
+        {
+          "date": "2026-07-29",
+          "close": 29.31
+        },
+        {
+          "date": "2026-07-30",
+          "close": 38.26
+        },
+        {
+          "date": "2026-07-31",
+          "close": 36.8
+        },
+        {
+          "date": "2026-08-03",
+          "close": 39.75
+        },
+        {
+          "date": "2026-08-04",
+          "close": 40.85
+        },
+        {
+          "date": "2026-08-05",
+          "close": 38.89
+        },
+        {
+          "date": "2026-08-06",
+          "close": 37.93
+        },
+        {
+          "date": "2026-08-07",
+          "close": 41.23
+        },
+        {
+          "date": "2026-08-10",
+          "close": 38.74
+        },
+        {
+          "date": "2026-08-11",
+          "close": 39.75
+        },
+        {
+          "date": "2026-08-12",
+          "close": 43.67
+        },
+        {
+          "date": "2026-08-13",
+          "close": 44.76
+        },
+        {
+          "date": "2026-08-14",
+          "close": 44.06
+        },
+        {
+          "date": "2026-08-17",
+          "close": 44.9
+        },
+        {
+          "date": "2026-08-18",
+          "close": 42.0
+        },
+        {
+          "date": "2026-08-19",
+          "close": 42.84
+        },
+        {
+          "date": "2026-08-20",
+          "close": 42.6
+        },
+        {
+          "date": "2026-08-21",
+          "close": 41.88
+        },
+        {
+          "date": "2026-08-24",
+          "close": 39.81
+        },
+        {
+          "date": "2026-08-25",
+          "close": 42.21
+        },
+        {
+          "date": "2026-08-26",
+          "close": 39.58
+        },
+        {
+          "date": "2026-08-27",
+          "close": 40.53
+        },
+        {
+          "date": "2026-08-28",
+          "close": 35.45
+        },
+        {
+          "date": "2026-08-31",
+          "close": 37.12
+        },
+        {
+          "date": "2026-09-01",
+          "close": 36.82
+        },
+        {
+          "date": "2026-09-02",
+          "close": 39.6
+        },
+        {
+          "date": "2026-09-03",
+          "close": 41.65
+        },
+        {
+          "date": "2026-09-04",
+          "close": 44.68
+        },
+        {
+          "date": "2026-09-08",
+          "close": 46.93
+        },
+        {
+          "date": "2026-09-09",
+          "close": 45.37
+        },
+        {
+          "date": "2026-09-10",
+          "close": 43.64
+        },
+        {
+          "date": "2026-09-11",
+          "close": 43.83
+        },
+        {
+          "date": "2026-09-14",
+          "close": 43.17
+        },
+        {
+          "date": "2026-09-15",
+          "close": 41.58
+        },
+        {
+          "date": "2026-09-16",
+          "close": 42.62
+        },
+        {
+          "date": "2026-09-17",
+          "close": 43.48
+        },
+        {
+          "date": "2026-09-18",
+          "close": 46.68
+        },
+        {
+          "date": "2026-09-21",
+          "close": 47.23
+        },
+        {
+          "date": "2026-09-22",
+          "close": 48.55
+        },
+        {
+          "date": "2026-09-23",
+          "close": 47.05
+        },
+        {
+          "date": "2026-09-24",
+          "close": 46.15
+        },
+        {
+          "date": "2026-09-25",
+          "close": 44.12
+        },
+        {
+          "date": "2026-09-28",
+          "close": 41.72
+        },
+        {
+          "date": "2026-09-29",
+          "close": 41.38
+        },
+        {
+          "date": "2026-09-30",
+          "close": 40.88
+        },
+        {
+          "date": "2026-10-01",
+          "close": 40.65
+        },
+        {
+          "date": "2026-10-02",
+          "close": 41.76
+        },
+        {
+          "date": "2026-10-05",
+          "close": 40.48
+        },
+        {
+          "date": "2026-10-06",
+          "close": 41.28
+        },
+        {
+          "date": "2026-10-07",
+          "close": 38.69
+        },
+        {
+          "date": "2026-10-08",
+          "close": 35.71
+        },
+        {
+          "date": "2026-10-09",
+          "close": 35.19
+        },
+        {
+          "date": "2026-10-12",
+          "close": 34.8
+        },
+        {
+          "date": "2026-10-13",
+          "close": 34.8
+        },
+        {
+          "date": "2026-10-14",
+          "close": 30.56
+        },
+        {
+          "date": "2026-10-15",
+          "close": 30.39
+        },
+        {
+          "date": "2026-10-16",
+          "close": 26.99
+        },
+        {
+          "date": "2026-10-19",
+          "close": 27.73
+        },
+        {
+          "date": "2026-10-20",
+          "close": 26.62
+        },
+        {
+          "date": "2026-10-21",
+          "close": 27.84
+        },
+        {
+          "date": "2026-10-22",
+          "close": 25.51
+        },
+        {
+          "date": "2026-10-23",
+          "close": 24.91
+        },
+        {
+          "date": "2026-10-26",
+          "close": 25.43
+        },
+        {
+          "date": "2026-10-27",
+          "close": 27.44
+        },
+        {
+          "date": "2026-10-28",
+          "close": 28.84
+        },
+        {
+          "date": "2026-10-29",
+          "close": 26.25
+        },
+        {
+          "date": "2026-10-30",
+          "close": 23.95
+        },
+        {
+          "date": "2026-11-02",
+          "close": 22.02
+        },
+        {
+          "date": "2026-11-03",
+          "close": 24.46
+        },
+        {
+          "date": "2026-11-04",
+          "close": 21.71
+        },
+        {
+          "date": "2026-11-05",
+          "close": 18.03
+        },
+        {
+          "date": "2026-11-06",
+          "close": 21.64
+        },
+        {
+          "date": "2026-11-09",
+          "close": 21.41
+        },
+        {
+          "date": "2026-11-10",
+          "close": 19.73
+        },
+        {
+          "date": "2026-11-11",
+          "close": 20.84
+        },
+        {
+          "date": "2026-11-12",
+          "close": 19.48
+        },
+        {
+          "date": "2026-11-13",
+          "close": 18.17
+        },
+        {
+          "date": "2026-11-16",
+          "close": 16.39
+        },
+        {
+          "date": "2026-11-17",
+          "close": 15.81
+        },
+        {
+          "date": "2026-11-18",
+          "close": 15.24
+        },
+        {
+          "date": "2026-11-19",
+          "close": 14.41
+        },
+        {
+          "date": "2026-11-20",
+          "close": 11.82
+        },
+        {
+          "date": "2026-11-23",
+          "close": 14.64
+        },
+        {
+          "date": "2026-11-24",
+          "close": 12.95
+        },
+        {
+          "date": "2026-11-25",
+          "close": 12.85
+        },
+        {
+          "date": "2026-11-27",
+          "close": 13.61
+        },
+        {
+          "date": "2026-11-30",
+          "close": 14.89
+        },
+        {
+          "date": "2026-12-01",
+          "close": 15.78
+        },
+        {
+          "date": "2026-12-02",
+          "close": 16.26
+        },
+        {
+          "date": "2026-12-03",
+          "close": 16.3
+        },
+        {
+          "date": "2026-12-04",
+          "close": 14.48
+        },
+        {
+          "date": "2026-12-07",
+          "close": 13.27
+        },
+        {
+          "date": "2026-12-08",
+          "close": 13.35
+        },
+        {
+          "date": "2026-12-09",
+          "close": 14.29
+        },
+        {
+          "date": "2026-12-10",
+          "close": 13.74
+        },
+        {
+          "date": "2026-12-11",
+          "close": 12.4
+        }
+      ],
+      "nextEarningsDate": "2027-02-04",
+      "estimatedEPS": -1.25,
+      "recentEarnings": [
+        {
+          "reportedDate": "2026-11-05",
+          "actualEPS": -0.27,
+          "estimatedEPS": -0.66,
+          "surprisePercent": 60.01,
+          "source": "Yahoo Finance"
+        },
+        {
+          "reportedDate": "2026-08-27",
+          "actualEPS": -0.25,
+          "estimatedEPS": -0.45,
+          "surprisePercent": 44.09,
+          "source": "Yahoo Finance"
+        },
+        {
+          "reportedDate": "2026-05-08",
+          "actualEPS": -0.16,
+          "estimatedEPS": -0.26,
+          "surprisePercent": 38.42,
+          "source": "Yahoo Finance"
+        },
+        {
+          "reportedDate": "2026-02-05",
+          "actualEPS": -0.03,
+          "estimatedEPS": -0.25,
+          "surprisePercent": 88.44,
+          "source": "Yahoo Finance"
+        }
+      ],
+      "quarterlyFinancials": [
+        {
+          "quarterEnd": "2026-09-30",
+          "source": "SEC EDGAR",
+          "filingUrl": "https://www.sec.gov/Archives/edgar/data/1878848/000187884826000066/0001878848-26-000066-index.htm",
+          "accessionNumber": "0001878848-26-000066",
+          "filingDate": "2026-11-05",
+          "acceptedDate": "2026-11-05",
+          "form": "10-Q",
+          "totalRevenue": 228000000.0,
+          "netIncome": -263000000.0,
+          "operatingIncome": -186000000.0,
+          "rdExpense": 7000000.0,
+          "sgaExpense": 217000000.0,
+          "capitalExpenditures": 2131000000.0,
+          "operatingCashFlow": 529000000.0,
+          "depreciationAndAmortization": 148000000.0,
+          "freeCashFlow": -1602000000.0
+        },
+        {
+          "quarterEnd": "2026-03-31",
+          "source": "SEC EDGAR",
+          "filingUrl": "https://www.sec.gov/Archives/edgar/data/1878848/000187884826000026/0001878848-26-000026-index.htm",
+          "accessionNumber": "0001878848-26-000026",
+          "filingDate": "2026-05-08",
+          "acceptedDate": "2026-05-08",
+          "form": "10-Q",
+          "totalRevenue": 144795000.0,
+          "netIncome": -247827000.0,
+          "operatingIncome": -233523000.0,
+          "sgaExpense": 81750000.0,
+          "capitalExpenditures": 949156000.0,
+          "operatingCashFlow": 75322000.0,
+          "depreciationAndAmortization": 121245000.0,
+          "freeCashFlow": -873834000.0
+        },
+        {
+          "quarterEnd": "2025-12-31",
+          "source": "SEC EDGAR",
+          "filingUrl": "https://www.sec.gov/Archives/edgar/data/1878848/000187884826000015/0001878848-26-000015-index.htm",
+          "accessionNumber": "0001878848-26-000015",
+          "filingDate": "2026-02-05",
+          "acceptedDate": "2026-02-05",
+          "form": "10-Q",
+          "totalRevenue": 184692000.0,
+          "netIncome": -155407000.0,
+          "operatingIncome": -116403000.0,
+          "sgaExpense": 100755000.0,
+          "capitalExpenditures": 540001000.0,
+          "operatingCashFlow": 72004000.0,
+          "depreciationAndAmortization": 99176000.0,
+          "freeCashFlow": -467997000.0
+        },
+        {
+          "quarterEnd": "2025-09-30",
+          "source": "SEC EDGAR",
+          "filingUrl": "https://www.sec.gov/Archives/edgar/data/1878848/000187884825000081/0001878848-25-000081-index.htm",
+          "accessionNumber": "0001878848-25-000081",
+          "filingDate": "2025-11-06",
+          "acceptedDate": "2025-11-06",
+          "form": "10-Q",
+          "totalRevenue": 240000000.0,
+          "netIncome": 385000000.0,
+          "operatingIncome": -76000000.0,
+          "rdExpense": 0.0,
+          "sgaExpense": 138000000.0,
+          "capitalExpenditures": 180000000.0,
+          "operatingCashFlow": 142000000.0,
+          "depreciationAndAmortization": 85000000.0,
+          "freeCashFlow": -38000000.0
         }
       ],
       "quarterlySource": "SEC EDGAR"

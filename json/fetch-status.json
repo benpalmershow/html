@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-11T01:05:47Z",
+  "generated": "2026-12-11T02:33:33Z",
   "note": "Fetch-health registry. Each scheduled fetch workflow records its last run via scripts/update_fetch_status.py so fetches remain observable (timely) and only commit when data changed (relevant). Update this file when adding/removing workflows.",
   "workflows": {
     "fetch-13f": {
@@ -9,19 +9,19 @@
       "notes": "13F holdings from SEC EDGAR"
     },
     "fetch-adp": {
-      "lastRun": "2026-12-10T22:23:03Z",
+      "lastRun": "2026-12-11T02:33:04Z",
       "status": "ok",
       "changes": 0,
       "notes": "fetch-adp"
     },
     "fetch-bls": {
-      "lastRun": "2026-12-10T22:23:04Z",
+      "lastRun": "2026-12-11T02:33:07Z",
       "status": "ok",
       "changes": 0,
       "notes": "fetch-bls"
     },
     "fetch-census": {
-      "lastRun": "2026-12-10T22:23:13Z",
+      "lastRun": "2026-12-11T02:33:17Z",
       "status": "ok",
       "changes": 0,
       "notes": "fetch-census"
@@ -39,37 +39,37 @@
       "notes": "FEC candidate totals"
     },
     "fetch-fred-daily": {
-      "lastRun": "2026-12-10T22:22:36Z",
+      "lastRun": "2026-12-11T02:32:37Z",
       "status": "ok",
       "changes": 0,
       "notes": "fetch-fred-daily"
     },
     "fetch-fred-monthly": {
-      "lastRun": "2026-12-10T22:22:53Z",
+      "lastRun": "2026-12-11T02:32:55Z",
       "status": "ok",
       "changes": 0,
       "notes": "fetch-fred-monthly"
     },
     "fetch-fred-weekly": {
-      "lastRun": "2026-12-10T22:22:37Z",
+      "lastRun": "2026-12-11T02:32:38Z",
       "status": "ok",
       "changes": 0,
       "notes": "fetch-fred-weekly"
     },
     "fetch-other-indicators": {
-      "lastRun": "2026-12-10T22:23:17Z",
+      "lastRun": "2026-12-11T02:33:22Z",
       "status": "ok",
       "changes": 0,
       "notes": "fetch-other-indicators"
     },
     "fetch-treasury": {
-      "lastRun": "2026-12-10T22:23:15Z",
+      "lastRun": "2026-12-11T02:33:19Z",
       "status": "ok",
       "changes": 0,
       "notes": "fetch-treasury"
     },
     "fetch-usda": {
-      "lastRun": "2026-12-10T22:23:16Z",
+      "lastRun": "2026-12-11T02:33:22Z",
       "status": "ok",
       "changes": 0,
       "notes": "fetch-usda"
@@ -93,61 +93,61 @@
       "notes": "modern-web-guidance skill update; weekly Mondays"
     },
     "fetch-manheim": {
-      "lastRun": "2026-12-10T22:23:20Z",
+      "lastRun": "2026-12-11T02:33:27Z",
       "status": "ok",
       "changes": 0,
       "notes": "fetch-manheim"
     },
     "fetch-housing-sentiment": {
-      "lastRun": "2026-12-10T22:23:21Z",
+      "lastRun": "2026-12-11T02:33:29Z",
       "status": "ok",
       "changes": 0,
       "notes": "fetch-housing-sentiment"
     },
     "fetch-challenger": {
-      "lastRun": "2026-12-10T22:23:03Z",
+      "lastRun": "2026-12-11T02:33:06Z",
       "status": "ok",
       "changes": 0,
       "notes": "fetch-challenger"
     },
     "fetch-cbp-encounters": {
-      "lastRun": "2026-12-10T22:23:19Z",
+      "lastRun": "2026-12-11T02:33:26Z",
       "status": "ok",
       "changes": 0,
       "notes": "fetch-cbp-encounters"
     },
     "fetch-crack-spread": {
-      "lastRun": "2026-12-10T22:23:17Z",
+      "lastRun": "2026-12-11T02:33:24Z",
       "status": "ok",
       "changes": 0,
       "notes": "fetch-crack-spread"
     },
     "fetch-sp500-pe": {
-      "lastRun": "2026-12-10T22:23:22Z",
+      "lastRun": "2026-12-11T02:33:30Z",
       "status": "ok",
       "changes": 0,
       "notes": "fetch-sp500-pe"
     },
     "fetch-sce": {
-      "lastRun": "2026-12-10T22:23:23Z",
+      "lastRun": "2026-12-11T02:33:32Z",
       "status": "ok",
       "changes": 0,
       "notes": "fetch-sce"
     },
     "fetch-petroleum-exports": {
-      "lastRun": "2026-12-10T22:23:19Z",
+      "lastRun": "2026-12-11T02:33:25Z",
       "status": "ok",
       "changes": 0,
       "notes": "fetch-petroleum-exports"
     },
     "fetch-zillow-days-on-market": {
-      "lastRun": "2026-12-10T22:23:21Z",
+      "lastRun": "2026-12-11T02:33:29Z",
       "status": "ok",
       "changes": 0,
       "notes": "fetch-zillow-days-on-market"
     },
     "fetch-consumer-confidence": {
-      "lastRun": "2026-12-10T22:23:24Z",
+      "lastRun": "2026-12-11T02:33:33Z",
       "status": "ok",
       "changes": 0,
       "notes": "fetch-consumer-confidence"

@@ -6531,6 +6531,13 @@ games:
   game_time_iso: '2026-12-20T01:20:00Z'
   url: https://polymarket.com/sports/nfl/nfl-chi-buf-2026-12-20
   polymarket_slug: nfl-chi-buf-2026-12-20
+  CHI_win_odds: 47.0¢
+  BUF_win_odds: 53.0¢
+  lastUpdated: '2026-12-11T19:26:00.640917Z'
+  odds_history:
+  - timestamp: '2026-12-11T19:26:00.640917Z'
+    CHI_win_odds: 47.0¢
+    BUF_win_odds: 53.0¢
 - id: cin-car-2026-12-20
   week: 15
   away: CIN
@@ -6543,6 +6550,13 @@ games:
   game_time_iso: '2026-12-20T18:00:00Z'
   url: https://polymarket.com/sports/nfl/nfl-cin-car-2026-12-20
   polymarket_slug: nfl-cin-car-2026-12-20
+  CIN_win_odds: 62.0¢
+  CAR_win_odds: 38.0¢
+  lastUpdated: '2026-12-11T19:28:01.478959Z'
+  odds_history:
+  - timestamp: '2026-12-11T19:28:01.478959Z'
+    CIN_win_odds: 62.0¢
+    CAR_win_odds: 38.0¢
 - id: ind-phi-2026-12-13
   week: 14
   away: IND
@@ -6603,6 +6617,13 @@ games:
   game_time_iso: '2026-12-20T18:00:00Z'
   url: https://polymarket.com/sports/nfl/nfl-jax-hou-2026-12-20
   polymarket_slug: nfl-jax-hou-2026-12-20
+  JAX_win_odds: 51.0¢
+  HOU_win_odds: 49.0¢
+  lastUpdated: '2026-12-11T19:28:01.478959Z'
+  odds_history:
+  - timestamp: '2026-12-11T19:28:01.478959Z'
+    JAX_win_odds: 51.0¢
+    HOU_win_odds: 49.0¢
 - id: la-sf-2026-12-13
   week: 14
   away: LAR
@@ -6853,6 +6874,13 @@ games:
   game_time_iso: '2026-12-19T22:00:00Z'
   url: https://polymarket.com/sports/nfl/nfl-sea-phi-2026-12-19
   polymarket_slug: nfl-sea-phi-2026-12-19
+  SEA_win_odds: 77.5¢
+  PHI_win_odds: 22.5¢
+  lastUpdated: '2026-12-11T19:28:01.478959Z'
+  odds_history:
+  - timestamp: '2026-12-11T19:28:01.478959Z'
+    SEA_win_odds: 77.5¢
+    PHI_win_odds: 22.5¢
 - id: sf-lac-2026-12-18
   week: 15
   away: SF
@@ -6865,3 +6893,311 @@ games:
   game_time_iso: '2026-12-18T01:15:00Z'
   url: https://polymarket.com/sports/nfl/nfl-sf-lac-2026-12-18
   polymarket_slug: nfl-sf-lac-2026-12-18
+  SF_win_odds: 89.0¢
+  LAC_win_odds: 11.0¢
+  lastUpdated: '2026-12-11T19:26:00.640917Z'
+  odds_history:
+  - timestamp: '2026-12-11T19:26:00.640917Z'
+    SF_win_odds: 89.0¢
+    LAC_win_odds: 11.0¢
+- id: atl-was-2026-12-20
+  week: 15
+  away: ATL
+  home: WAS
+  away_full: Atlanta Falcons
+  home_full: Washington Commanders
+  away_pm_name: ATL
+  home_pm_name: WAS
+  game_time: Dec 20, 2026 1:00 PM ET
+  game_time_iso: '2026-12-20T18:00:00Z'
+  url: https://polymarket.com/sports/nfl/nfl-atl-was-2026-12-20
+  polymarket_slug: nfl-atl-was-2026-12-20
+  ATL_win_odds: 32.5¢
+  WAS_win_odds: 67.5¢
+  lastUpdated: '2026-12-11T19:28:01.478959Z'
+  odds_history:
+  - timestamp: '2026-12-11T19:28:01.478959Z'
+    ATL_win_odds: 32.5¢
+    WAS_win_odds: 67.5¢
+- id: bal-pit-2026-12-20
+  week: 15
+  away: BAL
+  home: PIT
+  away_full: Baltimore Ravens
+  home_full: Pittsburgh Steelers
+  away_pm_name: BAL
+  home_pm_name: PIT
+  game_time: Dec 20, 2026 1:00 PM ET
+  game_time_iso: '2026-12-20T18:00:00Z'
+  url: https://polymarket.com/sports/nfl/nfl-bal-pit-2026-12-20
+  polymarket_slug: nfl-bal-pit-2026-12-20
+  BAL_win_odds: 41.0¢
+  PIT_win_odds: 59.0¢
+  lastUpdated: '2026-12-11T19:26:00.640917Z'
+  odds_history:
+  - timestamp: '2026-12-11T19:26:00.640917Z'
+    BAL_win_odds: 41.0¢
+    PIT_win_odds: 59.0¢
+- id: cle-nyg-2026-12-20
+  week: 15
+  away: CLE
+  home: NYG
+  away_full: Cleveland Browns
+  home_full: New York Giants
+  away_pm_name: CLE
+  home_pm_name: NYG
+  game_time: Dec 20, 2026 1:00 PM ET
+  game_time_iso: '2026-12-20T18:00:00Z'
+  url: https://polymarket.com/sports/nfl/nfl-cle-nyg-2026-12-20
+  polymarket_slug: nfl-cle-nyg-2026-12-20
+  CLE_win_odds: 42.0¢
+  NYG_win_odds: 58.0¢
+  lastUpdated: '2026-12-11T19:28:01.478959Z'
+  odds_history:
+  - timestamp: '2026-12-11T19:28:01.478959Z'
+    CLE_win_odds: 42.0¢
+    NYG_win_odds: 58.0¢
+- id: dal-la-2026-12-20
+  week: 15
+  away: DAL
+  home: LAR
+  away_full: Dallas Cowboys
+  home_full: Los Angeles Rams
+  away_pm_name: DAL
+  home_pm_name: LAR
+  game_time: Dec 20, 2026 4:25 PM ET
+  game_time_iso: '2026-12-20T21:25:00Z'
+  url: https://polymarket.com/sports/nfl/nfl-dal-la-2026-12-20
+  polymarket_slug: nfl-dal-la-2026-12-20
+  DAL_win_odds: 27.0¢
+  LAR_win_odds: 73.0¢
+  lastUpdated: '2026-12-11T19:28:01.478959Z'
+  odds_history:
+  - timestamp: '2026-12-11T19:28:01.478959Z'
+    DAL_win_odds: 27.0¢
+    LAR_win_odds: 73.0¢
+- id: den-lv-2026-12-20
+  week: 15
+  away: DEN
+  home: LV
+  away_full: Denver Broncos
+  home_full: Las Vegas Raiders
+  away_pm_name: DEN
+  home_pm_name: LV
+  game_time: Dec 20, 2026 4:25 PM ET
+  game_time_iso: '2026-12-20T21:25:00Z'
+  url: https://polymarket.com/sports/nfl/nfl-den-lv-2026-12-20
+  polymarket_slug: nfl-den-lv-2026-12-20
+  DEN_win_odds: 64.5¢
+  LV_win_odds: 35.5¢
+  lastUpdated: '2026-12-11T19:28:01.478959Z'
+  odds_history:
+  - timestamp: '2026-12-11T19:28:01.478959Z'
+    DEN_win_odds: 64.5¢
+    LV_win_odds: 35.5¢
+- id: det-min-2026-12-21
+  week: 15
+  away: DET
+  home: MIN
+  away_full: Detroit Lions
+  home_full: Minnesota Vikings
+  away_pm_name: DET
+  home_pm_name: MIN
+  game_time: Dec 20, 2026 8:20 PM ET
+  game_time_iso: '2026-12-21T01:20:00Z'
+  url: https://polymarket.com/sports/nfl/nfl-det-min-2026-12-21
+  polymarket_slug: nfl-det-min-2026-12-21
+  DET_win_odds: 45.5¢
+  MIN_win_odds: 54.5¢
+  lastUpdated: '2026-12-11T19:26:00.640917Z'
+  odds_history:
+  - timestamp: '2026-12-11T19:26:00.640917Z'
+    DET_win_odds: 45.5¢
+    MIN_win_odds: 54.5¢
+- id: ind-ten-2026-12-20
+  week: 15
+  away: IND
+  home: TEN
+  away_full: Indianapolis Colts
+  home_full: Tennessee Titans
+  away_pm_name: IND
+  home_pm_name: TEN
+  game_time: Dec 20, 2026 1:00 PM ET
+  game_time_iso: '2026-12-20T18:00:00Z'
+  url: https://polymarket.com/sports/nfl/nfl-ind-ten-2026-12-20
+  polymarket_slug: nfl-ind-ten-2026-12-20
+  IND_win_odds: 44.0¢
+  TEN_win_odds: 56.0¢
+  lastUpdated: '2026-12-11T19:28:01.478959Z'
+  odds_history:
+  - timestamp: '2026-12-11T19:28:01.478959Z'
+    IND_win_odds: 44.0¢
+    TEN_win_odds: 56.0¢
+- id: mia-gb-2026-12-20
+  week: 15
+  away: MIA
+  home: GB
+  away_full: Miami Dolphins
+  home_full: Green Bay Packers
+  away_pm_name: MIA
+  home_pm_name: GB
+  game_time: Dec 20, 2026 1:00 PM ET
+  game_time_iso: '2026-12-20T18:00:00Z'
+  url: https://polymarket.com/sports/nfl/nfl-mia-gb-2026-12-20
+  polymarket_slug: nfl-mia-gb-2026-12-20
+  MIA_win_odds: 11.0¢
+  GB_win_odds: 89.0¢
+  lastUpdated: '2026-12-11T19:26:00.640917Z'
+  odds_history:
+  - timestamp: '2026-12-11T19:26:00.640917Z'
+    MIA_win_odds: 11.0¢
+    GB_win_odds: 89.0¢
+- id: ne-kc-2026-12-22
+  week: 15
+  away: NE
+  home: KC
+  away_full: New England Patriots
+  home_full: Kansas City Chiefs
+  away_pm_name: NE
+  home_pm_name: KC
+  game_time: Dec 21, 2026 8:15 PM ET
+  game_time_iso: '2026-12-22T01:15:00Z'
+  url: https://polymarket.com/sports/nfl/nfl-ne-kc-2026-12-22
+  polymarket_slug: nfl-ne-kc-2026-12-22
+  NE_win_odds: 20.5¢
+  KC_win_odds: 79.5¢
+  lastUpdated: '2026-12-11T19:28:01.478959Z'
+  odds_history:
+  - timestamp: '2026-12-11T19:28:01.478959Z'
+    NE_win_odds: 20.5¢
+    KC_win_odds: 79.5¢
+- id: no-tb-2026-12-20
+  week: 15
+  away: 'NO'
+  home: TB
+  away_full: New Orleans Saints
+  home_full: Tampa Bay Buccaneers
+  away_pm_name: 'NO'
+  home_pm_name: TB
+  game_time: Dec 20, 2026 1:00 PM ET
+  game_time_iso: '2026-12-20T18:00:00Z'
+  url: https://polymarket.com/sports/nfl/nfl-no-tb-2026-12-20
+  polymarket_slug: nfl-no-tb-2026-12-20
+  NO_win_odds: 30.0¢
+  TB_win_odds: 70.0¢
+  lastUpdated: '2026-12-11T19:28:01.478959Z'
+  odds_history:
+  - timestamp: '2026-12-11T19:28:01.478959Z'
+    NO_win_odds: 30.0¢
+    TB_win_odds: 70.0¢
+- id: nyj-ari-2026-12-20
+  week: 15
+  away: NYJ
+  home: ARI
+  away_full: New York Jets
+  home_full: Arizona Cardinals
+  away_pm_name: NYJ
+  home_pm_name: ARI
+  game_time: Dec 20, 2026 4:05 PM ET
+  game_time_iso: '2026-12-20T21:05:00Z'
+  url: https://polymarket.com/sports/nfl/nfl-nyj-ari-2026-12-20
+  polymarket_slug: nfl-nyj-ari-2026-12-20
+  NYJ_win_odds: 60.5¢
+  ARI_win_odds: 39.5¢
+  lastUpdated: '2026-12-11T19:28:01.478959Z'
+  odds_history:
+  - timestamp: '2026-12-11T19:28:01.478959Z'
+    NYJ_win_odds: 60.5¢
+    ARI_win_odds: 39.5¢
+- id: buf-den-2026-12-25
+  week: 16
+  away: BUF
+  home: DEN
+  away_full: Buffalo Bills
+  home_full: Denver Broncos
+  away_pm_name: BUF
+  home_pm_name: DEN
+  game_time: Dec 25, 2026 4:30 PM ET
+  game_time_iso: '2026-12-25T21:30:00Z'
+  url: https://polymarket.com/sports/nfl/nfl-buf-den-2026-12-25
+  polymarket_slug: nfl-buf-den-2026-12-25
+  away_record: 10-2
+  away_color: '#0040C0'
+  home_record: 9-3
+  home_color: '#E04000'
+  BUF_win_odds: 54.0¢
+  DEN_win_odds: 46.0¢
+  lastUpdated: '2026-12-11T19:34:01.668391Z'
+  odds_history:
+  - timestamp: '2026-12-11T19:34:01.668391Z'
+    BUF_win_odds: 54.0¢
+    DEN_win_odds: 46.0¢
+- id: gb-chi-2026-12-25
+  week: 16
+  away: GB
+  home: CHI
+  away_full: Green Bay Packers
+  home_full: Chicago Bears
+  away_pm_name: GB
+  home_pm_name: CHI
+  game_time: Dec 25, 2026 1:00 PM ET
+  game_time_iso: '2026-12-25T18:00:00Z'
+  url: https://polymarket.com/sports/nfl/nfl-gb-chi-2026-12-25
+  polymarket_slug: nfl-gb-chi-2026-12-25
+  away_record: 7-5
+  away_color: '#206040'
+  home_record: 10-2
+  home_color: '#2144A3'
+  GB_win_odds: 37.0¢
+  CHI_win_odds: 63.0¢
+  lastUpdated: '2026-12-11T19:34:01.668391Z'
+  odds_history:
+  - timestamp: '2026-12-11T19:34:01.668391Z'
+    GB_win_odds: 37.0¢
+    CHI_win_odds: 63.0¢
+- id: hou-phi-2026-12-25
+  week: 16
+  away: HOU
+  home: PHI
+  away_full: Houston Texans
+  home_full: Philadelphia Eagles
+  away_pm_name: HOU
+  home_pm_name: PHI
+  game_time: Dec 24, 2026 8:15 PM ET
+  game_time_iso: '2026-12-25T01:15:00Z'
+  url: https://polymarket.com/sports/nfl/nfl-hou-phi-2026-12-25
+  polymarket_slug: nfl-hou-phi-2026-12-25
+  away_record: 5-7
+  away_color: '#2144A2'
+  home_record: 4-8
+  home_color: '#008282'
+  HOU_win_odds: 59.0¢
+  PHI_win_odds: 41.0¢
+  lastUpdated: '2026-12-11T19:34:01.668391Z'
+  odds_history:
+  - timestamp: '2026-12-11T19:34:01.668391Z'
+    HOU_win_odds: 59.0¢
+    PHI_win_odds: 41.0¢
+- id: la-sea-2026-12-26
+  week: 16
+  away: LAR
+  home: SEA
+  away_full: Los Angeles Rams
+  home_full: Seattle Seahawks
+  away_pm_name: LAR
+  home_pm_name: SEA
+  game_time: Dec 25, 2026 8:15 PM ET
+  game_time_iso: '2026-12-26T01:15:00Z'
+  url: https://polymarket.com/sports/nfl/nfl-la-sea-2026-12-26
+  polymarket_slug: nfl-la-sea-2026-12-26
+  away_record: 7-5
+  away_color: '#0060A0'
+  home_record: 7-5
+  home_color: '#69be28'
+  LAR_win_odds: 44.5¢
+  SEA_win_odds: 55.5¢
+  lastUpdated: '2026-12-11T19:34:01.668391Z'
+  odds_history:
+  - timestamp: '2026-12-11T19:34:01.668391Z'
+    LAR_win_odds: 44.5¢
+    SEA_win_odds: 55.5¢

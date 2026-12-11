@@ -64,9 +64,13 @@ jobs:
           echo "NFL week: $WEEK"
 
       - name: Discover new NFL games from Polymarket
+        # Discover the current week plus next week so the upcoming slate
+        # appears as cards before its week starts.
         run: |
           if [ -n "${{ steps.week.outputs.week }}" ]; then
-            python3 scripts/discover-nfl-games.py --week "${{ steps.week.outputs.week }}"
+            WEEK="${{ steps.week.outputs.week }}"
+            python3 scripts/discover-nfl-games.py --week "$WEEK"
+            python3 scripts/discover-nfl-games.py --week "$((WEEK + 1))"
           else
             python3 scripts/discover-nfl-games.py
           fi

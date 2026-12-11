@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-11T18:40:06Z",
+  "generated": "2026-12-11T19:26:38Z",
   "note": "Fetch-health registry. Each scheduled fetch workflow records its last run via scripts/update_fetch_status.py so fetches remain observable (timely) and only commit when data changed (relevant). Update this file when adding/removing workflows.",
   "workflows": {
     "fetch-13f": {
@@ -151,6 +151,12 @@
       "status": "ok",
       "changes": 0,
       "notes": "fetch-consumer-confidence"
+    },
+    "fetch-transunion-ciir": {
+      "lastRun": "2026-12-11T19:26:38Z",
+      "status": "ok",
+      "changes": 0,
+      "notes": "fetch-transunion-ciir"
     }
   }
 }

@@ -77,6 +77,7 @@ jobs:
           run fetch-other-indicators python3 scripts/fetch_other_indicators.py
           run fetch-crack-spread python3 scripts/fetch_crack_spread.py
           run fetch-petroleum-exports python3 scripts/fetch_petroleum_exports.py
+          run fetch-gas-prices python3 scripts/fetch_gas_prices.py
           run fetch-cbp-encounters python3 scripts/fetch_cbp_encounters.py
           run fetch-manheim python3 scripts/fetch_manheim.py
           run fetch-housing-sentiment python3 scripts/fetch_housing_sentiment.py

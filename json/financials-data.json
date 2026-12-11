@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-11T18:57:53Z",
+  "lastUpdated": "2026-12-11T19:17:38Z",
   "indices": [
     {
       "id": "fomc-rate-decision-january-2027",
@@ -14,32 +14,32 @@
       "url": "https://polymarket.com/event/fed-decision-in-january-20260729233815502",
       "kalshi_url": "https://kalshi.com/markets/kxfeddecision/fed-meeting/kxfeddecision-27jan",
       "polymarket_url": "https://polymarket.com/event/fed-decision-in-january-20260729233815502",
-      "rate_hold_odds": "28¢",
-      "rate_cut_odds": "1¢",
-      "rate_hike_odds": "70¢",
+      "rate_hold_odds": "28\u00a2",
+      "rate_cut_odds": "1\u00a2",
+      "rate_hike_odds": "70\u00a2",
       "change": "",
       "probabilities": {
         "2026-12-10": {
-          "rate_cut_50_bps_odds": "1¢",
-          "rate_cut_odds": "1¢",
-          "rate_hold_odds": "35¢",
-          "rate_hike_odds": "62¢",
-          "rate_hike_50_bps_odds": "1¢"
+          "rate_cut_50_bps_odds": "1\u00a2",
+          "rate_cut_odds": "1\u00a2",
+          "rate_hold_odds": "35\u00a2",
+          "rate_hike_odds": "62\u00a2",
+          "rate_hike_50_bps_odds": "1\u00a2"
         },
         "2026-12-11": {
-          "rate_cut_50_bps_odds": "1¢",
-          "rate_cut_odds": "1¢",
-          "rate_hold_odds": "28¢",
-          "rate_hike_odds": "70¢",
-          "rate_hike_50_bps_odds": "2¢"
+          "rate_cut_50_bps_odds": "1\u00a2",
+          "rate_cut_odds": "1\u00a2",
+          "rate_hold_odds": "28\u00a2",
+          "rate_hike_odds": "70\u00a2",
+          "rate_hike_50_bps_odds": "2\u00a2"
         }
       },
       "explanation": "Polymarket prediction on the January 26-27, 2027 FOMC rate decision. Market-implied odds assign 68% to a 25 bps increase, 30% to no change, and ~2% to 25 bps decrease / 50+ bps moves. Current federal funds target range 4.00%-4.25%. Volume: $10.8M.",
       "releaseTimeISO": "2027-01-27T19:00:00Z",
       "releaseTimeZone": "America/New_York",
       "newMonth": true,
-      "rate_cut_50_bps_odds": "1¢",
-      "rate_hike_50_bps_odds": "2¢"
+      "rate_cut_50_bps_odds": "1\u00a2",
+      "rate_hike_50_bps_odds": "2\u00a2"
     },
     {
       "id": "trump-impeachment",
@@ -52,24 +52,24 @@
       "url": "https://kalshi.com/markets/kximpeach/president-impeached/kximpeach",
       "probabilities": {
         "2026-12-10": {
-          "Before Jan 1, 2027": "0.5¢",
-          "Before Jan 1, 2028": "59¢"
+          "Before Jan 1, 2027": "0.5\u00a2",
+          "Before Jan 1, 2028": "59\u00a2"
         },
         "2026-08-29": {
-          "Before Jan 1, 2027": "20¢",
-          "Before Jan 1, 2028": "61¢"
+          "Before Jan 1, 2027": "20\u00a2",
+          "Before Jan 1, 2028": "61\u00a2"
         },
         "2026-10-04": {
-          "Before Jan 1, 2027": "4¢",
-          "Before Jan 1, 2028": "66¢"
+          "Before Jan 1, 2027": "4\u00a2",
+          "Before Jan 1, 2028": "66\u00a2"
         },
         "2026-05-31": {
-          "Before Jan 1, 2027": "10¢",
-          "Before Jan 1, 2028": "58¢"
+          "Before Jan 1, 2027": "10\u00a2",
+          "Before Jan 1, 2028": "58\u00a2"
         },
         "2026-04-19": {
-          "Before Jan 1, 2027": "13¢",
-          "Before Jan 1, 2028": "65¢"
+          "Before Jan 1, 2027": "13\u00a2",
+          "Before Jan 1, 2028": "65\u00a2"
         }
       },
       "change": "",
@@ -400,7 +400,7 @@
       "lastUpdated": "2026-12-10T20:08:14Z",
       "url": "https://www.zillow.com/research/data/",
       "change": "",
-      "explanation": "How long it takes homes in a region to change to pending status on Zillow.com after first being shown as for sale. The reported figure indicates the number of days (mean or median) that it took for homes that went pending during the week being reported, to go pending. This differs from the old “Days on Zillow” metric in that it excludes the in-contract period before a home sells.",
+      "explanation": "How long it takes homes in a region to change to pending status on Zillow.com after first being shown as for sale. The reported figure indicates the number of days (mean or median) that it took for homes that went pending during the week being reported, to go pending. This differs from the old \u201cDays on Zillow\u201d metric in that it excludes the in-contract period before a home sells.",
       "releaseTimeISO": "2026-12-10T18:09:02Z",
       "releaseTimeZone": "America/New_York",
       "2018": {
@@ -1197,7 +1197,8 @@
         "september": "543,663",
         "october": "404,371",
         "november": "336,002",
-        "december": "484,384"
+        "december": "484,384",
+        "2025": {}
       },
       "outlays": {
         "2026": {
@@ -1224,11 +1225,12 @@
         "september": "345,725",
         "october": "688,704",
         "november": "509,279",
-        "december": "629,136"
+        "december": "629,136",
+        "2025": {}
       },
       "change": "",
       "explanation": "Monthly federal government receipts (revenue) and outlays (spending), with the deficit calculated as outlays minus receipts. A negative value means spending exceeded revenue (deficit), while a positive value indicates a surplus. Data is organized by fiscal year (FY2025 runs October 2024 - September 2025, FY2026 runs October 2025 - September 2026). The Monthly Treasury Statement provides this data from the Treasury Department.",
-      "newMonth": true,
+      "newMonth": false,
       "releaseTimeISO": "2026-10-15T16:00:00Z",
       "releaseTimeZone": "America/New_York"
     },
@@ -1248,27 +1250,29 @@
         "november": "$40,906,043,927,527.08"
       },
       "2025": {
-        "march": "$36,216,627,186,278.78",
-        "april": "$36,215,156,673,113.80",
-        "may": "$36,215,576,799,286.87",
-        "june": "$36,214,400,664,854.53",
-        "july": "$36,214,482,241,911.14",
-        "august": "$37,004,817,625,842.56",
-        "september": "$37,499,704,495,767.33",
+        "march": "$36,214,310,420,174.13",
+        "april": "$36,213,557,195,810.65",
+        "may": "$36,215,818,399,936.85",
+        "june": "$36,211,469,351,821.31",
+        "july": "$36,916,987,311,998.03",
+        "august": "$37,274,265,917,907.03",
+        "september": "$37,637,553,494,935.61",
         "october": "$38,040,093,786,521.02",
-        "november": "$38,360,841,844,745.79",
-        "december": "$38,339,541,810,902.33"
+        "november": "$38,396,211,497,613.65",
+        "december": "$38,514,009,184,232.72",
+        "february": "$36,218,923,369,370.10",
+        "january": "$36,220,206,738,047.96"
       },
       "category": "Government",
       "color": "#3498db",
       "agency": "Treasury",
       "name": "Treasury Debt Level",
-      "lastUpdated": "2026-12-02T10:23:08Z",
+      "lastUpdated": "2026-12-11T19:17:38Z",
       "releaseDay": 0,
       "url": "https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/debt-to-the-penny",
       "change": "",
       "explanation": "The total outstanding debt of the U.S. government, representing the cumulative amount of money borrowed by the federal government to finance budget deficits over time. This includes debt held by the public (Treasury securities owned by individuals, corporations, and foreign governments) and intragovernmental holdings (debt held by government trust funds like Social Security). The debt level is influenced by annual budget deficits, economic conditions, and interest rates. A growing debt can lead to higher interest payments and potentially crowd out other government spending. The debt-to-GDP ratio is a key metric for assessing the sustainability of government finances.",
-      "newMonth": false,
+      "newMonth": true,
       "releaseTimeISO": "2026-10-15T16:00:00Z",
       "releaseTimeZone": "America/New_York"
     },
@@ -1282,9 +1286,7 @@
         "march": "42,492 (Q2 FY2025)"
       },
       "2026": {
-        "september": "9,318 (Q4 FY2025)"
-      },
-      "2027": {
+        "september": "9,318 (Q4 FY2025)",
         "june": "8,071 (Q2 FY2026)"
       },
       "category": "Government",
@@ -1309,7 +1311,7 @@
         "El Salvador": "13,727",
         "Honduras": "10,553"
       },
-      "change": "Q3→Q4: -26,625 (-74.1%)",
+      "change": "Q3\u2192Q4: -26,625 (-74.1%)",
       "change_label": "QoQ",
       "explanation": "Form I-821 applications for Temporary Protected Status (TPS) approved by USCIS during Fiscal Year 2025, broken down by quarter and by country of designation. TPS is a temporary immigration status granted to eligible nationals of designated countries who are already in the United States, allowing them to live and work legally while conditions in their home country prevent safe return. The program covers countries experiencing armed conflict, environmental disasters, or other extraordinary conditions. Venezuela and Haiti represented the largest cohorts of approved applications in FY2025, reflecting ongoing designations for those countries. Quarterly approvals show significant variance, with Q1 (Oct-Dec) typically seeing the highest volume and Q4 (Jul-Sep) the lowest, often reflecting processing backlogs and staffing patterns. This data is published quarterly by USCIS in the RADP (Refugee, Asylum, and Temporary Protected Status) data report.",
       "releaseTimeISO": "2026-08-15T15:00:00Z",
@@ -1399,13 +1401,15 @@
         "september": "$59.4B",
         "october": "$37.4B",
         "november": "$63.9B",
-        "december": "$76.1B"
+        "december": "$76.1B",
+        "january": "$124.7B",
+        "february": "$117.1B"
       },
       "category": "Trade & Tariffs",
       "color": "#1abc9c",
       "agency": "Census",
       "name": "Trade Deficit",
-      "lastUpdated": "2026-12-09T20:38:22Z",
+      "lastUpdated": "2026-12-11T19:16:54Z",
       "releaseDay": 9,
       "url": "https://www.census.gov/foreign-trade/Press-Release/ft900_index.html",
       "change": "",
@@ -1421,7 +1425,9 @@
           "september": "$351.7B",
           "october": "$338.5B",
           "november": "$353.4B",
-          "december": "$361.4B"
+          "december": "$361.4B",
+          "january": "$399.5B",
+          "february": "$397.6B"
         },
         "2026": {
           "january": "$353.9B",
@@ -1447,7 +1453,9 @@
           "september": "$292.4B",
           "october": "$301.2B",
           "november": "$289.5B",
-          "december": "$285.3B"
+          "december": "$285.3B",
+          "january": "$274.8B",
+          "february": "$280.5B"
         },
         "2026": {
           "january": "$301.3B",
@@ -1462,7 +1470,7 @@
           "october": "$331.4B"
         }
       },
-      "newMonth": true,
+      "newMonth": false,
       "releaseTimeISO": "2026-11-04T13:30:00Z",
       "releaseTimeZone": "America/New_York"
     },
@@ -1530,13 +1538,15 @@
         "september": "$612.9B",
         "october": "$605.4B",
         "november": "$621.9B",
-        "december": "$619.1B"
+        "december": "$619.1B",
+        "january": "$594.1B",
+        "february": "$597.3B"
       },
       "category": "Business Indicators",
       "color": "#2ecc71",
       "agency": "Commerce",
       "name": "New Orders for Manufactured Goods",
-      "lastUpdated": "2026-12-04T02:51:59Z",
+      "lastUpdated": "2026-12-11T19:16:54Z",
       "releaseDay": 3,
       "url": "https://www.census.gov/economic-indicators/",
       "change": "",
@@ -1557,7 +1567,7 @@
         "july": "90.2",
         "august": "88.6",
         "september": "84.2",
-        "october": "91.7",
+        "october": "91.9",
         "november": "103.3"
       },
       "2025": {
@@ -1593,12 +1603,12 @@
         "march": "215.3",
         "april": "211.9",
         "may": "212.6",
-        "june": "213.9",
+        "june": "212.9",
         "july": "210",
         "august": "208.2",
         "september": "205.9",
         "october": "206.8",
-        "november": "207.0"
+        "november": "207"
       },
       "2025": {
         "march": "202.6",
@@ -1610,18 +1620,20 @@
         "september": "207",
         "october": "202.9",
         "november": "205.4",
-        "december": "205.5"
+        "december": "205.5",
+        "january": "205.6",
+        "february": "204.1"
       },
       "category": "Consumer Indicators",
       "color": "#9b59b6",
       "agency": "Manheim",
       "name": "Used Vehicle Value Index",
-      "lastUpdated": "2026-12-08T01:31:59Z",
+      "lastUpdated": "2026-12-11T19:05:10Z",
       "releaseDay": 7,
       "url": "https://www.manheim.com/consulting/used-vehicle-value-index/",
       "change": "",
       "explanation": "The Manheim Used Vehicle Value Index tracks used vehicle prices at wholesale auctions, providing insight into used car market trends. The index is adjusted for seasonality, mileage, and vehicle mix, with a base of 100 in 1997. Rising values indicate strong demand or limited supply in the used vehicle market, while declining values suggest softening demand. The index is closely watched as used car prices significantly impact inflation measures and consumer spending. The index includes all major vehicle manufacturers and segments, making it a comprehensive measure of the used vehicle market's health.",
-      "releaseTimeISO": "2026-12-08T01:31:59Z",
+      "releaseTimeISO": "2026-12-11T19:05:10Z",
       "releaseTimeZone": "America/New_York",
       "newMonth": true
     },
@@ -2368,22 +2380,24 @@
         "october": "$2,215.7B"
       },
       "2025": {
-        "march": "$2,162B",
-        "april": "$2,145B",
-        "may": "$2,143.9B",
-        "june": "$2,160.7B",
-        "july": "$2,168.5B",
-        "august": "$2,177.2B",
-        "september": "$2,164.3B",
-        "october": "$2,175.2B",
-        "november": "$2,163.1B",
-        "december": "$2,197.6B"
+        "march": "$2,256.3B",
+        "april": "$2,263.8B",
+        "may": "$2,244.4B",
+        "june": "$2,237.7B",
+        "july": "$2,242.6B",
+        "august": "$2,242.0B",
+        "september": "$2,245.8B",
+        "october": "$2,241.1B",
+        "november": "$2,220.7B",
+        "december": "$2,216.0B",
+        "january": "$2,261.1B",
+        "february": "$2,265.8B"
       },
       "category": "Housing Market",
       "color": "#e67e22",
       "agency": "Commerce",
       "name": "Construction Spending",
-      "lastUpdated": "2026-12-01T18:40:45Z",
+      "lastUpdated": "2026-12-11T19:16:54Z",
       "releaseDay": 2,
       "url": "https://www.census.gov/construction/c30/current/index.html",
       "change": "",
@@ -2557,19 +2571,21 @@
         "september": "32",
         "october": "37",
         "november": "38",
-        "december": "39"
+        "december": "39",
+        "january": "47",
+        "february": "42"
       },
       "category": "Housing Market",
       "color": "#e67e22",
       "agency": "NAHB",
       "name": "Housing Market Index",
-      "lastUpdated": "2026-11-26T05:45:17Z",
+      "lastUpdated": "2026-12-11T19:15:26Z",
       "releaseDay": 18,
       "url": "https://www.nahb.org/news-and-economics/housing-economics/indices/housing-market-index",
       "change": "",
       "explanation": "The NAHB/Wells Fargo Housing Market Index measures homebuilder confidence in the market for newly built single-family homes. Based on a monthly survey of NAHB members, the index ranges from 0-100, with scores above 50 indicating more builders view conditions as good than poor. The survey includes three components: current sales conditions, sales expectations for the next six months, and traffic of prospective buyers. The HMI is a leading indicator of housing market health, often predicting changes in housing starts and new home sales. The index is seasonally adjusted and has historically correlated well with future housing market activity.",
       "newMonth": false,
-      "releaseTimeISO": "2026-11-26T05:45:17Z",
+      "releaseTimeISO": "2026-12-11T19:15:26Z",
       "releaseTimeZone": "America/New_York"
     },
     {
@@ -2994,18 +3010,20 @@
         "september": "132,128,000",
         "october": "132,148,000",
         "november": "132,222,000",
-        "december": "132,259,000"
+        "december": "132,259,000",
+        "january": "132,001,000",
+        "february": "132,015,000"
       },
       "category": "Employment Indicators",
       "color": "#34495e",
       "agency": "ADP",
       "name": "Private Employment",
-      "lastUpdated": "2026-12-02T16:38:16Z",
+      "lastUpdated": "2026-12-11T19:16:14Z",
       "releaseDay": 0,
       "url": "https://www.adpresearch.com",
       "change": "",
       "explanation": "The total level of private sector employment, excluding government jobs, as reported by the ADP National Employment Report. This survey of approximately 400,000 U.S. businesses provides an early indicator of labor market conditions, typically released two days before the BLS employment report. The data is seasonally adjusted and broken down by business size (small: 1-49 employees, medium: 50-499 employees, large: 500+ employees) and industry. While the ADP report can be volatile month-to-month, it provides valuable insights into private sector hiring trends and often influences market expectations for the official employment report. The data is based on actual payroll data from ADP clients.",
-      "releaseTimeISO": "2026-12-02T16:38:16Z",
+      "releaseTimeISO": "2026-12-11T19:16:14Z",
       "releaseTimeZone": "America/New_York"
     },
     {
@@ -4384,12 +4402,6 @@
         "october": "29.22",
         "november": "29.26",
         "december": "29.25"
-      },
-      "1975": {
-        "december": "8"
-      },
-      "1973": {
-        "december": "18"
       }
     },
     {

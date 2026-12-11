@@ -9,3 +9,4 @@ PyYAML==6.0.3
 requests==2.31.0
 tenacity==8.2.3
 yfinance==1.2.0
+xlrd==2.0.2

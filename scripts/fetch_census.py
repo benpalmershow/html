@@ -17,10 +17,10 @@ Indicators updated (Census API programs; agency "Census" or "Commerce"):
   construction-spending  timeseries/eits/vip (VIP, total construction,
                   seasonally adjusted): AXXXX/T -> construction spending
 
-Only the current calendar year's nested year object (e.g. "2026": {"january": ...})
-is written for the indicator and its imports/exports sub-objects. Flat top-level
-month fields hold prior-year data and are left untouched, so charts never
-double-plot a month.
+The current and previous calendar years' nested year objects (e.g.
+"2026": {"january": ...}) are refreshed each run so revisions to prior-year
+months are captured. Flat top-level month fields hold older data and are left
+untouched, so charts never double-plot a month.
 
 Usage:
   python3 scripts/fetch_census.py            # fetch and update the JSON
@@ -341,36 +341,41 @@ def update_financials(dry_run=False, indicator_ids=None):
 
     now = datetime.now(timezone.utc)
     now_iso = now.strftime("%Y-%m-%dT%H:%M:%SZ")
-    target_year = now.year
-    year_key = str(target_year)
-
-    logger.info("Target calendar year: %d", target_year)
-
-    sources = collect_updates(target_year)
-
-    if indicator_ids:
-        selected = {i.strip() for i in indicator_ids.split(",")}
-        sources = {k: v for k, v in sources.items() if k in selected}
+    # Refresh both the current and previous calendar year so revisions to
+    # prior-year months (the API returns revised values) are captured.
+    target_years = (now.year, now.year - 1)
 
     changes = []
     found = set()
-    for indicator in data.get("indices", []):
-        indicator_id = indicator.get("id")
-        if indicator_id not in sources:
-            continue
-        # Census-sourced indicators may carry agency "Census" (FT-900 trade)
-        # or "Commerce" (M3 orders, VIP construction). Both are Census API
-        # programs; the agency label reflects the parent survey.
-        if indicator.get("agency") not in ("Census", "Commerce"):
-            logger.warning(
-                "Skipping %s: agency is %r, expected 'Census' or 'Commerce'",
-                indicator_id, indicator.get("agency"),
-            )
-            continue
-        write_month_values(indicator, year_key, sources[indicator_id], now_iso, changes)
-        found.add(indicator_id)
+    all_source_ids = set()
+    for target_year in target_years:
+        year_key = str(target_year)
+        logger.info("Target calendar year: %d", target_year)
 
-    for indicator_id in set(sources) - found:
+        sources = collect_updates(target_year)
+        all_source_ids.update(sources)
+
+        if indicator_ids:
+            selected = {i.strip() for i in indicator_ids.split(",")}
+            sources = {k: v for k, v in sources.items() if k in selected}
+
+        for indicator in data.get("indices", []):
+            indicator_id = indicator.get("id")
+            if indicator_id not in sources:
+                continue
+            # Census-sourced indicators may carry agency "Census" (FT-900 trade)
+            # or "Commerce" (M3 orders, VIP construction). Both are Census API
+            # programs; the agency label reflects the parent survey.
+            if indicator.get("agency") not in ("Census", "Commerce"):
+                logger.warning(
+                    "Skipping %s: agency is %r, expected 'Census' or 'Commerce'",
+                    indicator_id, indicator.get("agency"),
+                )
+                continue
+            write_month_values(indicator, year_key, sources[indicator_id], now_iso, changes)
+            found.add(indicator_id)
+
+    for indicator_id in all_source_ids - found:
         logger.error("Indicator '%s' not found in financials-data.json", indicator_id)
 
     if changes:

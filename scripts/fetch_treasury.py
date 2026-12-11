@@ -13,9 +13,10 @@ Indicators updated (agency == "Treasury"):
   interest-on-debt         v1/accounting/mts/mts_table_3 line 360 (current_month_rcpt_outly_amt)
   tariff-revenue           v1/accounting/mts/mts_table_4 line 405 (current_month_net_rcpt_amt)
 
-Only the current calendar year's nested year object (e.g. "2026": {"january": ...})
-is written. Flat top-level month fields hold prior-year data and are left untouched,
-so charts never double-plot a month.
+The current and previous calendar years' nested year objects (e.g.
+"2026": {"january": ...}) are refreshed each run so revisions to prior-year
+months are captured. Flat top-level month fields hold older data and are left
+untouched, so charts never double-plot a month.
 
 Usage:
   python3 scripts/fetch_treasury.py            # fetch and update the JSON
@@ -282,29 +283,34 @@ def update_financials(dry_run=False):
 
     now = datetime.now(timezone.utc)
     now_iso = now.strftime("%Y-%m-%dT%H:%M:%SZ")
-    target_year = now.year
-    year_key = str(target_year)
-
-    logger.info("Target calendar year: %d", target_year)
-
-    sources = collect_updates(target_year)
+    # Refresh both the current and previous calendar year so revisions to
+    # prior-year months are captured.
+    target_years = (now.year, now.year - 1)
 
     changes = []
     found = set()
-    for indicator in data.get("indices", []):
-        indicator_id = indicator.get("id")
-        if indicator_id not in sources:
-            continue
-        if indicator.get("agency") != "Treasury":
-            logger.warning(
-                "Skipping %s: agency is %r, expected 'Treasury'",
-                indicator_id, indicator.get("agency"),
-            )
-            continue
-        write_month_values(indicator, year_key, sources[indicator_id], now_iso, changes)
-        found.add(indicator_id)
+    all_source_ids = set()
+    for target_year in target_years:
+        year_key = str(target_year)
+        logger.info("Target calendar year: %d", target_year)
 
-    for indicator_id in set(sources) - found:
+        sources = collect_updates(target_year)
+        all_source_ids.update(sources)
+
+        for indicator in data.get("indices", []):
+            indicator_id = indicator.get("id")
+            if indicator_id not in sources:
+                continue
+            if indicator.get("agency") != "Treasury":
+                logger.warning(
+                    "Skipping %s: agency is %r, expected 'Treasury'",
+                    indicator_id, indicator.get("agency"),
+                )
+                continue
+            write_month_values(indicator, year_key, sources[indicator_id], now_iso, changes)
+            found.add(indicator_id)
+
+    for indicator_id in all_source_ids - found:
         logger.error("Indicator '%s' not found in financials-data.json", indicator_id)
 
     if changes:

@@ -66,12 +66,8 @@ def fetch_press_release(edition_date):
         return None
 
 
-def parse_press_release(html):
-    """Parse the Consumer Confidence Index value and month from press release HTML."""
-    # The press release contains text like:
-    # "The Conference Board Consumer Confidence Index® rose by 11.4 points to 103.3 (1985=100) in November, up from 91.9 in October."
-    # HTML may contain entities: &mdash;, &rsquo;, &ldquo;, &rdquo;, <sup>&reg;</sup>, <strong><em>...</em></strong>
-    # First, clean up HTML entities and tags for easier matching
+def clean_html(html):
+    """Clean up HTML entities and tags for easier matching."""
     cleaned = html
     cleaned = re.sub(r'<sup>&reg;</sup>', '®', cleaned)
     cleaned = re.sub(r'&mdash;', '—', cleaned)
@@ -81,6 +77,14 @@ def parse_press_release(html):
     cleaned = re.sub(r'&rdquo;', '"', cleaned)
     cleaned = re.sub(r'&nbsp;', ' ', cleaned)
     cleaned = re.sub(r'<[^>]+>', '', cleaned)  # strip remaining tags
+    return cleaned
+
+
+def parse_press_release(html):
+    """Parse the Consumer Confidence Index value and month from press release HTML."""
+    # The press release contains text like:
+    # "The Conference Board Consumer Confidence Index® rose by 11.4 points to 103.3 (1985=100) in November, up from 91.9 in October."
+    cleaned = clean_html(html)
     
     # Pattern: "rose by X points to Y (1985=100) in MONTH" or "fell by X points to Y (1985=100) in MONTH"
     # Also handles "increased by" / "decreased by"
@@ -101,7 +105,25 @@ def parse_press_release(html):
             month = MONTH_MAP.get(month_name)
             if month:
                 return month, value
-    
+
+    return None, None
+
+
+def parse_prior_month(html):
+    """Parse the prior-month reference, e.g. 'up from 91.9 in October'.
+
+    The Conference Board revises the prior month's index in each new release,
+    so this lets us backfill corrections the headline-only parse would miss.
+    """
+    cleaned = clean_html(html)
+    match = re.search(
+        r'Consumer Confidence Index.{0,600}?(?:up|down) from ([\d.]+) in (\w+)',
+        cleaned, re.IGNORECASE | re.DOTALL,
+    )
+    if match:
+        month = MONTH_MAP.get(match.group(2))
+        if month:
+            return month, match.group(1)
     return None, None
 
 
@@ -119,10 +141,11 @@ def fetch_latest():
         if month and value:
             # Determine year from edition date
             year = edition[:4]
-            logger.info("Found data: %s %s = %s", year, month, value)
-            return year, month, value, edition
-    
-    return None, None, None, None
+            prev_month, prev_value = parse_prior_month(html)
+            logger.info("Found data: %s %s = %s (prior: %s = %s)", year, month, value, prev_month, prev_value)
+            return year, month, value, edition, prev_month, prev_value
+
+    return None, None, None, None, None, None
 
 
 def main():
@@ -130,7 +153,7 @@ def main():
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
 
-    year, month, value, edition = fetch_latest()
+    year, month, value, edition, prev_month, prev_value = fetch_latest()
     if not (year and month and value):
         logger.error("No Consumer Confidence data found in recent press releases")
         sys.exit(1)
@@ -150,12 +173,27 @@ def main():
         sys.exit(1)
 
     year_obj = indicator.setdefault(year, {})
-    if year_obj.get(month) == value:
+    changed = False
+    if year_obj.get(month) != value:
+        logger.info("Set %s %s = %s", year, month, value)
+        year_obj[month] = value
+        changed = True
+
+    # Backfill the prior month: each release restates it ("up from 91.9 in
+    # October"), which can revise the value captured by that month's own release.
+    if prev_month and prev_value:
+        prev_year = int(year)
+        if month == "january" and prev_month == "december":
+            prev_year -= 1
+        prev_year_obj = indicator.setdefault(str(prev_year), {})
+        if prev_year_obj.get(prev_month) != prev_value:
+            logger.info("Revised %s %s: %s -> %s", prev_year, prev_month, prev_year_obj.get(prev_month), prev_value)
+            prev_year_obj[prev_month] = prev_value
+            changed = True
+
+    if not changed:
         logger.info("%s %s already %s; no change", year, month, value)
         return
-
-    year_obj[month] = value
-    logger.info("Set %s %s = %s", year, month, value)
 
     now = datetime.now(timezone.utc)
     indicator["lastUpdated"] = now.strftime("%Y-%m-%dT%H:%M:%SZ")

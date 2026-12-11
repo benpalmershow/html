@@ -7,10 +7,8 @@ FRED (series ADPMNUSNERSA, seasonally adjusted, monthly) and update the
 FRED serves the series as a public CSV with no API key required:
   https://fred.stlouisfed.org/graph/fredgraph.csv?id=ADPMNUSNERSA
 
-Only the current calendar year's nested year object is written. Flat top-level
-month fields hold prior-year data and are left untouched, so charts never
-double-plot a month. Prior-month values are overwritten with the latest
-(revised) figures.
+The CSV contains the full revised history, so both the current and previous
+calendar years are refreshed each run to catch revisions to prior-year months.
 
 Usage:
   python3 scripts/fetch_adp.py            # fetch and update the JSON
@@ -66,27 +64,28 @@ def main():
     rows = list(reader)
 
     now = datetime.now(timezone.utc)
-    current_year = str(now.year)
+    target_years = {str(now.year), str(now.year - 1)}
 
-    # Collect latest value per month for the current year.
-    updates = {}
+    # Collect latest value per month for the current and previous year so
+    # revisions to prior-year months are picked up as well.
+    updates = {}  # year -> {month: value}
     for r in rows:
         date_str = r.get("observation_date") or r.get("DATE") or r.get("date")
         val = r.get("ADPMNUSNERSA") or r.get("value")
         if not date_str or val in (None, "", "."):
             continue
         y, m = date_str.split("-")[:2]
-        if y != current_year:
+        if y not in target_years:
             continue
         # FRED reports persons; format with thousands separators.
         try:
             n = int(float(val))
         except ValueError:
             continue
-        updates[MONTH_MAP[m]] = f"{n:,}"
+        updates.setdefault(y, {})[MONTH_MAP[m]] = f"{n:,}"
 
     if not updates:
-        logger.error("No %s ADP data found", current_year)
+        logger.error("No ADP data found for recent years")
         sys.exit(1)
 
     data = json.loads(FINANCIALS_PATH.read_text())
@@ -99,16 +98,17 @@ def main():
         logger.error("private-employment (ADP) indicator not found")
         sys.exit(1)
 
-    year_obj = indicator.setdefault(current_year, {})
     changed = False
-    for month, value in updates.items():
-        if year_obj.get(month) != value:
-            year_obj[month] = value
-            changed = True
-            logger.info("Set %s %s = %s", current_year, month, value)
+    for year_key, year_updates in updates.items():
+        year_obj = indicator.setdefault(year_key, {})
+        for month, value in year_updates.items():
+            if year_obj.get(month) != value:
+                year_obj[month] = value
+                changed = True
+                logger.info("Set %s %s = %s", year_key, month, value)
 
     if args.dry_run:
-        print(json.dumps({current_year: updates}, indent=2))
+        print(json.dumps(updates, indent=2))
         return
 
     if not changed:

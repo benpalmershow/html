@@ -18,6 +18,7 @@ Usage:
 """
 from fetch_utils import atomic_write_json, http_get
 import argparse
+import html as html_module
 import io
 import json
 import logging
@@ -36,6 +37,11 @@ try:
     import pdfplumber
 except ImportError:
     pdfplumber = None
+
+try:
+    import pandas as pd
+except ImportError:
+    pd = None
 
 ROOT = Path(__file__).resolve().parent.parent
 FINANCIALS_PATH = ROOT / "json" / "financials-data.json"
@@ -65,6 +71,12 @@ NAR_INF_RE = re.compile(
 # "HMI Key Findings: November 2026"
 NAHB_MONTH_RE = re.compile(
     r"HMI\s+Key\s+Findings:\s*([A-Za-z]+)\s+(\d{4})",
+    re.IGNORECASE
+)
+# Link to the "Table 2: NAHB/Wells Fargo National HMI - History" .xls workbook,
+# which contains the full monthly history (including revisions).
+NAHB_HISTORY_XLS_RE = re.compile(
+    r'href="([^"]*t2-national-hmi-history-[^"]+\.xls[^"]*)"',
     re.IGNORECASE
 )
 # "... fell four points to 25 in November."
@@ -179,6 +191,60 @@ def parse_nahb(html):
     return month, year, vm.group(1)
 
 
+def parse_nahb_history_xls(xls_bytes):
+    """Parse the NAHB 'Table 2' history workbook.
+
+    Returns a list of (year, month_name, value_str) rows. The sheet is a
+    year-by-month grid (columns Jan..Dec), so every month's latest (revised)
+    value is available, not just the current release month.
+    """
+    if pd is None:
+        logger.warning("pandas not installed; skipping NAHB history workbook")
+        return []
+    try:
+        df = pd.read_excel(io.BytesIO(xls_bytes), header=None, engine="xlrd")
+    except Exception as e:
+        logger.warning("Could not parse NAHB history workbook: %s", e)
+        return []
+
+    # Locate the header row containing Jan..Dec column labels.
+    col_months = None
+    for i in range(min(10, len(df))):
+        row = [str(v).strip().lower() if pd.notna(v) else "" for v in df.iloc[i].tolist()]
+        if row[1:4] == ["jan", "feb", "mar"]:
+            col_months = row
+            header_idx = i
+            break
+    if col_months is None:
+        return []
+
+    results = []
+    month_cols = {}
+    for col_idx in range(1, len(col_months)):
+        label = col_months[col_idx]
+        for m in MONTHS:
+            if m.startswith(label[:3]):
+                month_cols[col_idx] = m
+                break
+
+    for _, row in df.iloc[header_idx + 1:].iterrows():
+        year_val = row.iloc[0]
+        if pd.isna(year_val):
+            continue
+        try:
+            year = int(year_val)
+        except (TypeError, ValueError):
+            continue
+        for col_idx, month in month_cols.items():
+            v = row.iloc[col_idx]
+            if pd.isna(v):
+                continue
+            fval = float(v)
+            value = str(int(fval)) if fval == int(fval) else str(fval)
+            results.append((month, year, value))
+    return results
+
+
 def find_indicator(data, indicator_id, agency):
     for idx in data.get("indices", []):
         if idx.get("id") == indicator_id and idx.get("agency") == agency:
@@ -250,14 +316,41 @@ def main():
             logger.error("Could not fetch NAHB page: %s", e)
             html = ""
 
-        parsed = parse_nahb(html)
-        if parsed:
-            month, year, value = parsed
-            logger.info("NAHB HMI: %s %s = %s", year, month, value)
-            if apply_value(indicator, month, year, value):
-                indicator["lastUpdated"] = now_iso
-                indicator["releaseTimeISO"] = now.replace(microsecond=0).isoformat().replace("+00:00", "Z")
-                updates.append(f"housing-market-index: {year} {month} = {value}")
+        # Prefer the full-history workbook linked from the page ("Table 2:
+        # National HMI - History"): it carries revised values for prior
+        # months, unlike the single-month headline parse below.
+        history_rows = []
+        xls_match = NAHB_HISTORY_XLS_RE.search(html)
+        if xls_match:
+            xls_url = html_module.unescape(xls_match.group(1))
+            if xls_url.startswith("/"):
+                xls_url = "https://www.nahb.org" + xls_url
+            logger.info("Fetching NAHB HMI history workbook: %s", xls_url)
+            try:
+                resp = http_get(xls_url)
+                history_rows = parse_nahb_history_xls(resp.content)
+            except requests.RequestException as e:
+                logger.warning("Could not fetch NAHB history workbook: %s", e)
+
+        if history_rows:
+            latest_year = max(r[1] for r in history_rows)
+            keep_years = {latest_year, latest_year - 1}
+            for month, year, value in history_rows:
+                if year not in keep_years:
+                    continue
+                if apply_value(indicator, month, year, value):
+                    indicator["lastUpdated"] = now_iso
+                    indicator["releaseTimeISO"] = now.replace(microsecond=0).isoformat().replace("+00:00", "Z")
+                    updates.append(f"housing-market-index: {year} {month} = {value}")
+        else:
+            parsed = parse_nahb(html)
+            if parsed:
+                month, year, value = parsed
+                logger.info("NAHB HMI: %s %s = %s", year, month, value)
+                if apply_value(indicator, month, year, value):
+                    indicator["lastUpdated"] = now_iso
+                    indicator["releaseTimeISO"] = now.replace(microsecond=0).isoformat().replace("+00:00", "Z")
+                    updates.append(f"housing-market-index: {year} {month} = {value}")
 
     if args.dry_run:
         print(json.dumps(updates, indent=2))

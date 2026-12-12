@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-12T05:01:08.010039Z",
+  "lastUpdated": "2026-12-12T09:57:13Z",
   "indices": [
     {
       "id": "fomc-rate-decision-january-2027",
@@ -7,16 +7,16 @@
       "color": "#e74c3c",
       "agency": "Polymarket",
       "name": "FOMC Rate Decision - January",
-      "lastUpdated": "2026-12-11T18:36:01.534793Z",
+      "lastUpdated": "2026-12-12T09:52:03.609288Z",
       "meeting_date": "Jan 26-27, 2027",
       "announcement_time": "2:00 PM ET",
       "announcement_time_iso": "2027-01-27T14:00:00-05:00",
       "url": "https://polymarket.com/event/fed-decision-in-january-20260729233815502",
       "kalshi_url": "https://kalshi.com/markets/kxfeddecision/fed-meeting/kxfeddecision-27jan",
       "polymarket_url": "https://polymarket.com/event/fed-decision-in-january-20260729233815502",
-      "rate_hold_odds": "28¢",
+      "rate_hold_odds": "24¢",
       "rate_cut_odds": "1¢",
-      "rate_hike_odds": "70¢",
+      "rate_hike_odds": "74¢",
       "change": "",
       "probabilities": {
         "2026-12-10": {
@@ -32,6 +32,13 @@
           "rate_hold_odds": "28¢",
           "rate_hike_odds": "70¢",
           "rate_hike_50_bps_odds": "2¢"
+        },
+        "2026-12-12": {
+          "rate_cut_50_bps_odds": "1¢",
+          "rate_cut_odds": "1¢",
+          "rate_hold_odds": "24¢",
+          "rate_hike_odds": "74¢",
+          "rate_hike_50_bps_odds": "1¢"
         }
       },
       "explanation": "Polymarket prediction on the January 26-27, 2027 FOMC rate decision. Market-implied odds assign 68% to a 25 bps increase, 30% to no change, and ~2% to 25 bps decrease / 50+ bps moves. Current federal funds target range 4.00%-4.25%. Volume: $10.8M.",
@@ -39,7 +46,7 @@
       "releaseTimeZone": "America/New_York",
       "newMonth": true,
       "rate_cut_50_bps_odds": "1¢",
-      "rate_hike_50_bps_odds": "2¢"
+      "rate_hike_50_bps_odds": "1¢"
     },
     {
       "id": "trump-impeachment",
@@ -658,7 +665,7 @@
       "color": "#f39c12",
       "agency": "EIA",
       "name": "3:2:1 Crack Spread",
-      "lastUpdated": "2026-12-11T18:00:00Z",
+      "lastUpdated": "2026-12-12T09:00:00Z",
       "releaseDay": 0,
       "url": "https://www.eia.gov/todayinenergy/prices.php",
       "change": "",
@@ -4376,13 +4383,13 @@
       "color": "#9b59b6",
       "agency": "S&P / Multpl",
       "name": "S&P 500 P/E Ratio",
-      "lastUpdated": "2026-12-11T19:23:06Z",
+      "lastUpdated": "2026-12-12T09:57:20Z",
       "releaseDay": 0,
       "url": "https://historyofmarket.com/sp500/pe-by-year",
       "change": "",
       "explanation": "The S&P 500 Price-to-Earnings (P/E) ratio measures the index price divided by the aggregate earnings of its constituent companies. It is a key valuation metric for U.S. equities. Historical extremes: 1973 peak of 18.0x before the bear market, 1975 trough of 8.0x during the recession. The long-term average is approximately 16x. Current level of 24x suggests elevated valuations relative to history.",
       "newMonth": true,
-      "releaseTimeISO": "2026-12-11T19:23:06Z",
+      "releaseTimeISO": "2026-12-12T09:57:20Z",
       "releaseTimeZone": "America/New_York",
       "2026": {
         "january": "29.65",
@@ -4395,7 +4402,7 @@
         "september": "27.76",
         "october": "24.90",
         "november": "24.13",
-        "december": "24.11"
+        "december": "24.31"
       },
       "2025": {
         "january": "28.16",

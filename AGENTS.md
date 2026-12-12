@@ -95,6 +95,7 @@ This file is the main guidance for any prompt working with code in this reposito
   - `sw.js` cache strategy
   - Google Analytics IDs/snippets
   - `vercel.json` routing behavior
+  - `vercel.json` build settings: this is a static site served from the repo root. If `buildCommand` is ever set, `outputDirectory` MUST also be `"."` — without it Vercel looks for a `public/` dir and every production deploy fails, leaving the live site stale (this broke all deploys on 2026-12-11).
 - For financial/prediction market updates (`documentation/financial_fetch.md`):
   - Verify odds from live source URLs before writing JSON.
   - Keep `lastUpdated` timestamps and source URLs current.

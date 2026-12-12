@@ -12,3 +12,5 @@ The app is being developed as a custom, white-label product exclusively for Trea
 This is a significant step in implementing what appears to be a universal savings program for children. The program represents a notable public-private partnership in the financial services space.
 
 [Read the press release](https://home.treasury.gov/news/press-releases/sb0433)
+
+[Previous: Latest on Big Beautiful Bill](article.html?slug=big-beautiful-bill)

@@ -1,6 +1,7 @@
 ---
 date: 2025-11-26T18:00:00
 category: employment
+tags: ["employment", "labor"]
 ---
 
 ###  **Jobless Claims**

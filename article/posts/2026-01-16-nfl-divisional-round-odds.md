@@ -162,3 +162,5 @@ New England's home playoff advantage favors the Patriots despite Houston's offen
 Matthew Stafford's league-leading arm talent and the Rams' high-octane offense command 63¢ odds against Caleb Williams' Bears at Soldier Field. Los Angeles travels to Chicago as road favorites with defensive vulnerabilities that Chicago's league-leading turnover generation may exploit.
 
 <a href="financials.html?filter=Prediction%20Markets" target="_blank">View prediction markets</a>
+
+[Previous: NFL Playoff Odds](article.html?slug=2026-01-05-prediction-markets-fomc-nfl)

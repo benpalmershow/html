@@ -29,3 +29,5 @@ tags: ["cpi", "inflation", "employment", "small-business", "debt"]
 ---
 
 *Please fund HowdyStranger.net, an independent bulwark against a confiscatory mob coming for your assets and your brain by [clicking the cup of coffee](https://buymeacoffee.com/howdystranger).*
+
+[Previous: CPI +3.26%](article.html?slug=2026-04-10-cpi-326)

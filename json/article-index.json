@@ -1289,7 +1289,7 @@
       "small-business",
       "debt"
     ],
-    "wordCount": 299,
+    "wordCount": 302,
     "readingMinutes": 1,
     "journalSlug": "november-data-update-cpi-jobs-and-small-business"
   },
@@ -1437,7 +1437,7 @@
       "fraud",
       "government"
     ],
-    "wordCount": 7,
+    "wordCount": 11,
     "readingMinutes": 1,
     "journalSlug": "follow-the-money-train"
   },
@@ -4303,7 +4303,7 @@
       "corporate",
       "financials"
     ],
-    "wordCount": 48,
+    "wordCount": 52,
     "readingMinutes": 1,
     "journalSlug": "13f-holdings-update"
   },
@@ -4447,7 +4447,7 @@
       "corporate",
       "financials"
     ],
-    "wordCount": 109,
+    "wordCount": 116,
     "readingMinutes": 1,
     "journalSlug": "13f-holdings-update"
   },
@@ -6535,7 +6535,7 @@
       "hormuz",
       "trump"
     ],
-    "wordCount": 37,
+    "wordCount": 41,
     "readingMinutes": 1,
     "journalSlug": "prediction-markets-update"
   },
@@ -6685,7 +6685,7 @@
       "shipping",
       "tariffs"
     ],
-    "wordCount": 32,
+    "wordCount": 35,
     "readingMinutes": 1,
     "journalSlug": "hormuz-update"
   },
@@ -7127,7 +7127,7 @@
       "politics",
       "trump"
     ],
-    "wordCount": 97,
+    "wordCount": 103,
     "readingMinutes": 1,
     "journalSlug": "trump-accounts-update"
   },
@@ -7969,7 +7969,7 @@
       "prediction-markets",
       "markets"
     ],
-    "wordCount": 67,
+    "wordCount": 71,
     "readingMinutes": 1,
     "journalSlug": "hormuz-update"
   },
@@ -9255,7 +9255,7 @@
     "tags": [
       "fiscal"
     ],
-    "wordCount": 28,
+    "wordCount": 34,
     "readingMinutes": 1,
     "journalSlug": "trade-deficit-chart-updated"
   },
@@ -10908,7 +10908,7 @@
       "sports",
       "markets"
     ],
-    "wordCount": 681,
+    "wordCount": 685,
     "readingMinutes": 3,
     "journalSlug": "nfl-playoffs-and-number-updates"
   },
@@ -12141,7 +12141,7 @@
       "13f",
       "corporate"
     ],
-    "wordCount": 95,
+    "wordCount": 99,
     "readingMinutes": 1,
     "journalSlug": "13f-holdings-updates"
   },
@@ -12342,7 +12342,10 @@
     "date": "2025-11-26",
     "dateTime": "2025-11-26T18:00:00Z",
     "category": "employment",
-    "tags": [],
+    "tags": [
+      "employment",
+      "labor"
+    ],
     "wordCount": 87,
     "readingMinutes": 1,
     "journalSlug": "jobless-claims"
@@ -12789,7 +12792,7 @@
       "trump",
       "scotus"
     ],
-    "wordCount": 777,
+    "wordCount": 782,
     "readingMinutes": 4,
     "journalSlug": "trump-v-vos-update"
   },
@@ -13170,7 +13173,7 @@
       "macro-data",
       "indicators"
     ],
-    "wordCount": 102,
+    "wordCount": 105,
     "readingMinutes": 1,
     "journalSlug": "financial-updates"
   },
@@ -13186,7 +13189,7 @@
       "dispatch",
       "personal"
     ],
-    "wordCount": 78,
+    "wordCount": 81,
     "readingMinutes": 1,
     "journalSlug": "todays-updates"
   },
@@ -13230,7 +13233,10 @@
     "date": "2025-10-29",
     "dateTime": "2025-10-29T00:00:00Z",
     "category": "consumer",
-    "tags": [],
+    "tags": [
+      "consumer-confidence",
+      "indicators"
+    ],
     "wordCount": 54,
     "readingMinutes": 1,
     "journalSlug": "consumer-confidence"
@@ -13280,7 +13286,7 @@
       "dispatch",
       "personal"
     ],
-    "wordCount": 9,
+    "wordCount": 12,
     "readingMinutes": 1,
     "journalSlug": "site-update"
   },
@@ -13297,7 +13303,7 @@
       "macro-data",
       "indicators"
     ],
-    "wordCount": 41,
+    "wordCount": 45,
     "readingMinutes": 1,
     "journalSlug": "cpi-update"
   },
@@ -13309,7 +13315,11 @@
     "date": "2025-10-24",
     "dateTime": "2025-10-24T00:00:00Z",
     "category": "economic",
-    "tags": [],
+    "tags": [
+      "chicago-fed",
+      "indicators",
+      "macro-data"
+    ],
     "wordCount": 40,
     "readingMinutes": 1,
     "journalSlug": "new-indicator-chicago-fed-survey"
@@ -13385,7 +13395,7 @@
       "corporate",
       "ipo"
     ],
-    "wordCount": 70,
+    "wordCount": 73,
     "readingMinutes": 1,
     "journalSlug": "navan-ipo-updates"
   },
@@ -13512,7 +13522,7 @@
       "shipping",
       "supply-chains"
     ],
-    "wordCount": 55,
+    "wordCount": 59,
     "readingMinutes": 1,
     "journalSlug": "shipping-update"
   },
@@ -13588,7 +13598,11 @@
     "date": "2025-10-14",
     "dateTime": "2025-10-14T00:00:00Z",
     "category": "political",
-    "tags": [],
+    "tags": [
+      "crime",
+      "urban",
+      "analysis"
+    ],
     "wordCount": 66,
     "readingMinutes": 1,
     "journalSlug": "urban-crime-analysis"
@@ -13765,7 +13779,7 @@
     "tags": [
       "regulation"
     ],
-    "wordCount": 35,
+    "wordCount": 39,
     "readingMinutes": 1,
     "journalSlug": "border-update"
   },
@@ -13780,7 +13794,7 @@
     "tags": [
       "fiscal"
     ],
-    "wordCount": 30,
+    "wordCount": 33,
     "readingMinutes": 1,
     "journalSlug": "budget-deficit-update"
   },
@@ -13828,7 +13842,7 @@
       "macro-data",
       "indicators"
     ],
-    "wordCount": 34,
+    "wordCount": 38,
     "readingMinutes": 1,
     "journalSlug": "manufacturing-pmi-update"
   },
@@ -13844,7 +13858,7 @@
       "macro-data",
       "indicators"
     ],
-    "wordCount": 29,
+    "wordCount": 32,
     "readingMinutes": 1,
     "journalSlug": "national-debt-update"
   },
@@ -13891,7 +13905,7 @@
     "tags": [
       "labor"
     ],
-    "wordCount": 35,
+    "wordCount": 38,
     "readingMinutes": 1,
     "journalSlug": "private-employment-update"
   },
@@ -13923,7 +13937,7 @@
       "dispatch",
       "personal"
     ],
-    "wordCount": 22,
+    "wordCount": 25,
     "readingMinutes": 1,
     "journalSlug": "site-updates"
   },
@@ -13939,7 +13953,7 @@
       "corporate",
       "tariffs"
     ],
-    "wordCount": 43,
+    "wordCount": 47,
     "readingMinutes": 1,
     "journalSlug": "tariff-revenue-update"
   },
@@ -14124,7 +14138,7 @@
       "macro-data",
       "indicators"
     ],
-    "wordCount": 59,
+    "wordCount": 63,
     "readingMinutes": 1,
     "journalSlug": "market-economic-update"
   },
@@ -14562,8 +14576,11 @@
     "date": "2025-08-07",
     "dateTime": "2025-08-07T00:00:00Z",
     "category": "journal",
-    "tags": [],
-    "wordCount": 38,
+    "tags": [
+      "dispatch",
+      "personal"
+    ],
+    "wordCount": 41,
     "readingMinutes": 1,
     "journalSlug": "site-update"
   },
@@ -14626,7 +14643,7 @@
     "tags": [
       "corporate"
     ],
-    "wordCount": 239,
+    "wordCount": 242,
     "readingMinutes": 1,
     "journalSlug": "peloton-stock-update"
   },

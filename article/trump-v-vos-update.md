@@ -104,4 +104,6 @@ This reinforces the **Article I, Section 8** concern: the power to tax and colle
 
 *Source: [Supreme Court Oral Argument Transcript, 24-1287, Nov. 5, 2025](https://www.supremecourt.gov/oral_arguments/argument_transcripts/2025/24-1287_b07d.pdf)*
 
+[Previous: Trump's IEEPA Tariff Authority](article.html?slug=trump-v-vos-selections)
+
 </div>

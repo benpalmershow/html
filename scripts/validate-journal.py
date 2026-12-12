@@ -157,9 +157,17 @@ def validate_entries(journal_data):
                     warnings.append(f"{loc}: External link missing rel=noopener - '{title}'")
 
             # Previous entry reference for update entries
+            # File-backed entries keep their prose in the markdown file, so
+            # check that content too or every file-backed update warns.
+            ref_content = content
+            if 'file' in entry:
+                try:
+                    ref_content += '\n' + Path(entry['file']).read_text()
+                except Exception:
+                    pass
             low = title.lower()
             if 'update' in low or 'follow' in low:
-                if 'journal.html#' not in content and 'article.html?slug=' not in content:
+                if 'journal.html#' not in ref_content and 'article.html?slug=' not in ref_content:
                     warnings.append(f"{loc}: Update entry missing previous-entry reference - '{title}'")
 
     return errors, warnings

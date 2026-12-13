@@ -1,7 +1,7 @@
 ---
 date: 2026-12-13T12:00:00Z
 category: society
-tags: ["cities", "dating", "wallet-hub", "rankings"]
+tags: ["cities", "economy"]
 ---
 [YouTube: Las Vegas, NV is 2026's Best City for Singles](https://www.youtube.com/watch?v=cTdjSMYs-zo)
 

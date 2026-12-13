@@ -6,13 +6,27 @@ Standardize the creation and publishing of journal entries on the Howdy, Strange
 ## Structure
 - Markdown files live in `article/posts/` named `YYYY-MM-DD-<slug>.md`.
 - Each file has YAML frontmatter: `date`, `category`, `tags`.
-- Body includes a YouTube video embed (required), prose, and "Numbers to watch" links where relevant.
+- Body includes a YouTube video embed (required), prose, and a required "Numbers to watch" section linking to relevant indicators on `financials.html` (see below).
 - Entry registered in `json/journal.json` with title, file, collapsed, category, subcategory, type, time.
 
+### Numbers to watch (always required)
+
+- Every journal entry must include a `### Numbers to watch:` section after the main prose and before any Sources links, with one bullet per indicator.
+- Each bullet links to an existing indicator on the Numbers page (`financials.html`) using the exact indicator name from `json/financials-data.json`, URL-encoded: `[Indicator Name](financials.html?indicator=<exact%20name>)`.
+- Pick the indicators most directly tied to the post subject (2-5 typical). Do not use hash-only links or a bare `financials.html` link when a specific indicator exists.
+- Verify every linked name exists in `json/financials-data.json` before publishing. If no exact indicator covers the topic, link the closest related indicator (or its category via `financials.html?filter=<Category>`) rather than omitting the section.
+- Example:
+
+  ```markdown
+  ### Numbers to watch:
+  - [Median Home Price](financials.html?indicator=Median%20Home%20Price)
+  - [CPI](financials.html?indicator=CPI)
+  ```
+
 ## Workflow
-1. Create markdown post.
+1. Create markdown post, including the required "Numbers to watch" section with `financials.html?indicator=` links to existing indicators.
 2. Add entry to `json/journal.json`.
-3. Run `npm run generate:content` then `npm run validate`.
+3. Run `npm run generate:content` then `npm run validate`, and confirm every "Numbers to watch" link resolves to an indicator that exists in `json/financials-data.json`.
 
 ## Video sources
 - YouTube is preferred but not required. Non-YouTube sources (Vimeo, direct MP4, etc.) are acceptable when no recent relevant YouTube video exists.

@@ -1,4 +1,24 @@
-# Video Fetcher PRD
+# Journal Entries PRD
+
+## Purpose
+Standardize the creation and publishing of journal entries on the Howdy, Stranger site.
+
+## Structure
+- Markdown files live in `article/posts/` named `YYYY-MM-DD-<slug>.md`.
+- Each file has YAML frontmatter: `date`, `category`, `tags`.
+- Body includes a YouTube video embed (required), prose, and "Numbers to watch" links where relevant.
+- Entry registered in `json/journal.json` with title, file, collapsed, category, subcategory, type, time.
+
+## Workflow
+1. Create markdown post.
+2. Add entry to `json/journal.json`.
+3. Run `npm run generate:content` then `npm run validate`.
+
+## Video sources
+- YouTube is preferred but not required. Non-YouTube sources (Vimeo, direct MP4, etc.) are acceptable when no recent relevant YouTube video exists.
+- Embed convention may need adjustment for non-YouTube iframes.
+- Tags canonical in frontmatter; synced to `json/journal-tags.json`.
+- Categories: economy, policy, trade, society, dispatches.# Video Fetcher PRD
 
 ## Goal
 

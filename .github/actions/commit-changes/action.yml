@@ -1,7 +1,9 @@
 name: Commit and push data changes
 description: >-
-  Validate (optional) and commit/push changed data files with push retry.
+  Commit/push changed data files with push retry.
   Centralizes the boilerplate that every fetch workflow used to duplicate.
+  Intentionally does no site validation: callers validate only the JSON they
+  write; full-site/journal validation is a publish-time gate (publish.js).
 
 inputs:
   message:
@@ -11,10 +13,6 @@ inputs:
     description: Paths to stage (space separated)
     required: false
     default: json/
-  validate:
-    description: Run `npm run validate` before committing (requires Node setup)
-    required: false
-    default: "false"
   push:
     description: Push after committing
     required: false
@@ -23,11 +21,6 @@ inputs:
 runs:
   using: composite
   steps:
-    - name: Validate site
-      if: inputs.validate == 'true'
-      shell: bash
-      run: npm run validate
-
     - name: Commit and push
       shell: bash
       run: |

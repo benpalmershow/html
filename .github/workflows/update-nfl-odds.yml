@@ -51,11 +51,6 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v5
-        with:
-          node-version: '20'
-
       - name: Determine current NFL week (from game dates in YAML)
         id: week
         run: |
@@ -112,14 +107,15 @@ jobs:
         # Sports week selector after the current-week odds refresh.
         run: python3 scripts/apply-nfl-yml.py
 
-      - name: Validate merged data (JSON/YAML + targeted NFL/site checks)
+      - name: Validate merged data (JSON/YAML + targeted NFL checks)
         run: |
           python3 -m json.tool json/financials-data.json > /dev/null
           python3 -c "import yaml; yaml.safe_load(open('data/nfl-games.yml', encoding='utf-8'))"
           python3 scripts/validate_nfl_data.py
 
-      - name: Validate final site state
-        run: node scripts/validate-site.js
+      # No full-site/journal validation here: validate-site.js (journal tags,
+      # article index, journal.html refs) is a publish-time gate only; see
+      # fetch-all.yml.
 
       - name: Record fetch health
         if: always()

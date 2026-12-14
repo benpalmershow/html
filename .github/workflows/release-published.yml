@@ -49,13 +49,6 @@ jobs:
           event-type: release-published-fetch-fec
           client-payload: '{"release": "${{ github.event.release.tag_name }}"}'
 
-      - name: Trigger fetch-workers-pay
-        uses: peter-evans/repository-dispatch@v3
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          event-type: release-published-fetch-workers-pay
-          client-payload: '{"release": "${{ github.event.release.tag_name }}"}'
-
       - name: Trigger fetch-world-cup
         uses: peter-evans/repository-dispatch@v3
         with:

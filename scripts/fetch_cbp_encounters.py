@@ -12,7 +12,7 @@ from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
-from fetch_utils import atomic_write_json, http_get
+from fetch_utils import atomic_write_json, find_indicator, http_get, load_json, set_monthly_value
 
 ROOT = Path(__file__).resolve().parent.parent
 FINANCIALS_PATH = ROOT / "json" / "financials-data.json"
@@ -85,14 +85,12 @@ def update_indicator(indicator: dict, totals: dict[tuple[int, str], int], now_is
     added_month = False
 
     for (year, month), count in sorted(totals.items()):
-        year_key = str(year)
-        bucket = indicator.setdefault(year_key, {})
         value = f"{count:,}"
-        existing = bucket.get(month)
+        existing = indicator.get(str(year), {}).get(month)
         if existing == value:
             continue
 
-        bucket[month] = value
+        set_monthly_value(indicator, year, month, value)
         if existing is None:
             added_month = True
             changes.append(f"{year} {month}: {value} (new)")
@@ -126,14 +124,8 @@ def main() -> None:
     args = parser.parse_args()
 
     totals = fetch_totals()
-    data = json.loads(FINANCIALS_PATH.read_text(encoding="utf-8"))
-    indicator = next(
-        (
-            item for item in data.get("indices", [])
-            if item.get("id") == "southern-border-encounters" and item.get("agency") == "CBP"
-        ),
-        None,
-    )
+    data = load_json(FINANCIALS_PATH)
+    indicator = find_indicator(data, "southern-border-encounters", "CBP")
     if indicator is None:
         raise ValueError("Southern Border Encounters (CBP) indicator not found in financials-data.json")
 

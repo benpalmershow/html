@@ -5,14 +5,12 @@ from __future__ import annotations
 import os
 from typing import Any
 
-from fetch_utils import http_get
+from fetch_utils import MONTH_NAMES, http_get
 
 EIA_API_BASE = "https://api.eia.gov/v2"
 
-MONTH_NAMES = (
-    "january", "february", "march", "april", "may", "june",
-    "july", "august", "september", "october", "november", "december",
-)
+__all__ = ["MONTH_NAMES", "EIA_API_BASE", "require_api_key", "fetch_eia_series",
+           "weekly_to_monthly_averages"]
 
 
 def require_api_key() -> str | None:

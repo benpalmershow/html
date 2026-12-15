@@ -18,6 +18,14 @@ except ImportError:  # pragma: no cover
 
 DEFAULT_USER_AGENT = "howdy-stranger/1.0"
 
+MONTH_NAMES = (
+    "january", "february", "march", "april", "may", "june",
+    "july", "august", "september", "october", "november", "december",
+)
+MONTH_MAP = {f"{i:02d}": name for i, name in enumerate(MONTH_NAMES, 1)}
+MONTH_MAP_TITLE = {name.title(): name for name in MONTH_NAMES}
+MONTH_MAP_ABBR = {name[:3]: name for name in MONTH_NAMES}
+
 
 RETRYABLE_STATUS_CODES = frozenset({408, 429})
 MAX_RETRY_WAIT_SECONDS = 120.0
@@ -170,16 +178,20 @@ def load_json(path: str | os.PathLike[str]) -> Any:
 
 
 def find_indicator(data: dict, indicator_id: str | None = None,
-                   agency: str | None = None, *, name: str | None = None) -> dict | None:
+                   agency: str | None = None, *, name: str | None = None,
+                   agency_prefix: str | None = None) -> dict | None:
     """Find an indicator in ``financials-data.json`` by id and/or agency/name.
 
     Every supplied criterion must match; with no criteria the first indicator
-    is returned. Returns ``None`` when nothing matches.
+    is returned. ``agency_prefix`` matches agencies starting with the prefix
+    (e.g. ``"USDA"`` for ``"USDA NASS"``). Returns ``None`` when nothing matches.
     """
     for idx in data.get("indices", []):
         if indicator_id is not None and idx.get("id") != indicator_id:
             continue
         if agency is not None and idx.get("agency") != agency:
+            continue
+        if agency_prefix is not None and not str(idx.get("agency", "")).startswith(agency_prefix):
             continue
         if name is not None and idx.get("name") != name:
             continue
@@ -187,15 +199,25 @@ def find_indicator(data: dict, indicator_id: str | None = None,
     return None
 
 
-def set_monthly_value(indicator: dict, year: int | str, month: str, value: Any) -> bool:
+def set_monthly_value(indicator: dict, year: int | str, month: str, value: Any,
+                      *, update_new_month: bool = False) -> bool:
     """Set ``indicator[str(year)][month] = value``; return True if it changed.
 
     ``month`` is the lowercase month name (``"january"`` … ``"december"``) as
-    stored in financials-data.json year buckets. Callers own ``newMonth`` /
+    stored in financials-data.json year buckets.
+
+    With ``update_new_month=True`` the indicator's ``newMonth`` flag mirrors
+    housing-sentiment semantics: unchanged -> ``False``; changed -> whether
+    the month was newly added. Otherwise callers own ``newMonth`` /
     ``lastUpdated`` bookkeeping, which differs per fetcher.
     """
     bucket = indicator.setdefault(str(year), {})
     if bucket.get(month) == value:
+        if update_new_month:
+            indicator["newMonth"] = False
         return False
+    is_new_month = month not in bucket
     bucket[month] = value
+    if update_new_month:
+        indicator["newMonth"] = is_new_month
     return True

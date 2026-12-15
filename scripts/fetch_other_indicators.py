@@ -31,7 +31,7 @@ Usage:
 
 import json
 import re
-from fetch_utils import atomic_write_json, find_indicator, http_get
+from fetch_utils import atomic_write_json, find_indicator, http_get, load_json
 from polymarket_utils import fetch_first_event
 import sys
 from datetime import datetime, timezone
@@ -425,8 +425,7 @@ def update_indicator(indicator, outcomes, updated_at, outcome_map, top_level_map
 
 
 def main(dry_run=False):
-    with open(FINANCIALS_PATH, "r") as f:
-        data = json.load(f)
+    data = load_json(FINANCIALS_PATH)
 
     indices = data.setdefault("indices", [])
     now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")

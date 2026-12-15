@@ -35,7 +35,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-from fetch_utils import atomic_write_json, find_indicator, http_get
+from fetch_utils import atomic_write_json, find_indicator, http_get, load_json
 
 try:
     import requests
@@ -164,8 +164,7 @@ def main():
         return
 
     # 3. Load JSON and update the indicator.
-    with open(FINANCIALS_PATH, "r") as f:
-        data = json.load(f)
+    data = load_json(FINANCIALS_PATH)
 
     indicator = find_indicator(data, INDICATOR_ID, INDICATOR_AGENCY)
     if indicator is None:

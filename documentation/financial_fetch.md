@@ -25,7 +25,7 @@ When user prompts related to financial data updates:
 Use the dedicated [NFL Cards Update PRD](./nfl-cards-update-prd.md) for the
 Polymarket-backed schedule, market verification, week-scoped refresh, cleanup,
 and validation procedure. The automated implementation lives in
-`scripts/fetch-nfl-odds.py`, `scripts/apply-nfl-yml.py`, and
+`scripts/fetch_nfl_odds.py`, `scripts/apply_nfl_yml.py`, and
 `.github/workflows/update-nfl-odds.yml`.
 
 ---
@@ -436,10 +436,10 @@ const categoryIcons = {
 - Automate prediction market odds fetching
 
 ### NFL Prediction Markets Automation (live, Polymarket-backed)
-- **Live odds fetcher:** `scripts/fetch-nfl-odds.py` -- queries Polymarket's
+- **Live odds fetcher:** `scripts/fetch_nfl_odds.py` -- queries Polymarket's
   public gamma API (`/events?slug=<slug>`) and rewrites the `<TEAM>_win_odds`
   and `lastUpdated` fields in `data/nfl-games.yml`
-- **Merger:** `scripts/apply-nfl-yml.py` -- upserts games into
+- **Merger:** `scripts/apply_nfl_yml.py` -- upserts games into
   `json/financials-data.json` by `id`, with `--replace-completed` to drop past
   games
 - **Scheduled run:** `.github/workflows/update-nfl-odds.yml` (daily + game-day

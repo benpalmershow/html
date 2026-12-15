@@ -14,7 +14,7 @@ This file is the main guidance for any prompt working with code in this reposito
   - (runs `node scripts/validate-site.js`: JSON validity, content index references, local asset references, sitemap/feed presence)
 - Journal validation (tags, videos, duplicate titles):
   - `npm run validate:journal`
-  - (runs `python3 scripts/validate-journal.py`)
+  - (runs `python3 scripts/validate_journal.py`)
 - Regenerate the article index, feed, and sitemaps after any content change:
   - `npm run generate:content`
   - (runs `node scripts/build-article-index.js` then `node scripts/generate-rss.js`)

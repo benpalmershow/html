@@ -29,7 +29,7 @@ Usage:
 
 import argparse
 import json
-from fetch_utils import atomic_write_json, http_get
+from fetch_utils import MONTH_MAP, atomic_write_json, http_get, load_json
 import logging
 import os
 import sys
@@ -52,11 +52,6 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-MONTH_MAP = {
-    "01": "january", "02": "february", "03": "march", "04": "april",
-    "05": "may", "06": "june", "07": "july", "08": "august",
-    "09": "september", "10": "october", "11": "november", "12": "december",
-}
 
 # FT-900 (timeseries/eits/ftd) dimensions:
 # category_code BOPGS = goods and services (the headline trade balance),
@@ -322,8 +317,7 @@ def collect_updates(target_year):
 
 
 def update_financials(dry_run=False, indicator_ids=None):
-    with open(FINANCIALS_PATH, "r", encoding="utf-8") as f:
-        data = json.load(f)
+    data = load_json(FINANCIALS_PATH)
 
     now = datetime.now(timezone.utc)
     now_iso = now.strftime("%Y-%m-%dT%H:%M:%SZ")

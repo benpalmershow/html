@@ -32,7 +32,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from dotenv import load_dotenv
-from fetch_utils import atomic_write_json, find_indicator, http_get
+from fetch_utils import atomic_write_json, find_indicator, http_get, load_json
 
 load_dotenv()
 
@@ -121,8 +121,7 @@ def format_value(value, existing_value):
 
 
 def main(dry_run=False):
-    with open(FINANCIALS_PATH, "r") as f:
-        data = json.load(f)
+    data = load_json(FINANCIALS_PATH)
 
     now = datetime.now(timezone.utc)
     now_iso = now.strftime("%Y-%m-%dT%H:%M:%SZ")

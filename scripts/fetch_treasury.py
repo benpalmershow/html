@@ -25,7 +25,7 @@ Usage:
 
 import argparse
 import json
-from fetch_utils import atomic_write_json, http_get
+from fetch_utils import MONTH_MAP, atomic_write_json, http_get, load_json
 import logging
 import sys
 from datetime import datetime, timezone
@@ -45,11 +45,6 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-MONTH_MAP = {
-    "01": "january", "02": "february", "03": "march", "04": "april",
-    "05": "may", "06": "june", "07": "july", "08": "august",
-    "09": "september", "10": "october", "11": "november", "12": "december",
-}
 
 # MTS Table 1 line_code_nbr -> calendar month within the release's fiscal year.
 # The fiscal year runs October - September; 280 is fiscal year-to-date.
@@ -264,8 +259,7 @@ def collect_updates(target_year):
 
 
 def update_financials(dry_run=False):
-    with open(FINANCIALS_PATH, "r") as f:
-        data = json.load(f)
+    data = load_json(FINANCIALS_PATH)
 
     now = datetime.now(timezone.utc)
     now_iso = now.strftime("%Y-%m-%dT%H:%M:%SZ")

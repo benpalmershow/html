@@ -9,19 +9,19 @@ without creating cards whose source links or odds are missing.
 
 - `data/nfl-games.yml` is the maintained NFL game source.
 - `json/financials-data.json` is the rendered-site dataset, generated from the
-  YAML by `scripts/apply-nfl-yml.py`.
+  YAML by `scripts/apply_nfl_yml.py`.
 - Polymarket's Gamma API is the automated odds source used by
-  `scripts/fetch-nfl-odds.py`. Do not enter guessed, stale, or manually
+  `scripts/fetch_nfl_odds.py`. Do not enter guessed, stale, or manually
   estimated odds.
 - The displayed matchup is always away team `@` home team.
 
 ## CLI tools
 
-**`scripts/fetch-nfl-odds.py`** — refreshes win odds from Polymarket and rewrites
+**`scripts/fetch_nfl_odds.py`** — refreshes win odds from Polymarket and rewrites
 `data/nfl-games.yml` in place.
 
 ```
-python3 scripts/fetch-nfl-odds.py [--week 5] [--game-id ne-sea-2026-09-09]
+python3 scripts/fetch_nfl_odds.py [--week 5] [--game-id ne-sea-2026-09-09]
                                   [--mode full|live] [--pre-minutes 15]
                                   [--post-hours 4] [--max-age-min 3]
                                   [--no-skip-recent]
@@ -42,11 +42,11 @@ python3 scripts/fetch-nfl-odds.py [--week 5] [--game-id ne-sea-2026-09-09]
 - All other YAML content is preserved. Games without a usable moneyline market
   are left unchanged (not removed by the fetcher).
 
-**`scripts/apply-nfl-yml.py`** — merges `data/nfl-games.yml` into
+**`scripts/apply_nfl_yml.py`** — merges `data/nfl-games.yml` into
 `json/financials-data.json`.
 
 ```
-python3 scripts/apply-nfl-yml.py [--week 5] [--replace-completed]
+python3 scripts/apply_nfl_yml.py [--week 5] [--replace-completed]
 ```
 
 - Each game becomes a "Prediction Markets" indicator (`name = "AWAY @ HOME"`),
@@ -57,12 +57,12 @@ python3 scripts/apply-nfl-yml.py [--week 5] [--replace-completed]
 - YAML odds (`"38.5¢"`) are converted to integer strings (`"38"`) with no
   cents symbol or decimal places in `financials-data.json`.
 
-**`scripts/validate-nfl-odds.py`** — validates that every game has a live
+**`scripts/validate_nfl_odds.py`** — validates that every game has a live
 Polymarket moneyline market with both outcomes and usable prices. Exits
 non-zero on any failure.
 
 ```
-python3 scripts/validate-nfl-odds.py [--week 5]
+python3 scripts/validate_nfl_odds.py [--week 5]
 ```
 
 ## Required YAML fields per game
@@ -92,12 +92,12 @@ Two GitHub Actions workflows drive the pipeline:
 Runs daily at 06:00 UTC (plus manual `workflow_dispatch`). Derives the active
 NFL week from `data/nfl-games.yml` (not the ISO calendar week), then:
 
-1. `python3 scripts/fetch-nfl-odds.py --week <week>`
-2. `python3 scripts/validate-nfl-odds.py` (if present; fails the job on issues)
+1. `python3 scripts/fetch_nfl_odds.py --week <week>`
+2. `python3 scripts/validate_nfl_odds.py` (if present; fails the job on issues)
 3. `python3 -m json.tool json/financials-data.json > /dev/null`
 4. `python3 -c "import yaml; yaml.safe_load(open('data/nfl-games.yml'))"`
 5. `node scripts/validate-site.js`
-6. `python3 scripts/apply-nfl-yml.py --week <week> --replace-completed`
+6. `python3 scripts/apply_nfl_yml.py --week <week> --replace-completed`
 7. Commit `data/nfl-games.yml` and `json/financials-data.json` if changed.
 
 ### 2. Live gametime refresh — `.github/workflows/update-nfl-odds-live.yml`
@@ -105,9 +105,9 @@ NFL week from `data/nfl-games.yml` (not the ISO calendar week), then:
 Runs every 5 minutes during Thursday/Sunday/Monday gametime windows (plus
 manual `workflow_dispatch`):
 
-1. `python3 scripts/fetch-nfl-odds.py --mode live`
+1. `python3 scripts/fetch_nfl_odds.py --mode live`
 2. Validate YAML/JSON and run `node scripts/validate-site.js`
-3. `python3 scripts/apply-nfl-yml.py` (all weeks, no `--replace-completed`)
+3. `python3 scripts/apply_nfl_yml.py` (all weeks, no `--replace-completed`)
 4. Commit if changed.
 
 ## Weekly manual workflow
@@ -148,9 +148,9 @@ This produces the YAML fields below. You do not need to paste the Polymarket URL
 6. Refresh only the requested week and merge only that week:
 
    ```sh
-   python3 scripts/fetch-nfl-odds.py --week 5
-   python3 scripts/validate-nfl-odds.py --week 5
-   python3 scripts/apply-nfl-yml.py --week 5 --replace-completed
+   python3 scripts/fetch_nfl_odds.py --week 5
+   python3 scripts/validate_nfl_odds.py --week 5
+   python3 scripts/apply_nfl_yml.py --week 5 --replace-completed
    ```
 
 7. Validate YAML as YAML and financials as JSON, then run the site validator:

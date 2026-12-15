@@ -9,9 +9,9 @@ ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 
-apply_nfl = importlib.import_module("apply-nfl-yml")
-fetch_nfl = importlib.import_module("fetch-nfl-odds")
-discover_nfl = importlib.import_module("discover-nfl-games")
+apply_nfl = importlib.import_module("apply_nfl_yml")
+fetch_nfl = importlib.import_module("fetch_nfl_odds")
+discover_nfl = importlib.import_module("discover_nfl_games")
 
 
 class NflOddsTests(unittest.TestCase):

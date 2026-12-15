@@ -16,7 +16,7 @@ Usage:
   python3 scripts/fetch_housing_sentiment.py            # fetch and update JSON
   python3 scripts/fetch_housing_sentiment.py --dry-run  # preview, no write
 """
-from fetch_utils import atomic_write_json, find_indicator, http_get
+from fetch_utils import atomic_write_json, find_indicator, http_get, load_json, set_monthly_value
 import argparse
 import html as html_module
 import io
@@ -257,25 +257,12 @@ def parse_nahb_history_xls(xls_bytes):
     return results
 
 
-def apply_value(indicator, month, year, value):
-    """Write value into the indicator's year bucket. Returns True if changed."""
-    year_key = str(year)
-    bucket = indicator.setdefault(year_key, {})
-    if bucket.get(month) == value:
-        indicator["newMonth"] = False
-        return False
-    is_new_month = month not in bucket
-    bucket[month] = value
-    indicator["newMonth"] = is_new_month
-    return True
-
-
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
 
-    data = json.loads(FINANCIALS_PATH.read_text())
+    data = load_json(FINANCIALS_PATH)
     now = datetime.now(timezone.utc)
     now_iso = now.strftime("%Y-%m-%dT%H:%M:%SZ")
 
@@ -307,7 +294,7 @@ def main():
 
         for month, year, value, is_revised in parsed_all:
             logger.info("NAR PHSI: %s %s = %s (revised=%s)", year, month, value, is_revised)
-            if apply_value(indicator, month, year, value):
+            if set_monthly_value(indicator, year, month, value, update_new_month=True):
                 indicator["lastUpdated"] = now_iso
                 indicator["releaseTimeISO"] = now.replace(microsecond=0).isoformat().replace("+00:00", "Z")
                 updates.append(f"pending-home-sales-index: {year} {month} = {value} (revised={is_revised})")
@@ -343,7 +330,7 @@ def main():
             for month, year, value in history_rows:
                 if year not in keep_years:
                     continue
-                if apply_value(indicator, month, year, value):
+                if set_monthly_value(indicator, year, month, value, update_new_month=True):
                     indicator["lastUpdated"] = now_iso
                     indicator["releaseTimeISO"] = now.replace(microsecond=0).isoformat().replace("+00:00", "Z")
                     updates.append(f"housing-market-index: {year} {month} = {value}")
@@ -352,7 +339,7 @@ def main():
             if parsed:
                 month, year, value = parsed
                 logger.info("NAHB HMI: %s %s = %s", year, month, value)
-                if apply_value(indicator, month, year, value):
+                if set_monthly_value(indicator, year, month, value, update_new_month=True):
                     indicator["lastUpdated"] = now_iso
                     indicator["releaseTimeISO"] = now.replace(microsecond=0).isoformat().replace("+00:00", "Z")
                     updates.append(f"housing-market-index: {year} {month} = {value}")

@@ -17,7 +17,7 @@ Usage:
   python3 scripts/fetch_manheim.py            # fetch and update the JSON
   python3 scripts/fetch_manheim.py --dry-run  # preview changes without writing
 """
-from fetch_utils import atomic_write_json, find_indicator, http_get
+from fetch_utils import atomic_write_json, find_indicator, http_get, load_json, set_monthly_value
 import argparse
 import io
 import json
@@ -172,7 +172,7 @@ def main():
         updates[data_year] = {data_month: value}
         logger.info("Parsed %s %s = %s", data_year, data_month, value)
 
-    data = json.loads(FINANCIALS_PATH.read_text())
+    data = load_json(FINANCIALS_PATH)
     indicator = find_indicator(data, "used-vehicle-value-index", "Manheim")
     if indicator is None:
         logger.error("used-vehicle-value-index (Manheim) indicator not found")
@@ -181,12 +181,11 @@ def main():
     changed = False
     new_month_set = False
     for year_key, months in updates.items():
-        year_obj = indicator.setdefault(year_key, {})
         for month_key, month_value in months.items():
-            if year_obj.get(month_key) != month_value:
-                if month_key not in year_obj:
+            is_new_month = month_key not in indicator.get(str(year_key), {})
+            if set_monthly_value(indicator, year_key, month_key, month_value):
+                if is_new_month:
                     new_month_set = True
-                year_obj[month_key] = month_value
                 changed = True
                 logger.info("Set %s %s = %s", year_key, month_key, month_value)
     indicator["newMonth"] = new_month_set

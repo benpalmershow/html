@@ -15,7 +15,7 @@ Usage:
   python3 scripts/fetch_sp500_pe.py            # fetch and update the JSON
   python3 scripts/fetch_sp500_pe.py --dry-run  # preview changes without writing
 """
-from fetch_utils import atomic_write_json, http_get
+from fetch_utils import atomic_write_json, find_indicator, http_get, load_json, set_monthly_value
 import argparse
 import json
 import logging
@@ -122,14 +122,9 @@ def main():
     logger.info("Updating years: %s", ", ".join(sorted(yearly.keys())))
 
     # Load current financials data
-    financials = json.loads(FINANCIALS_PATH.read_text())
+    financials = load_json(FINANCIALS_PATH)
 
-    # Find the indicator
-    indicator = None
-    for idx in financials.get("indices", []):
-        if idx.get("id") == "sp500-pe-ratio":
-            indicator = idx
-            break
+    indicator = find_indicator(financials, "sp500-pe-ratio")
 
     if indicator is None:
         logger.error("sp500-pe-ratio indicator not found in financials-data.json")
@@ -137,10 +132,8 @@ def main():
 
     changed = False
     for year_str, months in yearly.items():
-        year_obj = indicator.setdefault(year_str, {})
         for month_key, value in months.items():
-            if year_obj.get(month_key) != value:
-                year_obj[month_key] = value
+            if set_monthly_value(indicator, year_str, month_key, value):
                 changed = True
                 logger.info("Set %s %s = %s", year_str, month_key, value)
 

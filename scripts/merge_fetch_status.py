@@ -32,11 +32,7 @@ import json
 import sys
 from pathlib import Path
 
-try:
-    from fetch_utils import atomic_write_json
-except ImportError:
-    sys.path.insert(0, str(Path(__file__).resolve().parent))
-    from fetch_utils import atomic_write_json  # type: ignore
+from fetch_utils import atomic_write_json
 
 
 def _load(path: str):

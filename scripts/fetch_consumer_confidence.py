@@ -12,7 +12,7 @@ Usage:
     python3 scripts/fetch_consumer_confidence.py            # fetch and update
     python3 scripts/fetch_consumer_confidence.py --dry-run  # preview changes
 """
-from fetch_utils import atomic_write_json, find_indicator, http_get_text
+from fetch_utils import MONTH_MAP_TITLE, atomic_write_json, find_indicator, http_get_text, load_json, set_monthly_value
 import argparse
 import json
 import logging
@@ -32,12 +32,6 @@ FINANCIALS_PATH = ROOT / "json" / "financials-data.json"
 
 BASE_URL = "https://www.conference-board.org/topics/consumer-confidence/"
 
-MONTH_MAP = {
-    "January": "january", "February": "february", "March": "march",
-    "April": "april", "May": "may", "June": "june",
-    "July": "july", "August": "august", "September": "september",
-    "October": "october", "November": "november", "December": "december",
-}
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
 logger = logging.getLogger(__name__)
@@ -102,7 +96,7 @@ def parse_press_release(html):
         if match:
             value = match.group(1)
             month_name = match.group(2)
-            month = MONTH_MAP.get(month_name)
+            month = MONTH_MAP_TITLE.get(month_name)
             if month:
                 return month, value
 
@@ -121,7 +115,7 @@ def parse_prior_month(html):
         cleaned, re.IGNORECASE | re.DOTALL,
     )
     if match:
-        month = MONTH_MAP.get(match.group(2))
+        month = MONTH_MAP_TITLE.get(match.group(2))
         if month:
             return month, match.group(1)
     return None, None
@@ -162,17 +156,15 @@ def main():
         print(json.dumps({year: {month: value}}, indent=2))
         return
 
-    data = json.loads(FINANCIALS_PATH.read_text())
+    data = load_json(FINANCIALS_PATH)
     indicator = find_indicator(data, "consumer-confidence", "Conference Board")
     if indicator is None:
         logger.error("consumer-confidence (Conference Board) indicator not found")
         sys.exit(1)
 
-    year_obj = indicator.setdefault(year, {})
     changed = False
-    if year_obj.get(month) != value:
+    if set_monthly_value(indicator, year, month, value):
         logger.info("Set %s %s = %s", year, month, value)
-        year_obj[month] = value
         changed = True
 
     # Backfill the prior month: each release restates it ("up from 91.9 in
@@ -181,10 +173,9 @@ def main():
         prev_year = int(year)
         if month == "january" and prev_month == "december":
             prev_year -= 1
-        prev_year_obj = indicator.setdefault(str(prev_year), {})
-        if prev_year_obj.get(prev_month) != prev_value:
-            logger.info("Revised %s %s: %s -> %s", prev_year, prev_month, prev_year_obj.get(prev_month), prev_value)
-            prev_year_obj[prev_month] = prev_value
+        prev_existing = indicator.get(str(prev_year), {}).get(prev_month)
+        if set_monthly_value(indicator, prev_year, prev_month, prev_value):
+            logger.info("Revised %s %s: %s -> %s", prev_year, prev_month, prev_existing, prev_value)
             changed = True
 
     if not changed:

@@ -21,7 +21,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 load_dotenv()
 
-from fetch_utils import atomic_write_json, http_get
+from fetch_utils import atomic_write_json, find_indicator, http_get, load_json
 
 ROOT = Path(__file__).resolve().parent.parent
 FINANCIALS_PATH = ROOT / "json" / "financials-data.json"
@@ -338,19 +338,14 @@ def fetch_indicator_data(indicator_name):
 
 def update_financials():
     """Main entry point: fetch all USDA NASS indicators and update the JSON."""
-    with open(FINANCIALS_PATH, "r") as f:
-        data = json.load(f)
+    data = load_json(FINANCIALS_PATH)
 
     all_updates = []
 
     for indicator_name in INDICATORS:
         print(f"Fetching {indicator_name}...")
 
-        indicator = None
-        for idx in data.get("indices", []):
-            if idx.get("name") == indicator_name and idx.get("agency", "").startswith("USDA"):
-                indicator = idx
-                break
+        indicator = find_indicator(data, name=indicator_name, agency_prefix="USDA")
 
         if not indicator:
             print(f"  Indicator '{indicator_name}' (USDA-sourced) not found in JSON")

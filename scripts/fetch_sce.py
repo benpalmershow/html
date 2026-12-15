@@ -20,18 +20,13 @@ except ImportError:
     print("openpyxl is required. Install with: pip install openpyxl")
     sys.exit(1)
 
-from fetch_utils import atomic_write_json, http_get
+from fetch_utils import MONTH_MAP, atomic_write_json, http_get, load_json
 
 ROOT = Path(__file__).resolve().parent.parent
 FINANCIALS_PATH = ROOT / "json" / "financials-data.json"
 
 SCE_URL = "https://www.newyorkfed.org/medialibrary/interactives/sce/sce/downloads/data/frbny-sce-data.xlsx"
 
-MONTH_MAP = {
-    "01": "january", "02": "february", "03": "march", "04": "april",
-    "05": "may", "06": "june", "07": "july", "08": "august",
-    "09": "september", "10": "october", "11": "november", "12": "december",
-}
 
 # Only SCE Inflation Expectations (1-Year)
 SCE_INDICATORS = [
@@ -93,8 +88,7 @@ def format_value(value, decimals=1):
 def update_financials():
     wb = fetch_sce_workbook()
 
-    with open(FINANCIALS_PATH, "r") as f:
-        data = json.load(f)
+    data = load_json(FINANCIALS_PATH)
 
     now = datetime.now(timezone.utc)
     now_iso = now.strftime("%Y-%m-%dT%H:%M:%SZ")

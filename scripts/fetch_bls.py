@@ -12,7 +12,7 @@ series for the headline PPI).
 """
 
 import json
-from fetch_utils import atomic_write_json, http_post
+from fetch_utils import MONTH_MAP, atomic_write_json, find_indicator, http_post, load_json
 import os
 import sys
 from datetime import datetime, timezone
@@ -78,11 +78,6 @@ INDICATOR_META = {
     },
 }
 
-MONTH_MAP = {
-    "01": "january", "02": "february", "03": "march", "04": "april",
-    "05": "may", "06": "june", "07": "july", "08": "august",
-    "09": "september", "10": "october", "11": "november", "12": "december",
-}
 
 
 def fetch_bls_series(series_id, start_year, end_year):
@@ -111,8 +106,7 @@ def fetch_bls_series(series_id, start_year, end_year):
 
 
 def update_financials():
-    with open(FINANCIALS_PATH, "r") as f:
-        data = json.load(f)
+    data = load_json(FINANCIALS_PATH)
 
     now = datetime.now(timezone.utc)
     now_iso = now.strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -152,39 +146,35 @@ def update_financials():
                 decimals = BLS_DECIMALS.get(indicator_name, 3)
                 by_year.setdefault(year, {})[month] = f"{fval:.{decimals}f}"
 
-        found = False
-        for idx in data.get("indices", []):
-            if idx.get("name") == indicator_name:
-                before = {k: v for k, v in idx.items() if k.isdigit() or k in MONTH_MAP.values()}
-                had_new_month = any(
-                    month not in (idx.get(year) or {})
-                    for year, months in by_year.items()
-                    for month in months
-                )
-                # Drop any stale flat month keys (march, april, ...) and
-                # replace monthly storage with consistent nested year objects.
-                for k in list(idx.keys()):
-                    if k in MONTH_MAP.values():
-                        del idx[k]
-                idx.update(by_year)
-                after = {k: v for k, v in idx.items() if k.isdigit()}
-
-                meta = INDICATOR_META.get(indicator_name, {})
-                idx["agency"] = "BLS"
-                idx["source_url"] = meta.get("source_url", "https://www.bls.gov/")
-                idx["explanation"] = meta.get("explanation", "")
-                idx["change"] = ""
-                found = True
-                if before != after:
-                    idx["lastUpdated"] = now_iso
-                    idx["newMonth"] = had_new_month
-                    updates.append(
-                        f"{indicator_name}: updated from BLS ({series_id})"
-                    )
-                break
-
-        if not found:
+        idx = find_indicator(data, name=indicator_name)
+        if idx is None:
             print(f"  Indicator '{indicator_name}' not found in JSON")
+        else:
+            before = {k: v for k, v in idx.items() if k.isdigit() or k in MONTH_MAP.values()}
+            had_new_month = any(
+                month not in (idx.get(year) or {})
+                for year, months in by_year.items()
+                for month in months
+            )
+            # Drop any stale flat month keys (march, april, ...) and
+            # replace monthly storage with consistent nested year objects.
+            for k in list(idx.keys()):
+                if k in MONTH_MAP.values():
+                    del idx[k]
+            idx.update(by_year)
+            after = {k: v for k, v in idx.items() if k.isdigit()}
+
+            meta = INDICATOR_META.get(indicator_name, {})
+            idx["agency"] = "BLS"
+            idx["source_url"] = meta.get("source_url", "https://www.bls.gov/")
+            idx["explanation"] = meta.get("explanation", "")
+            idx["change"] = ""
+            if before != after:
+                idx["lastUpdated"] = now_iso
+                idx["newMonth"] = had_new_month
+                updates.append(
+                    f"{indicator_name}: updated from BLS ({series_id})"
+                )
 
     print(f"\nUpdated {len(updates)} indicator(s):")
     for u in updates:

@@ -4,7 +4,7 @@
 Source: NAR existing-home-sales news release (latest), which reports
 "Median Sales Price in <Month>: $X". No API key required.
 """
-from fetch_utils import atomic_write_json, find_indicator, http_get
+from fetch_utils import MONTH_MAP_ABBR, atomic_write_json, find_indicator, http_get, load_json, set_monthly_value
 import argparse
 import json
 import logging
@@ -17,11 +17,6 @@ ROOT = Path(__file__).resolve().parent.parent
 FINANCIALS_PATH = ROOT / "json" / "financials-data.json"
 DATA_PAGE = "https://www.nar.realtor/research-and-statistics/housing-statistics/existing-home-sales"
 
-MONTH_MAP = {
-    "jan": "january", "feb": "february", "mar": "march", "apr": "april",
-    "may": "may", "jun": "june", "jul": "july", "aug": "august",
-    "sep": "september", "oct": "october", "nov": "november", "dec": "december",
-}
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
 logger = logging.getLogger(__name__)
@@ -37,7 +32,7 @@ def fetch_latest_price():
     mm = re.search(r"Median Sales Price in (\w+).*?\$\s*([\d,]+)", text, re.IGNORECASE | re.DOTALL)
     if not mm:
         return None, None
-    month = MONTH_MAP.get(mm.group(1)[:3].lower())
+    month = MONTH_MAP_ABBR.get(mm.group(1)[:3].lower())
     if not month:
         return None, None
     return month, "$" + mm.group(2)
@@ -57,20 +52,14 @@ def main():
         sys.exit(1)
     logger.info("Parsed %s %s = %s", year_key, month, value)
 
-    data = json.loads(FINANCIALS_PATH.read_text())
+    data = load_json(FINANCIALS_PATH)
     indicator = find_indicator(data, "median-home-price", "NAR")
     if indicator is None:
         logger.error("median-home-price (NAR) indicator not found")
         sys.exit(1)
 
-    bucket = indicator.setdefault(year_key, {})
-    changed = False
-    if bucket.get(month) != value:
-        bucket[month] = value
-        changed = True
-        indicator["newMonth"] = True
-    else:
-        indicator["newMonth"] = False
+    changed = set_monthly_value(indicator, year_key, month, value)
+    indicator["newMonth"] = changed
 
     if args.dry_run:
         print(json.dumps({year_key: {month: value}}, indent=2))

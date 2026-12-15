@@ -57,7 +57,7 @@ criterion — any channel is acceptable if the video passes the gates.
   `enablejsapi`/`origin` params client-side.
 - `scripts/validate-site.js` warns when the same video ID appears in both
   `json/journal.json` and `json/media.json` (and duplicate IDs within a file).
-- `scripts/validate-journal.py` checks for an iframe only on inline `content`
+- `scripts/validate_journal.py` checks for an iframe only on inline `content`
   entries; file-backed posts are not checked for a video. This is a gap the
   fetcher work should close.
 - No YouTube API key is used. All discovery and verification must work
@@ -220,7 +220,7 @@ Flow (`--video-id <ID> --apply`):
 
 ## Validation updates
 
-- Extend `scripts/validate-journal.py` so file-backed entries are checked:
+- Extend `scripts/validate_journal.py` so file-backed entries are checked:
   resolve `entry['file']` and require an `<iframe` or YouTube embed URL in
   the markdown. Keep it a warning (matching current severity) initially.
 - `npm run validate` and `npm run validate:journal` must pass after any

@@ -19,6 +19,8 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+from fetch_utils import load_json
+
 ROOT = Path(__file__).resolve().parent.parent
 STATUS_PATH = ROOT / "json" / "fetch-status.json"
 
@@ -142,10 +144,10 @@ def main():
     # upstream source has silently stopped publishing (e.g. a dead API).
     all_indices = []
     if FINANCIALS_PATH.exists():
-        financials = json.loads(FINANCIALS_PATH.read_text())
+        financials = load_json(FINANCIALS_PATH)
         all_indices.extend(financials.get("indices", []))
     if PRED_MARKETS_PATH.exists():
-        pred = json.loads(PRED_MARKETS_PATH.read_text())
+        pred = load_json(PRED_MARKETS_PATH)
         all_indices.extend(pred.get("indices", []))
     by_id = {idx.get("id"): idx for idx in all_indices}
     current_month_idx = now.year * 12 + now.month

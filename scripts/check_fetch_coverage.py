@@ -28,12 +28,11 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-from fetch_utils import atomic_write_json
+from fetch_utils import atomic_write_json, load_json
 
 ROOT = Path(__file__).resolve().parent.parent
 FINANCIALS_PATH = ROOT / "json" / "financials-data.json"
 PRED_MARKETS_PATH = ROOT / "json" / "financials-prediction-markets.json"
-sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 # Keep in sync with NEW_BADGE_WINDOW_MS in js/indicators.js (7 days here so the
 # stored flag is cleared slightly after the renderer stops showing it).
@@ -97,8 +96,8 @@ def clear_stale_new_badges(data):
 
 
 def main():
-    financials = json.loads(FINANCIALS_PATH.read_text())
-    pred = json.loads(PRED_MARKETS_PATH.read_text()) if PRED_MARKETS_PATH.exists() else {"indices": []}
+    financials = load_json(FINANCIALS_PATH)
+    pred = load_json(PRED_MARKETS_PATH) if PRED_MARKETS_PATH.exists() else {"indices": []}
     
     # Merge indices for coverage check
     merged_data = {"indices": financials.get("indices", []) + pred.get("indices", [])}

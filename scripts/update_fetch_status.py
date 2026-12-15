@@ -17,15 +17,10 @@ from __future__ import annotations
 import argparse
 import json
 import os
-import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-try:
-    from fetch_utils import atomic_write_json
-except ImportError:
-    sys.path.insert(0, str(Path(__file__).resolve().parent))
-    from fetch_utils import atomic_write_json  # type: ignore
+from fetch_utils import atomic_write_json
 
 ROOT = Path(__file__).resolve().parent.parent
 STATUS_PATH = ROOT / "json" / "fetch-status.json"

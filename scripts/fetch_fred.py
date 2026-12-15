@@ -19,7 +19,7 @@ import argparse
 import csv
 import io
 import json
-from fetch_utils import atomic_write_json, find_indicator, http_get
+from fetch_utils import MONTH_MAP, atomic_write_json, find_indicator, http_get, load_json
 
 def fetch_fred_csv_observations(series_id, limit=100):
     """Fallback: fetch observations from FRED's CSV endpoint."""
@@ -156,11 +156,6 @@ VOLATILE_INDICATORS = {
     "Crack Margin",
 }
 
-MONTH_MAP = {
-    "01": "january", "02": "february", "03": "march", "04": "april",
-    "05": "may", "06": "june", "07": "july", "08": "august",
-    "09": "september", "10": "october", "11": "november", "12": "december",
-}
 
 
 
@@ -469,8 +464,7 @@ def validate_large_change(indicator_name, mom_pct, yoy_pct):
 
 
 def update_financials(indicator_names=None):
-    with open(FINANCIALS_PATH, "r") as f:
-        data = json.load(f)
+    data = load_json(FINANCIALS_PATH)
 
     now = datetime.now(timezone.utc)
     now_iso = now.strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -533,50 +527,46 @@ def update_financials(indicator_names=None):
             print(f"  No data for {indicator_name}")
             continue
 
-        found = False
-        for idx in data.get("indices", []):
-            if idx.get("name") == indicator_name and idx.get("agency") == "FRED":
-                had_new_month = False
-                for (year, month), value in monthly_values.items():
-                    year_str = str(year)
-                    if indicator_name in QUARTERLY_SERIES:
-                        q = (month - 1) // 3 + 1
-                        month_key = f"q{q}"
-                    else:
-                        month_key = MONTH_MAP[f"{month:02d}"]
-                    if year_str not in idx:
-                        idx[year_str] = {}
-
-                    existing_value = idx[year_str].get(month_key)
-                    formatted = format_value(value, indicator_name, existing_value)
-
-                    if existing_value is None:
-                        idx[year_str][month_key] = formatted
-                        had_new_month = True
-                        updates.append(
-                            f"{indicator_name} ({year_str} {month_key}): {formatted} (new)"
-                        )
-                    elif existing_value != formatted:
-                        mom_pct, yoy_pct = compute_mom_yoy(existing_value, formatted)
-                        warning = validate_large_change(indicator_name, mom_pct, yoy_pct)
-                        idx[year_str][month_key] = formatted
-                        msg = (
-                            f"{indicator_name} ({year_str} {month_key}): "
-                            f"{existing_value} -> {formatted}"
-                        )
-                        if warning:
-                            msg = f"WARNING: {warning}; {msg}"
-                        updates.append(msg)
-                    # else: no change, skip
-
-                idx["newMonth"] = had_new_month
-                if had_new_month or any(u.startswith(f"{indicator_name} (") for u in updates):
-                    idx["lastUpdated"] = now_iso
-                found = True
-                break
-
-        if not found:
+        idx = find_indicator(data, agency="FRED", name=indicator_name)
+        if idx is None:
             print(f"  Indicator '{indicator_name}' not found or not FRED-sourced in JSON")
+        else:
+            had_new_month = False
+            for (year, month), value in monthly_values.items():
+                year_str = str(year)
+                if indicator_name in QUARTERLY_SERIES:
+                    q = (month - 1) // 3 + 1
+                    month_key = f"q{q}"
+                else:
+                    month_key = MONTH_MAP[f"{month:02d}"]
+                if year_str not in idx:
+                    idx[year_str] = {}
+
+                existing_value = idx[year_str].get(month_key)
+                formatted = format_value(value, indicator_name, existing_value)
+
+                if existing_value is None:
+                    idx[year_str][month_key] = formatted
+                    had_new_month = True
+                    updates.append(
+                        f"{indicator_name} ({year_str} {month_key}): {formatted} (new)"
+                    )
+                elif existing_value != formatted:
+                    mom_pct, yoy_pct = compute_mom_yoy(existing_value, formatted)
+                    warning = validate_large_change(indicator_name, mom_pct, yoy_pct)
+                    idx[year_str][month_key] = formatted
+                    msg = (
+                        f"{indicator_name} ({year_str} {month_key}): "
+                        f"{existing_value} -> {formatted}"
+                    )
+                    if warning:
+                        msg = f"WARNING: {warning}; {msg}"
+                    updates.append(msg)
+                # else: no change, skip
+
+            idx["newMonth"] = had_new_month
+            if had_new_month or any(u.startswith(f"{indicator_name} (") for u in updates):
+                idx["lastUpdated"] = now_iso
 
     if not indicator_names or "Consumer Sentiment" in indicator_names:
         umich_updates = update_umich_sentiment(data, now_iso)

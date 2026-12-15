@@ -14,7 +14,7 @@ Usage:
   python3 scripts/fetch_adp.py            # fetch and update the JSON
   python3 scripts/fetch_adp.py --dry-run  # preview changes without writing
 """
-from fetch_utils import atomic_write_json, find_indicator, http_get
+from fetch_utils import MONTH_MAP, atomic_write_json, find_indicator, http_get, load_json, set_monthly_value
 import argparse
 import csv
 import io
@@ -28,11 +28,6 @@ ROOT = Path(__file__).resolve().parent.parent
 FINANCIALS_PATH = ROOT / "json" / "financials-data.json"
 CSV_URL = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=ADPMNUSNERSA"
 
-MONTH_MAP = {
-    "01": "january", "02": "february", "03": "march", "04": "april",
-    "05": "may", "06": "june", "07": "july", "08": "august",
-    "09": "september", "10": "october", "11": "november", "12": "december",
-}
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
 logger = logging.getLogger(__name__)
@@ -78,7 +73,7 @@ def main():
         logger.error("No ADP data found for recent years")
         sys.exit(1)
 
-    data = json.loads(FINANCIALS_PATH.read_text())
+    data = load_json(FINANCIALS_PATH)
     indicator = find_indicator(data, "private-employment", "ADP")
     if indicator is None:
         logger.error("private-employment (ADP) indicator not found")
@@ -86,10 +81,8 @@ def main():
 
     changed = False
     for year_key, year_updates in updates.items():
-        year_obj = indicator.setdefault(year_key, {})
         for month, value in year_updates.items():
-            if year_obj.get(month) != value:
-                year_obj[month] = value
+            if set_monthly_value(indicator, year_key, month, value):
                 changed = True
                 logger.info("Set %s %s = %s", year_key, month, value)
 

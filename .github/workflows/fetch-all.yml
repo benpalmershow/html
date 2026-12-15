@@ -100,7 +100,7 @@ jobs:
           run fetch-sp500-pe python3 scripts/fetch_sp500_pe.py
           run fetch-sce python3 scripts/fetch_sce.py
           run fetch-consumer-confidence python3 scripts/fetch_consumer_confidence.py
-          run fetch-nfl-odds-all python3 scripts/fetch-nfl-odds.py --run-all
+          run fetch-nfl-odds-all python3 scripts/fetch_nfl_odds.py --run-all
 
           echo "failed=$FAILED" >> "$GITHUB_OUTPUT"
 

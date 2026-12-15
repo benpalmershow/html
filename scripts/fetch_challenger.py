@@ -17,7 +17,7 @@ Usage:
   python3 scripts/fetch_challenger.py            # fetch and update the JSON
   python3 scripts/fetch_challenger.py --dry-run  # preview changes without writing
 """
-from fetch_utils import atomic_write_json, find_indicator, http_get
+from fetch_utils import atomic_write_json, find_indicator, http_get, load_json, set_monthly_value
 import argparse
 import json
 import logging
@@ -93,7 +93,7 @@ def main():
         logger.error("No Challenger Gray posts returned")
         sys.exit(1)
 
-    data = json.loads(FINANCIALS_PATH.read_text())
+    data = load_json(FINANCIALS_PATH)
     indicator = find_indicator(data, "job-cuts-report", "Challenger Gray & Christmas")
     if indicator is None:
         logger.error("job-cuts-report (Challenger Gray & Christmas) indicator not found")
@@ -107,9 +107,7 @@ def main():
         if not parsed:
             continue
         month, year, value = parsed
-        year_obj = indicator.setdefault(year, {})
-        if year_obj.get(month) != value:
-            year_obj[month] = value
+        if set_monthly_value(indicator, year, month, value):
             changes.append((year, month, value))
             logger.info("Set %s %s = %s", year, month, value)
         publish = post.get("date", "")

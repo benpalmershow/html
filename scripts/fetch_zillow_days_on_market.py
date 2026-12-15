@@ -15,7 +15,7 @@ Usage:
   python3 scripts/fetch_zillow_days_on_market.py            # fetch and update JSON
   python3 scripts/fetch_zillow_days_on_market.py --dry-run  # preview, no write
 """
-from fetch_utils import atomic_write_json, find_indicator, http_get
+from fetch_utils import atomic_write_json, find_indicator, http_get, load_json, set_monthly_value
 import argparse
 import csv
 import io
@@ -71,7 +71,7 @@ def main():
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
 
-    data = json.loads(FINANCIALS_PATH.read_text())
+    data = load_json(FINANCIALS_PATH)
     now = datetime.now(timezone.utc)
     now_iso = now.strftime("%Y-%m-%dT%H:%M:%SZ")
 
@@ -122,10 +122,8 @@ def main():
         if value is None:
             continue
         year_key = str(year)
-        bucket = indicator.setdefault(year_key, {})
-        if bucket.get(month) == value:
+        if not set_monthly_value(indicator, year_key, month, value):
             continue
-        bucket[month] = value
         indicator["newMonth"] = True
         updates.append(f"days-on-market: {year} {month} = {value}")
 

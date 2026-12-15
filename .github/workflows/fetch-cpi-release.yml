@@ -24,7 +24,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install dependencies
-        run: pip install requests python-dotenv
+        run: pip install -r requirements.txt
       - name: Fetch CPI
         run: python3 scripts/fetch_fred.py --indicators "CPI"
       - uses: ./.github/actions/commit-changes

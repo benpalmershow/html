@@ -6,13 +6,13 @@ Requires API key from https://www.football-data.org/
 """
 
 import json
-import requests
 import os
 import logging
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from dotenv import load_dotenv
-from tenacity import retry, stop_after_attempt, wait_exponential
+
+from fetch_utils import http_get
 
 # Load environment variables from .env file
 load_dotenv()
@@ -96,7 +96,6 @@ def get_flag(team_name):
     """Get flag emoji for team name"""
     return FLAG_EMOJIS.get(team_name, '🏳️')
 
-@retry(stop=stop_after_attempt(3), wait=wait_exponential(multiplier=1, min=2, max=10))
 def fetch_world_cup_matches():
     """Fetch World Cup match data from football-data.org API with retry logic"""
     if not API_KEY:
@@ -110,18 +109,12 @@ def fetch_world_cup_matches():
     
     try:
         logger.info(f"Fetching World Cup matches from {API_URL}")
-        response = requests.get(API_URL, headers=headers, timeout=30)
-        
-        # Handle rate limiting
-        if response.status_code == 429:
-            logger.warning("Rate limited by football-data.org API")
-            raise requests.RequestException("Rate limited (429)")
-        
+        response = http_get(API_URL, headers=headers, timeout=30, retries=3)
         response.raise_for_status()
         data = response.json()
         logger.info(f"Successfully fetched {len(data.get('matches', []))} World Cup matches")
         return data
-    except requests.RequestException as e:
+    except Exception as e:
         logger.error(f"Error fetching football data: {e}")
         raise
 

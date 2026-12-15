@@ -25,20 +25,13 @@ Usage:
 
 import argparse
 import json
-from fetch_utils import atomic_write_json
+from fetch_utils import atomic_write_json, http_get
 import logging
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-try:
-    import requests
-except ImportError:
-    print("requests is required. Install with: pip install requests")
-    sys.exit(1)
-
 from dotenv import load_dotenv
-from tenacity import retry, stop_after_attempt, wait_exponential, retry_if_exception_type
 
 load_dotenv()
 
@@ -72,16 +65,9 @@ FISCAL_MONTH_MAP = {
 INDICATOR_IDS = ("treasury-debt-level", "monthly-budget-deficit", "interest-on-debt", "tariff-revenue")
 
 
-@retry(
-    retry=retry_if_exception_type(requests.RequestException),
-    stop=stop_after_attempt(4),
-    wait=wait_exponential(multiplier=2, min=3, max=30),
-)
 def fetch_fiscal_data(endpoint, params):
     """Fetch the data array from a Treasury Fiscal Data API endpoint."""
-    resp = requests.get(f"{BASE_URL}{endpoint}", params=params, timeout=30)
-    if resp.status_code == 429:
-        raise requests.RequestException("Rate limited (429)")
+    resp = http_get(f"{BASE_URL}{endpoint}", params=params, timeout=30)
     resp.raise_for_status()
     return resp.json().get("data", [])
 

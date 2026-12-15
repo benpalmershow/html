@@ -16,7 +16,7 @@ Usage:
   python3 scripts/fetch_housing_sentiment.py            # fetch and update JSON
   python3 scripts/fetch_housing_sentiment.py --dry-run  # preview, no write
 """
-from fetch_utils import atomic_write_json, http_get
+from fetch_utils import atomic_write_json, find_indicator, http_get
 import argparse
 import html as html_module
 import io
@@ -255,13 +255,6 @@ def parse_nahb_history_xls(xls_bytes):
             value = str(int(fval)) if fval == int(fval) else str(fval)
             results.append((month, year, value))
     return results
-
-
-def find_indicator(data, indicator_id, agency):
-    for idx in data.get("indices", []):
-        if idx.get("id") == indicator_id and idx.get("agency") == agency:
-            return idx
-    return None
 
 
 def apply_value(indicator, month, year, value):

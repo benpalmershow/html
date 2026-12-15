@@ -29,21 +29,14 @@ Usage:
 
 import argparse
 import json
-from fetch_utils import atomic_write_json
+from fetch_utils import atomic_write_json, http_get
 import logging
 import os
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-try:
-    import requests
-except ImportError:
-    print("requests is required. Install with: pip install requests")
-    sys.exit(1)
-
 from dotenv import load_dotenv
-from tenacity import retry, stop_after_attempt, wait_exponential, retry_if_exception_type
 
 load_dotenv()
 
@@ -103,20 +96,13 @@ if not API_KEY:
     sys.exit(1)
 
 
-@retry(
-    retry=retry_if_exception_type(requests.RequestException),
-    stop=stop_after_attempt(4),
-    wait=wait_exponential(multiplier=2, min=3, max=30),
-)
 def fetch_census_data(dataset, params):
     """Fetch the data rows from a Census API dataset.
 
     Returns a list of dicts keyed by the header row. The API
     auto-appends the `time` and `us` key columns to every row.
     """
-    resp = requests.get(f"{BASE_URL}/{dataset}", params=params, timeout=30)
-    if resp.status_code == 429:
-        raise requests.RequestException("Rate limited (429)")
+    resp = http_get(f"{BASE_URL}/{dataset}", params=params, timeout=30)
     resp.raise_for_status()
     payload = resp.json()
     if not payload:

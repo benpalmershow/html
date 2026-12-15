@@ -7,15 +7,13 @@ This provides verifiable data from the primary source (SEC.gov).
 
 import calendar
 import json
-from fetch_utils import atomic_write_json, merge_by_key
+from fetch_utils import atomic_write_json, http_get, merge_by_key
 import logging
 import os
 import re
 from datetime import date, timedelta
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
-
-import requests
 
 from sec_exhibit import parse_exhibit_991
 
@@ -100,7 +98,7 @@ def load_sec_ticker_map() -> Dict[str, str]:
 
     mapping: Dict[str, str] = {}
     try:
-        response = requests.get(
+        response = http_get(
             SEC_TICKER_MAP_URL, headers={"User-Agent": SEC_USER_AGENT}, timeout=15
         )
         response.raise_for_status()
@@ -131,7 +129,7 @@ def get_sec_cik(ticker: str) -> Optional[str]:
         # Fallback: direct ticker search
         url = f"{SEC_API_BASE}?CIK={ticker}&owner=exclude&action=getcompany"
         headers = {"User-Agent": SEC_USER_AGENT}
-        response = requests.get(url, headers=headers, timeout=10)
+        response = http_get(url, headers=headers, timeout=10)
         response.raise_for_status()
 
         # Extract CIK from the response
@@ -155,7 +153,7 @@ def get_recent_filings(cik: str, filing_type: str = "10-Q", count: int = 4) -> L
         # Use SEC API to get company filings
         url = f"{SEC_FILINGS_API}/CIK{cik.zfill(10)}.json"
         headers = {"User-Agent": SEC_USER_AGENT}
-        response = requests.get(url, headers=headers, timeout=10)
+        response = http_get(url, headers=headers, timeout=10)
         response.raise_for_status()
 
         data = response.json()
@@ -211,7 +209,7 @@ def get_document_url(cik: str, accession_number: str, document: str) -> str:
 def fetch_document(cik: str, accession_number: str, document: str) -> Optional[str]:
     url = get_document_url(cik, accession_number, document)
     try:
-        response = requests.get(url, headers={"User-Agent": SEC_USER_AGENT}, timeout=30)
+        response = http_get(url, headers={"User-Agent": SEC_USER_AGENT}, timeout=30)
         response.raise_for_status()
         return response.text
     except Exception as e:
@@ -226,7 +224,7 @@ def find_exhibit_991(cik: str, accession_number: str) -> Optional[str]:
     base = f"https://www.sec.gov/Archives/edgar/data/{cik_path}/{accession_clean}"
 
     try:
-        response = requests.get(
+        response = http_get(
             f"{base}/{accession_number}.txt", headers={"User-Agent": SEC_USER_AGENT}, timeout=30
         )
         response.raise_for_status()
@@ -241,7 +239,7 @@ def find_exhibit_991(cik: str, accession_number: str) -> Optional[str]:
         logger.warning(f"CIK {cik}: submission text fetch failed: {e}")
 
     try:
-        response = requests.get(
+        response = http_get(
             f"{base}/index.json", headers={"User-Agent": SEC_USER_AGENT}, timeout=30
         )
         response.raise_for_status()
@@ -264,7 +262,7 @@ def fetch_company_facts(cik: str) -> Dict:
 
     url = f"{SEC_XBRL_API}/CIK{cik.zfill(10)}.json"
     try:
-        response = requests.get(url, headers={"User-Agent": SEC_USER_AGENT}, timeout=45)
+        response = http_get(url, headers={"User-Agent": SEC_USER_AGENT}, timeout=45)
         response.raise_for_status()
         _COMPANY_FACTS[cik] = response.json()
     except Exception as e:

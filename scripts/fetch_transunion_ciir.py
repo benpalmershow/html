@@ -35,7 +35,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-from fetch_utils import atomic_write_json, http_get
+from fetch_utils import atomic_write_json, find_indicator, http_get
 
 try:
     import requests
@@ -122,13 +122,6 @@ def parse_average_debt_per_borrower(html):
     return [a for a in amounts if a]
 
 
-def find_indicator(data):
-    for idx in data.get("indices", []):
-        if idx.get("id") == INDICATOR_ID and idx.get("agency") == INDICATOR_AGENCY:
-            return idx
-    return None
-
-
 def main():
     parser = argparse.ArgumentParser(
         description="Fetch TransUnion CIIR average credit card balance into financials-data.json.",
@@ -174,7 +167,7 @@ def main():
     with open(FINANCIALS_PATH, "r") as f:
         data = json.load(f)
 
-    indicator = find_indicator(data)
+    indicator = find_indicator(data, INDICATOR_ID, INDICATOR_AGENCY)
     if indicator is None:
         logger.error("Indicator '%s' (%s) not found in financials-data.json", INDICATOR_ID, INDICATOR_AGENCY)
         return

@@ -32,13 +32,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from dotenv import load_dotenv
-from fetch_utils import atomic_write_json
-
-try:
-    import requests
-except ImportError:
-    print("requests is required. Install with: pip install requests")
-    sys.exit(1)
+from fetch_utils import atomic_write_json, find_indicator, http_get
 
 load_dotenv()
 
@@ -97,7 +91,7 @@ def fetch_observations(series_id, limit=12):
         "sort_order": "desc",
     }
     try:
-        resp = requests.get(FRED_OBS_URL, params=params, timeout=30)
+        resp = http_get(FRED_OBS_URL, params=params, timeout=30)
         resp.raise_for_status()
         out = {}
         for obs in resp.json().get("observations", []):
@@ -112,13 +106,6 @@ def fetch_observations(series_id, limit=12):
     except Exception as e:
         print(f"  Error fetching {series_id}: {e}")
         return {}
-
-
-def find_indicator(data):
-    for idx in data.get("indices", []):
-        if idx.get("id") == INDICATOR_ID and idx.get("agency") == "FRED":
-            return idx
-    return None
 
 
 def format_value(value, existing_value):
@@ -148,7 +135,7 @@ def main(dry_run=False):
         print("No data returned from FRED; nothing to update.")
         return
 
-    indicator = find_indicator(data)
+    indicator = find_indicator(data, INDICATOR_ID, "FRED")
     created = False
     if indicator is None:
         indicator = dict(INDICATOR_TEMPLATE)

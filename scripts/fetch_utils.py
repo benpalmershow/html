@@ -3,8 +3,11 @@ from __future__ import annotations
 
 import json
 import os
+import random
 import tempfile
 import time
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 from typing import Any
 
@@ -16,34 +19,81 @@ except ImportError:  # pragma: no cover
 DEFAULT_USER_AGENT = "howdy-stranger/1.0"
 
 
-def http_get(url: str, *, headers: dict | None = None, timeout: int = 30,
-             retries: int = 4, backoff: float = 2.0):
-    """GET ``url`` with a consistent User-Agent and exponential-backoff retries.
+RETRYABLE_STATUS_CODES = frozenset({408, 429})
+MAX_RETRY_WAIT_SECONDS = 120.0
 
-    Returns the ``requests.Response``. A 404 is returned as-is (callers decide
-    whether that means "not published yet"); other 4xx/5xx and network errors
-    are retried up to ``retries`` times before the last error is re-raised.
+
+def _retry_after_seconds(resp: Any) -> float:
+    raw = resp.headers.get("Retry-After") if resp is not None else None
+    if not raw:
+        return 0.0
+    try:
+        return max(0.0, float(raw))
+    except ValueError:
+        try:
+            dt = parsedate_to_datetime(raw)
+        except (TypeError, ValueError):
+            return 0.0
+        if dt is None:
+            return 0.0
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return max(0.0, (dt - datetime.now(timezone.utc)).total_seconds())
+
+
+def _sleep_before_retry(attempt: int, backoff: float, retry_after: float = 0.0) -> None:
+    delay = backoff * (2 ** attempt) * (0.5 + random.random() * 0.5)
+    time.sleep(min(MAX_RETRY_WAIT_SECONDS, max(retry_after, delay)))
+
+
+def _request(method: str, url: str, *, params: Any = None, json_body: Any = None,
+             data: Any = None, headers: dict | None = None, timeout: int = 30,
+             retries: int = 4, backoff: float = 2.0):
+    """Shared request loop: consistent User-Agent, jittered exponential backoff.
+
+    A 404 is returned as-is (callers decide whether that means "not published
+    yet"). Only transient failures are retried: network errors, 408/429, and
+    5xx (honoring ``Retry-After``). Other 4xx raise immediately via
+    ``raise_for_status``. ``retries`` is the total number of attempts.
     """
     if requests is None:
         raise RuntimeError("requests is required. Install with: pip install requests")
     hdrs = {"User-Agent": DEFAULT_USER_AGENT}
     if headers:
         hdrs.update(headers)
-    last_exc: Exception | None = None
     for attempt in range(retries):
         try:
-            resp = requests.get(url, headers=hdrs, timeout=timeout)
-            if resp.status_code == 404:
-                return resp
-            resp.raise_for_status()
-            return resp
-        except Exception as exc:  # noqa: BLE001 - retry any transient failure
-            last_exc = exc
+            resp = requests.request(method, url, params=params, json=json_body,
+                                    data=data, headers=hdrs, timeout=timeout)
+        except requests.RequestException:
             if attempt == retries - 1:
                 raise
-            time.sleep(backoff * (2 ** attempt))
-    assert last_exc is not None
-    raise last_exc
+            _sleep_before_retry(attempt, backoff)
+            continue
+        if resp.status_code == 404:
+            return resp
+        if resp.status_code in RETRYABLE_STATUS_CODES or resp.status_code >= 500:
+            if attempt < retries - 1:
+                _sleep_before_retry(attempt, backoff, _retry_after_seconds(resp))
+                continue
+        resp.raise_for_status()
+        return resp
+    raise AssertionError("unreachable: retry loop exhausted without returning")  # pragma: no cover
+
+
+def http_get(url: str, *, params: Any = None, headers: dict | None = None,
+             timeout: int = 30, retries: int = 4, backoff: float = 2.0):
+    """GET ``url`` with retries; see :func:`_request` for the retry policy."""
+    return _request("GET", url, params=params, headers=headers, timeout=timeout,
+                    retries=retries, backoff=backoff)
+
+
+def http_post(url: str, *, json_body: Any = None, data: Any = None, params: Any = None,
+              headers: dict | None = None, timeout: int = 30, retries: int = 4,
+              backoff: float = 2.0):
+    """POST ``url`` with retries; see :func:`_request` for the retry policy."""
+    return _request("POST", url, params=params, json_body=json_body, data=data,
+                    headers=headers, timeout=timeout, retries=retries, backoff=backoff)
 
 
 def http_get_text(url: str, **kwargs) -> str:
@@ -112,3 +162,40 @@ def merge_by_key(new_items: list[dict], old_items: list[dict], key: str) -> list
         if k:
             merged[k] = item
     return sorted(merged.values(), key=lambda i: i.get(key, ""), reverse=True)
+
+
+def load_json(path: str | os.PathLike[str]) -> Any:
+    """Load a JSON file (counterpart to :func:`atomic_write_json`)."""
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def find_indicator(data: dict, indicator_id: str | None = None,
+                   agency: str | None = None, *, name: str | None = None) -> dict | None:
+    """Find an indicator in ``financials-data.json`` by id and/or agency/name.
+
+    Every supplied criterion must match; with no criteria the first indicator
+    is returned. Returns ``None`` when nothing matches.
+    """
+    for idx in data.get("indices", []):
+        if indicator_id is not None and idx.get("id") != indicator_id:
+            continue
+        if agency is not None and idx.get("agency") != agency:
+            continue
+        if name is not None and idx.get("name") != name:
+            continue
+        return idx
+    return None
+
+
+def set_monthly_value(indicator: dict, year: int | str, month: str, value: Any) -> bool:
+    """Set ``indicator[str(year)][month] = value``; return True if it changed.
+
+    ``month`` is the lowercase month name (``"january"`` … ``"december"``) as
+    stored in financials-data.json year buckets. Callers own ``newMonth`` /
+    ``lastUpdated`` bookkeeping, which differs per fetcher.
+    """
+    bucket = indicator.setdefault(str(year), {})
+    if bucket.get(month) == value:
+        return False
+    bucket[month] = value
+    return True

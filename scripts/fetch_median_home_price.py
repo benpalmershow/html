@@ -4,7 +4,7 @@
 Source: NAR existing-home-sales news release (latest), which reports
 "Median Sales Price in <Month>: $X". No API key required.
 """
-from fetch_utils import atomic_write_json, http_get
+from fetch_utils import atomic_write_json, find_indicator, http_get
 import argparse
 import json
 import logging
@@ -58,11 +58,7 @@ def main():
     logger.info("Parsed %s %s = %s", year_key, month, value)
 
     data = json.loads(FINANCIALS_PATH.read_text())
-    indicator = None
-    for idx in data.get("indices", []):
-        if idx.get("id") == "median-home-price" and idx.get("agency") == "NAR":
-            indicator = idx
-            break
+    indicator = find_indicator(data, "median-home-price", "NAR")
     if indicator is None:
         logger.error("median-home-price (NAR) indicator not found")
         sys.exit(1)

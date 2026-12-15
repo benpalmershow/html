@@ -61,7 +61,7 @@ jobs:
           cache-dependency-path: requirements.txt
 
       - name: Install dependencies
-        run: pip install requests tenacity python-dotenv openpyxl pdfplumber xlrd pyyaml
+        run: pip install -r requirements.txt
 
       - name: Run all financial indicator fetchers
         id: fetch

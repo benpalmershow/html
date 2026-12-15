@@ -17,7 +17,7 @@ Usage:
   python3 scripts/fetch_manheim.py            # fetch and update the JSON
   python3 scripts/fetch_manheim.py --dry-run  # preview changes without writing
 """
-from fetch_utils import atomic_write_json, http_get
+from fetch_utils import atomic_write_json, find_indicator, http_get
 import argparse
 import io
 import json
@@ -173,11 +173,7 @@ def main():
         logger.info("Parsed %s %s = %s", data_year, data_month, value)
 
     data = json.loads(FINANCIALS_PATH.read_text())
-    indicator = None
-    for idx in data.get("indices", []):
-        if idx.get("id") == "used-vehicle-value-index" and idx.get("agency") == "Manheim":
-            indicator = idx
-            break
+    indicator = find_indicator(data, "used-vehicle-value-index", "Manheim")
     if indicator is None:
         logger.error("used-vehicle-value-index (Manheim) indicator not found")
         sys.exit(1)

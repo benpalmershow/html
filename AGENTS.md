@@ -37,10 +37,8 @@ This file is the main guidance for any prompt working with code in this reposito
 - `build:index` — `node scripts/build-article-index.js`
 - `generate:rss` — `node scripts/generate-rss.js`
 - `validate:watch` — `node scripts/validate-site.js --watch`
-- `bump-version` — `bash scripts/bump-version.sh`
 - `add-movie` / `add-book` / `add-podcast` — content catalog add scripts
 - `fred-fetch` — `python3 scripts/fetch_fred.py`
-- `kalshi-fetch` — `node scripts/kalshi-fetch.js`
 
 ## Big-picture architecture
 - This is a static site (HTML/CSS/JS + JSON data files) with Vercel routing/caching config in `vercel.json`; there is no build pipeline.

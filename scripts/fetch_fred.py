@@ -19,13 +19,13 @@ import argparse
 import csv
 import io
 import json
-from fetch_utils import atomic_write_json
+from fetch_utils import atomic_write_json, find_indicator, http_get
 
 def fetch_fred_csv_observations(series_id, limit=100):
     """Fallback: fetch observations from FRED's CSV endpoint."""
     url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}"
     try:
-        resp = requests.get(url, timeout=30)
+        resp = http_get(url, timeout=30)
         resp.raise_for_status()
     except Exception as e:
         print(f"  CSV fallback error for {series_id}: {e}")
@@ -51,12 +51,6 @@ import os
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
-
-try:
-    import requests
-except ImportError:
-    print("requests is required. Install with: pip install requests")
-    sys.exit(1)
 
 try:
     from dotenv import load_dotenv
@@ -170,8 +164,6 @@ MONTH_MAP = {
 
 
 
-import time
-
 def fetch_fred_observations(series_id, limit=100, retries=3):
     """Fetch the latest observations from the FRED API with retry on transient errors."""
     url = "https://api.stlouisfed.org/fred/series/observations"
@@ -182,27 +174,16 @@ def fetch_fred_observations(series_id, limit=100, retries=3):
         "limit": limit,
         "sort_order": "desc",
     }
-    for attempt in range(retries):
-        try:
-            resp = requests.get(url, params=params, timeout=30)
-            if resp.status_code in (400, 404, 423):
-                print(f"  HTTP {resp.status_code} for {series_id}; trying CSV fallback")
-                return fetch_fred_csv_observations(series_id, limit)
-            if resp.status_code in (429, 500, 502, 503, 504):
-                wait = 2 ** attempt
-                print(f"  HTTP {resp.status_code} for {series_id}; retrying in {wait}s")
-                time.sleep(wait)
-                continue
-            resp.raise_for_status()
-            return resp.json().get("observations", [])
-        except Exception as e:
-            print(f"  Error fetching {series_id}: {e}")
-            if attempt == retries - 1:
-                print(f"  Trying CSV fallback for {series_id}")
-                return fetch_fred_csv_observations(series_id, limit)
-            time.sleep(2 ** attempt)
-            continue
-    return []
+    try:
+        resp = http_get(url, params=params, timeout=30, retries=retries)
+    except Exception as e:
+        print(f"  Error fetching {series_id}: {e}")
+        print(f"  Trying CSV fallback for {series_id}")
+        return fetch_fred_csv_observations(series_id, limit)
+    if resp.status_code == 404:
+        print(f"  HTTP 404 for {series_id}; trying CSV fallback")
+        return fetch_fred_csv_observations(series_id, limit)
+    return resp.json().get("observations", [])
 
 
 def get_latest_observation(observations):
@@ -366,7 +347,7 @@ def fetch_umich_sentiment():
     actual release date (including preliminary prints marked "(P)").
     """
     try:
-        resp = requests.get(UMICH_SENTIMENT_URL, timeout=30)
+        resp = http_get(UMICH_SENTIMENT_URL, timeout=30)
         resp.raise_for_status()
     except Exception as e:
         print(f"  Error fetching UMich sentiment CSV: {e}")
@@ -413,11 +394,7 @@ def update_umich_sentiment(data, now_iso):
         print("  No UMich sentiment data fetched")
         return []
 
-    indicator = None
-    for idx in data.get("indices", []):
-        if idx.get("name") == "Consumer Sentiment" and idx.get("agency") == "FRED":
-            indicator = idx
-            break
+    indicator = find_indicator(data, agency="FRED", name="Consumer Sentiment")
     if not indicator:
         print("  Consumer Sentiment indicator not found or not FRED-sourced in JSON")
         return []

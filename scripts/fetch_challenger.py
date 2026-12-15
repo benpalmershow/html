@@ -17,7 +17,7 @@ Usage:
   python3 scripts/fetch_challenger.py            # fetch and update the JSON
   python3 scripts/fetch_challenger.py --dry-run  # preview changes without writing
 """
-from fetch_utils import atomic_write_json, http_get
+from fetch_utils import atomic_write_json, find_indicator, http_get
 import argparse
 import json
 import logging
@@ -94,11 +94,7 @@ def main():
         sys.exit(1)
 
     data = json.loads(FINANCIALS_PATH.read_text())
-    indicator = None
-    for idx in data.get("indices", []):
-        if idx.get("id") == "job-cuts-report" and idx.get("agency") == "Challenger Gray & Christmas":
-            indicator = idx
-            break
+    indicator = find_indicator(data, "job-cuts-report", "Challenger Gray & Christmas")
     if indicator is None:
         logger.error("job-cuts-report (Challenger Gray & Christmas) indicator not found")
         sys.exit(1)

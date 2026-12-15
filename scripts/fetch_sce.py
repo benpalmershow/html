@@ -15,18 +15,12 @@ from pathlib import Path
 from io import BytesIO
 
 try:
-    import requests
-except ImportError:
-    print("requests is required. Install with: pip install requests")
-    sys.exit(1)
-
-try:
     from openpyxl import load_workbook
 except ImportError:
     print("openpyxl is required. Install with: pip install openpyxl")
     sys.exit(1)
 
-from fetch_utils import atomic_write_json
+from fetch_utils import atomic_write_json, http_get
 
 ROOT = Path(__file__).resolve().parent.parent
 FINANCIALS_PATH = ROOT / "json" / "financials-data.json"
@@ -65,7 +59,7 @@ def parse_yyyymm(val):
 def fetch_sce_workbook():
     """Download and parse the SCE Excel workbook."""
     print(f"Fetching SCE data from {SCE_URL}...")
-    resp = requests.get(SCE_URL, timeout=60, headers={"User-Agent": "howdy-stranger/1.0"})
+    resp = http_get(SCE_URL, timeout=60)
     resp.raise_for_status()
     return load_workbook(BytesIO(resp.content))
 

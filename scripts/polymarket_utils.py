@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import json
-import time
+import urllib.parse
 from datetime import datetime, timezone
 
 from fetch_utils import http_get
@@ -12,23 +12,27 @@ GAMMA_BASE = "https://gamma-api.polymarket.com/events"
 
 
 def fetch_event(slug, max_retries=3, timeout=30, user_agent="howdy-stranger-nfl-odds/1.0"):
-    """Fetch event data from Polymarket gamma API with retry logic.
+    """Fetch event data from Polymarket gamma API.
 
     Uses fetch_utils.http_get for consistent User-Agent, timeout, and
-    exponential-backoff retries across all fetchers.
+    retries (``max_retries`` total attempts). Raises on failure.
     """
-    url = f"{GAMMA_BASE}?slug={slug}"
-    last_err = None
-    for attempt in range(max_retries):
-        try:
-            resp = http_get(url, timeout=timeout, headers={"User-Agent": user_agent})
-            return json.loads(resp.text)
-        except Exception as e:
-            last_err = e
-            if attempt < max_retries - 1:
-                wait_time = 2 ** attempt
-                time.sleep(wait_time)
-    raise last_err
+    url = f"{GAMMA_BASE}?slug={urllib.parse.quote(slug, safe='')}"
+    resp = http_get(url, timeout=timeout, retries=max_retries,
+                    headers={"User-Agent": user_agent})
+    return json.loads(resp.text)
+
+
+def fetch_first_event(slug, **kwargs):
+    """Fetch the first Gamma event for ``slug``, or None if there is none."""
+    data = fetch_event(slug, **kwargs)
+    if isinstance(data, list):
+        events = data
+    elif isinstance(data, dict):
+        events = data.get("events", [])
+    else:
+        events = []
+    return events[0] if events else None
 
 
 def price_to_cents(price_str):

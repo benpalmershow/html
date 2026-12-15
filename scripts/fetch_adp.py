@@ -14,7 +14,7 @@ Usage:
   python3 scripts/fetch_adp.py            # fetch and update the JSON
   python3 scripts/fetch_adp.py --dry-run  # preview changes without writing
 """
-from fetch_utils import atomic_write_json
+from fetch_utils import atomic_write_json, find_indicator, http_get
 import argparse
 import csv
 import io
@@ -23,14 +23,6 @@ import logging
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
-
-try:
-    import requests
-except ImportError:
-    print("requests is required. Install with: pip install requests")
-    sys.exit(1)
-
-from tenacity import retry, stop_after_attempt, wait_exponential, retry_if_exception_type
 
 ROOT = Path(__file__).resolve().parent.parent
 FINANCIALS_PATH = ROOT / "json" / "financials-data.json"
@@ -46,10 +38,8 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(
 logger = logging.getLogger(__name__)
 
 
-@retry(retry=retry_if_exception_type(requests.RequestException), stop=stop_after_attempt(4),
-       wait=wait_exponential(multiplier=2, min=3, max=30))
 def fetch_csv():
-    resp = requests.get(CSV_URL, timeout=30)
+    resp = http_get(CSV_URL, timeout=30)
     resp.raise_for_status()
     return resp.text
 
@@ -89,11 +79,7 @@ def main():
         sys.exit(1)
 
     data = json.loads(FINANCIALS_PATH.read_text())
-    indicator = None
-    for idx in data.get("indices", []):
-        if idx.get("id") == "private-employment" and idx.get("agency") == "ADP":
-            indicator = idx
-            break
+    indicator = find_indicator(data, "private-employment", "ADP")
     if indicator is None:
         logger.error("private-employment (ADP) indicator not found")
         sys.exit(1)

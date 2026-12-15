@@ -15,7 +15,7 @@ Usage:
   python3 scripts/fetch_zillow_days_on_market.py            # fetch and update JSON
   python3 scripts/fetch_zillow_days_on_market.py --dry-run  # preview, no write
 """
-from fetch_utils import atomic_write_json, http_get
+from fetch_utils import atomic_write_json, find_indicator, http_get
 import argparse
 import csv
 import io
@@ -48,13 +48,6 @@ MONTH_RE = re.compile(r"^(\d{4})-(\d{2})-\d{2}$")
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
 logger = logging.getLogger(__name__)
-
-
-def find_indicator(data, indicator_id, agency):
-    for idx in data.get("indices", []):
-        if idx.get("id") == indicator_id and idx.get("agency") == agency:
-            return idx
-    return None
 
 
 def parse_value(raw):

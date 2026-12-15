@@ -22,7 +22,7 @@ Usage:
 
 import argparse
 import json
-from fetch_utils import atomic_write_json
+from fetch_utils import atomic_write_json, http_get
 import re
 import sys
 import time
@@ -30,12 +30,6 @@ import xml.etree.ElementTree as ElementTree
 from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
-
-try:
-    import requests
-except ImportError:
-    print("requests is required. Install with: pip install requests")
-    sys.exit(1)
 
 ROOT = Path(__file__).resolve().parent.parent
 HOLDINGS_PATH = ROOT / "json" / "13f-holdings.json"
@@ -47,9 +41,6 @@ USER_AGENT = (
 REQUEST_DELAY = 0.25
 ARCHIVES = "https://www.sec.gov/Archives/edgar/data"
 
-SESSION = requests.Session()
-SESSION.headers.update({"User-Agent": USER_AGENT, "Accept-Encoding": "gzip, deflate"})
-
 
 # --------------------------------------------------------------------------
 # SEC helpers
@@ -60,14 +51,14 @@ def sec_get(url, attempts=3):
     last_error = None
     for attempt in range(attempts):
         try:
-            resp = SESSION.get(url, timeout=60)
+            resp = http_get(url, headers={"User-Agent": USER_AGENT}, timeout=60, retries=1)
             if resp.status_code == 403:
                 time.sleep(1.5 * (attempt + 1))
                 continue
             resp.raise_for_status()
             time.sleep(REQUEST_DELAY)
             return resp
-        except requests.RequestException as exc:
+        except Exception as exc:
             last_error = exc
             time.sleep(1.5 * (attempt + 1))
     raise RuntimeError(f"GET failed: {url} ({last_error})")

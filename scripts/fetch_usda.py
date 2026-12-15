@@ -18,16 +18,10 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-try:
-    import requests
-except ImportError:
-    print("requests is required. Install with: pip install requests")
-    sys.exit(1)
-
 from dotenv import load_dotenv
 load_dotenv()
 
-from fetch_utils import atomic_write_json
+from fetch_utils import atomic_write_json, http_get
 
 ROOT = Path(__file__).resolve().parent.parent
 FINANCIALS_PATH = ROOT / "json" / "financials-data.json"
@@ -94,7 +88,7 @@ LINE_RE = re.compile(r'^\s*(?:(\d{4})\s+)?([A-Za-z]+)\s*\.+:\s*(.+)$')
 def nass_get(endpoint, params):
     """Call a Quick Stats API endpoint and return parsed JSON."""
     url = f"{NASS_API_BASE}/{endpoint.lstrip('/')}"
-    resp = requests.get(url, params=params, timeout=30)
+    resp = http_get(url, params=params, timeout=30)
     resp.raise_for_status()
     payload = resp.json()
     # API can return HTTP 200 with an error payload.
@@ -174,7 +168,7 @@ def fetch_prices_api(indicator_name, years_back=2):
 
 def fetch_prices_txt(url):
     """Fetch a USDA NASS price text file."""
-    resp = requests.get(url, timeout=30)
+    resp = http_get(url, timeout=30)
     resp.raise_for_status()
     return resp.text
 

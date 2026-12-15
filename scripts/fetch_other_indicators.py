@@ -31,22 +31,14 @@ Usage:
 
 import json
 import re
-from fetch_utils import atomic_write_json, http_get
+from fetch_utils import atomic_write_json, find_indicator, http_get
+from polymarket_utils import fetch_first_event
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-try:
-    import requests
-except ImportError:
-    print("requests is required. Install with: pip install requests")
-    sys.exit(1)
-
 ROOT = Path(__file__).resolve().parent.parent
 FINANCIALS_PATH = ROOT / "json" / "financials-data.json"
-
-# Polymarket gamma API (public, no key required).
-POLYMARKET_GAMMA_BASE = "https://gamma-api.polymarket.com/events"
 
 # Kalshi public trade API (public, no key required for market quotes).
 KALSHI_API_BASE = "https://www.kalshi.com/trade/api/v2/markets"
@@ -93,29 +85,14 @@ def fetch_polymarket(slug, market_configs, max_retries=3):
       - question_contains: substring to match in the market question (optional)
       - outcome_map: mapping from Polymarket outcome name -> indicator field name
     """
-    import urllib.parse
-    url = f"{POLYMARKET_GAMMA_BASE}?slug={urllib.parse.quote(slug)}"
-    for attempt in range(max_retries):
-        try:
-            resp = requests.get(url, headers={"User-Agent": "howdy-stranger/1.0"}, timeout=30)
-            resp.raise_for_status()
-            data = resp.json()
-            break
-        except Exception as e:
-            if attempt == max_retries - 1:
-                print(f"  Polymarket API error for slug {slug}: {e}")
-                return None
-            import time
-            time.sleep(2 ** attempt)
-    else:
+    try:
+        event = fetch_first_event(slug, max_retries=max_retries)
+    except Exception as e:
+        print(f"  Polymarket API error for slug {slug}: {e}")
         return None
-
-    events = data if isinstance(data, list) else data.get("events", [])
-    if not events:
+    if not event:
         print(f"  No Polymarket event for slug {slug}")
         return None
-
-    event = events[0]
     updated_at = event.get("updatedAt") or datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
 
     outcomes = {}
@@ -142,19 +119,12 @@ def fetch_polymarket(slug, market_configs, max_retries=3):
 def fetch_kalshi(ticker, max_retries=3):
     """Fetch a Kalshi market and return {outcome_name: price_str, ...} plus updatedAt."""
     url = f"{KALSHI_API_BASE}/{ticker}"
-    for attempt in range(max_retries):
-        try:
-            resp = requests.get(url, headers={"User-Agent": "howdy-stranger/1.0"}, timeout=30)
-            resp.raise_for_status()
-            data = resp.json()
-            break
-        except Exception as e:
-            if attempt == max_retries - 1:
-                print(f"  Kalshi API error for ticker {ticker}: {e}")
-                return None
-            import time
-            time.sleep(2 ** attempt)
-    else:
+    try:
+        resp = http_get(url, timeout=30, retries=max_retries)
+        resp.raise_for_status()
+        data = resp.json()
+    except Exception as e:
+        print(f"  Kalshi API error for ticker {ticker}: {e}")
         return None
 
     market = data.get("market") or data
@@ -403,14 +373,6 @@ SOURCE_REGISTRY = {
         "note": "USDA Urea source is an AMS PDF (ams_3621.pdf). Endpoint currently unreachable (connection reset); manual entry remains. Revisit when endpoint is accessible.",
     },
 }
-
-
-def find_indicator(data, indicator_id, agency):
-    """Find an indicator object by id and agency."""
-    for idx in data.get("indices", []):
-        if idx.get("id") == indicator_id and idx.get("agency") == agency:
-            return idx
-    return None
 
 
 LEGACY_BINARY_KEYS = {"yes_odds": "yes", "no_odds": "no"}

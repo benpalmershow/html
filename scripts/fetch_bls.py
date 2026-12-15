@@ -12,17 +12,11 @@ series for the headline PPI).
 """
 
 import json
-from fetch_utils import atomic_write_json
+from fetch_utils import atomic_write_json, http_post
 import os
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
-
-try:
-    import requests
-except ImportError:
-    print("requests is required. Install with: pip install requests")
-    sys.exit(1)
 
 from dotenv import load_dotenv
 load_dotenv()
@@ -101,7 +95,7 @@ def fetch_bls_series(series_id, start_year, end_year):
         "endyear": str(end_year),
     }
     try:
-        resp = requests.post(url, json=payload, timeout=30)
+        resp = http_post(url, json_body=payload, timeout=30)
         resp.raise_for_status()
     except Exception as e:
         print(f"  Error fetching {series_id}: {e}")

@@ -12,7 +12,7 @@ Usage:
     python3 scripts/fetch_consumer_confidence.py            # fetch and update
     python3 scripts/fetch_consumer_confidence.py --dry-run  # preview changes
 """
-from fetch_utils import atomic_write_json, http_get_text
+from fetch_utils import atomic_write_json, find_indicator, http_get_text
 import argparse
 import json
 import logging
@@ -163,11 +163,7 @@ def main():
         return
 
     data = json.loads(FINANCIALS_PATH.read_text())
-    indicator = None
-    for idx in data.get("indices", []):
-        if idx.get("id") == "consumer-confidence" and idx.get("agency") == "Conference Board":
-            indicator = idx
-            break
+    indicator = find_indicator(data, "consumer-confidence", "Conference Board")
     if indicator is None:
         logger.error("consumer-confidence (Conference Board) indicator not found")
         sys.exit(1)

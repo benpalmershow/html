@@ -7,13 +7,11 @@
     "validate": "node scripts/validate-site.js",
     "validate:journal": "python3 scripts/validate-journal.py",
     "validate:watch": "node scripts/validate-site.js --watch",
-    "bump-version": "bash scripts/bump-version.sh",
     "add-movie": "node scripts/add-movie.js",
     "add-book": "node scripts/add-book.js",
     "add-podcast": "node scripts/add-podcast.js",
     "publish": "node scripts/publish.js",
-    "fred-fetch": "python3 scripts/fetch_fred.py",
-    "kalshi-fetch": "node scripts/kalshi-fetch.js"
+    "fred-fetch": "python3 scripts/fetch_fred.py"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1"

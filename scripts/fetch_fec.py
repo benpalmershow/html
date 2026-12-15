@@ -8,16 +8,15 @@ Requires: FEC_API_KEY environment variable (get a free key at https://api.open.f
 """
 
 import json
-from fetch_utils import atomic_write_json
+from fetch_utils import atomic_write_json, http_get
+from polymarket_utils import fetch_first_event
 import os
 import logging
 import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-import requests
 from dotenv import load_dotenv
-from tenacity import retry, stop_after_attempt, wait_exponential, retry_if_exception_type
 
 load_dotenv()
 
@@ -27,10 +26,6 @@ API_KEY = os.environ.get("FEC_API_KEY", "")
 BASE_URL = "https://api.open.fec.gov/v1"
 CYCLE = 2026
 OUTPUT_FILE = Path(__file__).parent.parent / "json" / "fec-data.json"
-
-# Polymarket gamma API (public, no key required) - used as results source
-# when Kalshi is blocked by Cloudflare.
-POLYMARKET_GAMMA_BASE = "https://gamma-api.polymarket.com/events"
 
 # Seconds to wait between candidate requests (avoid 429s on DEMO_KEY / free tier)
 REQUEST_DELAY = 1.2
@@ -289,11 +284,6 @@ RACES = [
 
 # ── API helpers ────────────────────────────────────────────────────────────────
 
-@retry(
-    retry=retry_if_exception_type(requests.RequestException),
-    stop=stop_after_attempt(4),
-    wait=wait_exponential(multiplier=2, min=3, max=30),
-)
 def fetch_candidate_totals(candidate_id: str) -> dict:
     """
     Fetch fundraising totals for a single candidate from /candidates/totals/.
@@ -309,11 +299,7 @@ def fetch_candidate_totals(candidate_id: str) -> dict:
     }
 
     logger.info(f"Fetching totals for {candidate_id}")
-    resp = requests.get(url, params=params, timeout=20)
-
-    if resp.status_code == 429:
-        logger.warning(f"Rate limited for {candidate_id}, will retry")
-        raise requests.RequestException("Rate limited (429)")
+    resp = http_get(url, params=params, timeout=20)
 
     resp.raise_for_status()
     data = resp.json()
@@ -359,20 +345,12 @@ def fetch_kalshi_race(ticker, max_retries=3):
     back to the static kalshi values in the race definition.
     """
     url = f"{BASE_URL.replace('/v1', '')}/trade/api/v2/markets/{ticker}"
-    for attempt in range(max_retries):
-        try:
-            resp = requests.get(url, headers={"User-Agent": "howdy-stranger/1.0"}, timeout=30)
-            if resp.status_code == 429:
-                raise requests.RequestException("Rate limited (429)")
-            resp.raise_for_status()
-            data = resp.json()
-            break
-        except Exception as e:
-            if attempt == max_retries - 1:
-                logger.warning(f"Kalshi API unavailable for {ticker}: {e}")
-                return None
-            time.sleep(2 ** attempt)
-    else:
+    try:
+        resp = http_get(url, timeout=30, retries=max_retries)
+        resp.raise_for_status()
+        data = resp.json()
+    except Exception as e:
+        logger.warning(f"Kalshi API unavailable for {ticker}: {e}")
         return None
 
     market = data.get("market") or data
@@ -426,29 +404,14 @@ def fetch_polymarket_race(slug, max_retries=3):
     "Will the Republicans win..." markets. A Yes price of ~1.0 means that party
     won (market resolved). Returns None when the API is unreachable.
     """
-    import urllib.parse
-
-    url = f"{POLYMARKET_GAMMA_BASE}?slug={urllib.parse.quote(slug)}"
-    for attempt in range(max_retries):
-        try:
-            resp = requests.get(url, headers={"User-Agent": "howdy-stranger/1.0"}, timeout=30)
-            resp.raise_for_status()
-            data = resp.json()
-            break
-        except Exception as e:
-            if attempt == max_retries - 1:
-                logger.warning(f"Polymarket API unavailable for {slug}: {e}")
-                return None
-            time.sleep(2 ** attempt)
-    else:
+    try:
+        event = fetch_first_event(slug, max_retries=max_retries)
+    except Exception as e:
+        logger.warning(f"Polymarket API unavailable for {slug}: {e}")
         return None
-
-    events = data if isinstance(data, list) else data.get("events", [])
-    if not events:
+    if not event:
         logger.warning(f"No Polymarket event for slug {slug}")
         return None
-
-    event = events[0]
     updated_at = event.get("updatedAt") or ""
 
     d_price = None

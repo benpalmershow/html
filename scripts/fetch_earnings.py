@@ -302,7 +302,7 @@ def main():
         try:
             data = fetch_ticker_data(symbol)
             # Preserve fields owned by other scripts/workflow steps.
-            for key in ("quarterlyFinancials", "quarterlySource"):
+            for key in ("quarterlyFinancials", "quarterlySource", "deliveries"):
                 if key in previous and key not in data:
                     data[key] = previous[key]
             # Keep earnings history: replace matching quarters, retain older ones

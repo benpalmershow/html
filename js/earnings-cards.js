@@ -288,6 +288,35 @@ const EarningsCards = (function () {
             }
         }
 
+        // Vehicle delivery KPIs (EV makers): latest quarter plus QoQ/YoY pills.
+        const deliveries = indicator.deliveries;
+        const deliveryQuarters = deliveries && Array.isArray(deliveries.quarters) ? deliveries.quarters : [];
+        const fmtDeliveries = (value) => (value == null || Number.isNaN(Number(value)) ? '—' : Number(value).toLocaleString('en-US'));
+        const deliveryChangePct = (current, previous) => {
+            if (current == null || previous == null || Number(previous) === 0) return null;
+            return ((Number(current) - Number(previous)) / Math.abs(Number(previous))) * 100;
+        };
+        const deliveryYearAgo = (quarterEnd) => {
+            if (!quarterEnd || quarterEnd.length < 10) return null;
+            const priorYear = String(parseInt(quarterEnd.slice(0, 4), 10) - 1);
+            return deliveryQuarters.find(q => q.quarterEnd === `${priorYear}${quarterEnd.slice(4)}`);
+        };
+        const deliveryChangePill = (pct, title) => {
+            if (pct == null) return '';
+            const sign = pct >= 0 ? '+' : '';
+            const cls = pct >= 0 ? 'surprise-positive' : 'surprise-negative';
+            return `<span class="earnings-vs">${title}</span> <span class="earnings-surprise-pill ${cls}">${sign}${pct.toFixed(1)}%</span>`;
+        };
+        if (deliveryQuarters.length > 0) {
+            const latestDelivery = deliveryQuarters[0];
+            const deliveryLabel = formatQuarterLabel(latestDelivery.quarterEnd);
+            const metricLabel = deliveries.label || 'Deliveries';
+            const qoqPill = deliveryChangePill(deliveryChangePct(latestDelivery.value, deliveryQuarters[1] && deliveryQuarters[1].value), 'QoQ');
+            const yearAgoDelivery = deliveryYearAgo(latestDelivery.quarterEnd);
+            const yoyPill = deliveryChangePill(deliveryChangePct(latestDelivery.value, yearAgoDelivery && yearAgoDelivery.value), 'YoY');
+            latestItems.push(`<div class="latest-data-row earnings-wide"><span class="month-label">${metricLabel}:</span><span class="month-value"><span class="earnings-actual">${fmtDeliveries(latestDelivery.value)}</span>${deliveryLabel ? ` <span class="earnings-vs">${deliveryLabel}</span>` : ''} ${qoqPill} ${yoyPill}</span></div>`);
+        }
+
         const reportedRecent = recent.filter(entry => entry.actualEPS != null && entry.surprisePercent != null && !Number.isNaN(parseFloat(entry.surprisePercent)));
         const latestBeat = reportedRecent[0];
         if (latestBeat) {
@@ -362,6 +391,18 @@ const EarningsCards = (function () {
             hasHistory = true;
             const tableId = `earnings-qtr-${String(indicator.ticker || indicator.name || 'x').replace(/[^a-z0-9]/gi, '').toLowerCase()}`;
 
+            // EV makers carry a deliveries/NEV-sales series keyed by calendar
+            // quarterEnd; surface it as an extra column on matching quarters.
+            const deliveryByQuarterEnd = {};
+            deliveryQuarters.forEach(dq => {
+                if (dq && dq.quarterEnd != null && dq.value != null) deliveryByQuarterEnd[dq.quarterEnd] = dq.value;
+            });
+            const hasDeliveryColumn = Object.keys(deliveryByQuarterEnd).length > 0;
+            const deliveryColumnLabel = (deliveries && deliveries.label) || 'Deliveries';
+            // Annual/interim periods (e.g. BYD FY/H1) span multiple quarters, so
+            // a single-quarter delivery figure would mislead next to them.
+            const isMultiQuarterPeriod = (q) => /fy|h1|interim|annual|year/i.test(String(q.period || ''));
+
             const quarterRows = quarterly.map((q, index) => {
                 const dateLabel = formatQuarterLabel(q.quarterEnd) || q.quarterEnd || '';
                 const filingForm = q.form || '10-Q';
@@ -422,6 +463,9 @@ const EarningsCards = (function () {
 
                 const isLatest = index === 0;
                 const rowClass = isLatest ? 'quarterly-latest' : '';
+                const deliveryCell = hasDeliveryColumn
+                    ? `<td>${(!isMultiQuarterPeriod(q) && q.quarterEnd && deliveryByQuarterEnd[q.quarterEnd] != null) ? Number(deliveryByQuarterEnd[q.quarterEnd]).toLocaleString('en-US') : '—'}</td>`
+                    : '';
 
                 return `<tr class="${rowClass}">
                     <th scope="row">${filingLink}</th>
@@ -432,6 +476,7 @@ const EarningsCards = (function () {
                     <td class="${operatingIncomeClass}">${formatAmount(q.operatingIncome)}</td>
                     <td>${formatAmount(q.capitalExpenditures)}</td>
                     <td class="${freeCashFlowClass}">${formatAmount(q.freeCashFlow)}</td>
+                    ${deliveryCell}
                 </tr>`;
             }).join('');
 
@@ -448,6 +493,7 @@ const EarningsCards = (function () {
                             <th scope="col">Op. Inc.</th>
                             <th scope="col">CapEx</th>
                             <th scope="col">FCF</th>
+                            ${hasDeliveryColumn ? `<th scope="col">${deliveryColumnLabel}</th>` : ''}
                         </tr>
                     </thead>
                     <tbody>${quarterRows}</tbody>

@@ -42,6 +42,9 @@ jobs:
       - name: Run SEC quarterly fetcher
         run: python3 scripts/fetch_sec_quarterly.py
 
+      - name: Run vehicle deliveries fetcher
+        run: python3 scripts/fetch_deliveries.py
+
       - name: Validate JSON
         run: |
           python3 -m json.tool json/earnings.json > /dev/null

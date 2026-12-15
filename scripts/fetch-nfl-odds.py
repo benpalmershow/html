@@ -25,6 +25,8 @@ totals, are ignored.
 import argparse
 import os
 import random
+import subprocess
+import sys
 import time
 import urllib.error
 from datetime import datetime, timedelta, timezone
@@ -92,6 +94,97 @@ def is_recently_updated(game, now, max_age_min=3):
         return False
 
 
+def run_pipeline(args):
+    """Run the complete NFL odds pipeline end to end.
+
+    Orchestration rules (the "when" and "order" of NFL work) live here:
+      1. Determine the current NFL week from data/nfl-games.yml.
+      2. Best-effort discovery of games for the current week and next week.
+      3. Refresh odds: full pass for the current week (or one game via
+         --game-id), then live pass for the gametime window, then post-game
+         polling. Hard steps (full refresh, apply, validate) fail the
+         pipeline; best-effort steps (discover, live, post-game, validate
+         markets) never do.
+      4. Apply the YAML into json/financials-prediction-markets.json.
+      5. Validate the merged NFL data.
+      6. Always record the update-nfl-odds fetch-health status.
+    """
+    ok = True
+
+    def step(cmd, quiet_stdout=False):
+        display = " ".join(cmd)
+        print(f"::group::{display}")
+        result = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
+        if result.stdout and not quiet_stdout:
+            print(result.stdout, end="")
+        if result.stderr:
+            print(result.stderr, end="")
+        print(f"::endgroup::")
+        if result.returncode != 0:
+            print(f"NFL step exited {result.returncode}: {display}")
+        return result.returncode == 0
+
+    # 1. Determine current NFL week (best effort).
+    week_res = step([sys.executable, "scripts/determine_nfl_week.py"])
+    week = week_res.stdout.strip()
+    week_int = int(week) if week.isdigit() else None
+    if week_int is None:
+        print("Could not determine NFL week; proceeding with best-effort discovery.")
+
+    # 2. Discover games for the current week and next week (best effort).
+    if week_int is not None:
+        step([sys.executable, "scripts/discover-nfl-games.py", "--week", str(week_int)])
+        step([sys.executable, "scripts/discover-nfl-games.py", "--week", str(week_int + 1)])
+    else:
+        step([sys.executable, "scripts/discover-nfl-games.py"])
+
+    # 3. Refresh odds.
+    if args.game_id:
+        if ok:
+            ok = step([sys.executable, "scripts/fetch-nfl-odds.py", "--game-id", args.game_id,
+                       "--mode", "post-game", "--immediate-hours", str(args.immediate_hours)])
+    elif week_int is not None:
+        if ok:
+            ok = step([sys.executable, "scripts/fetch-nfl-odds.py", "--week", str(week_int)])
+    # Live pass for the gametime window (best effort).
+    if week_int is not None:
+        step([sys.executable, "scripts/fetch-nfl-odds.py", "--week", str(week_int), "--mode", "live"])
+    # Post-game immediate polling across all games (best effort).
+    step([sys.executable, "scripts/fetch-nfl-odds.py", "--mode", "post-game",
+          "--immediate-hours", str(args.immediate_hours)])
+
+    # 4. Validate odds markets exist (best effort).
+    vpath = ROOT / "scripts" / "validate-nfl-odds.py"
+    if vpath.exists():
+        cmd = [sys.executable, str(vpath)]
+        if week_int is not None:
+            cmd += ["--week", str(week_int)]
+        step(cmd)
+
+    # 5. Apply YAML to prediction markets (hard step).
+    if ok:
+        ok = step([sys.executable, "scripts/apply-nfl-yml.py"])
+
+    # 6. Validate merged NFL data (hard steps).
+    if ok:
+        ok = step([sys.executable, "-m", "json.tool", "json/financials-prediction-markets.json"],
+                  quiet_stdout=True)
+    if ok:
+        ok = step([sys.executable, "-c",
+                   "import yaml; yaml.safe_load(open('data/nfl-games.yml', encoding='utf-8'))"])
+    if ok:
+        ok = step([sys.executable, "scripts/validate_nfl_data.py"])
+
+    # Always record fetch health so the watchdog has a fresh lastRun.
+    step([sys.executable, "scripts/update_fetch_status.py",
+          "--workflow", "update-nfl-odds",
+          "--status", "ok" if ok else "failed",
+          "--changes", "0",
+          "--notes", "NFL odds refresh"])
+
+    return 0 if ok else 1
+
+
 def main():
     parser = argparse.ArgumentParser(description="Refresh NFL moneyline odds from Polymarket.")
     parser.add_argument("--game-id", help="Refresh one game by its YAML id.")
@@ -102,7 +195,11 @@ def main():
     parser.add_argument("--immediate-hours", type=int, default=int(os.environ.get("NFL_IMMEDIATE_HOURS", "4")), help="hours to poll aggressively after game ends (post-game mode)")
     parser.add_argument("--max-age-min", type=int, default=int(os.environ.get("NFL_MAX_AGE_MIN", "3")), help="skip polling if recently updated in live mode")
     parser.add_argument("--no-skip-recent", action="store_true", help="do not skip recently updated games in live mode")
+    parser.add_argument("--run-all", action="store_true", help="Run the full NFL odds pipeline: determine week, discover games (current + next week), fetch odds (full/live/post-game), apply YAML to prediction markets, and validate.")
     args = parser.parse_args()
+
+    if args.run_all:
+        return run_pipeline(args)
 
     if not YAML_PATH.exists():
         print(f"YAML file not found: {YAML_PATH}")

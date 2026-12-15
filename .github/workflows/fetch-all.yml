@@ -12,9 +12,22 @@ on:
     # Every fetcher is idempotent and no-ops when data is unchanged, so only
     # sources with actual updates commit.
     - cron: '*/5 * * * *'
+    # Daily refresh of current-week NFL odds (06:00 UTC)
+    - cron: '0 6 * * *'
+    # Live odds during game days (all days, every 5 min during game hours)
+    - cron: '*/5 0-5,12-23 * * *'
+    # Post-game immediate polling: every 30 min for 4 hours after typical game end times
+    # Covers all game days/end times so odds settle immediately on completion
+    - cron: '*/30 0-8 * * *'
+    - cron: '*/30 20-23 * * *'
+    # Post-game cleanup (Fri/Mon/Tue UTC)
+    - cron: '30 3-5 * * 5'
+    - cron: '30 0-2 * * 1'
+    - cron: '30 3-5 * * 1'
+    - cron: '30 3-5 * * 2'
   workflow_dispatch:
   repository_dispatch:
-    types: [release-published-fetch-all]
+    types: [release-published-fetch-all, release-published-nfl-odds, nfl-game-complete]
 
 permissions:
   contents: write
@@ -29,7 +42,7 @@ concurrency:
 jobs:
   fetch-all:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
     env:
       FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
       BLS_API_KEY: ${{ secrets.BLS_API_KEY }}
@@ -38,6 +51,8 @@ jobs:
       EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-python@v6
         with:
@@ -46,9 +61,9 @@ jobs:
           cache-dependency-path: requirements.txt
 
       - name: Install dependencies
-        run: pip install requests tenacity python-dotenv openpyxl pdfplumber xlrd
+        run: pip install requests tenacity python-dotenv openpyxl pdfplumber xlrd pyyaml
 
-      - name: Run all fetchers
+      - name: Run all financial indicator fetchers
         id: fetch
         run: |
           set -uo pipefail
@@ -85,6 +100,7 @@ jobs:
           run fetch-sp500-pe python3 scripts/fetch_sp500_pe.py
           run fetch-sce python3 scripts/fetch_sce.py
           run fetch-consumer-confidence python3 scripts/fetch_consumer_confidence.py
+          run fetch-nfl-odds-all python3 scripts/fetch-nfl-odds.py --run-all
 
           echo "failed=$FAILED" >> "$GITHUB_OUTPUT"
 
@@ -95,17 +111,16 @@ jobs:
       # (scripts/validate-site.js, incl. journal tags/index and journal.html
       # local references) is a publish-time gate (scripts/publish.js); a
       # content/journal-tags mismatch must not block financial data updates.
-      - name: Validate JSON output
+      - name: Validate financials-data.json
         run: |
           python3 -m json.tool json/financials-data.json > /dev/null
-          python3 -m json.tool json/financials-prediction-markets.json > /dev/null
           python3 -m json.tool json/fetch-status.json > /dev/null
 
-      - name: Commit and push
+      - name: Commit changes
         uses: ./.github/actions/commit-changes
         with:
-          message: "chore: update financial indicators [skip ci]"
-          files: json/
+          message: "chore: update financial indicators + NFL odds [skip ci]"
+          files: json/financials-data.json json/financials-prediction-markets.json data/nfl-games.yml json/fetch-status.json
 
       - name: Fail the run if any source failed
         if: steps.fetch.outputs.failed == '1'

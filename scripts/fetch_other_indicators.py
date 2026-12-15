@@ -43,7 +43,7 @@ except ImportError:
     sys.exit(1)
 
 ROOT = Path(__file__).resolve().parent.parent
-FINANCIALS_PATH = ROOT / "json" / "financials-prediction-markets.json"
+FINANCIALS_PATH = ROOT / "json" / "financials-data.json"
 
 # Polymarket gamma API (public, no key required).
 POLYMARKET_GAMMA_BASE = "https://gamma-api.polymarket.com/events"

@@ -136,4 +136,4 @@ jobs:
         uses: ./.github/actions/commit-changes
         with:
           message: "Automated NFL odds update for week ${{ steps.week.outputs.week }} [skip ci]"
-          files: data/nfl-games.yml json/financials-data.json json/fetch-status.json
+          files: data/nfl-games.yml json/financials-prediction-markets.json json/fetch-status.json

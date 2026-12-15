@@ -32,6 +32,7 @@ from fetch_utils import atomic_write_json
 
 ROOT = Path(__file__).resolve().parent.parent
 FINANCIALS_PATH = ROOT / "json" / "financials-data.json"
+PRED_MARKETS_PATH = ROOT / "json" / "financials-prediction-markets.json"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 # Keep in sync with NEW_BADGE_WINDOW_MS in js/indicators.js (7 days here so the
@@ -96,14 +97,23 @@ def clear_stale_new_badges(data):
 
 
 def main():
-    data = json.loads(FINANCIALS_PATH.read_text())
-    problems = check_coverage(data)
+    financials = json.loads(FINANCIALS_PATH.read_text())
+    pred = json.loads(PRED_MARKETS_PATH.read_text()) if PRED_MARKETS_PATH.exists() else {"indices": []}
+    
+    # Merge indices for coverage check
+    merged_data = {"indices": financials.get("indices", []) + pred.get("indices", [])}
+    problems = check_coverage(merged_data)
 
-    cleared = clear_stale_new_badges(data)
-    if cleared:
-        atomic_write_json(FINANCIALS_PATH, data)
-        print(f"Cleared {len(cleared)} stale New badge(s): {', '.join(cleared)}")
-    else:
+    cleared_fin = clear_stale_new_badges(financials)
+    cleared_pred = clear_stale_new_badges(pred)
+    
+    if cleared_fin:
+        atomic_write_json(FINANCIALS_PATH, financials)
+        print(f"Cleared {len(cleared_fin)} stale New badge(s) from financials-data: {', '.join(cleared_fin)}")
+    if cleared_pred:
+        atomic_write_json(PRED_MARKETS_PATH, pred)
+        print(f"Cleared {len(cleared_pred)} stale New badge(s) from prediction-markets: {', '.join(cleared_pred)}")
+    if not cleared_fin and not cleared_pred:
         print("No stale New badges to clear.")
 
     if problems:

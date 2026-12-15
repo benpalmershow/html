@@ -276,7 +276,15 @@ async function loadLatestMedia(limit = LIMITS.media) {
 }
 
 async function loadLatestFinancials(limit = LIMITS.financials) {
-  const data = await Services.dataService.fetchJSON('json/financials-data.json');
+  const [data, predData] = await Promise.all([
+    Services.dataService.fetchJSON('json/financials-data.json'),
+    Services.dataService.fetchJSON('json/financials-prediction-markets.json').catch(() => null)
+  ]);
+  
+  // Merge prediction market indicators
+  if (predData && predData.indices) {
+    data.indices = data.indices.concat(predData.indices);
+  }
   
   // Yield after fetch before heavy processing
   await yieldToMain();

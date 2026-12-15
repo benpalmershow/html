@@ -11,11 +11,23 @@
 
   function loadFinancialData() {
     if (!financialDataPromise) {
-      financialDataPromise = fetch('json/financials-data.json')
-        .then(response => {
-          if (!response.ok) throw new Error(`Financial data request failed: ${response.status}`);
-          return response.json();
-        });
+      financialDataPromise = Promise.all([
+        fetch('json/financials-data.json')
+          .then(response => {
+            if (!response.ok) throw new Error(`Financial data request failed: ${response.status}`);
+            return response.json();
+          }),
+        fetch('json/financials-prediction-markets.json')
+          .then(response => {
+            if (!response.ok) throw new Error(`Prediction markets request failed: ${response.status}`);
+            return response.json();
+          })
+      ]).then(([data, predData]) => {
+        if (predData && predData.indices) {
+          data.indices = data.indices.concat(predData.indices);
+        }
+        return data;
+      });
     }
     return financialDataPromise;
   }

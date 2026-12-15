@@ -41,7 +41,7 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parent.parent
 YAML_PATH = ROOT / "data" / "nfl-games.yml"
-FINANCIALS_PATH = ROOT / "json" / "financials-data.json"
+FINANCIALS_PATH = ROOT / "json" / "financials-prediction-markets.json"
 
 DEFAULT_CATEGORY = "Prediction Markets"
 

@@ -599,11 +599,17 @@ function makeCardsFocusable(container) {
 
 async function fetchFinancialData() {
     try {
-        const [data, earningsData, tickerConfig] = await Promise.all([
+        const [data, predData, earningsData, tickerConfig] = await Promise.all([
             Services.dataService.fetchJSON('json/financials-data.json'),
+            Services.dataService.fetchJSON('json/financials-prediction-markets.json'),
             Services.dataService.fetchJSON('json/earnings.json').catch(() => null),
             Services.dataService.fetchJSON(EARNINGS_TICKERS_FILE, { noCacheBust: true, cache: 'no-cache' }).catch(() => null)
         ]);
+
+        // Merge prediction market indicators
+        if (predData && predData.indices) {
+            data.indices = data.indices.concat(predData.indices);
+        }
 
         if (ENABLE_EARNINGS && earningsData && earningsData.earnings && earningsData.earnings.length) {
             const configuredTickers = getConfiguredTickers(tickerConfig);

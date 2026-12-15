@@ -1,9 +1,10 @@
 name: Fetch All Financial Indicators
 
 # Single serialized fetcher for every source that writes
-# json/financials-data.json. Running them in one job (sequentially, one commit)
-# removes the race condition the old per-source workflows had, where several
-# workflows could write/commit the same file at once.
+# json/financials-data.json and json/financials-prediction-markets.json.
+# Running them in one job (sequentially, one commit) removes the race condition
+# the old per-source workflows had, where several workflows could write/commit
+# the same file at once.
 on:
   schedule:
     # Run every 5 minutes (GitHub Actions minimum) so every fetcher picks up a
@@ -20,8 +21,10 @@ permissions:
 
 concurrency:
   # Serialize with any other financials-data writer.
+  # cancel-in-progress: true allows fetch-all to preempt long-running NFL odds
+  # workflows so it can run on its 5-minute schedule and keep indicators fresh.
   group: financials-data
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   fetch-all:
@@ -95,6 +98,7 @@ jobs:
       - name: Validate JSON output
         run: |
           python3 -m json.tool json/financials-data.json > /dev/null
+          python3 -m json.tool json/financials-prediction-markets.json > /dev/null
           python3 -m json.tool json/fetch-status.json > /dev/null
 
       - name: Commit and push

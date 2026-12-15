@@ -6,7 +6,7 @@
     <description>Independent analysis on markets, policy, and current events</description>
     <language>en-us</language>
     <atom:link href="https://howdystranger.net/news-feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Mon, 14 Dec 2026 16:26:15 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 16:38:00 GMT</lastBuildDate>
     <copyright>Copyright (c) 2026 Ben Palmer. All rights reserved.</copyright>
     <managingEditor>ben@howdystranger.net (Ben Palmer)</managingEditor>
     <webMaster>ben@howdystranger.net (Ben Palmer)</webMaster>
@@ -15,6 +15,24 @@
       <title>Howdy, Stranger - News</title>
       <link>https://howdystranger.net/journal.html</link>
     </image>
+    <item>
+    <title>Skyphos: Micro-DLP 3D Printing Foundry for Microfluidics</title>
+    <link>https://howdystranger.net/article.html?slug=2026-12-15-skyphos-microfluidics</link>
+    <guid isPermaLink="true">https://howdystranger.net/article.html?slug=2026-12-15-skyphos-microfluidics</guid>
+    <pubDate>Tue, 15 Dec 2026 12:30:00 GMT</pubDate>
+    <category>society</category>
+    <description><![CDATA[Skyphos is redefining the 3D printing foundry model — Manufacturing as a Service (MaaS) focused on micro-DLP (µ3DLP) for microfluidics and Lab-on-a-Chip devices. They vertically integrate printer d…]]></description>
+    <content:encoded><![CDATA[Play video Skyphos: Micro-DLP 3D Printing Foundry for Microfluidics Skyphos is redefining the 3D printing foundry model — Manufacturing as a Service (MaaS) focused on micro-DLP (µ3DLP) for microfluidics and Lab-on-a-Chip devices. They vertically integrate printer development, materials, algorithms, and optics. Key differentiators: Single micron resolution , no pixel imprinting, glass-like smoothness (<200 nm surface roughness) Fast iteration — 1-2 days, multiple designs Biocompatible, optically clear resins (autoclavable) Multi-material — 365nm, 385nm, 395nm, 405nm bandwidths + full spectrum Prototype-to-production in same material — No retesting needed Square, ovoid, circular channels — Optimal cross-sections No mold delays. From CAD to finished microfluidic chip in days. Skyphos Technologies]]></content:encoded>
+  </item>
+    <item>
+    <title>Canvas Envision: Manufacturing Knowledge Management Platform</title>
+    <link>https://howdystranger.net/article.html?slug=2026-12-15-canvas-envision</link>
+    <guid isPermaLink="true">https://howdystranger.net/article.html?slug=2026-12-15-canvas-envision</guid>
+    <pubDate>Tue, 15 Dec 2026 12:00:00 GMT</pubDate>
+    <category>society</category>
+    <description><![CDATA[Canvas Envision captures expert engineering knowledge as visual work instructions, then delivers them to every worker building and servicing products. The platform connects engineering systems to t…]]></description>
+    <content:encoded><![CDATA[Play video Canvas Envision: Manufacturing Knowledge Management Platform Canvas Envision captures expert engineering knowledge as visual work instructions, then delivers them to every worker building and servicing products. The platform connects engineering systems to the people doing the work through interactive 3D instructions tied to CAD data. Key capabilities: Evie AI Assistant — Generates exploded views, labels parts, creates assembly sequences, converts legacy PDFs/videos into structured work instructions Envision Creator — No-code authoring from CAD data with views, animations, embedded specs Envision Operator — Delivers adaptive digital instructions to the floor, captures execution data back to engineering Envision Connector — Pre-built PLM (Aras, Vault, Infor) and MES (42Q, Plex) integrations Envision SDK — Custom integrations via API Customers include Boeing, Otis, NASA, Caterpillar, Collins Aerospace, Lockheed Martin, GE, General Dynamics, Raytheon, Honeywell. Canvas Envision]]></content:encoded>
+  </item>
     <item>
     <title>Young Economic Actors</title>
     <link>https://howdystranger.net/article.html?slug=2026-12-13-best-worst-cities-for-singles</link>

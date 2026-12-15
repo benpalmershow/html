@@ -94,6 +94,7 @@ EXPECTED_DATA = {
 }
 
 FINANCIALS_PATH = ROOT / "json" / "financials-data.json"
+PRED_MARKETS_PATH = ROOT / "json" / "financials-prediction-markets.json"
 
 
 def parse_iso(value):
@@ -139,14 +140,19 @@ def main():
 
     # Data-recency sweep: catch indicators whose fetcher reports ok but whose
     # upstream source has silently stopped publishing (e.g. a dead API).
+    all_indices = []
     if FINANCIALS_PATH.exists():
         financials = json.loads(FINANCIALS_PATH.read_text())
-        by_id = {idx.get("id"): idx for idx in financials.get("indices", [])}
-        current_month_idx = now.year * 12 + now.month
-        for indicator_id, max_behind in EXPECTED_DATA.items():
+        all_indices.extend(financials.get("indices", []))
+    if PRED_MARKETS_PATH.exists():
+        pred = json.loads(PRED_MARKETS_PATH.read_text())
+        all_indices.extend(pred.get("indices", []))
+    by_id = {idx.get("id"): idx for idx in all_indices}
+    current_month_idx = now.year * 12 + now.month
+    for indicator_id, max_behind in EXPECTED_DATA.items():
             indicator = by_id.get(indicator_id)
             if indicator is None:
-                stale.append(f"data:{indicator_id}: indicator missing from financials-data.json")
+                stale.append(f"data:{indicator_id}: indicator missing from financials JSON files")
                 continue
             latest = None
             for year_key, months in indicator.items():

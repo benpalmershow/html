@@ -15,7 +15,12 @@ from datetime import date, timedelta
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
-from sec_exhibit import parse_exhibit_991
+from sec_exhibit import parse_exhibit_991, normalize, parse_number, rows_from_table
+
+try:
+    from lxml import html as lxml_html
+except ImportError:
+    lxml_html = None
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
 logger = logging.getLogger(__name__)
@@ -35,6 +40,12 @@ SEC_USER_AGENT = "benpalmer.howdystranger@gmail.com"
 # Tickers with no SEC filings because they are not SEC registrants.
 # SpaceX (SPCX) used to be here; it IPO'd on Nasdaq in June 2026 (CIK 0001181412).
 PRIVATE_COMPANIES: Dict[str, str] = {}
+
+# Foreign private issuers that file 6-K instead of 10-Q/10-K
+# These companies file financial statements as exhibits in 6-K forms
+FOREIGN_PRIVATE_ISSUERS: Dict[str, str] = {
+    "ELVA": "Electrovaya Inc. (Canadian issuer, Nasdaq/TSX)",
+}
 
 # XBRL tags used for each quarterly metric, in order of preference
 XBRL_METRICS: Dict[str, List[str]] = {
@@ -252,6 +263,87 @@ def find_exhibit_991(cik: str, accession_number: str) -> Optional[str]:
         logger.warning(f"CIK {cik}: index fetch failed: {e}")
 
     return None
+
+
+def parse_6k_exhibit_991(html_text: str, period_end: str) -> Optional[Dict]:
+    """Parse 6-K exhibit 99.1 (financial statements) for foreign private issuers.
+
+    The exhibit contains IFRS financial statements in HTML tables.
+    We extract key metrics from the condensed interim consolidated statements.
+    """
+    if not html_text or lxml_html is None:
+        return None
+
+    try:
+        document = lxml_html.fromstring(html_text)
+        full_text = normalize(document.text_content())
+
+        # Look for tables with financial data
+        tables = document.xpath("//table")
+        metrics = {}
+
+        for table in tables:
+            rows = rows_from_table(table)
+            if not rows:
+                continue
+
+            # Search for revenue and net income rows
+            for row in rows:
+                if len(row) < 2:
+                    continue
+                label = row[0].lower()
+                # Revenue row - main revenue only, not adjustments or cost of revenue
+                if ("revenue" in label and
+                    "total" not in label and
+                    "comprehensive" not in label and
+                    "adjustment" not in label and
+                    "cost of" not in label and
+                    "net" not in label):  # "Revenue, net" is OK but "revenue adjustment" is not
+                    for cell in row[1:]:
+                        val = parse_number(cell)
+                        if val is not None:
+                            metrics["totalRevenue"] = val * 1000  # Values are in thousands
+                            break
+                # Also catch "Revenue, net" or "Net revenue"
+                elif label.strip() in {"revenue, net", "net revenue", "revenue"}:
+                    for cell in row[1:]:
+                        val = parse_number(cell)
+                        if val is not None:
+                            metrics["totalRevenue"] = val * 1000
+                            break
+                # Net income/loss row - main line only
+                elif ("net income" in label or "net loss" in label) and "comprehensive" not in label and "per share" not in label:
+                    for cell in row[1:]:
+                        val = parse_number(cell)
+                        if val is not None:
+                            metrics["netIncome"] = val * 1000
+                            break
+                # Gross profit
+                elif "gross profit" in label or "gross margin" in label:
+                    for cell in row[1:]:
+                        val = parse_number(cell)
+                        if val is not None:
+                            metrics["grossProfit"] = val * 1000
+                            break
+                # Operating income/loss
+                elif ("operating income" in label or "operating loss" in label or "income from operations" in label) and "per share" not in label:
+                    for cell in row[1:]:
+                        val = parse_number(cell)
+                        if val is not None:
+                            metrics["operatingIncome"] = val * 1000
+                            break
+
+        if not metrics:
+            return None
+
+        return {
+            "periodEnd": period_end,
+            "amounts": metrics,
+            "unit": 1000.0,
+        }
+    except Exception as e:
+        logger.warning(f"6-K exhibit 99.1 parse failed: {e}")
+        return None
 
 
 def fetch_company_facts(cik: str) -> Dict:
@@ -502,6 +594,10 @@ def fetch_ticker_quarterly(ticker: str) -> List[Dict]:
         logger.warning(f"{ticker}: skipping - no CIK found")
         return []
 
+    # Handle foreign private issuers that file 6-K instead of 10-Q
+    if ticker in FOREIGN_PRIVATE_ISSUERS:
+        return fetch_6k_quarterly(ticker, cik)
+
     # Get recent 10-Q filings
     filings = get_recent_filings(cik, "10-Q", 4)
     if not filings:
@@ -533,6 +629,86 @@ def fetch_ticker_quarterly(ticker: str) -> List[Dict]:
         logger.info(
             f"  {ticker}: {q_data['quarterEnd']} ({q_data['form']}: {q_data['accessionNumber']})"
             + (f" revenue ${revenue / 1e9:.2f}B" if revenue else "")
+        )
+
+    return quarterly_data
+
+
+def fetch_6k_quarterly(ticker: str, cik: str) -> List[Dict]:
+    """Fetch quarterly financials for foreign private issuers from 6-K filings."""
+    logger.info(f"Fetching 6-K data for {ticker} (foreign private issuer)...")
+
+    # Get recent 6-K filings - fetch more since many are press releases without financials
+    filings = get_recent_filings(cik, "6-K", 30)
+    if not filings:
+        logger.warning(f"{ticker}: no 6-K filings found")
+        return []
+
+    # Filter for filings with reportDate that looks like a quarter end
+    # Quarter ends: Mar 31, Jun 30, Sep 30, Dec 31 (or nearby dates)
+    quarter_end_months = {3, 6, 9, 12}
+    financial_filings = []
+    for filing in filings:
+        if filing["form"] == "6-K/A":
+            continue
+        report_date = filing.get("reportDate", "")
+        if report_date:
+            try:
+                month = int(report_date[5:7])
+                if month in quarter_end_months:
+                    financial_filings.append(filing)
+            except (ValueError, IndexError):
+                pass
+
+    if not financial_filings:
+        # Fallback: use all non-amended 6-Ks
+        financial_filings = [f for f in filings if f["form"] != "6-K/A"]
+
+    quarterly_data = []
+    for filing in financial_filings:
+        # Find exhibit 99.1 (financial statements)
+        exhibit_name = find_exhibit_991(cik, filing["accessionNumber"])
+        if not exhibit_name:
+            continue
+
+        # Fetch and parse exhibit 99.1
+        html_text = fetch_document(cik, filing["accessionNumber"], exhibit_name)
+        if not html_text:
+            continue
+
+        # Determine period end from reportDate or filingDate
+        period_end = filing.get("reportDate") or filing["filingDate"]
+
+        parsed = parse_6k_exhibit_991(html_text, period_end)
+        if not parsed or "totalRevenue" not in parsed.get("amounts", {}):
+            continue
+
+        # Build quarterly entry
+        entry = build_filing_entry(cik, filing)
+        entry["quarterEnd"] = parsed["periodEnd"]
+        entry["form"] = "6-K"
+        amounts = parsed["amounts"]
+        for key, value in amounts.items():
+            entry[key] = value
+
+        # Avoid duplicates by quarterEnd
+        if not any(q["quarterEnd"] == entry["quarterEnd"] for q in quarterly_data):
+            quarterly_data.append(entry)
+
+        # Stop after getting 4 quarters
+        if len(quarterly_data) >= 4:
+            break
+
+    if not quarterly_data:
+        logger.warning(f"{ticker}: no 6-K filings with financial data found")
+        return []
+
+    logger.info(f"  {ticker}: parsed {len(quarterly_data)} quarters from 6-K")
+    for q_data in quarterly_data:
+        revenue = q_data.get("totalRevenue")
+        logger.info(
+            f"  {ticker}: {q_data['quarterEnd']} ({q_data['form']}: {q_data['accessionNumber']})"
+            + (f" revenue ${revenue / 1e6:.2f}M" if revenue else "")
         )
 
     return quarterly_data

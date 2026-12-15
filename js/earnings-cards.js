@@ -317,6 +317,17 @@ const EarningsCards = (function () {
             latestItems.push(`<div class="latest-data-row earnings-wide"><span class="month-label">${metricLabel}:</span><span class="month-value"><span class="earnings-actual">${fmtDeliveries(latestDelivery.value)}</span>${deliveryLabel ? ` <span class="earnings-vs">${deliveryLabel}</span>` : ''} ${qoqPill} ${yoyPill}</span></div>`);
         }
 
+        // Battery system deliveries (Electrovaya, etc.) - qualitative notes
+        const batteryDeliveries = indicator.batteryDeliveries;
+        const batteryQuarters = batteryDeliveries && Array.isArray(batteryDeliveries.quarters) ? batteryDeliveries.quarters : [];
+        if (batteryQuarters.length > 0) {
+            const latestBattery = batteryQuarters[0];
+            const batteryLabel = formatQuarterLabel(latestBattery.quarterEnd);
+            const metricLabel = batteryDeliveries.label || 'Battery Deliveries';
+            const note = latestBattery.note || latestBattery.value || '';
+            latestItems.push(`<div class="latest-data-row earnings-wide"><span class="month-label">${metricLabel}:</span><span class="month-value">${batteryLabel ? `<span class="earnings-vs">${batteryLabel}</span> ` : ''}${note}</span></div>`);
+        }
+
         const reportedRecent = recent.filter(entry => entry.actualEPS != null && entry.surprisePercent != null && !Number.isNaN(parseFloat(entry.surprisePercent)));
         const latestBeat = reportedRecent[0];
         if (latestBeat) {

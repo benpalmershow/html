@@ -716,6 +716,7 @@ function convertEarningsToIndicators(earnings, configuredTickers = null) {
             recentEarnings: entry.recentEarnings || [],
             quarterlyFinancials: entry.quarterlyFinancials || [],
             revenueMix: entry.revenueMix || null,
+            transcriptUrl: entry.transcriptUrl || null,
             deliveries: entry.deliveries || null,
             batteryDeliveries: entry.batteryDeliveries || null,
             company: entry.company,

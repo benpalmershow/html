@@ -265,11 +265,101 @@ def find_exhibit_991(cik: str, accession_number: str) -> Optional[str]:
     return None
 
 
+_6K_MONTHS = {
+    "january": 1, "february": 2, "march": 3, "april": 4, "may": 5, "june": 6,
+    "july": 7, "august": 8, "september": 9, "october": 10, "november": 11, "december": 12,
+}
+_6K_DATE = (
+    r"(January|February|March|April|May|June|July|August|September|October|November|December)"
+    r"\s+(\d{1,2}),?\s+(\d{4})"
+)
+_6K_ANNUAL_RE = re.compile(r"\byears?\s+ended\s+" + _6K_DATE, re.I)
+_6K_QUARTER_RE = re.compile(
+    r"\b(?:quarter|(?:three|six|nine)(?:[-\s]+and[-\s]+(?:nine|six))?[-\s]+months?"
+    r"(?:[-\s]+periods?)?)\s+ended\s+" + _6K_DATE,
+    re.I,
+)
+_6K_ANNUAL_TYPE_RE = re.compile(r"\byears?\s+ended\b", re.I)
+_6K_QUARTER_TYPE_RE = re.compile(
+    r"\b(?:quarter|(?:three|six|nine)(?:[-\s]+and[-\s]+(?:nine|six))?[-\s]+months?"
+    r"(?:[-\s]+periods?)?)\s+ended\b",
+    re.I,
+)
+
+
+def _6k_match_date(match) -> Optional[str]:
+    month = _6K_MONTHS.get(match.group(1).lower())
+    if not month:
+        return None
+    try:
+        return date(int(match.group(3)), month, int(match.group(2))).isoformat()
+    except ValueError:
+        return None
+
+
+def classify_6k_period(revenue_table_text: str, full_text: str, fallback_end: str):
+    """Classify a 6-K exhibit as an annual or quarterly period.
+
+    Annual filings (e.g. Electrovaya's fiscal-year results) print full-year
+    revenue in the same first column an interim filing uses for the quarter,
+    so the period type must come from the exhibit's own column headers
+    ("years ended ..." vs "three months ended ..."), not from the filing
+    being treated as a quarter by default. The revenue table's headers win
+    because the parser reads that table's first data column; the document's
+    earliest dated header is the fallback (the statements heading precedes
+    comparative prior-year mentions in the notes).
+    """
+    dated = ((_6K_ANNUAL_RE, "annual"), (_6K_QUARTER_RE, "quarter"))
+
+    def earliest_dated(text: str):
+        found = []
+        for regex, period_type in dated:
+            match = regex.search(text)
+            if match:
+                found.append((match.start(), period_type, match))
+        if not found:
+            return None
+        found.sort(key=lambda item: item[0])
+        _, period_type, match = found[0]
+        period_end = _6k_match_date(match)
+        return (period_type, period_end) if period_end else None
+
+    result = earliest_dated(revenue_table_text or "")
+    if result:
+        return result
+
+    # The revenue table may name the period type without a full date (the
+    # year sits in a neighbouring header row); take the date from the
+    # document's earliest header of that type.
+    type_found = []
+    for regex, period_type in ((_6K_ANNUAL_TYPE_RE, "annual"), (_6K_QUARTER_TYPE_RE, "quarter")):
+        match = regex.search(revenue_table_text or "")
+        if match:
+            type_found.append((match.start(), period_type))
+    if type_found:
+        type_found.sort()
+        period_type = type_found[0][1]
+        regex = _6K_ANNUAL_RE if period_type == "annual" else _6K_QUARTER_RE
+        match = regex.search(full_text or "")
+        period_end = _6k_match_date(match) if match else None
+        if period_end:
+            return period_type, period_end
+        return period_type, fallback_end
+
+    result = earliest_dated(full_text or "")
+    if result:
+        return result
+
+    return "quarter", fallback_end
+
+
 def parse_6k_exhibit_991(html_text: str, period_end: str) -> Optional[Dict]:
     """Parse 6-K exhibit 99.1 (financial statements) for foreign private issuers.
 
     The exhibit contains IFRS financial statements in HTML tables.
     We extract key metrics from the condensed interim consolidated statements.
+    Annual exhibits are classified ``annual`` (full fiscal-year amounts);
+    interim exhibits are ``quarter`` (first column is the three-month period).
     """
     if not html_text or lxml_html is None:
         return None
@@ -281,6 +371,7 @@ def parse_6k_exhibit_991(html_text: str, period_end: str) -> Optional[Dict]:
         # Look for tables with financial data
         tables = document.xpath("//table")
         metrics = {}
+        revenue_table_text = ""
 
         for table in tables:
             rows = rows_from_table(table)
@@ -303,6 +394,7 @@ def parse_6k_exhibit_991(html_text: str, period_end: str) -> Optional[Dict]:
                         val = parse_number(cell)
                         if val is not None:
                             metrics["totalRevenue"] = val * 1000  # Values are in thousands
+                            revenue_table_text = " ".join(" ".join(r) for r in rows)
                             break
                 # Also catch "Revenue, net" or "Net revenue"
                 elif label.strip() in {"revenue, net", "net revenue", "revenue"}:
@@ -310,6 +402,7 @@ def parse_6k_exhibit_991(html_text: str, period_end: str) -> Optional[Dict]:
                         val = parse_number(cell)
                         if val is not None:
                             metrics["totalRevenue"] = val * 1000
+                            revenue_table_text = " ".join(" ".join(r) for r in rows)
                             break
                 # Net income/loss row - main line only
                 elif ("net income" in label or "net loss" in label) and "comprehensive" not in label and "per share" not in label:
@@ -336,8 +429,15 @@ def parse_6k_exhibit_991(html_text: str, period_end: str) -> Optional[Dict]:
         if not metrics:
             return None
 
+        period_type, resolved_end = classify_6k_period(
+            revenue_table_text, full_text, period_end
+        )
         return {
-            "periodEnd": period_end,
+            "periodEnd": resolved_end,
+            "periodType": period_type,
+            "periodLabel": (
+                f"FY{resolved_end[:4]}" if period_type == "annual" and resolved_end else None
+            ),
             "amounts": metrics,
             "unit": 1000.0,
         }
@@ -687,6 +787,9 @@ def fetch_6k_quarterly(ticker: str, cik: str) -> List[Dict]:
         entry = build_filing_entry(cik, filing)
         entry["quarterEnd"] = parsed["periodEnd"]
         entry["form"] = "6-K"
+        entry["periodType"] = parsed.get("periodType", "quarter")
+        if parsed.get("periodLabel"):
+            entry["periodLabel"] = parsed["periodLabel"]
         amounts = parsed["amounts"]
         for key, value in amounts.items():
             entry[key] = value
@@ -709,6 +812,7 @@ def fetch_6k_quarterly(ticker: str, cik: str) -> List[Dict]:
         logger.info(
             f"  {ticker}: {q_data['quarterEnd']} ({q_data['form']}: {q_data['accessionNumber']})"
             + (f" revenue ${revenue / 1e6:.2f}M" if revenue else "")
+            + (" (annual)" if q_data.get("periodType") == "annual" else "")
         )
 
     return quarterly_data

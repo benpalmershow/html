@@ -61,6 +61,28 @@ const EarningsCards = (function () {
         }
     }
 
+    // A quarterlyFinancials entry is a discrete quarter unless marked otherwise.
+    // Annual entries (e.g. ELVA's fiscal-year 6-K) carry full-year amounts, so
+    // they must never be labelled as a quarter or fed into QoQ changes.
+    function periodTypeOf(entry) {
+        if (!entry) return 'quarter';
+        if (entry.periodType === 'annual' || entry.periodType === 'quarter') return entry.periodType;
+        const legacy = String(entry.period || '').toLowerCase();
+        if (/(fy|annual|year|interim|h1|half)/.test(legacy)) return 'annual';
+        return 'quarter';
+    }
+
+    function isAnnualPeriod(entry) {
+        return periodTypeOf(entry) === 'annual';
+    }
+
+    function annualPeriodLabel(entry) {
+        if (entry && entry.periodLabel) return entry.periodLabel;
+        if (entry && entry.period) return String(entry.period);
+        const year = entry && entry.quarterEnd ? new Date(entry.quarterEnd + 'T00:00:00Z').getUTCFullYear() : NaN;
+        return Number.isNaN(year) ? 'Annual' : `FY${year}`;
+    }
+
     function renderEarnings(indicator) {
         const recent = indicator.recentEarnings || [];
         const quarterly = indicator.quarterlyFinancials || [];
@@ -102,10 +124,17 @@ const EarningsCards = (function () {
             return `Q${quarterNum} '${yearShort}`;
         };
 
+        const formatPeriodLabel = (entry) => {
+            if (!entry) return '';
+            return isAnnualPeriod(entry)
+                ? annualPeriodLabel(entry)
+                : (formatQuarterLabel(entry.quarterEnd) || entry.quarterEnd || '');
+        };
+
         const quarterLabelForReport = (entry) => {
             if (!entry) return '';
             const match = quarterly.find(q => q.filingDate === entry.reportedDate || q.acceptedDate === entry.reportedDate);
-            return match ? formatQuarterLabel(match.quarterEnd) : '';
+            return match ? formatPeriodLabel(match) : '';
         };
 
         // --- Card Front: who / when / print / beat ---
@@ -142,7 +171,8 @@ const EarningsCards = (function () {
 
         if (quarterly.length > 0) {
             const latestQ = quarterly[0];
-            const qLabel = formatQuarterLabel(latestQ.quarterEnd) || 'Latest';
+            const qLabel = formatPeriodLabel(latestQ) || 'Latest';
+            const latestIsAnnual = isAnnualPeriod(latestQ);
             const form = latestQ.form || '10-Q';
             const filingUrl = latestQ.exhibitUrl || latestQ.filingUrl;
             const rev = latestQ.totalRevenue != null ? formatAmount(latestQ.totalRevenue) : null;
@@ -151,7 +181,9 @@ const EarningsCards = (function () {
 
             const filingStats = [];
             if (rev) {
-                filingStats.push(`<span class="filing-stat"><span class="filing-stat-label">Revenue</span><span class="filing-stat-value">${rev}</span></span>`);
+                const revTitle = latestIsAnnual ? ` title="Full-year (annual) revenue — ${qLabel}"` : '';
+                const revLabel = latestIsAnnual ? 'Revenue (FY)' : 'Revenue';
+                filingStats.push(`<span class="filing-stat"${revTitle}><span class="filing-stat-label">${revLabel}</span><span class="filing-stat-value">${rev}</span></span>`);
             }
             // For S-1 filings, show adjusted operating income instead of net income
             if (isS1Filing && latestQ.adjustedOperatingIncome != null) {
@@ -412,18 +444,21 @@ const EarningsCards = (function () {
             const deliveryColumnLabel = (deliveries && deliveries.label) || 'Deliveries';
             // Annual/interim periods (e.g. BYD FY/H1) span multiple quarters, so
             // a single-quarter delivery figure would mislead next to them.
-            const isMultiQuarterPeriod = (q) => /fy|h1|interim|annual|year/i.test(String(q.period || ''));
+            const isMultiQuarterPeriod = (q) => isAnnualPeriod(q) || /fy|h1|interim|annual|year/i.test(String(q.period || ''));
+            const hasAnnualPeriod = quarterly.some(q => isAnnualPeriod(q));
 
             const quarterRows = quarterly.map((q, index) => {
-                const dateLabel = formatQuarterLabel(q.quarterEnd) || q.quarterEnd || '';
+                const dateLabel = formatPeriodLabel(q);
                 const filingForm = q.form || '10-Q';
                 const isEvent = filingForm !== '10-Q' && filingForm !== '10-K';
                 const filingDate = q.filingDate || q.quarterEnd || '';
                 const filedOn = filingDate ? new Date(filingDate + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }) : '';
                 const filingUrl = q.exhibitUrl || q.filingUrl;
-                const rowTitle = isEvent
-                    ? `View ${filingForm} Exhibit 99.1 (${filedOn})`
-                    : `View SEC ${filingForm} filing (${filedOn})`;
+                const rowTitle = isAnnualPeriod(q)
+                    ? `View ${filingForm} filing — full-year (annual) results for ${dateLabel} (${filedOn})`
+                    : (isEvent
+                        ? `View ${filingForm} Exhibit 99.1 (${filedOn})`
+                        : `View SEC ${filingForm} filing (${filedOn})`);
 
                 const netIncomeClass = q.netIncome === undefined || q.netIncome === null
                     ? ''
@@ -442,7 +477,8 @@ const EarningsCards = (function () {
                     : `${dateLabel} <span class="form-badge">${filingForm}</span>`;
 
                 let qoqHtml = '\u2014';
-                if (q.totalRevenue != null && index < quarterly.length - 1) {
+                if (q.totalRevenue != null && index < quarterly.length - 1
+                    && periodTypeOf(q) === 'quarter' && periodTypeOf(quarterly[index + 1]) === 'quarter') {
                     const prev = quarterly[index + 1].totalRevenue;
                     if (prev != null && prev !== 0) {
                         const pct = ((q.totalRevenue - prev) / Math.abs(prev)) * 100;
@@ -460,6 +496,7 @@ const EarningsCards = (function () {
                         const targetYear = qDate.getUTCFullYear() - 1;
                         const match = quarterly.find(pq => {
                             if (!pq.quarterEnd || pq.totalRevenue == null) return false;
+                            if (periodTypeOf(pq) !== periodTypeOf(q)) return false;
                             const pd = new Date(pq.quarterEnd + 'T00:00:00Z');
                             return !Number.isNaN(pd.getTime()) && pd.getUTCMonth() === targetMonth && pd.getUTCFullYear() === targetYear;
                         });
@@ -493,10 +530,10 @@ const EarningsCards = (function () {
 
             historyDataHtml += `<div class="quarterly-section" tabindex="0" role="region" aria-labelledby="${tableId}">
                 <table class="quarterly-table">
-                    <caption id="${tableId}" class="earnings-subheading">Quarterly Financials</caption>
+                    <caption id="${tableId}" class="earnings-subheading">${hasAnnualPeriod ? 'Quarterly & Annual Financials' : 'Quarterly Financials'}</caption>
                     <thead>
                         <tr>
-                            <th scope="col">Qtr</th>
+                            <th scope="col">${hasAnnualPeriod ? 'Period' : 'Qtr'}</th>
                             <th scope="col">Revenue</th>
                             <th scope="col">QoQ</th>
                             <th scope="col">YoY</th>
@@ -732,7 +769,7 @@ const EarningsCards = (function () {
         // 1c. Quarterly Operating Metrics (compute intensity, operating margin)
         if (quarterly.length > 0) {
             const metricRows = quarterly.map((q) => {
-                const dateLabel = formatQuarterLabel(q.quarterEnd) || q.quarterEnd || '';
+                const dateLabel = formatPeriodLabel(q);
                 const rev = q.totalRevenue;
                 if (rev == null || rev === 0) return '';
                 if (q.computeInfrastructure == null && q.operatingMargin == null) return '';
@@ -1014,7 +1051,8 @@ const EarningsCards = (function () {
     function changeIndicators(indicator) {
         const quarterly = indicator.quarterlyFinancials || [];
         let result = '';
-        if (quarterly.length >= 2 && quarterly[0].totalRevenue && quarterly[1].totalRevenue) {
+        if (quarterly.length >= 2 && quarterly[0].totalRevenue && quarterly[1].totalRevenue
+            && periodTypeOf(quarterly[0]) === 'quarter' && periodTypeOf(quarterly[1]) === 'quarter') {
             const r0 = quarterly[0].totalRevenue;
             const r1 = quarterly[1].totalRevenue;
             const qoq = ((r0 - r1) / Math.abs(r1)) * 100;
@@ -1027,6 +1065,7 @@ const EarningsCards = (function () {
             let yoyPast = null;
             for (let i = 1; i < quarterly.length; i++) {
                 const past = quarterly[i];
+                if (periodTypeOf(past) !== periodTypeOf(quarterly[0])) continue;
                 if (past.quarterEnd && past.totalRevenue) {
                     const dp = new Date(past.quarterEnd + 'T00:00:00Z');
                     const diffDays = Math.abs((d0.getTime() - dp.getTime()) / (24 * 3600 * 1000) - 365);
@@ -1038,13 +1077,16 @@ const EarningsCards = (function () {
             }
             // A quarter taken from an earnings release carries its own
             // prior-year comparative, because no 10-Q exists for it yet.
-            if (!yoyPast && quarterly[0].priorYear && quarterly[0].priorYear.totalRevenue) {
+            if (!yoyPast && periodTypeOf(quarterly[0]) === 'quarter' && quarterly[0].priorYear && quarterly[0].priorYear.totalRevenue) {
                 yoyPast = quarterly[0].priorYear;
             }
             if (yoyPast) {
                 const yoy = ((r0 - yoyPast.totalRevenue) / Math.abs(yoyPast.totalRevenue)) * 100;
                 const yoyInfo = formatChangeIndicator(yoy);
-                result += buildChangeMetricButton('YoY', yoyInfo, 'Year-over-Year Revenue (SEC)');
+                const yoyTitle = isAnnualPeriod(quarterly[0])
+                    ? 'Year-over-Year Revenue (annual, SEC)'
+                    : 'Year-over-Year Revenue (SEC)';
+                result += buildChangeMetricButton('YoY', yoyInfo, yoyTitle);
             }
         }
         return result;
@@ -1079,6 +1121,9 @@ const EarningsCards = (function () {
         if (indicator.ticker) {
             const googleUrl = indicator.googleFinanceUrl || `https://www.google.com/finance/quote/${indicator.ticker}`;
             quickActions.push(`<a href="${googleUrl}" target="_blank" rel="noopener noreferrer" class="quick-action-link">Google</a>`);
+        }
+        if (indicator.transcriptUrl) {
+            quickActions.push(`<a href="${indicator.transcriptUrl}" target="_blank" rel="noopener noreferrer" class="quick-action-link">Transcript</a>`);
         }
         // SEC link: use CIK browse page (shows all filings, including latest) when available,
         // otherwise fall back to the latest quarterly filing URL

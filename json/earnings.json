@@ -19,6 +19,7 @@
   "earnings": [
     {
       "ticker": "ABNB",
+      "transcriptUrl": "https://stockanalysis.com/stocks/abnb/transcripts/726809-q3-2026/",
       "fetchedAt": "2026-12-15T20:01:54.342755Z",
       "source": "Yahoo Finance",
       "company": "Airbnb, Inc.",
@@ -1195,6 +1196,7 @@
     },
     {
       "ticker": "NVDA",
+      "transcriptUrl": "https://stockanalysis.com/stocks/nvda/transcripts/379484-q3-2026/",
       "fetchedAt": "2026-12-15T20:01:55.758113Z",
       "source": "Yahoo Finance",
       "company": "NVIDIA Corporation",
@@ -2408,6 +2410,7 @@
     },
     {
       "ticker": "TSLA",
+      "transcriptUrl": "https://stockanalysis.com/stocks/tsla/transcripts/712902-q3-2026/",
       "fetchedAt": "2026-12-15T20:01:56.684521Z",
       "source": "Yahoo Finance",
       "company": "Tesla, Inc.",
@@ -3712,6 +3715,7 @@
     },
     {
       "ticker": "NYT",
+      "transcriptUrl": "https://stockanalysis.com/stocks/nyt/transcripts/724957-q3-2026/",
       "fetchedAt": "2026-12-15T20:01:58.098011Z",
       "source": "Yahoo Finance",
       "company": "The New York Times Company",
@@ -4902,6 +4906,7 @@
     },
     {
       "ticker": "SPCX",
+      "transcriptUrl": "https://stockanalysis.com/stocks/spcx/transcripts/723936-q3-2026/",
       "fetchedAt": "2026-12-15T20:01:58.937178Z",
       "source": "Yahoo Finance",
       "company": "Space Exploration Technologies Corp.",
@@ -5540,6 +5545,7 @@
     },
     {
       "ticker": "CRWD",
+      "transcriptUrl": "https://stockanalysis.com/stocks/crwd/transcripts/379488-q3-2026/",
       "fetchedAt": "2026-12-15T20:01:59.718601Z",
       "source": "Yahoo Finance",
       "company": "CrowdStrike Holdings, Inc.",
@@ -6750,6 +6756,7 @@
     },
     {
       "ticker": "OKTA",
+      "transcriptUrl": "https://stockanalysis.com/stocks/okta/transcripts/378915-q3-2026/",
       "fetchedAt": "2026-12-15T20:02:00.916643Z",
       "source": "Yahoo Finance",
       "company": "Okta, Inc.",
@@ -7963,6 +7970,7 @@
     },
     {
       "ticker": "FOUR",
+      "transcriptUrl": "https://stockanalysis.com/stocks/four/transcripts/726138-q3-2026/",
       "fetchedAt": "2026-12-15T20:02:01.890838Z",
       "source": "Yahoo Finance",
       "company": "Shift4 Payments, Inc.",
@@ -9148,6 +9156,7 @@
     },
     {
       "ticker": "DAL",
+      "transcriptUrl": "https://stockanalysis.com/stocks/dal/transcripts/707287-q3-2026/",
       "fetchedAt": "2026-12-15T20:02:02.977251Z",
       "source": "Yahoo Finance",
       "company": "Delta Air Lines, Inc.",
@@ -11753,6 +11762,7 @@
     },
     {
       "ticker": "IREN",
+      "transcriptUrl": "https://stockanalysis.com/stocks/iren/transcripts/552743-q3-2026/",
       "fetchedAt": "2026-12-15T20:02:06.003368Z",
       "source": "Yahoo Finance",
       "company": "IREN Limited",
@@ -12939,6 +12949,7 @@
     },
     {
       "ticker": "RIVN",
+      "transcriptUrl": "https://stockanalysis.com/stocks/rivn/transcripts/720327-q3-2026/",
       "fetchedAt": "2026-12-15T20:02:07.042622Z",
       "source": "Yahoo Finance",
       "company": "Rivian Automotive, Inc.",
@@ -14219,6 +14230,7 @@
     },
     {
       "ticker": "ELVA",
+      "transcriptUrl": "https://stockanalysis.com/quote/tsx/ELVA/transcripts/669469-q3-2026/",
       "fetchedAt": "2026-12-15T20:02:08.091943Z",
       "source": "Yahoo Finance",
       "company": "Electrovaya Inc.",
@@ -15330,13 +15342,15 @@
       ],
       "quarterlyFinancials": [
         {
-          "quarterEnd": "2026-12-14",
+          "quarterEnd": "2026-09-30",
           "source": "SEC EDGAR",
           "filingUrl": "https://www.sec.gov/Archives/edgar/data/1844450/000149315226056741/0001493152-26-056741-index.htm",
           "accessionNumber": "0001493152-26-056741",
           "filingDate": "2026-12-15",
           "acceptedDate": "2026-12-15",
           "form": "6-K",
+          "periodType": "annual",
+          "periodLabel": "FY2026",
           "totalRevenue": 70483000.0,
           "grossProfit": 33000.0,
           "operatingIncome": 2230000.0,
@@ -15350,6 +15364,7 @@
           "filingDate": "2026-08-11",
           "acceptedDate": "2026-08-11",
           "form": "6-K",
+          "periodType": "quarter",
           "totalRevenue": 17715000.0,
           "grossProfit": 6188000.0,
           "operatingIncome": 788000.0,
@@ -15363,6 +15378,7 @@
           "filingDate": "2026-02-13",
           "acceptedDate": "2026-02-13",
           "form": "6-K",
+          "periodType": "quarter",
           "totalRevenue": 15554000.0,
           "grossProfit": 5114000.0,
           "netIncome": 1038000.0
@@ -15375,6 +15391,8 @@
           "filingDate": "2025-11-12",
           "acceptedDate": "2025-11-12",
           "form": "6-K",
+          "periodType": "annual",
+          "periodLabel": "FY2025",
           "totalRevenue": 63826000.0,
           "netIncome": 1150000.0,
           "grossProfit": 19720000.0,

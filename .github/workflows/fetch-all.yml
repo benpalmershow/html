@@ -32,12 +32,12 @@ on:
 permissions:
   contents: write
 
-  concurrency:
-    # Serialize with any other financials-data writer so multiple fetch-all runs
-    # don't commit to the same files at once. Do not cancel in-progress runs:
-    # the NFL odds pipeline rate-limits between Polymarket calls and needs to
-    # complete so week odds (and prior-week settled odds) are fully written.
-    group: financials-data
+concurrency:
+  # Serialize with any other financials-data writer so multiple fetch-all runs
+  # don't commit to the same files at once. Do not cancel in-progress runs:
+  # the NFL odds pipeline rate-limits between Polymarket calls and needs to
+  # complete so week odds (and prior-week settled odds) are fully written.
+  group: financials-data
 
 jobs:
   fetch-all:

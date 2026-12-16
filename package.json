@@ -5,7 +5,7 @@
     "generate:content": "node scripts/build-article-index.js && node scripts/generate-rss.js",
     "watch:content": "node scripts/watch-content.js",
     "validate": "node scripts/validate-site.js",
-    "validate:journal": "python3 scripts/validate-journal.py",
+    "validate:journal": "python3 scripts/validate_journal.py",
     "validate:watch": "node scripts/validate-site.js --watch",
     "add-movie": "node scripts/add-movie.js",
     "add-book": "node scripts/add-book.js",

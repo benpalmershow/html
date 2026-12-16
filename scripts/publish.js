@@ -223,16 +223,16 @@ function main() {
   if (synced.updated) {
     console.log(`Synced markdown tags into ${synced.updated} journal entries.`);
   }
-  
+
+  if (!noRss && filePath) {
+    console.log('\nExporting articles and generating RSS...');
+    runCommand('npm run generate:content');
+  }
+
   if (!noValidate) {
     console.log('\nRunning validation...');
     runCommand('npm run validate');
     runCommand('npm run validate:journal');
-  }
-  
-  if (!noRss && filePath) {
-    console.log('\nExporting articles and generating RSS...');
-    runCommand('npm run generate:content');
   }
   
   console.log('\nDone.');

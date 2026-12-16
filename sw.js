@@ -15,7 +15,6 @@ const EXTERNAL_DOMAINS = [
   'ia601705.us.archive.org',
   'ia800202.us.archive.org',
   'ia801405.us.archive.org',
-  'ia801909.us.archive.org',
   'ia800100.us.archive.org',
   'ia902800.us.archive.org',
   'ia902902.us.archive.org',

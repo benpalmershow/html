@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-15T18:41:55Z",
+  "lastUpdated": "2026-12-16T08:49:46Z",
   "indices": [
     {
       "id": "consumer-sentiment",
@@ -302,7 +302,8 @@
         "july": "51",
         "august": "53",
         "september": "56",
-        "october": "58"
+        "october": "58",
+        "november": "61"
       },
       "2025": {
         "march": "60",
@@ -322,11 +323,11 @@
       "color": "#e67e22",
       "agency": "Zillow",
       "name": "Mean Days to Pending",
-      "lastUpdated": "2026-12-10T20:08:14Z",
+      "lastUpdated": "2026-12-16T08:49:46Z",
       "url": "https://www.zillow.com/research/data/",
       "change": "",
       "explanation": "How long it takes homes in a region to change to pending status on Zillow.com after first being shown as for sale. The reported figure indicates the number of days (mean or median) that it took for homes that went pending during the week being reported, to go pending. This differs from the old “Days on Zillow” metric in that it excludes the in-contract period before a home sells.",
-      "releaseTimeISO": "2026-12-10T18:09:02Z",
+      "releaseTimeISO": "2026-12-16T08:49:46Z",
       "releaseTimeZone": "America/New_York",
       "2018": {
         "march": "51",
@@ -583,7 +584,7 @@
       "color": "#f39c12",
       "agency": "EIA",
       "name": "3:2:1 Crack Spread",
-      "lastUpdated": "2026-12-15T18:00:00Z",
+      "lastUpdated": "2026-12-16T08:00:00Z",
       "releaseDay": 0,
       "url": "https://www.eia.gov/todayinenergy/prices.php",
       "change": "",
@@ -4303,13 +4304,13 @@
       "color": "#9b59b6",
       "agency": "S&P / Multpl",
       "name": "S&P 500 P/E Ratio",
-      "lastUpdated": "2026-12-15T18:41:59Z",
+      "lastUpdated": "2026-12-16T08:49:47Z",
       "releaseDay": 0,
       "url": "https://historyofmarket.com/sp500/pe-by-year",
       "change": "",
       "explanation": "The S&P 500 Price-to-Earnings (P/E) ratio measures the index price divided by the aggregate earnings of its constituent companies. It is a key valuation metric for U.S. equities. Historical extremes: 1973 peak of 18.0x before the bear market, 1975 trough of 8.0x during the recession. The long-term average is approximately 16x. Current level of 24x suggests elevated valuations relative to history.",
       "newMonth": true,
-      "releaseTimeISO": "2026-12-15T18:41:59Z",
+      "releaseTimeISO": "2026-12-16T08:49:47Z",
       "releaseTimeZone": "America/New_York",
       "2026": {
         "january": "29.65",
@@ -4322,7 +4323,7 @@
         "september": "27.76",
         "october": "24.90",
         "november": "24.13",
-        "december": "23.52"
+        "december": "23.14"
       },
       "2025": {
         "january": "28.16",

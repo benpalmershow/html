@@ -57,7 +57,7 @@
         "september": "5.29",
         "october": "4.94",
         "november": "4.9",
-        "december": "4.9"
+        "december": "4.8"
       },
       "2025": {
         "march": "4.28",
@@ -75,7 +75,7 @@
       "color": "#2ecc71",
       "agency": "FRED",
       "name": "10-yr Treasury Yield",
-      "lastUpdated": "2026-12-10T22:08:55Z",
+      "lastUpdated": "2026-12-16T22:19:36Z",
       "releaseDay": 0,
       "url": "https://fred.stlouisfed.org/series/DGS10",
       "change": "",
@@ -217,7 +217,7 @@
         "july": "248",
         "june": "254"
       },
-      "newMonth": true
+      "newMonth": false
     },
     {
       "id": "existing-home-sales",
@@ -510,7 +510,7 @@
         "september": "97.18",
         "october": "107.56",
         "november": "83",
-        "december": "84"
+        "december": "78"
       },
       "2025": {
         "january": "75.74",
@@ -530,7 +530,7 @@
       "color": "#f39c12",
       "agency": "FRED",
       "name": "Oil (WTI)",
-      "lastUpdated": "2026-12-10T09:00:11Z",
+      "lastUpdated": "2026-12-16T22:19:36Z",
       "releaseDay": 0,
       "url": "https://fred.stlouisfed.org/series/DCOILWTICO",
       "source_url": "https://www.eia.gov/dnav/pet/pet_pri_spt_s1_m.htm",
@@ -554,13 +554,13 @@
         "september": "115.91",
         "october": "120.15",
         "november": "99",
-        "december": "101"
+        "december": "83"
       },
       "category": "Commodities",
       "color": "#f39c12",
       "agency": "FRED",
       "name": "Oil (Brent)",
-      "lastUpdated": "2026-12-10T09:00:11Z",
+      "lastUpdated": "2026-12-16T22:19:36Z",
       "releaseDay": 0,
       "url": "https://fred.stlouisfed.org/series/DCOILBRENTEU",
       "source_url": "https://www.eia.gov/dnav/pet/pet_pri_spt_s1_m.htm",
@@ -578,17 +578,17 @@
         "september": "58.43",
         "october": "41.93",
         "november": "31.42",
-        "december": "20.31"
+        "december": "21.07"
       },
       "category": "Commodities",
       "color": "#f39c12",
       "agency": "EIA",
       "name": "3:2:1 Crack Spread",
-      "lastUpdated": "2026-12-16T16:00:00Z",
+      "lastUpdated": "2026-12-16T22:00:00Z",
       "releaseDay": 0,
       "url": "https://www.eia.gov/todayinenergy/prices.php",
       "change": "",
-      "explanation": "The 3:2:1 crack spread measures the difference between the purchase price of crude oil and the selling price of finished products (gasoline and distillate fuel) that a refinery produces from the crude oil. It approximates the product yield at a typical U.S. refinery: for every three barrels of crude oil processed, the refinery makes two barrels of gasoline and one barrel of distillate fuel. The crack spread is an indicator of short-term refinery profit margins. Current Gulf Coast (LLS) 3:2:1 crack spread: $20.31/barrel.",
+      "explanation": "The 3:2:1 crack spread measures the difference between the purchase price of crude oil and the selling price of finished products (gasoline and distillate fuel) that a refinery produces from the crude oil. It approximates the product yield at a typical U.S. refinery: for every three barrels of crude oil processed, the refinery makes two barrels of gasoline and one barrel of distillate fuel. The crack spread is an indicator of short-term refinery profit margins. Current Gulf Coast (LLS) 3:2:1 crack spread: $21.07/barrel.",
       "releaseTimeISO": "2026-10-15T15:00:00Z",
       "releaseTimeZone": "America/New_York"
     },
@@ -4498,13 +4498,13 @@
         "september": "3.02",
         "october": "2.42",
         "november": "3.1",
-        "december": "3.1"
+        "december": "3.3"
       },
       "category": "Commodities",
       "color": "#f39c12",
       "agency": "FRED",
       "name": "Natural Gas",
-      "lastUpdated": "2026-12-02T23:54:32Z",
+      "lastUpdated": "2026-12-16T22:19:36Z",
       "releaseDay": 0,
       "url": "https://fred.stlouisfed.org/series/DHHNGSP",
       "change": "",

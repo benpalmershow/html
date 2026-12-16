@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-05T16:49:17.091131Z",
+  "lastUpdated": "2026-12-16T18:38:54.455990Z",
   "source": "OpenFEC API",
   "source_url": "https://api.open.fec.gov/developers/",
   "cycle": 2026,
@@ -36,8 +36,8 @@
           "source_url": "https://www.fec.gov/data/candidate/S6GA00390/",
           "source": "OpenFEC API",
           "receipts": 11673453.67,
-          "disbursements": 11970090.95,
-          "cash_on_hand_end_period": "303051.64",
+          "disbursements": 11971177.95,
+          "cash_on_hand_end_period": "301964.64",
           "coverage_end_date": "2026-11-23"
         }
       ]

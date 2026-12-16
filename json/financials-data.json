@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-16T22:12:15Z",
+  "lastUpdated": "2026-12-16T22:19:36Z",
   "indices": [
     {
       "id": "consumer-sentiment",
@@ -75,7 +75,7 @@
       "color": "#2ecc71",
       "agency": "FRED",
       "name": "10-yr Treasury Yield",
-      "lastUpdated": "2026-12-16T22:12:15Z",
+      "lastUpdated": "2026-12-16T22:19:36Z",
       "releaseDay": 0,
       "url": "https://fred.stlouisfed.org/series/DGS10",
       "change": "",
@@ -530,7 +530,7 @@
       "color": "#f39c12",
       "agency": "FRED",
       "name": "Oil (WTI)",
-      "lastUpdated": "2026-12-16T22:12:15Z",
+      "lastUpdated": "2026-12-16T22:19:36Z",
       "releaseDay": 0,
       "url": "https://fred.stlouisfed.org/series/DCOILWTICO",
       "source_url": "https://www.eia.gov/dnav/pet/pet_pri_spt_s1_m.htm",
@@ -560,7 +560,7 @@
       "color": "#f39c12",
       "agency": "FRED",
       "name": "Oil (Brent)",
-      "lastUpdated": "2026-12-16T22:12:15Z",
+      "lastUpdated": "2026-12-16T22:19:36Z",
       "releaseDay": 0,
       "url": "https://fred.stlouisfed.org/series/DCOILBRENTEU",
       "source_url": "https://www.eia.gov/dnav/pet/pet_pri_spt_s1_m.htm",
@@ -4502,7 +4502,7 @@
       "color": "#f39c12",
       "agency": "FRED",
       "name": "Natural Gas",
-      "lastUpdated": "2026-12-16T22:12:15Z",
+      "lastUpdated": "2026-12-16T22:19:36Z",
       "releaseDay": 0,
       "url": "https://fred.stlouisfed.org/series/DHHNGSP",
       "change": "",

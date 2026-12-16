@@ -75,7 +75,15 @@
     frameScheduled = true;
     window.requestAnimationFrame(function () {
       updateOnScroll();
+      updateScrolledState();
       frameScheduled = false;
     });
   }, { passive: true });
+
+  function updateScrolledState() {
+    const scrollY = Math.max(0, window.scrollY);
+    navbars.forEach(navbar => {
+      navbar.classList.toggle('scrolled', scrollY > 10);
+    });
+  }
 })();

@@ -10,7 +10,7 @@ If social media replaced infinite scroll with a 'load more' button, engagement w
 
 > "It is therefore crucial to find a way of routinizing, even bureaucratizing, the exercise of imagination."
 
-We didn't. Twenty-three years later, the same machinery grinds on—same processes, same failures. The adults are on their phones, scrolling for ideas.
+We didn't. Twenty-three years later, the same machinery grinds on - same processes, same failures. The adults are on their phones, scrolling for ideas.
 
 **War on Drugs (1971-present):** Overdose deaths up 6,900% since 1999. US incarceration rate highest per capita globally. [$1.5T+ spent on drug enforcement](https://drugpolicy.org/issues/drug-war-statistics). 
 

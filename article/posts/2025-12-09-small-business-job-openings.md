@@ -48,6 +48,6 @@ Supreme Court oral arguments revealed a likely majority ready to expand presiden
 
 **Likely Outcome:** A narrow ruling favoring Trump, though the Court appears divided on whether to formally overturn *Humphrey's Executor* (90-year-old precedent) or craft narrow carve-outs for agencies like the Federal Reserve.
 
-**Immediate Stakes:** Removal restrictions at the NLRB, NRC, SEC, Consumer Product Safety Commission, and Sentencing Commission could face constitutional challenges. Justice Kagan warned that constitutional logic doesn't work "by footnote"—suggesting carve-outs may prove fragile.
+**Immediate Stakes:** Removal restrictions at the NLRB, NRC, SEC, Consumer Product Safety Commission, and Sentencing Commission could face constitutional challenges. Justice Kagan warned that constitutional logic doesn't work "by footnote" - suggesting carve-outs may prove fragile.
 
 [Read the full analysis](news.html?article=slaughter-v-trump)

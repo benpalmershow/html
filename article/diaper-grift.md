@@ -23,13 +23,13 @@ The budget tells you everything.
 | Diaper manufacturing cost | $3.8M | $7.6M |
 | Warehouse & logistics | $0.8M | $1.6M |
 | Direct program costs | $1.6M | $2.2M |
-| RFI exploration (Phase 2 commercial distribution) | $0.5M | — |
+| RFI exploration (Phase 2 commercial distribution) | $0.5M | - |
 | State operations | $0.7M | $1.1M |
 | **Total** | **$7.4M** | **$12.5M** |
 
 80 million diapers ÷ $12.5 million = **$0.156 per diaper** in direct acquisition.
 
-But the program doesn't stop at acquisition. It layers warehousing, state administration, and "direct program costs" that absorb another $5.3 million over two years. The effective cost per delivered diaper, when you include bureaucracy, is **~$0.50** — higher than Amazon's retail price for a comparable product.
+But the program doesn't stop at acquisition. It layers warehousing, state administration, and "direct program costs" that absorb another $5.3 million over two years. The effective cost per delivered diaper, when you include bureaucracy, is **~$0.50** - higher than Amazon's retail price for a comparable product.
 
 ---
 
@@ -93,7 +93,7 @@ Every stakeholder except the one who actually needs the diaper.
 - **Total program cost:** $0.50+ per diaper
 - **Private market cost:** $0.43 per diaper
 - **Administrative overhead:** ~40% of budget
-- **Choice:** Zero — families receive what Baby2Baby provides
+- **Choice:** Zero - families receive what Baby2Baby provides
 - **Transparency:** Budget documents obscure real unit costs
 
 The state could have achieved better outcomes by putting that money back in YOUR pocket. It chose ITS pocket instead.

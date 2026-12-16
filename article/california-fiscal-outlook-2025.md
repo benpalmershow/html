@@ -11,7 +11,7 @@ tags: ["regulation"]
 
 # California's $18B Budget Deficit
 
->The state has $14 billion in reserves and could likely find additional capacity for budgetary borrowing, if needed. That said, at this point, the state has used over $20 billion in borrowing, one‑time and temporary spending solutions are exhausted, and budget reserves are at about half of their peak. As it stands—with larger forecasted deficits and many fewer tools available to address them—California’s budget is undeniably less prepared for downturns.
+>The state has $14 billion in reserves and could likely find additional capacity for budgetary borrowing, if needed. That said, at this point, the state has used over $20 billion in borrowing, one‑time and temporary spending solutions are exhausted, and budget reserves are at about half of their peak. As it stands - with larger forecasted deficits and many fewer tools available to address them - California’s budget is undeniably less prepared for downturns.
 
 **2026-27 Deficit:** $18B
 

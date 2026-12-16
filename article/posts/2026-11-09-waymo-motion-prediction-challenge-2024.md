@@ -20,9 +20,9 @@ Serialized `MotionChallengeSubmission` proto (`.tar.gz`). Up to 8 trajectories p
 
 ## Why It Matters
 
-1. **Multimodality mandatory** — single-mode hits miss-rate ceiling
-2. **Confidence calibration** — Soft mAP incentivizes honest uncertainty
-3. **Interaction modeling** — overlap rate checks all agents jointly
-4. **Long-horizon degradation** — 3s is reactive, 8s is strategic
+1. **Multimodality mandatory** - single-mode hits miss-rate ceiling
+2. **Confidence calibration** - Soft mAP incentivizes honest uncertainty
+3. **Interaction modeling** - overlap rate checks all agents jointly
+4. **Long-horizon degradation** - 3s is reactive, 8s is strategic
 
 [Challenge](https://waymo.com/open/challenges/2024/motion-prediction/) · [Proto](https://github.com/waymo-research/waymo-open-dataset/blob/master/src/waymo_open_dataset/protos/motion_submission.proto) · [Rules](https://waymo.com/open/challenges/terms)

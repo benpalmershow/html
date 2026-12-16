@@ -16,7 +16,7 @@ The complaint marshals evidence across three criteria the U.S. Surgeon General u
 
 **1. Compulsive use despite harm.** Patients with diet-related diseases consume UPF despite needing dietary restriction. Rats exposed to industrially-produced sweets show greater resistance to electric shock than when accessing methamphetamine.
 
-**2. Psychoactive effects.** When UPF was surgically inserted into patients' guts, dopamine levels increased 150-200%—independent of taste, smell, or touch. FDA Commissioner Robert Califf testified that medications for opioid and heroin addiction (naltrexone, pexacerfont) effectively reduce cravings for UPF.
+**2. Psychoactive effects.** When UPF was surgically inserted into patients' guts, dopamine levels increased 150-200% - independent of taste, smell, or touch. FDA Commissioner Robert Califf testified that medications for opioid and heroin addiction (naltrexone, pexacerfont) effectively reduce cravings for UPF.
 
 **3. Reinforcement.** Adults and children consume UPF when satiated. Daily consumers develop increased willingness to work for UPF over time, a pattern absent with non-UPF foods.
 

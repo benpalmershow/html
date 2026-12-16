@@ -24,13 +24,13 @@ Latest enforcement data on immigration removals and detention. Updated statistic
 On January 5, 2021, pipe bombs were placed at the RNC and DNC headquarters in Washington, D.C. The FBI identified <b>Brian J. Cole, Jr.</b>, a 30-year-old bail bondsman's office worker from Woodbridge, Virginia, through surveillance footage, financial records, and cell phone data.
 
 **Evidence:**
-Video shows the perpetrator placing the DNC bomb at 7:54 p.m. and RNC bomb at 8:16 p.m., wearing dark clothing, gloves, and Nike Speed Turf shoes. Between 2019-2020, Cole purchased pipes, end caps, 9V battery connectors, kitchen timers, electrical wire, and steel wool—all components matching the devices. Notably, he <b>continued purchasing identical parts after January 5</b>. Cell phone records pinged towers near South Capitol Street, D Street Southeast, and directly adjacent to the RNC—timeline and location matching the suspect's route. Cole's physical profile (5'6", corrective eyeglasses) matched the bomber's description from video surveillance.
+Video shows the perpetrator placing the DNC bomb at 7:54 p.m. and RNC bomb at 8:16 p.m., wearing dark clothing, gloves, and Nike Speed Turf shoes. Between 2019-2020, Cole purchased pipes, end caps, 9V battery connectors, kitchen timers, electrical wire, and steel wool - all components matching the devices. Notably, he <b>continued purchasing identical parts after January 5</b>. Cell phone records pinged towers near South Capitol Street, D Street Southeast, and directly adjacent to the RNC - timeline and location matching the suspect's route. Cole's physical profile (5'6", corrective eyeglasses) matched the bomber's description from video surveillance.
 
 [View full affidavit](https://www.justice.gov/usao-dc/media/1420196/dl?inline)
 
 ## **2,919 Billionaires**
 
-UBS analysis reveals 2,919 billionaires globally with USD 15.8 trillion in combined wealth—a 13% increase year-over-year.
+UBS analysis reveals 2,919 billionaires globally with USD 15.8 trillion in combined wealth - a 13% increase year-over-year.
 
 >In 2025, 196 self-made billionaires drove wealth to a
 record USD 15.8 trillion, up 13% in 12 months and
@@ -38,15 +38,15 @@ marking the second-highest annual increase after 2021.
 
 ## **Notable New & Rising Billionaires (2025):**
 
-- **Elon Musk** (SpaceX, Tesla) — Americas; captured 40.7% of industrials sector gains
-- **Ben Lamm** (Colossal, genetics/bioscience) — US
-- **Michael Dorrell** (Stonepeak, infrastructure) — US
-- **Bob Pender & Mike Sabel** (Venture Global, LNG) — US
-- **Zhang Brothers** (Mixue Ice Cream & Tea) — China; March 2025 IPO
-- **Justin Sun** (TRON blockchain) — Asia-Pacific
-- **Hao Tang** (AppLovin, marketing software) — Hong Kong SAR
-- **Wang Chuanfu & Lu Xiangyang** (BYD, electric vehicles) — China; industrials sector, second-biggest gain
-- **Amancio Ortega** (Inditex/fashion) — Spain; USD 124.0B (58.2% of Spain's billionaire wealth)
+- **Elon Musk** (SpaceX, Tesla) - Americas; captured 40.7% of industrials sector gains
+- **Ben Lamm** (Colossal, genetics/bioscience) - US
+- **Michael Dorrell** (Stonepeak, infrastructure) - US
+- **Bob Pender & Mike Sabel** (Venture Global, LNG) - US
+- **Zhang Brothers** (Mixue Ice Cream & Tea) - China; March 2025 IPO
+- **Justin Sun** (TRON blockchain) - Asia-Pacific
+- **Hao Tang** (AppLovin, marketing software) - Hong Kong SAR
+- **Wang Chuanfu & Lu Xiangyang** (BYD, electric vehicles) - China; industrials sector, second-biggest gain
+- **Amancio Ortega** (Inditex/fashion) - Spain; USD 124.0B (58.2% of Spain's billionaire wealth)
 
 **Sector Performance (2025):**
 - **Tech**: +23.8% to USD 3.0 trillion (rivaling consumer/retail for largest sector)

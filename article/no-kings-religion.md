@@ -7,7 +7,7 @@ tags: ["regulation"]
 
 *Was not Religion the first No Kings?*
 
-Before there were secular republics, before Magna Carta, before the French Revolution guillotined its way through divine right, there was a people who looked at earthly authority and said: No. The God of Abraham did not negotiate with Pharaoh. He sent plagues. The Hebrew Bible's book of Judges frames the demand for a King as apostasy — the people reject God's direct governance and beg for a man in a crown, and God warns them what that crown will cost: their sons, their daughters, their fields, their freedom. Samuel 8:11-18 reads like a libertarian pamphlet. The King will take. The King will take. The King will take.
+Before there were secular republics, before Magna Carta, before the French Revolution guillotined its way through divine right, there was a people who looked at earthly authority and said: No. The God of Abraham did not negotiate with Pharaoh. He sent plagues. The Hebrew Bible's book of Judges frames the demand for a King as apostasy - the people reject God's direct governance and beg for a man in a crown, and God warns them what that crown will cost: their sons, their daughters, their fields, their freedom. Samuel 8:11-18 reads like a libertarian pamphlet. The King will take. The King will take. The King will take.
 
 Religion, particularly monotheism, was the original anti-tyrannical project. It posited an authority higher than any man. No emperor, no pharaoh, no Caesar could claim supremacy when God stood above. The early Christians were fed to lions not because they were meek, but because they refused to burn incense to the emperor's genius. They were ungovernable. Their refusal to worship the state was the first civil disobedience, and the state killed them for it.
 

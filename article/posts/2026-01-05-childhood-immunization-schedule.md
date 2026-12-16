@@ -54,15 +54,15 @@ The ~36 figure includes slight scheduling variations and potential catch-up dose
 | 9 | Pneumococcal | Yes | Yes |
 | 10 | HPV | Yes (2-3 doses) | Yes (1 dose) |
 | 11 | Varicella | Yes | Yes |
-| — | Hepatitis A | Yes | No |
-| — | Hepatitis B | Yes (birth) | No |
-| — | Rotavirus | Yes | No |
-| — | Meningococcal B | Yes | No |
-| — | Meningococcal ACWY | Yes | No |
-| — | Influenza | Yes | No |
-| — | COVID-19 | Yes | No |
-| — | Dengue | Yes | No |
-| — | RSV Monoclonal Antibodies | Yes | No |
+| - | Hepatitis A | Yes | No |
+| - | Hepatitis B | Yes (birth) | No |
+| - | Rotavirus | Yes | No |
+| - | Meningococcal B | Yes | No |
+| - | Meningococcal ACWY | Yes | No |
+| - | Influenza | Yes | No |
+| - | COVID-19 | Yes | No |
+| - | Dengue | Yes | No |
+| - | RSV Monoclonal Antibodies | Yes | No |
 
 All vaccines remain covered by insurance without cost sharing. The shift emphasizes informed consent over mandates, aligning the U.S. with peer nations' practices while maintaining vaccine availability for parents who choose them.
 

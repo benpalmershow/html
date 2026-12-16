@@ -18,7 +18,7 @@ tags: ["legal", "trump", "scotus"]
 
 ## At Issue
 
-Whether the **International Emergency Economic Powers Act of 1977 (IEEPA)** authorizes the President to impose tariffs based on language allowing him to "regulate importation." The statute—passed to *limit* emergency economic powers after the abuses of the Trading With the Enemy Act—contains no mention of tariffs, duties, or taxes.
+Whether the **International Emergency Economic Powers Act of 1977 (IEEPA)** authorizes the President to impose tariffs based on language allowing him to "regulate importation." The statute - passed to *limit* emergency economic powers after the abuses of the Trading With the Enemy Act - contains no mention of tariffs, duties, or taxes.
 
 The Trump administration argues that persistent bilateral trade deficits and "lack of reciprocity" in trade relationships constitute an "unusual and extraordinary threat" to national security, thereby justifying tariffs under IEEPA.
 
@@ -42,7 +42,7 @@ The case sits at the intersection of four major constitutional doctrines:
 
 ### **3. Explicit (Narrow) vs. Implicit (Broad) Delegation**
 
-- Every recognized tariff statute—**Section 232 (national security), Section 301 (unfair trade), Section 201 (safeguards)**—uses explicit language ("duties," "tariffs," "taxes") with clear limits and procedures.  
+- Every recognized tariff statute - **Section 232 (national security), Section 301 (unfair trade), Section 201 (safeguards)** - uses explicit language ("duties," "tariffs," "taxes") with clear limits and procedures.  
 - IEEPA's verbs ("block," "nullify," "prohibit") describe embargo-style controls, not taxation.  
 - Reading "regulate importation" to include tariffs transforms a narrow emergency power into an open-ended fiscal tool.
 

@@ -90,7 +90,7 @@ The gap between actual crime rates and reported rates means:
 
 The 58% underreporting rate represents a critical blind spot in our understanding of urban violence. Official statistics paint an incomplete picture, leading to policy decisions that fail to address the true scope of the problem.
 
-Addressing this gap requires both immediate intervention—alternative reporting mechanisms, community programs—and long-term structural change to rebuild trust between law enforcement and the communities they serve.
+Addressing this gap requires both immediate intervention - alternative reporting mechanisms, community programs - and long-term structural change to rebuild trust between law enforcement and the communities they serve.
 
 Until we close the gap between actual and reported crime, vulnerable populations will continue to face dangers that remain invisible to policymakers and the public.
 

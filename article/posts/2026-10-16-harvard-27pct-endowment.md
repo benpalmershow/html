@@ -4,7 +4,7 @@ category: finance
 title: "Harvard's 27% Endowment Return"
 tags: ["harvard", "13f", "endowment", "spacex", "nyt-critique"]
 ---
-The New York Times: *"As Trump Cuts, Harvard's Coffer Gushes to $68 Billion."* The framing is pure Trump-defiant triumphalism — the bad guy tried to hurt us, but we outsmarted him. That's the kind of journalism people accept without asking questions.
+The New York Times: *"As Trump Cuts, Harvard's Coffer Gushes to $68 Billion."* The framing is pure Trump-defiant triumphalism - the bad guy tried to hurt us, but we outsmarted him. That's the kind of journalism people accept without asking questions.
 
 But the real question is: **how did Harvard earn a 27% return?**
 
@@ -12,9 +12,9 @@ But the real question is: **how did Harvard earn a 27% return?**
 
 Harvard Management Company filed its Q2 2026 13F on August 14, covering holdings as of June 30, 2026. The portfolio totals **$4.26 billion** across 19 positions. And at the top of that list, representing **51.8% of the entire portfolio**, is a single position:
 
-> **SPACE EXPLORATION TECHN CORP (SPACEX)** — $2,210,091,186
+> **SPACE EXPLORATION TECHN CORP (SPACEX)** - $2,210,091,186
 
-That's over two billion dollars in a company run by Trump's bestie. The NYT's "gloat" is that Harvard stood tall against federal pressure — but the actual engine of that 27% return wasn't heroic institutional resilience. It was a single, massive, un diversified bet on SpaceX.
+That's over two billion dollars in a company run by Trump's bestie. The NYT's "gloat" is that Harvard stood tall against federal pressure - but the actual engine of that 27% return wasn't heroic institutional resilience. It was a single, massive, un diversified bet on SpaceX.
 
 ## The Full Portfolio
 
@@ -41,7 +41,7 @@ The Times' article frames the windfall as a victory over Trump administration pr
 
 ## Sources
 
-- [Harvard Management Co 13F — SEC EDGAR](https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001082621&type=13F-HR&dateb=&owner=include&count=10)
+- [Harvard Management Co 13F - SEC EDGAR](https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001082621&type=13F-HR&dateb=&owner=include&count=10)
 - [Harvard 13F holdings on Howdy](financials.html?filter=13F%20Holdings)
 - [NYT: As Trump Cuts, Harvard's Coffer Gushes to $68 Billion](https://www.nytimes.com)
 

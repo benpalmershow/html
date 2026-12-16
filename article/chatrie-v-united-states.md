@@ -35,7 +35,7 @@ tags: ["legal", "scotus"]
 
 ## Core Legal Question
 
-Whether the **warrantless use of a geofence search** — where law enforcement obtains location data from Google for all devices within a defined geographic area during a specific time window — violates the **Fourth Amendment's protection against unreasonable searches and seizures**.
+Whether the **warrantless use of a geofence search** - where law enforcement obtains location data from Google for all devices within a defined geographic area during a specific time window - violates the **Fourth Amendment's protection against unreasonable searches and seizures**.
 
 ---
 
@@ -57,7 +57,7 @@ This technique has become increasingly common in criminal investigations, partic
 1. A warrant supported by probable cause, OR
 2. A recognized exception to the warrant requirement
 
-The government argues geofence searches fall under the **third-party doctrine** — that individuals have no reasonable expectation of privacy in information voluntarily shared with third parties (like Google, which collects location data for its services).
+The government argues geofence searches fall under the **third-party doctrine** - that individuals have no reasonable expectation of privacy in information voluntarily shared with third parties (like Google, which collects location data for its services).
 
 **Petitioner's argument:** Modern location tracking reveals intimate details of life, and the third-party doctrine should not apply to the comprehensive, continuous surveillance that geofence searches enable.
 
@@ -94,7 +94,7 @@ GPS tracking of a vehicle constitutes a search under the Fourth Amendment.
 
 **Geofence searches are permissible because:**
 - Location data is voluntarily shared with third parties (third-party doctrine)
-- The search is limited in time and space — not a general warrant
+- The search is limited in time and space - not a general warrant
 - Investigative technique less invasive than physical search
 - Good faith reliance on existing legal authority
 - Necessary for modern law enforcement in the digital age

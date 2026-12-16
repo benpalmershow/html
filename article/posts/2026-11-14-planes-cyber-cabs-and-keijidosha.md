@@ -10,7 +10,7 @@ The [Cybercab](https://www.tesla.com/robotaxi) intends to make travel efficient,
 The obligations in the [required autonomy subscription](https://x.com/scotsrule08/status/2121392613114941630/photo/1?a=0WE527I2gSdGvGDkYyQ&s=61) reminds me of what I liked about my former American auto mobility. 
 Independence meant no reliance on a 3rd party. No subscription meant more money in my pocket to buy more gas to go faster and farther on my own.
 You are no longer autonomous. You are now obligated to make a $300 monthly payment to maintain mobility.
-- [Robotaxi Resistance](article.html?slug=robotaxi-resistance) — U.S. city councils block robotaxi expansion over driver job displacement and safety concerns.
+- [Robotaxi Resistance](article.html?slug=robotaxi-resistance) - U.S. city councils block robotaxi expansion over driver job displacement and safety concerns.
 - [Cybercab for select customers](https://x.com/robotaxi/status/2121384435241402737?a=4NI16-51fgy3cKguYhE&s=12)
 ### ✈️ Planes 
 The airplane is faster and more efficient, but the system can go down (as we saw last night). You are reminded of your obligation to comply with all federal regulations and carrier rules. Safety first, $50B second for additional FAA appropriations. 

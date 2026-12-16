@@ -15,7 +15,7 @@ tags: ["constitution", "legal", "nyt-critique"]
 
 **Weaponization fund** was responding to weaponization. The FBI should never have raided Mar-A-Lago for trivial offenses. Ditto Russiagate, and all the frivolous felonies from Tish. Two evils make a right, maybe not.
 
-**Impounding money** because funds were commingled with ulterior motives—there was no way to de-obligate. It tackles the deficit in accordance with the author's propounded good governance. We will need a whole lot more impoundment. Waste, fraud, and abuse is rampant. Cannot afford mandatory outlays with $97B debt service.
+**Impounding money** because funds were commingled with ulterior motives - there was no way to de-obligate. It tackles the deficit in accordance with the author's propounded good governance. We will need a whole lot more impoundment. Waste, fraud, and abuse is rampant. Cannot afford mandatory outlays with $97B debt service.
 
 **Democratic state funding** was found objectively fraudulent where state administrators failed to adhere to minimal audits and internal controls.
 

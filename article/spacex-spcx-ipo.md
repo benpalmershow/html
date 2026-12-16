@@ -15,7 +15,7 @@ tags: ["corporate", "external", "ipo"]
 
 Space Exploration Technologies Corp. (SpaceX) filed its preliminary Form S-1 registration statement on May 20, 2026, revealing **$18.7B in FY 2025 revenue** and a **$28.5 trillion total addressable market** spanning space, connectivity, and AI. The company plans a dual-listing on Nasdaq Stock Market and Nasdaq Texas under ticker **SPCX**, with lead underwriters Goldman Sachs, Morgan Stanley, BofA Securities, Citigroup, and J.P. Morgan.
 
-Despite filing with impressive scale metrics—~9,600 satellites, ~650 launches, ~10.3M Starlink subscribers—the prospectus leaves key terms blank: offering size, price range, and valuation remain placeholders, suggesting the company is timing the market amid ongoing macro uncertainty.
+Despite filing with impressive scale metrics - ~9,600 satellites, ~650 launches, ~10.3M Starlink subscribers - the prospectus leaves key terms blank: offering size, price range, and valuation remain placeholders, suggesting the company is timing the market amid ongoing macro uncertainty.
 
 ---
 
@@ -92,7 +92,7 @@ SpaceX operates three distinct segments with an integrated strategy:
 
 | Period | Revenue | YoY Growth |
 |--------|---------|------------|
-| **FY 2024** | ~$12.5B | — |
+| **FY 2024** | ~$12.5B | - |
 | **FY 2025** | $18.7B | **+50%** |
 | **Q1 2026** | $4.7B | **+45%** (estimated) |
 

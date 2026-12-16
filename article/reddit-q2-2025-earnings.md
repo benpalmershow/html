@@ -70,7 +70,7 @@ Reddit (RDDT) reported outstanding Q2 2025 results for the quarter ended June 30
 |-------------|---------|------------|
 | **Daily Active Users (DAUq)** | 110.4M | **+21%** |
 | **Weekly Active Users (WAUq)** | *Not Disclosed* | **+22%** |
-| **International DAUq Growth** | — | **+32%** |
+| **International DAUq Growth** | - | **+32%** |
 
 ### Average Revenue Per User (ARPU)
 
@@ -195,7 +195,7 @@ Reddit provided optimistic guidance for Q3 2025:
 
 > "Reddit's Q2 results demonstrate that the company has successfully navigated the transition from growth-at-all-costs to profitable growth. The 33% adjusted EBITDA margin is particularly impressive for a company at this scale."
 > 
-> **— TipRanks Analysis**
+> ** - TipRanks Analysis**
 
 ### Consensus Estimates (Post-Earnings)
 

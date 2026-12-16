@@ -13,21 +13,21 @@ tags: ["healthcare"]
 
 **Published: August 22, 2025**
 
-Navigating the healthcare system can feel like a maze, and the costs are often shrouded in mystery. My recent experience getting blood work done revealed just how convoluted and expensive the process can be when insurance is involved—and how it might actually be cheaper to skip it altogether.
+Navigating the healthcare system can feel like a maze, and the costs are often shrouded in mystery. My recent experience getting blood work done revealed just how convoluted and expensive the process can be when insurance is involved - and how it might actually be cheaper to skip it altogether.
 
 ## The Cost Breakdown: Insurance vs. Private Market
 
-I discovered that ordering blood work through the private market costs me **$255**. However, when the same tests are billed through my insurance, the total provider charges balloon to a staggering **$964.46**. Thanks to behind-closed-doors negotiations, my out-of-pocket cost appears minimal: a **$0 copay** and a mere **$11.18** member responsibility. On the surface, it feels like a great deal—almost free, right? But this illusion of affordability masks a deeper issue.
+I discovered that ordering blood work through the private market costs me **$255**. However, when the same tests are billed through my insurance, the total provider charges balloon to a staggering **$964.46**. Thanks to behind-closed-doors negotiations, my out-of-pocket cost appears minimal: a **$0 copay** and a mere **$11.18** member responsibility. On the surface, it feels like a great deal - almost free, right? But this illusion of affordability masks a deeper issue.
 
 The low out-of-pocket cost discourages patients from questioning the necessity of tests or the prescriptions that doctors, in their rushed 10-minute appointments, are quick to write. It's a system that thrives on opacity, where no one bats an eye at inflated charges because the patient barely feels the pinch.
 
 ## Paperwork and Fine Print
 
-At check-in and before a 30 minute wait, I was required to sign a document that, conveniently, wasn't available beforehand through the provider's app—despite their pride in its functionality. This app, it seems, is more about keeping a written record for their protection than serving the patient. It's a classic case of "CYA" (cover your ass), ensuring that lawyers and doctors stay well-paid while patients are left navigating a system designed to prioritize profit over clarity.
+At check-in and before a 30 minute wait, I was required to sign a document that, conveniently, wasn't available beforehand through the provider's app - despite their pride in its functionality. This app, it seems, is more about keeping a written record for their protection than serving the patient. It's a classic case of "CYA" (cover your ass), ensuring that lawyers and doctors stay well-paid while patients are left navigating a system designed to prioritize profit over clarity.
 
 ## Incentives That Raise Eyebrows
 
-Why do I even bother with an annual check-up? Partly because my health insurance dangles a **$150** reward through their "Blue365" program, a point-like system that feels more like a marketing ploy than a genuine benefit. To access it, I had to consent to sharing personal details—my name, email, age, zip code, and status as a member of FEP—just so Blue365 can bombard me with "special discounts and offers." It's another layer of the system that feels designed to exploit rather than empower.
+Why do I even bother with an annual check-up? Partly because my health insurance dangles a **$150** reward through their "Blue365" program, a point-like system that feels more like a marketing ploy than a genuine benefit. To access it, I had to consent to sharing personal details - my name, email, age, zip code, and status as a member of FEP - just so Blue365 can bombard me with "special discounts and offers." It's another layer of the system that feels designed to exploit rather than empower.
 
 ## The Numbers Tell the Story
 

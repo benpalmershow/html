@@ -7,7 +7,7 @@ tags: ["microfluidics", "3d-printing", "manufacturing-as-a-service", "manufactur
 
 ### Skyphos: Micro-DLP 3D Printing Foundry for Microfluidics
 
-Skyphos is redefining the 3D printing foundry model — Manufacturing as a Service (MaaS) focused on micro-DLP (µ3DLP) for microfluidics and Lab-on-a-Chip devices. They vertically integrate printer development, materials, algorithms, and optics.
+Skyphos is redefining the 3D printing foundry model - Manufacturing as a Service (MaaS) focused on micro-DLP (µ3DLP) for microfluidics and Lab-on-a-Chip devices. They vertically integrate printer development, materials, algorithms, and optics.
 
 ### Numbers to watch:
 - [Manufacturing PMI](financials.html?indicator=Manufacturing%20PMI)

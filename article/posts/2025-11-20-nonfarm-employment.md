@@ -12,6 +12,6 @@ in federal government.
 
 **Context:** Consistent job growth maintains labor market resilience, though monthly gains remain moderate relative to earlier in the year. Sustained employment supports consumer spending although sentiment is down 6%.
 
-[**View All Employment Indicators**](financials.html?filter=Employment%20Indicators) — Track payroll growth, unemployment trends, and labor market health.
+[**View All Employment Indicators**](financials.html?filter=Employment%20Indicators) - Track payroll growth, unemployment trends, and labor market health.
 
 **BLS will not publish an October 2025 Employment Situation news release.**

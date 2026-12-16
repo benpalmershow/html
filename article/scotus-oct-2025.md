@@ -173,7 +173,7 @@ In this case, a majority of a three-judge court sitting in the Western District 
 
 **Order of August 1, 2025:**
 
-The parties are directed to file supplemental briefs addressing the following question raised on pages 36—38 of the brief for appellees: Whether the State's intentional creation of a second majority-minority congressional district violates the Fourteenth or Fifteenth Amendments to the U.S. Constitution.
+The parties are directed to file supplemental briefs addressing the following question raised on pages 36 - 38 of the brief for appellees: Whether the State's intentional creation of a second majority-minority congressional district violates the Fourteenth or Fifteenth Amendments to the U.S. Constitution.
 
 **Jurisdiction Noted:** 11/4/2024
 

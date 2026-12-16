@@ -48,7 +48,7 @@ Figma is targeting an initial public offering (IPO) that would value the collabo
 
 | Fiscal Year | Revenue | YoY Growth | Notes |
 |-------------|---------|------------|-------|
-| **FY22A** | ~$400M | — | Strong growth phase |
+| **FY22A** | ~$400M | - | Strong growth phase |
 | **FY23A** | ~$520M | ~30% | Sustaining momentum |
 | **FY24E** | ~$650M | ~25% | Decelerating but robust |
 

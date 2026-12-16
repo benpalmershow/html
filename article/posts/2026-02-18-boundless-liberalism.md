@@ -6,4 +6,4 @@ tags: ["politics"]
 
 'Leadership can lift the boats stuck at the bottom.'
  'Progress will not come through boundless liberalism nor static conservatism.'
-— Jesse Jackson
+ - Jesse Jackson

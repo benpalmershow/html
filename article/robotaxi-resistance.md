@@ -26,7 +26,7 @@ Mayor Muriel Bowser hasn't issued permits for next-phase testing. Maryland Gover
 
 ## Boston
 
-Boston's City Council hearing (July 2025) revealed deep skepticism (because we all know Boston drivahs never cut cornahs). **Councilors Henry Santana and Erin Murphy** introduced an ordinance creating an advisory council and requiring a full public study before any deployment—explicitly to protect jobs from "robotaxi takeover."
+Boston's City Council hearing (July 2025) revealed deep skepticism (because we all know Boston drivahs never cut cornahs). **Councilors Henry Santana and Erin Murphy** introduced an ordinance creating an advisory council and requiring a full public study before any deployment - explicitly to protect jobs from "robotaxi takeover."
 
 **Chief of Streets Jascha Franklin-Hodge** quipped: "If every robotaxi drives like a confused out-of-state tourist, we will very quickly find them unwelcome on the streets of Boston."
 

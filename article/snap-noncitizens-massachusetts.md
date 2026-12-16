@@ -17,7 +17,7 @@ Retailers must update point-of-sale systems to block these transactions, and sta
 
 ## Noncitizen SNAP Participation
 
-In FY 2023, **68,000 eligible noncitizens** participated in SNAP in Massachusetts—6.27% of the state's total SNAP population.[^1][^2] Nationally, eligible noncitizens (refugees, asylees, and other lawfully present noncitizens) represent 4.4% of all SNAP participants, while an additional 6.2% are naturalized citizens.[^3]
+In FY 2023, **68,000 eligible noncitizens** participated in SNAP in Massachusetts - 6.27% of the state's total SNAP population.[^1][^2] Nationally, eligible noncitizens (refugees, asylees, and other lawfully present noncitizens) represent 4.4% of all SNAP participants, while an additional 6.2% are naturalized citizens.[^3]
 
 ### Citizenship Status
 
@@ -29,7 +29,7 @@ In FY 2023, **68,000 eligible noncitizens** participated in SNAP in Massachusett
 | Other Eligible Noncitizens | 3.3% | 1.33M |
 | **Total Eligible Noncitizens** | **4.4%** | **1.76M** |
 
-*Note: Undocumented immigrants are ineligible for SNAP. Citizen children of noncitizens comprise an additional 6.2% of participants. Naturalized citizens (6.2%, 2.47M) are separate—they are U.S. citizens.*[^5]
+*Note: Undocumented immigrants are ineligible for SNAP. Citizen children of noncitizens comprise an additional 6.2% of participants. Naturalized citizens (6.2%, 2.47M) are separate - they are U.S. citizens.*[^5]
 
 ### Age Distribution
 
@@ -55,10 +55,10 @@ Massachusetts ranks in the mid-to-upper tier, suggesting either higher immigrati
 
 | State | Error Rate | Overpayments | Underpayments |
 |-------|-----------|--------------|----------------|
-| New Mexico | 14.61% | — | — |
-| New Jersey | 14.33% | — | — |
+| New Mexico | 14.61% | - | - |
+| New Jersey | 14.33% | - | - |
 | **Massachusetts** | **14.10%** | **13.03%** | **1.07%** |
-| New York | 14.09% | — | — |
+| New York | 14.09% | - | - |
 
 Massachusetts's 14% error rate ranks among the worst nationally.[^8] Starting FY 2028, the One Big Beautiful Bill will penalize states exceeding 6% error rates, potentially costing Massachusetts 10-15% of its SNAP benefits.[^7]
 

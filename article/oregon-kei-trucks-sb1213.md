@@ -30,7 +30,7 @@ Oregon lawmakers introduced Senate Bill 1213, a bipartisan effort to legalize th
 
 ## What Are Kei Trucks?
 
-Kei trucks, also known as Japanese mini trucks, are lightweight utility vehicles originally manufactured in Japan. They feature small dimensions—typically under 10 feet long and 5 feet wide—and engines of 660cc or less, making them fuel-efficient and ideal for navigating rural roads, job sites, and urban areas.
+Kei trucks, also known as Japanese mini trucks, are lightweight utility vehicles originally manufactured in Japan. They feature small dimensions - typically under 10 feet long and 5 feet wide - and engines of 660cc or less, making them fuel-efficient and ideal for navigating rural roads, job sites, and urban areas.
 
 These vehicles are widely used in agriculture, construction, fishing, and municipal services across Asia. In the U.S., they're gaining popularity among farmers, hunters, contractors, and small business owners for their affordability (often $4,000–$15,000) and versatility, serving as alternatives to ATVs, UTVs, and larger pickups.
 

@@ -31,7 +31,7 @@ The Consumer Price Index stands at 325.252 in January 2026, up 2.4% year-over-ye
 
 ### **Housing Market**
 
-Median home prices declined to $396,800 in January 2026, down 2.1% from December's $405,400 and falling from the June peak of $432,700. The decline reflects cooling demand as higher mortgage rates persist—the 30-year fixed rate hovered near 6.2% through the period.
+Median home prices declined to $396,800 in January 2026, down 2.1% from December's $405,400 and falling from the June peak of $432,700. The decline reflects cooling demand as higher mortgage rates persist - the 30-year fixed rate hovered near 6.2% through the period.
 
 Existing home sales fell to 3.91M (seasonally adjusted annual rate) in January, marking an 8.4% decrease from December. The downward trend accelerated across Q4 and early 2026, signaling reduced affordability and tightening conditions for homebuyers.
 

@@ -7,13 +7,13 @@ tags: ["labor"]
 
 San Francisco's landmark lawsuit against major food manufacturers exposes the deliberate design of ultra-processed foods to be addictive, particularly targeting children.
 
-The San Francisco City Attorney filed a sweeping lawsuit against eleven major food manufacturers—Kraft Heinz, Mondelez, PepsiCo, Coca-Cola, General Mills, Nestlé, ConAgra, Mars, Post Holdings, Kellanov, and WK Kellogg Co.—alleging systematic exploitation of addiction science and predatory marketing to children.
+The San Francisco City Attorney filed a sweeping lawsuit against eleven major food manufacturers - Kraft Heinz, Mondelez, PepsiCo, Coca-Cola, General Mills, Nestlé, ConAgra, Mars, Post Holdings, Kellanov, and WK Kellogg Co. - alleging systematic exploitation of addiction science and predatory marketing to children.
 
 **Key allegations:**
 - **Addiction by Design:** Companies deliberately engineered products to be physiologically addictive using sensory psychologists, fMRI imaging, and roboticized taste buds. Philip Morris's explicit strategy: "control all of the pleasure drugs that are not regulated."
 - **Targeted Marketing:** Over $1.6 billion annually spent on advertising to children, with specific tactics once Todd Putman (Coca-Cola's former U.S. Marketing head) described as "attack[ing] them like a bunch of wolves" when kids turned twelve.
 - **Health Crisis:** Type 2 diabetes virtually nonexistent in children pre-1985; pediatric fatty liver disease tripled by 2017-2021; childhood obesity rates tripled since the 1970s.
-- **Scientific Evidence:** The complaint mirrors the Surgeon General's tobacco addiction framework—demonstrating compulsive use despite harm, psychoactive effects (150-200% dopamine increase), and reinforcement patterns.
+- **Scientific Evidence:** The complaint mirrors the Surgeon General's tobacco addiction framework - demonstrating compulsive use despite harm, psychoactive effects (150-200% dopamine increase), and reinforcement patterns.
 
 [Read the full complaint and lawsuit details →](news.html?article=san-francisco-upf-complaint)
 

@@ -24,11 +24,11 @@ Major individual and entity contributions include:
 
 ### PAC Performance (Jul 1 - Dec 22, 2025)
 
-- **Burn Rate**: 3.78% (3.86÷102.2) — Minimal spend
-- **Fundraising Efficiency**: 26.5x (102.2÷3.86) — $26.50 raised per $1 spent
-- **Cash Growth**: +1,173% (302.9−23.8÷23.8) — 12x increase
-- **Ending Cash Ratio**: 2.96x (302.9÷102.2) — 3x period receipts
-- **Runway**: 457 months (~38 years) — Time cash reserves last at current spending rate
+- **Burn Rate**: 3.78% (3.86÷102.2) - Minimal spend
+- **Fundraising Efficiency**: 26.5x (102.2÷3.86) - $26.50 raised per $1 spent
+- **Cash Growth**: +1,173% (302.9−23.8÷23.8) - 12x increase
+- **Ending Cash Ratio**: 2.96x (302.9÷102.2) - 3x period receipts
+- **Runway**: 457 months (~38 years) - Time cash reserves last at current spending rate
 
 [Source: FEC.gov](https://www.fec.gov/data/)
 

@@ -38,7 +38,7 @@ The critical point: providing generic internet service is fundamentally passive.
 
 ### Sony's Position
 
-Sony argues Cox's conduct crosses from passive to culpable. The company provided ongoing service to "habitual abusers"—customers Cox itself identified as repeat infringers—knowing infringement would continue.
+Sony argues Cox's conduct crosses from passive to culpable. The company provided ongoing service to "habitual abusers" - customers Cox itself identified as repeat infringers - knowing infringement would continue.
 
 Counsel Paul D. Clement stated the distinction plainly: a "one-and-done sale of an item that can be used in a way to infringe but is generally used lawfully" differs fundamentally from providing service "to known infringers with substantial knowledge that what they themselves called habitual abusers would continue to infringe."
 
@@ -48,16 +48,16 @@ Clement highlighted admissions in the record that Cox employees disregarded copy
 
 ## Secondary Liability: Judge-Made, Not Statutory
 
-The Copyright Act does not expressly create secondary liability. Section 501(a) provides that "[a]nyone who violates any of the exclusive rights of the copyright owner" is an infringer—but it says nothing about holding third parties liable for someone else's infringement.
+The Copyright Act does not expressly create secondary liability. Section 501(a) provides that "[a]nyone who violates any of the exclusive rights of the copyright owner" is an infringer - but it says nothing about holding third parties liable for someone else's infringement.
 
 The two recognized categories of secondary copyright liability are entirely judicial creations:
 
 - **Contributory liability:** A party that knowingly induces or materially contributes to another's infringement. Developed through decades of lower-court decisions, notably *Gershwin Publishing Corp. v. Columbia Artists Management* (2d Cir. 1971).
 - **Vicarious liability:** A party that has the right and ability to supervise infringement and a direct financial interest in it. Rooted in agency and respondeat superior principles.
 
-The DMCA's safe harbor provisions in § 512 presuppose that some form of secondary liability exists—otherwise, as Clement argued, there would be nothing to limit. But the statute never codifies the standard. It merely conditions safe harbor protection on compliance with certain requirements (lack of knowledge, repeat infringer policy, response to takedown notices), assuming without stating that non-compliance could expose ISPs to liability.
+The DMCA's safe harbor provisions in § 512 presuppose that some form of secondary liability exists - otherwise, as Clement argued, there would be nothing to limit. But the statute never codifies the standard. It merely conditions safe harbor protection on compliance with certain requirements (lack of knowledge, repeat infringer policy, response to takedown notices), assuming without stating that non-compliance could expose ISPs to liability.
 
-This gap between statutory text and judicial doctrine is where *Cox v. Sony* lives. The majority narrowed contributory liability to two express tracks—inducement and tailoring—while declining to recognize any broader statutory framework. The concurrence argued this leaves a vacuum where Congress intended ISPs to have incentives to cooperate with copyright holders.
+This gap between statutory text and judicial doctrine is where *Cox v. Sony* lives. The majority narrowed contributory liability to two express tracks - inducement and tailoring - while declining to recognize any broader statutory framework. The concurrence argued this leaves a vacuum where Congress intended ISPs to have incentives to cooperate with copyright holders.
 
 ---
 
@@ -67,7 +67,7 @@ The Court grappled with a straightforward but elusive question: **What separates
 
 ### The Inducement Standard
 
-Under *Metro-Goldwyn-Mayer Studios v. Grokster* (2005), secondary liability requires that a defendant act with the purpose of fostering infringement. This demands more than knowledge—it requires intent directed at promoting violations.
+Under *Metro-Goldwyn-Mayer Studios v. Grokster* (2005), secondary liability requires that a defendant act with the purpose of fostering infringement. This demands more than knowledge - it requires intent directed at promoting violations.
 
 Deputy Solicitor General Malcolm L. Stewart emphasized this during argument: "Both in copyright law and more generally, this form of secondary liability is reserved for persons who act for the purpose of facilitating violations of law. Because Cox simply provided the same generic Internet services to infringers and non-infringers alike, there is no basis for inferring such a purpose here."
 
@@ -75,7 +75,7 @@ Deputy Solicitor General Malcolm L. Stewart emphasized this during argument: "Bo
 
 Justice Elena Kagan pressed Cox on whether corporate conduct matters at all. Rosenkranz conceded: Cox could be "the worst corporate citizen of all time and still it doesn't matter, that there would be no liability." What matters legally is purpose, not degree of responsibility.
 
-This raises a paradox Justice Kagan identified: if Cox wins, why would ISPs continue cooperating with copyright holders through notice systems? Clement replied that willful blindness—deliberate refusal to read takedown notices—could itself satisfy the standard for aiding and abetting.
+This raises a paradox Justice Kagan identified: if Cox wins, why would ISPs continue cooperating with copyright holders through notice systems? Clement replied that willful blindness - deliberate refusal to read takedown notices - could itself satisfy the standard for aiding and abetting.
 
 ---
 
@@ -109,15 +109,15 @@ Cox prevailed. ISPs have broad legal room to provide generic service without pol
 
 ## The Decision
 
-The Supreme Court unanimously reversed the Fourth Circuit's judgment holding Cox contributorily liable. Justice Thomas, writing for a 7-Justice majority, held that **a service provider is contributorily liable for a user's infringement only if it intended that the provided service be used for infringement**—and that intent can be shown in only two ways:
+The Supreme Court unanimously reversed the Fourth Circuit's judgment holding Cox contributorily liable. Justice Thomas, writing for a 7-Justice majority, held that **a service provider is contributorily liable for a user's infringement only if it intended that the provided service be used for infringement** - and that intent can be shown in only two ways:
 
 ### The Two-Track Framework for Secondary Liability
 
-1. **Inducement:** The provider actively encouraged infringement through specific acts—marketing the service as a tool for piracy or taking affirmative steps to promote illegal use. This track follows *Metro-Goldwyn-Mayer Studios v. Grokster* (2005).
+1. **Inducement:** The provider actively encouraged infringement through specific acts - marketing the service as a tool for piracy or taking affirmative steps to promote illegal use. This track follows *Metro-Goldwyn-Mayer Studios v. Grokster* (2005).
 
-2. **Service Tailored to Infringement:** The provider offers a product incapable of "substantial" or "commercially significant" noninfringing uses. This track follows *Sony Corp. v. Universal City Studios* (1984)—the Betamax case.
+2. **Service Tailored to Infringement:** The provider offers a product incapable of "substantial" or "commercially significant" noninfringing uses. This track follows *Sony Corp. v. Universal City Studios* (1984) - the Betamax case.
 
-The majority held that there is **no third option**. "Knowledge plus material contribution"—or even "knowledge plus inaction"—cannot satisfy the standard. Thomas emphasized: "Under our precedents, a company is not liable as a copyright infringer for merely providing a service to the general public with knowledge that it will be used by some to infringe copyrights."
+The majority held that there is **no third option**. "Knowledge plus material contribution" - or even "knowledge plus inaction" - cannot satisfy the standard. Thomas emphasized: "Under our precedents, a company is not liable as a copyright infringer for merely providing a service to the general public with knowledge that it will be used by some to infringe copyrights."
 
 ### Applied to Cox
 
@@ -130,7 +130,7 @@ The Court vacated the billion-dollar judgment and remanded for further proceedin
 
 ### The Sotomayor Concurrence
 
-Justice Sotomayor, joined by Justice Jackson, concurred only in the judgment. She argued the majority "unnecessarily limits secondary liability" and "dismantles the statutory incentive structure that Congress created" through the DMCA. Sotomayor would retain the "knowledge plus material contribution" test and argued that other common-law theories of secondary liability—such as aiding and abetting—remain available. Under her approach, Cox still wins, but only because Sony failed to prove enough affirmative conduct, not because the legal standard forecloses the theory entirely.
+Justice Sotomayor, joined by Justice Jackson, concurred only in the judgment. She argued the majority "unnecessarily limits secondary liability" and "dismantles the statutory incentive structure that Congress created" through the DMCA. Sotomayor would retain the "knowledge plus material contribution" test and argued that other common-law theories of secondary liability - such as aiding and abetting - remain available. Under her approach, Cox still wins, but only because Sony failed to prove enough affirmative conduct, not because the legal standard forecloses the theory entirely.
 
 ---
 

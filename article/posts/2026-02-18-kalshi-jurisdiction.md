@@ -4,4 +4,4 @@ category:
 tags: ["prediction-markets", "markets"]
 ---
 
-Which house wins—if it's commodities-derivatives then CFTC has jurisdiction; if it's gambling, then Las Vegas.
+Which house wins - if it's commodities-derivatives then CFTC has jurisdiction; if it's gambling, then Las Vegas.

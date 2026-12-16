@@ -12,7 +12,7 @@ The United States Department of Justice filed a Statement of Interest in *Ross v
 
 **The PAT Tax** (Article 30-C of NY Tax Law, §§ 1350-1356) imposes an annual surcharge on high-value NYC residential properties that are not primary residences. Rates range from 0.8-1.3% for Class 1 properties (valued ≥$5M) and 4-6.5% for Class 2 properties (phased in at $1M threshold, rising to $5M in 2028).
 
-**DOJ's core argument:** While facially neutral, the tax discriminates in practical effect against interstate commerce because only 15.7% of subject properties are owned by NYC residents. The remaining 84.3% are likely owned by nonresidents who must pay an additional tax on top of regular property taxes—taxing nonresident ownership "more heavily" than resident ownership.
+**DOJ's core argument:** While facially neutral, the tax discriminates in practical effect against interstate commerce because only 15.7% of subject properties are owned by NYC residents. The remaining 84.3% are likely owned by nonresidents who must pay an additional tax on top of regular property taxes - taxing nonresident ownership "more heavily" than resident ownership.
 
 The filing traces the dormant Commerce Clause to the Framers' intent to prevent "economic Balkanization" among states (*Tenn. Wine & Spirits Retailers Ass'n v. Thomas*, 588 U.S. 504). Under the *Complete Auto* four-part test, a state tax must not discriminate against interstate commerce. The DOJ cites *Shafer v. Farmers' Grain Co.*, *Hunt v. Washington State Apple Advertising Comm'n*, and *C & A Carbone v. Town of Clarkstown* for the principle that facially neutral laws with discriminatory practical effects are invalid.
 

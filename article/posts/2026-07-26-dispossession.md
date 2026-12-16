@@ -23,7 +23,7 @@ As adults, the story became 'it's complicated', don't hurt feelings, don't pinch
 It’s up to the indigenous to take back their land and tell their story. The land acknowledgment is pithy patronage from the wrong side. Just like it’s up to the settlers in the West Bank to claim theirs and call it Judea. It's up to the villager to fight back and call it Palestine. Everyone is fighting to survive. One day our only possession will die.
 
 AI's Take: 
-First, it says that indigenous peoples should reclaim their land, and that land acknowledgments are shallow gestures — “pithy patronage” — unless they are backed by real justice.
+First, it says that indigenous peoples should reclaim their land, and that land acknowledgments are shallow gestures - “pithy patronage” - unless they are backed by real justice.
 Then it draws a parallel to settlers in the West Bank, suggesting that both groups are engaged in territorial claims and survival, with an implied symmetry in contested ownership.
 Finally, it ends with a dark reflection: all of our possessions are ultimately temporary, because we ourselves will die.
 The tone is critical and provocative, using political and historical imagery to argue that symbolic acts are not enough and that ownership and survival are fragile.In both cases the claim is cast as a struggle for survival rather than a purely moral right, so the dispute becomes less about good and evil and more about who can enforce their version of ownership.

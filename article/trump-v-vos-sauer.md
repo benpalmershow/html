@@ -21,7 +21,7 @@ Sauer insisted that IEEPA tariffs are most effective precisely when **no one pay
 
 > **Sauer:** "The goal is deterrence. It's more effective if no one pays. These are bargaining chips, not tax instruments."
 
-He cited the administration's record of using tariffs to pressure trading partners into specific policy actions—most notably, to push **China to curb the export of fentanyl precursors**—as evidence that such measures function as **regulatory sanctions**, not fiscal exactions.
+He cited the administration's record of using tariffs to pressure trading partners into specific policy actions - most notably, to push **China to curb the export of fentanyl precursors** - as evidence that such measures function as **regulatory sanctions**, not fiscal exactions.
 
 ---
 
@@ -42,7 +42,7 @@ He emphasized that the Act authorizes the President to:
 
 > "Investigate, block, prohibit, or otherwise regulate importation."
 
-Under that phrasing, Sauer said, the President may impose **monetary exactions** as part of a larger regulatory program—so long as the objective is to manage national security or foreign policy risks, not to generate revenue.
+Under that phrasing, Sauer said, the President may impose **monetary exactions** as part of a larger regulatory program - so long as the objective is to manage national security or foreign policy risks, not to generate revenue.
 
 ---
 
@@ -75,7 +75,7 @@ This framing recasts the IEEPA tariffs as part of a **foreign policy toolkit**, 
 
 ## 6. The Foreign Policy Context
 
-Sauer closed by emphasizing **executive flexibility in crises**. The President, he said, must have room to use economic tools short of war—particularly in a global economy where coercion often takes financial, not military, form.
+Sauer closed by emphasizing **executive flexibility in crises**. The President, he said, must have room to use economic tools short of war - particularly in a global economy where coercion often takes financial, not military, form.
 
 He linked IEEPA tariffs to broader national security goals:
 - Countering **China's synthetic opioid trade**  

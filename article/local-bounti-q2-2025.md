@@ -26,9 +26,9 @@ tags: ["corporate"]
 | **Adj. EBITDA** | $(6.5)M | $(8.3)M | +22% | Sequential improvement vs. Q1 2025 ($(8.8)M) |
 | **Stock-based Compensation** | $2.26M | $1.65M | +37% | |
 | **Depreciation & Amortization** | $5.86M | $3.89M | +51% | |
-| **Cash & Equivalents** | $13.2M | N/A | — | As of Jun 30, 2025 |
+| **Cash & Equivalents** | $13.2M | N/A | - | As of Jun 30, 2025 |
 | **Long-term Debt** | $478.3M | $416.6M (Dec 31, 2024) | +15% | Post debt restructuring |
-| **Shares Outstanding** | 21.8M | 8.66M (Dec 31, 2024) | — | Fully diluted ~31.4M shares |
+| **Shares Outstanding** | 21.8M | 8.66M (Dec 31, 2024) | - | Fully diluted ~31.4M shares |
 
 ---
 

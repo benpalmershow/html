@@ -4,7 +4,7 @@ category: government
 tags: ["border", "cbp", "immigration"]
 ---
 
-CBP southwest land border encounters plummeted from a December 2023 peak of 301,981 to fewer than 12,000 per month by mid-2025 — a 96% decline sustained across the full year.
+CBP southwest land border encounters plummeted from a December 2023 peak of 301,981 to fewer than 12,000 per month by mid-2025 - a 96% decline sustained across the full year.
 
 {{chart:Southern Border Encounters}}
 

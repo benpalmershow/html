@@ -10,6 +10,6 @@ While liberal organizations like the Center for American Progress propose bribin
 - The Liberal approach: Bribe existing homeowners, subsidize rents, create new regulations. 
 - The market approach: Remove barriers, return capital to people with skin in the game, let innovators build what's needed.
 
-By the time government builds 5 million homes through think tank solutions, demographics will have shifted. Take that money and return it to people's pockets—let the entrepreneurs handle housing.
+By the time government builds 5 million homes through think tank solutions, demographics will have shifted. Take that money and return it to people's pockets - let the entrepreneurs handle housing.
 
 [Read the full analysis](news.html?article=liberal-housing-policy)

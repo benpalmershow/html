@@ -13,6 +13,6 @@ From: <a href="media.html#against-the-machine">Against the Machine</a> by Paul K
 
 The Machine doesn't just displace the sacred with the material. It replaces inquiry with ideology, reporting with advocacy. When UC Berkeley academics defend welfare expansion not through rigorous analysis but through appeals to moral righteousness, when federal fraud investigations are ignored because they contradict a preferred narrative, we're witnessing exactly what Berdyaev diagnosed: the complete annihilation of any tradition that values truth-telling over tribal solidarity.
 
-The bourgeois mind, once purely materialist, has been supplanted by the ideological bourgeois—the wealthy donor class and their proxy intellectuals who demand "equitable" systems that benefit the poor while actually creating dependency and control. They've weaponized the language of compassion. Meanwhile, the actual worker—the one pulling three jobs—is erased from the conversation entirely.
+The bourgeois mind, once purely materialist, has been supplanted by the ideological bourgeois - the wealthy donor class and their proxy intellectuals who demand "equitable" systems that benefit the poor while actually creating dependency and control. They've weaponized the language of compassion. Meanwhile, the actual worker - the one pulling three jobs - is erased from the conversation entirely.
 
 [See related journal entry](../../journal.html#marxist-advocacy-masquerading-as-journalism)

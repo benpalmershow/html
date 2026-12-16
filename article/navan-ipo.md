@@ -15,7 +15,7 @@ ticker: NAVN
 
 Navan, Inc. (formerly TripActions), the Palo Alto-based corporate travel and expense management platform, filed an amended S-1/A registration statement on October 10, 2025, to go public on the Nasdaq under ticker symbol **NAVN**. The company is offering 36.9 million shares at $24-$26 per share, targeting up to **$963 million** in gross proceeds.
 
-Despite filing during a federal government shutdown, Navan is proceeding under new SEC rules that allow automatic effectiveness after 20 days without staff review—a bold move to capture a strong IPO market.
+Despite filing during a federal government shutdown, Navan is proceeding under new SEC rules that allow automatic effectiveness after 20 days without staff review - a bold move to capture a strong IPO market.
 
 *Automatic effectiveness: A provision in SEC rules allowing IPO registration statements to become effective automatically after 20 calendar days during a government shutdown, bypassing the need for staff review while still permitting SEC intervention if issues arise.*
 
@@ -95,7 +95,7 @@ Traditional corporate travel management relies on:
 
 | Period | Revenue | YoY Growth |
 |--------|---------|------------|
-| **Fiscal 2024** | $402M | — |
+| **Fiscal 2024** | $402M | - |
 | **Fiscal 2025** | $537M | **+33%** |
 | **TTM (ended July 31, 2025)** | $613M | **+32%** |
 

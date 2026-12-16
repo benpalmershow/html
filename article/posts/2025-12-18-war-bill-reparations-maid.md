@@ -13,7 +13,7 @@ Congress's annual defense authorization includes $30.96 billion ($20.84 billion 
 
 ## <i data-lucide='landmark' class='post-icon'></i> **Reparations Fund**
 
-San Francisco formally established a Reparations Fund—turning a political idea into a budget structure with defined legal plumbing. The ordinance creates the fund to receive appropriated or donated dollars, but it does not set a specific appropriation amount. No spending authority follows without a separate vote.
+San Francisco formally established a Reparations Fund - turning a political idea into a budget structure with defined legal plumbing. The ordinance creates the fund to receive appropriated or donated dollars, but it does not set a specific appropriation amount. No spending authority follows without a separate vote.
 
 [Read: San Francisco Administrative Code Amendment](news.html?article=administrative-code-reparations-fund)
 

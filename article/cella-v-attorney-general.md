@@ -19,7 +19,7 @@ tags: ["housing", "rent", "scotus"]
 
 ## Core Holding
 
-The Massachusetts Supreme Judicial Court unanimously held that Initiative Petition 25-21 — a rent control measure that would limit annual rent increases to the lesser of CPI or 5% — **cannot appear on the November 2026 ballot** because its exemption for "dwelling units in facilities operated solely for... religious... purposes" causes the petition to "relate to religion" in violation of Article 48 of the Massachusetts Constitution.
+The Massachusetts Supreme Judicial Court unanimously held that Initiative Petition 25-21 - a rent control measure that would limit annual rent increases to the lesser of CPI or 5% - **cannot appear on the November 2026 ballot** because its exemption for "dwelling units in facilities operated solely for... religious... purposes" causes the petition to "relate to religion" in violation of Article 48 of the Massachusetts Constitution.
 
 ---
 
@@ -55,13 +55,13 @@ The Attorney General had certified the petition as compliant, but the court revi
 
 The court applied the plain language of Article 48 and its historical context:
 
-1. **"Relates to religion" standard:** An initiative relates to religion if religion is "a factor in [the initiative's] application." The religious exemption makes religion exactly that — a factor in determining which units are covered by rent control.
+1. **"Relates to religion" standard:** An initiative relates to religion if religion is "a factor in [the initiative's] application." The religious exemption makes religion exactly that - a factor in determining which units are covered by rent control.
 
 2. **Precedent from Collins v. Secretary of the Commonwealth (1990):** The court relied on its earlier holding that a law altering the rights and obligations of religious institutions cannot be the subject of a referendum because it "make[s] religion a factor in the application of the exemption" and "alter[s] the legal status of religious institutions."
 
 3. **Secular exemptions do not cure the defect:** The presence of secular exemptions (educational, non-profit) does not negate that the petition uses religion as a factor in its application.
 
-4. **"Main purpose" test rejected:** The Attorney General argued the petition's main purpose (limiting rent increases) was secular. The court declined to apply the "main purpose" test to the religion exclusion, distinguishing it from the "powers of courts" exclusion. Unlike the courts exclusion, applying the religion exclusion according to its plain language does not threaten to make the initiative process a nullity — proponents can simply avoid drawing distinctions based on religion.
+4. **"Main purpose" test rejected:** The Attorney General argued the petition's main purpose (limiting rent increases) was secular. The court declined to apply the "main purpose" test to the religion exclusion, distinguishing it from the "powers of courts" exclusion. Unlike the courts exclusion, applying the religion exclusion according to its plain language does not threaten to make the initiative process a nullity - proponents can simply avoid drawing distinctions based on religion.
 
 5. **Historical intent:** The 1917-1918 constitutional convention delegates intended to strictly separate church and state and "make it as difficult as possible to bring religious questions into the politics of this State."
 
@@ -81,10 +81,10 @@ Justice Kafker noted that Massachusetts is unique among States in having such a 
 
 ## Key Precedents Cited
 
-- **Article 48 of the Massachusetts Constitution** — Excluded matters provision
-- **Collins v. Secretary of the Commonwealth**, 407 Mass. 837 (1990) — Law altering religious institution exemptions related to religion under Article 48
-- **Opinion of the Justices**, 309 Mass. 555 (1941) — Contraceptive care initiative did not relate to religion because it concerned secular public health
-- **Mazzone v. Attorney General**, 432 Mass. 515 (2000) — "Main purpose" test for judicial powers exclusion
+- **Article 48 of the Massachusetts Constitution** - Excluded matters provision
+- **Collins v. Secretary of the Commonwealth**, 407 Mass. 837 (1990) - Law altering religious institution exemptions related to religion under Article 48
+- **Opinion of the Justices**, 309 Mass. 555 (1941) - Contraceptive care initiative did not relate to religion because it concerned secular public health
+- **Mazzone v. Attorney General**, 432 Mass. 515 (2000) - "Main purpose" test for judicial powers exclusion
 
 ---
 
@@ -102,7 +102,7 @@ Rent control proponents must now either:
 
 ## Broader Implications
 
-**For Initiative Drafting:** The decision signals that any initiative containing a religious exemption — even in an otherwise secular measure — risks being barred from the ballot under Article 48.
+**For Initiative Drafting:** The decision signals that any initiative containing a religious exemption - even in an otherwise secular measure - risks being barred from the ballot under Article 48.
 
 **For Church-State Separation:** The ruling reinforces Massachusetts' strict separation of church and state as reflected in both Article 48 and the anti-aid amendment (Article 46).
 

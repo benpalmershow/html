@@ -15,7 +15,7 @@ the toast is in the toaster,
 and the poets are at their windows.
 
 They are at their windows
-in every section of the tangerine of earth—
+in every section of the tangerine of earth - 
 the Chinese poets looking up at the moon,
 the American poets gazing out
 at the pink and blue ribbons of sunrise.
@@ -36,7 +36,7 @@ they are paid nothing every Friday afternoon.
 
 Which window it hardly seems to matter
 though many have a favorite,
-for there is always something to see—
+for there is always something to see - 
 a bird grasping a thin branch,
 the headlights of a taxi rounding a corner,
 those two boys in wool caps angling across the street.
@@ -52,7 +52,7 @@ that what the oven is to the baker
 and the berry-stained blouse to the dry cleaner,
 so the window is to the poet.
 
-Just think—
+Just think - 
 before the invention of the window,
 the poets would have had to put on a jacket
 and a winter hat to go outside

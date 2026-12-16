@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-16T14:10:48Z",
+  "lastUpdated": "2026-12-16T16:09:19Z",
   "indices": [
     {
       "id": "consumer-sentiment",
@@ -33,7 +33,7 @@
       "color": "#9b59b6",
       "agency": "FRED",
       "name": "Consumer Sentiment",
-      "lastUpdated": "2026-12-16T14:10:48Z",
+      "lastUpdated": "2026-12-16T16:03:28Z",
       "releaseDay": 15,
       "url": "https://fred.stlouisfed.org/series/UMCSENT",
       "source_url": "https://www.sca.isr.umich.edu",
@@ -584,7 +584,7 @@
       "color": "#f39c12",
       "agency": "EIA",
       "name": "3:2:1 Crack Spread",
-      "lastUpdated": "2026-12-16T14:00:00Z",
+      "lastUpdated": "2026-12-16T16:00:00Z",
       "releaseDay": 0,
       "url": "https://www.eia.gov/todayinenergy/prices.php",
       "change": "",
@@ -2169,7 +2169,7 @@
       "source_url": "https://www.census.gov/retail/sales.html",
       "explanation": "The total value of sales at retail establishments, adjusted for seasonal variation, holiday differences, and trading days. Published by the U.S. Census Bureau, this 'advance' report is based on a sample of about 5,500 retail and food services firms. The data is divided into 13 major categories, including motor vehicles, electronics, clothing, and e-commerce. Retail sales account for about one-third of consumer spending, which drives about 70% of U.S. economic activity. The 'core' retail sales figure (excluding autos, gas, and building materials) is closely watched as a measure of underlying consumer demand. The data is volatile month-to-month, so economists often look at the three-month moving average for trends.",
       "change": "",
-      "newMonth": true,
+      "newMonth": false,
       "releaseTimeISO": "2026-10-15T14:00:00Z",
       "releaseTimeZone": "America/New_York",
       "2024": {
@@ -2487,7 +2487,8 @@
         "august": "35",
         "september": "32",
         "october": "29",
-        "november": "25"
+        "november": "25",
+        "december": "24"
       },
       "2025": {
         "march": "39",
@@ -2507,13 +2508,13 @@
       "color": "#e67e22",
       "agency": "NAHB",
       "name": "Housing Market Index",
-      "lastUpdated": "2026-12-11T19:15:26Z",
+      "lastUpdated": "2026-12-16T16:09:19Z",
       "releaseDay": 18,
       "url": "https://www.nahb.org/news-and-economics/housing-economics/indices/housing-market-index",
       "change": "",
       "explanation": "The NAHB/Wells Fargo Housing Market Index measures homebuilder confidence in the market for newly built single-family homes. Based on a monthly survey of NAHB members, the index ranges from 0-100, with scores above 50 indicating more builders view conditions as good than poor. The survey includes three components: current sales conditions, sales expectations for the next six months, and traffic of prospective buyers. The HMI is a leading indicator of housing market health, often predicting changes in housing starts and new home sales. The index is seasonally adjusted and has historically correlated well with future housing market activity.",
-      "newMonth": false,
-      "releaseTimeISO": "2026-12-11T19:15:26Z",
+      "newMonth": true,
+      "releaseTimeISO": "2026-12-16T16:09:19Z",
       "releaseTimeZone": "America/New_York"
     },
     {
@@ -3724,10 +3725,11 @@
         "april": "101.6",
         "may": "101.8",
         "june": "102.0",
-        "july": "102.2",
-        "august": "102.06",
+        "july": "102.3",
+        "august": "102.24",
         "september": "103",
-        "october": "102"
+        "october": "102",
+        "november": "102"
       },
       "2025": {
         "april": "100.8",
@@ -3747,13 +3749,13 @@
       "color": "#2ecc71",
       "agency": "FRED",
       "name": "Industrial Production Index",
-      "lastUpdated": "2026-11-24T18:10:22Z",
+      "lastUpdated": "2026-12-16T16:03:28Z",
       "releaseDay": 15,
       "url": "https://fred.stlouisfed.org/series/INDPRO",
       "source_url": "https://www.federalreserve.gov/releases/g17/current/",
       "change": "",
       "explanation": "The Industrial Production Index (IPI) measures the real output of manufacturing, mining, electric and gas utilities, and other industrial sectors. Published by the Federal Reserve, it's a key indicator of economic activity and industrial capacity utilization. The index is seasonally adjusted and expressed as a percentage of real output relative to a base year (currently 2017=100). Changes in the index reflect both cyclical and structural shifts in the economy. The manufacturing component is particularly watched as a leading indicator of economic health. The report also includes capacity utilization rates, which measure how much of the nation's industrial capacity is being used.",
-      "newMonth": false,
+      "newMonth": true,
       "releaseTimeISO": "2026-10-15T15:00:00Z",
       "releaseTimeZone": "America/New_York",
       "2024": {
@@ -4175,20 +4177,21 @@
         "may": "76.9",
         "june": "77.0",
         "july": "77.1",
-        "august": "76.8",
-        "september": "77.2",
-        "october": "77"
+        "august": "77.0",
+        "september": "77.3",
+        "october": "77",
+        "november": "77"
       },
       "category": "Business Indicators",
       "color": "#2ecc71",
       "agency": "FRED",
       "name": "Capacity Utilization",
-      "lastUpdated": "2026-11-24T18:10:22Z",
+      "lastUpdated": "2026-12-16T16:03:28Z",
       "releaseDay": 15,
       "url": "https://fred.stlouisfed.org/series/TCU",
       "change": "",
       "explanation": "The capacity utilization rate for total industry (including manufacturing, mining, and utilities), published by the Federal Reserve. It measures the percentage of available resources being used to produce goods and services, serving as a key indicator of economic slack and inflationary pressure.",
-      "newMonth": false,
+      "newMonth": true,
       "releaseTimeISO": "2026-10-15T15:00:00Z",
       "releaseTimeZone": "America/New_York",
       "2025": {
@@ -4305,13 +4308,13 @@
       "color": "#9b59b6",
       "agency": "S&P / Multpl",
       "name": "S&P 500 P/E Ratio",
-      "lastUpdated": "2026-12-16T08:49:47Z",
+      "lastUpdated": "2026-12-16T16:09:21Z",
       "releaseDay": 0,
       "url": "https://historyofmarket.com/sp500/pe-by-year",
       "change": "",
       "explanation": "The S&P 500 Price-to-Earnings (P/E) ratio measures the index price divided by the aggregate earnings of its constituent companies. It is a key valuation metric for U.S. equities. Historical extremes: 1973 peak of 18.0x before the bear market, 1975 trough of 8.0x during the recession. The long-term average is approximately 16x. Current level of 24x suggests elevated valuations relative to history.",
       "newMonth": true,
-      "releaseTimeISO": "2026-12-16T08:49:47Z",
+      "releaseTimeISO": "2026-12-16T16:09:21Z",
       "releaseTimeZone": "America/New_York",
       "2026": {
         "january": "29.65",
@@ -4324,7 +4327,7 @@
         "september": "27.76",
         "october": "24.90",
         "november": "24.13",
-        "december": "23.14"
+        "december": "23.32"
       },
       "2025": {
         "january": "28.16",

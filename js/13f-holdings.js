@@ -4,14 +4,26 @@ let firmData = null;
 let allHoldings = [];
 let firmShortNames = [];
 let previousData = {};
+let firmHoldingsLoaded = new Set();
+let firmHoldingsRequests = new Map();
 
 async function load13FData() {
     try {
         const data = await Services.dataService.fetchJSON('json/13f-holdings.json');
         firmData = data.firms;
-        allHoldings = data.holdings;
+        allHoldings = Array.isArray(data.holdings) ? data.holdings : [];
         previousData = data.previous || {};
         firmShortNames = data.firms.map(f => f.shortName);
+        firmHoldingsLoaded = new Set();
+        firmHoldingsRequests = new Map();
+        // Firms whose summary already carries every holding need no extra fetch.
+        firmData.forEach((firm, pos) => {
+            const actualIndex = firm.firmIndex !== undefined ? firm.firmIndex : pos;
+            const summaryCount = allHoldings.filter(h => h.firmIndex === actualIndex).length;
+            if (typeof firm.holdingCount === 'number' && summaryCount >= firm.holdingCount) {
+                firmHoldingsLoaded.add(actualIndex);
+            }
+        });
         initializeFirmCards();
     } catch (error) {
         console.error('Could not load 13F holdings data:', error);
@@ -154,7 +166,8 @@ function closeAllOwnershipExplanations() {
 function holdingChange(holding, priorSnapshot) {
     if (!priorSnapshot) return null;
 
-    const prior = holding.cusip ? priorSnapshot.holdings[holding.cusip] : null;
+    const priorKey = holding.cusip || holding.ticker;
+    const prior = priorKey ? priorSnapshot.holdings[priorKey] : null;
     if (!prior) {
         return { label: 'NEW', className: 'change-new', title: 'New position this quarter' };
     }
@@ -208,7 +221,8 @@ function buildHoldingItem(holding, priorSnapshot, index) {
     `;
 }
 
-function createFirmCardHTML(firmIdx, firmName, totalValue, firmHoldings, description) {
+function createFirmCardHTML(firmIdx, firmName, totalValue, firmHoldings, description, totalHoldingCount) {
+    const holdingCount = typeof totalHoldingCount === 'number' ? totalHoldingCount : firmHoldings.length;
     const topPositions = firmHoldings.slice(0, 5);
     const concentrationPct = topPositions.reduce((sum, h) => sum + h.pct, 0);
     const priorSnapshot = getPriorSnapshot(firmIdx);
@@ -292,8 +306,8 @@ function createFirmCardHTML(firmIdx, firmName, totalValue, firmHoldings, descrip
                         </div>
                         <div class="empty-state-text">No holdings match this filter</div>
                     </div>
-                    <div class="firm-show-more" style="display: ${firmHoldings.length > 13 ? 'flex' : 'none'};">
-                        <button class="firm-show-more-btn" data-firm="${firmIdx}" aria-expanded="false">Show more (${Math.max(0, firmHoldings.length - 13)})</button>
+                    <div class="firm-show-more" style="display: ${holdingCount > 13 ? 'flex' : 'none'};">
+                        <button class="firm-show-more-btn" data-firm="${firmIdx}" aria-expanded="false">Show more (${Math.max(0, holdingCount - 13)})</button>
                     </div>
                 </div>
             </div>
@@ -324,18 +338,26 @@ function initializeFirmCards() {
 
     for (let sortIdx = 0; sortIdx < sortedFirmIndices.length; sortIdx++) {
         const firmIdx = sortedFirmIndices[sortIdx];
-        const firmHoldings = allHoldings.filter(h => h.firmIndex === firmIdx).sort((a, b) => b.value - a.value);
+        const firmMeta = firmData[firmIdx];
+        const actualIndex = firmMeta.firmIndex !== undefined ? firmMeta.firmIndex : firmIdx;
+        let firmHoldings = allHoldings
+            .filter(h => h.firmIndex === actualIndex)
+            .sort((a, b) => b.value - a.value);
 
         if (firmHoldings.length === 0) continue;
 
-        const totalValue = firmHoldings.reduce((sum, h) => sum + h.value, 0);
-        const description = firmData && firmData[firmIdx] ? firmData[firmIdx].description : '';
-        const priorSnapshot = getPriorSnapshot(firmIdx);
+        let totalHoldingCount = typeof firmMeta.holdingCount === 'number'
+            ? firmMeta.holdingCount
+            : firmHoldings.length;
+        const totalValue = typeof firmMeta.totalValue === 'number'
+            ? firmMeta.totalValue
+            : firmHoldings.reduce((sum, h) => sum + h.value, 0);
+        const description = firmMeta.description || '';
 
         const card = document.createElement('div');
         card.className = 'indicator';
         card.setAttribute('data-indicator-name', firmShortNames[firmIdx]);
-        card.innerHTML = createFirmCardHTML(firmIdx, firmShortNames[firmIdx], totalValue, firmHoldings, description);
+        card.innerHTML = createFirmCardHTML(firmIdx, firmShortNames[firmIdx], totalValue, firmHoldings, description, totalHoldingCount);
         container.appendChild(card);
 
         // Per-card info button toggle for institutional ownership explanation
@@ -372,6 +394,40 @@ function initializeFirmCards() {
         const sortToggle = card.querySelector('.firm-sort-toggle');
         const statusLive = card.querySelector('.firm-status-live');
 
+        function ensureFirmHoldingsLoaded() {
+            if (firmHoldings.length >= totalHoldingCount || firmHoldingsLoaded.has(actualIndex)) {
+                firmHoldingsLoaded.add(actualIndex);
+                return Promise.resolve(true);
+            }
+            if (firmHoldingsRequests.has(actualIndex)) {
+                return firmHoldingsRequests.get(actualIndex);
+            }
+            const file = firmMeta.holdingsFile || `json/13f-holdings/${actualIndex}.json`;
+            const request = Services.dataService.fetchJSON(file).then(payload => {
+                const rows = Array.isArray(payload.holdings) ? payload.holdings.slice() : [];
+                if (rows.length) {
+                    firmHoldings = rows.sort((a, b) => b.value - a.value);
+                    totalHoldingCount = rows.length;
+                }
+                if (payload.previous) {
+                    previousData[firmMeta.name] = payload.previous;
+                }
+                firmHoldingsLoaded.add(actualIndex);
+                firmHoldingsRequests.delete(actualIndex);
+                return true;
+            }).catch(error => {
+                firmHoldingsRequests.delete(actualIndex);
+                console.error(`Could not load holdings for ${firmMeta.shortName || firmMeta.name}:`, error);
+                return false;
+            });
+            firmHoldingsRequests.set(actualIndex, request);
+            return request;
+        }
+
+        function refreshWithFullHoldings() {
+            ensureFirmHoldingsLoaded().then(() => updateFirmDisplay());
+        }
+
         function toggleHoldingHighlight(item) {
             const isHighlighted = item.classList.contains('highlighted');
             holdingsList.querySelectorAll('.holding-item').forEach(h => {
@@ -387,6 +443,8 @@ function initializeFirmCards() {
 
         function updateFirmDisplay() {
             if (!holdingsList) return;
+
+            const priorSnapshot = getPriorSnapshot(firmIdx);
 
             // 1. Filter holdings
             let displayHoldings = [...firmHoldings];
@@ -415,6 +473,9 @@ function initializeFirmCards() {
                 holdingsList.style.display = 'flex';
                 if (emptyState) emptyState.style.display = 'none';
 
+                const totalForFilter = firmState.filter === 'all'
+                    ? Math.max(displayHoldings.length, totalHoldingCount)
+                    : displayHoldings.length;
                 const showCount = firmState.showMore ? displayHoldings.length : Math.min(13, displayHoldings.length);
                 const visibleHoldings = displayHoldings.slice(0, showCount);
 
@@ -423,9 +484,9 @@ function initializeFirmCards() {
 
                 // Show/hide "Show more" button
                 if (showMoreDiv && showMoreBtn) {
-                    if (displayHoldings.length > 13) {
+                    if (totalForFilter > 13) {
                         showMoreDiv.style.display = 'flex';
-                        showMoreBtn.textContent = firmState.showMore ? 'Show less' : `Show more (${displayHoldings.length - 13})`;
+                        showMoreBtn.textContent = firmState.showMore ? 'Show less' : `Show more (${totalForFilter - 13})`;
                         showMoreBtn.setAttribute('aria-expanded', firmState.showMore ? 'true' : 'false');
                     } else {
                         showMoreDiv.style.display = 'none';
@@ -434,7 +495,7 @@ function initializeFirmCards() {
 
                 if (statusLive) {
                     const filterText = firmState.filter === 'all' ? '' : firmState.filter + ' ';
-                    statusLive.textContent = `Showing ${showCount} of ${displayHoldings.length} ${filterText}holdings, sorted by ${sortLabels[firmState.sort]}`;
+                    statusLive.textContent = `Showing ${showCount} of ${totalForFilter} ${filterText}holdings, sorted by ${sortLabels[firmState.sort]}`;
                 }
             }
 
@@ -457,7 +518,7 @@ function initializeFirmCards() {
             btn.addEventListener('click', () => {
                 firmState.filter = btn.dataset.filter;
                 firmState.showMore = false; // Reset show more when filtering
-                updateFirmDisplay();
+                refreshWithFullHoldings();
             });
         });
 
@@ -467,7 +528,7 @@ function initializeFirmCards() {
                 const currentIndex = sortOptions.indexOf(firmState.sort);
                 const nextIndex = (currentIndex + 1) % sortOptions.length;
                 firmState.sort = sortOptions[nextIndex];
-                updateFirmDisplay();
+                refreshWithFullHoldings();
             });
         }
 
@@ -475,7 +536,7 @@ function initializeFirmCards() {
         if (showMoreBtn) {
             showMoreBtn.addEventListener('click', () => {
                 firmState.showMore = !firmState.showMore;
-                updateFirmDisplay();
+                refreshWithFullHoldings();
             });
         }
 

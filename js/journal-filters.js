@@ -3,21 +3,33 @@
 (function() {
     'use strict';
 
+    const FILTER_ICONS = {
+        list: '<svg class="filter-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" x2="21" y1="6" y2="6"></line><line x1="8" x2="21" y1="12" y2="12"></line><line x1="8" x2="21" y1="18" y2="18"></line><line x1="3" x2="3.01" y1="6" y2="6"></line><line x1="3" x2="3.01" y1="12" y2="12"></line><line x1="3" x2="3.01" y1="18" y2="18"></line></svg>',
+        film: '<svg class="filter-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M7 3v18"></path><path d="M3 7.5h4"></path><path d="M3 12h18"></path><path d="M3 16.5h4"></path><path d="M17 3v18"></path><path d="M17 7.5h4"></path><path d="M17 16.5h4"></path></svg>',
+        book: '<svg class="filter-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path></svg>',
+        mic: '<svg class="filter-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" x2="12" y1="19" y2="22"></line></svg>',
+        music: '<svg class="filter-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>',
+        feather: '<svg class="filter-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.67 19a2 2 0 0 0 1.416-.588l6.154-6.172a6 6 0 0 0-8.49-8.49L5.586 9.914A2 2 0 0 0 5 11.328V18a1 1 0 0 0 1 1z"></path><path d="M16 8 2 22"></path><path d="M17.5 15H9"></path></svg>',
+        video: '<svg class="filter-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"></path><rect x="2" y="6" width="14" height="12" rx="2"></rect></svg>',
+        scale: '<svg class="filter-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path><path d="M7 21h10"></path><path d="M12 3v18"></path><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"></path></svg>',
+        search: '<svg class="filter-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>'
+    };
+
     const PILLARS = [
-        { id: 'all', name: 'All', icon: '<i data-lucide="list" class="filter-icon"></i>' }
+        { id: 'all', name: 'All', icon: FILTER_ICONS.list }
     ];
 
     const MEDIA_FILTERS = [
-        { id: 'movie', name: 'Movies', icon: '<i data-lucide="film" class="filter-icon"></i>', tags: ['movie', 'film'] },
-        { id: 'book', name: 'Books', icon: '<i data-lucide="book" class="filter-icon"></i>', tags: ['book', 'books'] },
-        { id: 'podcast', name: 'Podcasts', icon: '<i data-lucide="mic" class="filter-icon"></i>', tags: ['podcast'] },
-        { id: 'song', name: 'Music', icon: '<i data-lucide="music" class="filter-icon"></i>', tags: ['song', 'music'] },
-        { id: 'poem', name: 'Poems', icon: '<i data-lucide="feather" class="filter-icon"></i>', tags: ['poem', 'poems', 'poetry', 'verse'] },
-        { id: 'video', name: 'Videos', icon: '<i data-lucide="video" class="filter-icon"></i>', tags: ['video'] }
+        { id: 'movie', name: 'Movies', icon: FILTER_ICONS.film, tags: ['movie', 'film'] },
+        { id: 'book', name: 'Books', icon: FILTER_ICONS.book, tags: ['book', 'books'] },
+        { id: 'podcast', name: 'Podcasts', icon: FILTER_ICONS.mic, tags: ['podcast'] },
+        { id: 'song', name: 'Music', icon: FILTER_ICONS.music, tags: ['song', 'music'] },
+        { id: 'poem', name: 'Poems', icon: FILTER_ICONS.feather, tags: ['poem', 'poems', 'poetry', 'verse'] },
+        { id: 'video', name: 'Videos', icon: FILTER_ICONS.video, tags: ['video'] }
     ];
 
     const TAG_FILTERS = [
-        { id: 'scotus', name: 'SCOTUS', icon: '<i data-lucide="scale" class="filter-icon"></i>', tag: 'scotus' }
+        { id: 'scotus', name: 'SCOTUS', icon: FILTER_ICONS.scale, tag: 'scotus' }
     ];
 
     const MEDIA_TAG_SETS = MEDIA_FILTERS.reduce((acc, filter) => {
@@ -308,7 +320,7 @@
             buttonsContainer.appendChild(btn);
         });
 
-        searchToggleBtn = createFilterBtn('search', '<i data-lucide="search" class="filter-icon"></i>', 'Search');
+        searchToggleBtn = createFilterBtn('search', FILTER_ICONS.search, 'Search');
         searchToggleBtn.dataset.category = 'search';
         searchToggleBtn.setAttribute('aria-expanded', 'false');
         searchToggleBtn.setAttribute('aria-controls', 'searchBar');
@@ -349,10 +361,6 @@
             updateFilterButtonStates();
             updateSearchUI();
             filterJournalEntries();
-
-            if (typeof lucide !== 'undefined') {
-                lucide.createIcons();
-            }
         });
 
         const clearTagBtn = document.getElementById('clearActiveTagBtn');
@@ -446,10 +454,6 @@
         updateFilterButtonStates();
         updateSearchUI();
         filterJournalEntries();
-
-        if (typeof lucide !== 'undefined') {
-            lucide.createIcons();
-        }
     }
 
     function initJournalFilters() {

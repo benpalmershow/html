@@ -43,6 +43,7 @@ jobs:
         run: |
           python3 -m json.tool json/13f-holdings.json > /dev/null
           python3 -m json.tool json/13f-ticker-map.json > /dev/null
+          for f in json/13f-holdings/*.json; do python3 -m json.tool "$f" > /dev/null; done
 
       - name: Record fetch status
         if: always()
@@ -59,7 +60,7 @@ jobs:
         uses: ./.github/actions/commit-changes
         with:
           message: "chore: refresh 13F holdings from SEC EDGAR [skip ci]"
-          files: json/13f-holdings.json json/13f-ticker-map.json json/fetch-status.json
+          files: json/13f-holdings.json json/13f-holdings json/13f-ticker-map.json json/fetch-status.json
 
       - name: Upload logs on failure
         if: failure()

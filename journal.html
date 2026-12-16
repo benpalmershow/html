@@ -184,11 +184,12 @@
     </button>
   </dialog>
 
-  <script src="js/markdown.js?v=20261206i"></script>
+  <script src="js/markdown.js?v=20261206i" defer></script>
   <script src="js/chart-renderer.js?v=20261206l" defer></script>
   <script>
     (function () {
       'use strict';
+      function boot() {
       const feed = document.getElementById('feed');
       const emptyEl = document.getElementById('empty');
       const loadMore = document.getElementById('load-more');
@@ -985,6 +986,13 @@ footer.classList.add('has-source');
           emptyEl.style.display = 'none';
           loadMore.style.display = 'none';
         });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot, { once: true });
+      } else {
+        boot();
+      }
     })();
   </script>
    <!-- Inline Footer (available without JavaScript) -->
@@ -1018,6 +1026,5 @@ footer.classList.add('has-source');
    </footer>
    <script src="js/back-to-top.js" data-threshold="300" data-duration="400" data-label="Back to top" data-position="right" defer></script>
    <script src="js/journal-filters.js" defer></script>
-   <script src="js/lucide-loader.js" defer></script>
   </body>
 </html>

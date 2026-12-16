@@ -615,6 +615,13 @@ async function fetchFinancialData() {
             const configuredTickers = getConfiguredTickers(tickerConfig);
             const earningsIndicators = convertEarningsToIndicators(earningsData.earnings, configuredTickers);
             data.indices = data.indices.filter(item => item.category !== 'Earnings');
+            if (earningsIndicators.length > 0) {
+                try {
+                    await loadScriptOnce('js/earnings-cards.js?v=20261215');
+                } catch (err) {
+                    console.error('Failed to load earnings cards script:', err);
+                }
+            }
             data.indices.push(...earningsIndicators);
         }
 
@@ -1004,6 +1011,24 @@ function setActiveFilter(category, preserveIndicator = false) {
     when they scroll into view.
     ========================================= */
 
+const _scriptLoads = {};
+function loadScriptOnce(src) {
+    if (_scriptLoads[src]) return _scriptLoads[src];
+    if (document.querySelector(`script[src="${src}"]`)) {
+        _scriptLoads[src] = Promise.resolve();
+        return _scriptLoads[src];
+    }
+    _scriptLoads[src] = new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = src;
+        script.defer = true;
+        script.onload = () => resolve();
+        script.onerror = () => reject(new Error(`Failed to load ${src}`));
+        document.head.appendChild(script);
+    });
+    return _scriptLoads[src];
+}
+
 function setupLazySectionLoad(sectionId, loader) {
     const section = document.getElementById(sectionId);
     if (!section) return;
@@ -1014,7 +1039,7 @@ function setupLazySectionLoad(sectionId, loader) {
             if (entry.isIntersecting && !loaded.value) {
                 loaded.value = true;
                 observer.unobserve(section);
-                loader();
+                Promise.resolve(loader()).catch(err => console.error('Lazy section load failed:', err));
             }
         });
     }, { rootMargin: '200px', threshold: 0.01 });
@@ -1022,15 +1047,20 @@ function setupLazySectionLoad(sectionId, loader) {
     observer.observe(section);
 }
 
-function ensureLoad13F() {
+async function ensureLoad13F() {
     if (DashboardState.is13FLoaded()) {
-        if (Array.isArray(window.firmData) ? false : false) {} // no-op
         if (typeof firmData !== 'undefined' && Array.isArray(firmData) && typeof initializeFirmCards === 'function') {
             initializeFirmCards();
         }
         return;
     }
     DashboardState.mark13FLoaded();
+    try {
+        await loadScriptOnce('js/13f-holdings.js?v=20260816');
+    } catch (err) {
+        console.error(err);
+        return;
+    }
     if (typeof load13FData === 'function') load13FData();
 }
 
@@ -1039,15 +1069,22 @@ function ensureLoad13F() {
    ========================================= */
 
 let _fecLoaded = false;
-function ensureLoadFEC() {
+async function ensureLoadFEC() {
     if (_fecLoaded) {
         const fecContainer = document.getElementById('fecCardsContainer');
         if (fecContainer && fecContainer.children.length === 0) {
+            try { await loadScriptOnce('js/fec-data.js?v=20261019'); } catch (err) { console.error(err); return; }
             if (typeof loadFECData === 'function') loadFECData();
         }
         return;
     }
     _fecLoaded = true;
+    try {
+        await loadScriptOnce('js/fec-data.js?v=20261019');
+    } catch (err) {
+        console.error(err);
+        return;
+    }
     if (typeof loadFECData === 'function') loadFECData();
 }
 

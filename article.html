@@ -369,6 +369,13 @@
             .catch(() => renderError('The article file could not be loaded.'));
         })
         .catch(() => renderError('The article index could not be loaded.'));
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot, { once: true });
+      } else {
+        boot();
+      }
     })();
   </script>
   <script src="/js/component-loaders.js?v=20260816" defer></script>

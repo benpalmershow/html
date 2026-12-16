@@ -61,7 +61,6 @@
   <meta name="theme-color" content="#2c5f5a">
 
   <!-- Preconnect to external domains - CRITICAL for performance -->
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="preconnect" href="https://d28hgpri8am2if.cloudfront.net">
 
    <!-- Typography System Fonts (self-hosted) -->
@@ -106,15 +105,6 @@
   <link rel="stylesheet" href="css/components/footer.css?v=20260816">
   <!-- Force a style resolution so the @view-transition opt-in is set before first paint (avoids aborted-transition console errors) -->
   <script>getComputedStyle(document.documentElement).color</script>
-
-  <!-- Preconnect for Font Awesome CDN -->
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-  <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
-
-  <!-- Font Awesome - load async -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-    integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
-    crossorigin="anonymous" referrerpolicy="no-referrer" media="print" onload="this.media='all'">
 
   <title>Media - Howdy, Stranger</title>
 
@@ -187,25 +177,20 @@
       font-size: 1.2rem;
     }
 
-    .fa-spinner {
+    .media-spinner {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      border: 2px solid currentColor;
+      border-top-color: transparent;
+      border-radius: 50%;
       animation: spin 1s linear infinite;
     }
 
-     /* Font optimization */
-    @font-face {
-      font-family: 'FontAwesome';
-      src: url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/webfonts/fa-solid-900.woff2') format('woff2');
-      font-weight: 900;
-      font-display: swap;
-      size-adjust: 95%;
-    }
-
-    @font-face {
-      font-family: 'FontAwesome Brands';
-      src: url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/webfonts/fa-brands-400.woff2') format('woff2');
-      font-weight: 400;
-      font-display: swap;
-      size-adjust: 95%;
+    @media (prefers-reduced-motion: reduce) {
+      .media-spinner {
+        animation-duration: 3s;
+      }
     }
 </style>
 </head>

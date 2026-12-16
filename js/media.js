@@ -47,6 +47,39 @@
         rss: 'rss-link'
     };
 
+    // Map legacy Font Awesome classes stored in media.json to Lucide icon names.
+    const LINK_ICON_NAMES = {
+        'fa-youtube': 'youtube',
+        'fa-spotify': 'music-2',
+        'fa-apple': 'apple',
+        'fa-amazon': 'shopping-cart',
+        'fa-x-twitter': 'x',
+        'fa-bookmark': 'bookmark',
+        'fa-file-lines': 'file-text',
+        'fa-file-pdf': 'file-text',
+        'fa-file-text': 'file-text',
+        'fa-folder-open': 'folder-open',
+        'fa-music': 'music',
+        'fa-arrow-right': 'arrow-right',
+        'fa-magnet': 'magnet',
+        'fa-guitar': 'guitar',
+        'fa-crow': 'bird',
+        'fa-tower-observation': 'tower-control',
+        'fa-dragon': 'flame',
+        'fa-balance-scale': 'scale',
+        'fa-book': 'book',
+        'fa-film': 'film',
+        'fa-gavel': 'gavel',
+        'fa-microphone': 'mic',
+        'fa-podcast': 'podcast'
+    };
+
+    function getLinkIconName(iconClass) {
+        const icon = String(iconClass || '');
+        const key = Object.keys(LINK_ICON_NAMES).find(name => icon.includes(name));
+        return key ? LINK_ICON_NAMES[key] : 'link';
+    }
+
     const MEDIA_TYPE_ICONS = {
         'podcast': 'mic',
         'playlist': 'list',
@@ -589,8 +622,8 @@
 
                 if (isXLink) {
                     linkEl.innerHTML = X_LINK_SVG;
-                } else if (link.icon) {
-                    linkEl.innerHTML = `<i class="${link.icon}"></i>`;
+                } else {
+                    linkEl.innerHTML = `<i data-lucide="${getLinkIconName(link.icon)}"></i>`;
                 }
                 
                 addActionToTop(linkEl);
@@ -748,7 +781,7 @@
     }
 
     function getMediaTypeIcon(mediaType) {
-        return MEDIA_TYPE_ICONS[mediaType] || 'fas fa-file-alt';
+        return MEDIA_TYPE_ICONS[mediaType] || 'file-text';
     }
 
     function parseDateString(dateString) {

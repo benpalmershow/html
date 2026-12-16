@@ -268,7 +268,16 @@ async function loadLatestMedia(limit = LIMITS.media) {
 
     // Get icon for media type, fallback to item.icon if available, then default
     const mediaType = (item.mediaType || '').toLowerCase();
-    const iconName = MEDIA_CATEGORY_ICONS[mediaType] || (item.icon ? item.icon.replace('fas fa-', '').replace('fab fa-', '') : 'play-circle');
+    const legacyIconNames = {
+      'fas fa-podcast': 'mic',
+      'fas fa-gavel': 'gavel',
+      'fas fa-microphone': 'mic',
+      'fas fa-music': 'music',
+      'fas fa-book': 'book',
+      'fas fa-balance-scale': 'scale',
+      'fas fa-film': 'film'
+    };
+    const iconName = MEDIA_CATEGORY_ICONS[mediaType] || legacyIconNames[item.icon] || 'play-circle';
     const iconHtml = `<i data-lucide="${iconName}" class="media-bullet-icon"></i>`;
 
     // Calculate time ago
@@ -486,17 +495,14 @@ async function initOnePager() {
     }, 2500); // 2s animation + buffer
   }
 
-  // Load data with yielding between operations to reduce blocking
-  await loadLatestWorldCup();
+  // Load independent data in parallel to reduce total wait time.
+  await Promise.all([
+    loadLatestWorldCup(),
+    loadLatestJournal(),
+    loadLatestMedia(),
+    loadLatestFinancials()
+  ]);
   await yieldToMain();
-  
-  await loadLatestJournal();
-  await yieldToMain();
-  
-  await loadLatestMedia();
-  await yieldToMain();
-  
-  await loadLatestFinancials();
 
   const params = new URLSearchParams(window.location.search);
   if (params.get('autoprint') === '1') {

@@ -335,7 +335,7 @@ SOURCE_REGISTRY = {
         "source": "ism",
         "api_id": None,
         "implemented": False,
-        "note": "ISM Manufacturing PMI may require subscription.",
+        "note": "Now covered by scripts/fetch_ism_manufacturing_pmi.py — ISM Manufacturing PMI via Helious keyless API at https://api.helious.io/v1/series/ism-manufacturing. No API key required.",
     },
     "services-pmi": {
         "agency": "ISM",

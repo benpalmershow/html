@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-16T16:09:19Z",
+  "lastUpdated": "2026-12-16T20:20:26Z",
   "indices": [
     {
       "id": "consumer-sentiment",
@@ -3538,7 +3538,9 @@
         "june": "53.3",
         "july": "55.6",
         "august": "54.6",
-        "september": "54.5"
+        "september": "54.5",
+        "november": "55.4",
+        "october": "55.5"
       },
       "2025": {
         "march": "49",
@@ -3556,14 +3558,14 @@
       "color": "#2ecc71",
       "agency": "ISM",
       "name": "Manufacturing PMI",
-      "lastUpdated": "2026-10-01T15:00:00Z",
+      "lastUpdated": "2026-12-16T20:20:26Z",
       "releaseDay": 1,
       "url": "https://www.ismworld.org/supply-management-news-and-reports/reports/ism-pmi-reports",
       "change": "",
       "explanation": "The ISM Manufacturing PMI (Purchasing Managers' Index) is a monthly economic indicator based on a survey of purchasing managers at more than 300 manufacturing firms. A reading above 50 indicates expansion in the manufacturing sector, while below 50 indicates contraction. The index is calculated from five major survey components: new orders, inventory levels, production, supplier deliveries, and employment. The manufacturing sector is often seen as a leading indicator of overall economic health, as it responds quickly to changes in demand and business conditions. The report also includes price pressure indicators and order backlogs, providing insights into supply chain conditions and future production activity.",
       "releaseTimeISO": "2026-10-01T15:00:00Z",
       "releaseTimeZone": "America/New_York",
-      "newMonth": false
+      "newMonth": true
     },
     {
       "id": "composite-pmi-flash",

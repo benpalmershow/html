@@ -943,15 +943,10 @@ footer.classList.add('has-source');
         if (e.target.closest('.entry-head.has-toggle')) setTimeout(updateToggleAllLabel, 0);
       }, true);
 
-      Promise.all([
-        fetch('json/journal.json').then(response => response.ok ? response.json() : Promise.reject(response.status)),
-        fetch('json/journal-tags.json')
-          .then(response => response.ok ? response.json() : {})
-          .catch(() => ({}))
-      ])
-        .then(([data, tags]) => {
+      fetch('json/journal.json').then(response => response.ok ? response.json() : Promise.reject(response.status))
+        .then((data) => {
           allDays = Array.isArray(data) ? data : [];
-          journalTags = tags && typeof tags === 'object' ? tags : {};
+          journalTags = {};
           computeNewEntries();
           const loadingEl = document.getElementById('feed-loading');
           if (loadingEl) loadingEl.style.display = 'none';

@@ -70,8 +70,8 @@ def main():
         updates.setdefault(y, {})[MONTH_MAP[m]] = f"{n:,}"
 
     if not updates:
-        logger.error("No ADP data found for recent years")
-        sys.exit(1)
+        logger.warning("No ADP data found for recent years; FRED may not have published yet. Skipping write.")
+        return
 
     data = load_json(FINANCIALS_PATH)
     indicator = find_indicator(data, "private-employment", "ADP")

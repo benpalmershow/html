@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /**
  * Watch markdown sources and regenerate the generated indexes
- * (json/journal-tags.json, json/article-index.json, RSS/sitemaps)
+ * (json/journal.json tags, json/article-index.json, RSS/sitemaps)
  * whenever a frontmatter field such as `tags` changes.
  *
- * journal.html renders tags from json/journal-tags.json, not from the
- * .md files directly, so editing frontmatter without regenerating leaves
- * stale tags in the preview. Run this alongside the local static server:
+ * journal.html reads tags embedded in json/journal.json, so editing
+ * frontmatter without regenerating leaves stale tags in the preview.
+ * Run this alongside the local static server:
  *   npm run watch:content
  *   python3 -m http.server 8000
  */

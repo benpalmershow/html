@@ -31,7 +31,7 @@ Standardize the creation and publishing of journal entries on the Howdy, Strange
 ## Video sources
 - YouTube is preferred but not required. Non-YouTube sources (Vimeo, direct MP4, etc.) are acceptable when no recent relevant YouTube video exists.
 - Embed convention may need adjustment for non-YouTube iframes.
-- Tags canonical in frontmatter; synced to `json/journal-tags.json`.
+- Tags canonical in frontmatter; synced into `json/journal.json`.
 - Categories: economy, policy, trade, society, dispatches.# Video Fetcher PRD
 
 ## Goal

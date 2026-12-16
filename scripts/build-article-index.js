@@ -18,7 +18,6 @@ const ROOT = path.join(__dirname, '..');
 const SITE_URL = 'https://howdystranger.net';
 const INDEX_FILE = path.join(ROOT, 'json/article-index.json');
 const SEARCH_FILE = path.join(ROOT, 'json/journal-search.json');
-const TAG_FILE = path.join(ROOT, 'json/journal-tags.json');
 const JOURNAL_FILE = path.join(ROOT, 'json/journal.json');
 const SEARCH_SNIPPET_LIMIT = 800;
 
@@ -245,10 +244,14 @@ function syncJournalTags() {
         if (tags !== null) tagsByFile[entry.file] = tags;
       }
 
-      // Tags are canonical in markdown frontmatter. Keep the journal feed lean
-      // by removing any duplicated tags from file-backed entries.
-      if (entry.tags !== undefined) {
-        delete entry.tags;
+      if (tags === null) return;
+
+      // Tags are canonical in markdown frontmatter; embed them in journal.json
+      // so the client doesn't need a separate tags manifest request.
+      const current = Array.isArray(entry.tags) ? entry.tags : [];
+      const same = current.length === tags.length && current.every((v, i) => v === tags[i]);
+      if (!same) {
+        entry.tags = tags;
         updated++;
       }
     });
@@ -258,7 +261,10 @@ function syncJournalTags() {
     fs.writeFileSync(JOURNAL_FILE, JSON.stringify(journal, null, 2) + '\n', 'utf8');
   }
 
-  fs.writeFileSync(TAG_FILE, JSON.stringify(tagsByFile) + '\n', 'utf8');
+  const legacyTagFile = path.join(ROOT, 'json/journal-tags.json');
+  if (fs.existsSync(legacyTagFile)) {
+    fs.unlinkSync(legacyTagFile);
+  }
 
   return { updated, files: cache.size, tagsByFile };
 }
@@ -333,7 +339,7 @@ function buildSearchIndex(journalLookup) {
 function main() {
   const synced = syncJournalTags();
   if (synced.updated) {
-    console.log(`Removed duplicated tags from ${synced.updated} journal entries.`);
+    console.log(`Embedded tags into ${synced.updated} journal entries.`);
   }
 
   const journalLookup = buildJournalLookup();
@@ -383,7 +389,7 @@ function main() {
 
   console.log(`Indexed ${records.length} articles in ${path.relative(ROOT, INDEX_FILE)}`);
   console.log(`Indexed ${Object.keys(searchIndex).length} journal sources in ${path.relative(ROOT, SEARCH_FILE)}`);
-  console.log(`Wrote ${Object.keys(synced.tagsByFile || {}).length} file tag maps in ${path.relative(ROOT, TAG_FILE)}`);
+  console.log(`Embedded tags for ${Object.keys(synced.tagsByFile || {}).length} journal sources in ${path.relative(ROOT, JOURNAL_FILE)}`);
   if (skipped.length) {
     console.log(`Skipped ${skipped.length} short articles (ARTICLE_MIN_WORDS=${MIN_WORDS}); their feed links use journal.html anchors.`);
   }
@@ -393,7 +399,7 @@ module.exports = {
   SITE_URL,
   INDEX_FILE,
   SEARCH_FILE,
-  TAG_FILE,
+  JOURNAL_FILE,
   buildJournalLookup,
   collectSources,
   buildRecord,

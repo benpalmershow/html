@@ -138,15 +138,8 @@ function validateContentIndexes() {
       const seenVideoLocations = new Map();
 
       const tagPath = path.join(ROOT, 'json/journal-tags.json');
-      let fileTags = {};
       if (fs.existsSync(tagPath)) {
-        try {
-          fileTags = JSON.parse(read(tagPath));
-        } catch (error) {
-          fail(`json/journal-tags.json is invalid JSON: ${error.message}`);
-        }
-      } else {
-        fail('json/journal-tags.json is missing (run: npm run generate:content)');
+        fail('json/journal-tags.json should not exist; tags are embedded in json/journal.json (run: npm run generate:content)');
       }
 
       journal.forEach((day, dayIndex) => {
@@ -209,15 +202,12 @@ function validateContentIndexes() {
             fail(`json/journal.json ${entryLabel} has invalid time "${entry.time}"`);
           }
           if (entry.file) {
-            if (entry.tags !== undefined) {
-              fail(`json/journal.json ${entryLabel} must not duplicate tags; tags live in ${entry.file}`);
+            if (!Array.isArray(entry.tags)) {
+              fail(`json/journal.json ${entryLabel} is missing tags; run npm run generate:content`);
             }
             const mdTags = frontmatterTags(entry.file);
-            const mapTags = Array.isArray(fileTags[entry.file]) ? fileTags[entry.file] : null;
-            if (mdTags !== null && mapTags === null) {
-              fail(`json/journal-tags.json is missing tags for ${entry.file}; run npm run generate:content`);
-            } else if (mdTags !== null && mapTags !== null && mdTags.join('|') !== mapTags.join('|')) {
-              fail(`json/journal-tags.json does not match ${entry.file}; run npm run generate:content`);
+            if (mdTags !== null && Array.isArray(entry.tags) && mdTags.join('|') !== entry.tags.join('|')) {
+              fail(`json/journal.json ${entryLabel} tags do not match ${entry.file}; run npm run generate:content`);
             }
           } else if (entry.tags !== undefined) {
             if (!Array.isArray(entry.tags) || entry.tags.some(tag => typeof tag !== 'string')) {

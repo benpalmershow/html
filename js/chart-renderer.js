@@ -32,28 +32,42 @@
     return financialDataPromise;
   }
 
-   function loadChartLibrary() {
+   function loadScript(src) {
+    return new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = src;
+      script.crossOrigin = 'anonymous';
+      script.onload = () => resolve();
+      script.onerror = () => reject(new Error(`Failed to load ${src}`));
+      document.head.appendChild(script);
+    });
+  }
+
+  function loadChartLibrary() {
     if (typeof window.Chart !== 'undefined' && typeof window.Chart.controllers !== 'undefined' && window.Chart.controllers.treemap) return Promise.resolve();
     if (!chartLibraryPromise) {
-      chartLibraryPromise = new Promise((resolve, reject) => {
-        const script = document.createElement('script');
-        script.src = 'https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js';
-        script.crossOrigin = 'anonymous';
-        script.onload = () => {
-          if (typeof window.Chart === 'undefined') {
-            reject(new Error('Chart.js loaded without exposing its Chart constructor'));
-            return;
-          }
-          const pluginScript = document.createElement('script');
-          pluginScript.src = 'https://cdn.jsdelivr.net/npm/chartjs-chart-treemap@2.3.1/dist/chartjs-chart-treemap.min.js';
-          pluginScript.crossOrigin = 'anonymous';
-          pluginScript.onload = () => resolve();
-          pluginScript.onerror = () => reject(new Error('Failed to load treemap plugin'));
-          document.head.appendChild(pluginScript);
-        };
-        script.onerror = () => reject(new Error('Failed to load Chart.js'));
-        document.head.appendChild(script);
-      });
+      chartLibraryPromise = (async () => {
+        const chartSrc = 'https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js';
+        const treemapSrc = 'https://cdn.jsdelivr.net/npm/chartjs-chart-treemap@2.3.1/dist/chartjs-chart-treemap.min.js';
+
+        if (typeof window.Chart === 'undefined') {
+          // Preload treemap while Chart.js downloads; execute treemap only after Chart is ready.
+          const preload = document.createElement('link');
+          preload.rel = 'preload';
+          preload.as = 'script';
+          preload.href = treemapSrc;
+          preload.crossOrigin = 'anonymous';
+          document.head.appendChild(preload);
+          await loadScript(chartSrc);
+        }
+
+        if (typeof window.Chart === 'undefined') {
+          throw new Error('Chart.js loaded without exposing its Chart constructor');
+        }
+        if (!window.Chart.controllers || !window.Chart.controllers.treemap) {
+          await loadScript(treemapSrc);
+        }
+      })();
     }
     return chartLibraryPromise;
   }

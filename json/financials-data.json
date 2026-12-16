@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-16T08:49:46Z",
+  "lastUpdated": "2026-12-16T14:10:48Z",
   "indices": [
     {
       "id": "consumer-sentiment",
@@ -33,7 +33,7 @@
       "color": "#9b59b6",
       "agency": "FRED",
       "name": "Consumer Sentiment",
-      "lastUpdated": "2026-12-15T18:40:54Z",
+      "lastUpdated": "2026-12-16T14:10:48Z",
       "releaseDay": 15,
       "url": "https://fred.stlouisfed.org/series/UMCSENT",
       "source_url": "https://www.sca.isr.umich.edu",
@@ -584,7 +584,7 @@
       "color": "#f39c12",
       "agency": "EIA",
       "name": "3:2:1 Crack Spread",
-      "lastUpdated": "2026-12-16T08:00:00Z",
+      "lastUpdated": "2026-12-16T14:00:00Z",
       "releaseDay": 0,
       "url": "https://www.eia.gov/todayinenergy/prices.php",
       "change": "",
@@ -2142,7 +2142,8 @@
         "july": "729.9B",
         "august": "740.5B",
         "september": "746.6B",
-        "october": "748B"
+        "october": "749B",
+        "november": "749B"
       },
       "2025": {
         "march": "695B",
@@ -2153,7 +2154,7 @@
         "august": "700.4B",
         "september": "700.6B",
         "october": "700.4B",
-        "november": "705.5B",
+        "november": "704.7B",
         "december": "706B",
         "february": "684B",
         "january": "687B"
@@ -2162,13 +2163,13 @@
       "color": "#9b59b6",
       "agency": "FRED",
       "name": "Monthly Retail Sales",
-      "lastUpdated": "2026-11-17T19:10:11Z",
+      "lastUpdated": "2026-12-16T14:10:48Z",
       "releaseDay": 15,
       "url": "https://fred.stlouisfed.org/series/RSAFS",
       "source_url": "https://www.census.gov/retail/sales.html",
       "explanation": "The total value of sales at retail establishments, adjusted for seasonal variation, holiday differences, and trading days. Published by the U.S. Census Bureau, this 'advance' report is based on a sample of about 5,500 retail and food services firms. The data is divided into 13 major categories, including motor vehicles, electronics, clothing, and e-commerce. Retail sales account for about one-third of consumer spending, which drives about 70% of U.S. economic activity. The 'core' retail sales figure (excluding autos, gas, and building materials) is closely watched as a measure of underlying consumer demand. The data is volatile month-to-month, so economists often look at the three-month moving average for trends.",
       "change": "",
-      "newMonth": false,
+      "newMonth": true,
       "releaseTimeISO": "2026-10-15T14:00:00Z",
       "releaseTimeZone": "America/New_York",
       "2024": {
@@ -3259,7 +3260,7 @@
       "source_url": "https://fred.stlouisfed.org/series/PPIFIS",
       "change": "",
       "explanation": "The Producer Price Index (PPI) for Final Demand, seasonally adjusted, sourced from the FRED series PPIFIS. The PPI measures the average change over time in the selling prices received by domestic producers for their output. It tracks price changes from the perspective of the seller rather than the consumer. The PPI includes prices for goods, services, and construction sold to final demand. It is considered a leading indicator of consumer price inflation, as producers often pass on higher costs to consumers. The PPI covers about 75% of U.S. goods-producing sectors and is used by businesses for contract adjustments and by economists to analyze economic trends.",
-      "newMonth": true,
+      "newMonth": false,
       "releaseTimeISO": "2026-10-13T15:00:00Z",
       "releaseTimeZone": "America/New_York",
       "2024": {

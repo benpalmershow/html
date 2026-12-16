@@ -349,7 +349,7 @@ SOURCE_REGISTRY = {
         "source": "sp_global",
         "api_id": None,
         "implemented": False,
-        "note": "S&P Global Composite PMI (Flash) may require subscription/API key.",
+        "note": "S&P Global Composite PMI (Flash) is behind a paywall at pmi.spglobal.com; no free public machine-readable source identified (Trading Economics calendar table is dynamic/paywalled; FRED does not carry S&P Global PMI). Kept manual like Conference Board Consumer Confidence — update from the S&P Global release manually per documentation/financial_fetch.md.",
     },
     "waymo-trips-per-week": {
         "agency": "Robotaxi Tracker",

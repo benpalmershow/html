@@ -167,7 +167,7 @@ function createFECCardHTML(race) {
             <div class="indicator-name" title="${stateName(race.state)} Senate">${stateName(race.state)}<span class="week-badge fec-senate-badge" title="U.S. Senate race">Senate</span>${leadingMark}</div>
             <div class="indicator-actions">
                 <button class="expand-toggle" aria-label="Toggle race details">
-                    <i data-lucide="chevron-down"></i>
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
                 </button>
             </div>
         </div>
@@ -224,7 +224,7 @@ function initializeFECCards(data, container) {
         }
     }
 
-    if (typeof lucide !== 'undefined') lucide.createIcons();
+
 }
 
 document.addEventListener('DOMContentLoaded', function () {

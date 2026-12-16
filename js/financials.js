@@ -275,14 +275,45 @@ function setupCategorySortHandlers() {
     });
 }
 
+
+function setupLatestMore() {
+    const btn = document.getElementById('loadMoreIndicators');
+    const grid = document.getElementById('latestIndicatorsGrid');
+    const rest = window.__latestRestIndicators || [];
+    if (!btn || !grid || !rest.length) return;
+    let done = false;
+    const appendRest = () => {
+        if (done) return;
+        done = true;
+        const html = rest.map(indicator => createIndicatorCard(indicator, MONTHS, MONTH_LABELS, DATA_ATTRS)).join('');
+        grid.insertAdjacentHTML('beforeend', html);
+        btn.remove();
+        makeCardsFocusable(grid);
+        if (typeof renderSparklines === 'function') renderSparklines();
+    };
+    btn.addEventListener('click', appendRest, { once: true });
+}
 function renderDashboard(filterCategory = 'all', sortByLatest = false, forceLatestSort = true) {
     const financialData = DashboardState.getData();
     const indicatorContainer = document.getElementById('indicator-categories');
 
+    // Use the static first-paint snapshot when available to avoid CLS/LCP cost.
+    if (indicatorContainer && indicatorContainer.dataset.staticSnapshot === 'true' && filterCategory === 'all' && sortByLatest) {
+        delete indicatorContainer.dataset.staticSnapshot;
+        setupChartIconHandlers(SELECTORS, DATA_ATTRS);
+        setupCategoryFilterHandlers(SELECTORS);
+        setupExpandHandlers(SELECTORS);
+        if (typeof updateAllCountdowns === 'function') updateAllCountdowns();
+        if (typeof renderSparklines === 'function') renderSparklines();
+        makeCardsFocusable(document.getElementById('categories'));
+        setupLatestMore();
+        return;
+    }
+
     if (filterCategory === '13F Holdings') {
         indicatorContainer.innerHTML = '';
         ensureLoad13F();
-        if (typeof lucide !== 'undefined') lucide.createIcons();
+
         setupChartIconHandlers(SELECTORS, DATA_ATTRS);
         setupCategoryFilterHandlers(SELECTORS);
         setupExpandHandlers(SELECTORS);
@@ -295,7 +326,7 @@ function renderDashboard(filterCategory = 'all', sortByLatest = false, forceLate
     if (filterCategory === 'Elections') {
         indicatorContainer.innerHTML = '';
         ensureLoadFEC();
-        if (typeof lucide !== 'undefined') lucide.createIcons();
+
         makeCardsFocusable(document.getElementById('categories'));
         setupExpandHandlers(SELECTORS);
         return;
@@ -328,7 +359,7 @@ function renderDashboard(filterCategory = 'all', sortByLatest = false, forceLate
         html = `
             <div class="category" data-category="sports">
                 <h2 class="category-title">
-                    <span class="category-icon"><i data-lucide="trophy"></i></span>
+                    <span class="category-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg></span>
                     <button type="button" class="category-name category-sort-btn" data-category="Sports" title="Reset sort for Sports">Sports</button>
                 </h2>
                 ${weekFilterHtml}
@@ -338,9 +369,10 @@ function renderDashboard(filterCategory = 'all', sortByLatest = false, forceLate
             </div>
         `;
         indicatorContainer.innerHTML = html;
+        setupLatestMore();
         indicatorContainer.querySelector('.game-week-filter.is-selected')
             ?.scrollIntoView({ block: 'nearest', inline: 'center' });
-        if (typeof lucide !== 'undefined') lucide.createIcons();
+
         setupChartIconHandlers(SELECTORS, DATA_ATTRS);
         setupCategoryFilterHandlers(SELECTORS);
         setupExpandHandlers(SELECTORS);
@@ -357,19 +389,21 @@ function renderDashboard(filterCategory = 'all', sortByLatest = false, forceLate
     if (sortByLatest) {
         html += renderLatestUpdatesView(financialData);
         indicatorContainer.innerHTML = html;
+        setupLatestMore();
     } else {
         const visibleCategories = categories.filter(category => filterCategory === 'all' || category === filterCategory).slice(0, 2);
         const deferredCategories = categories.filter(category => filterCategory === 'all' || category === filterCategory).slice(2);
 
         html += renderCategoryView(financialData, visibleCategories, filterCategory, forceLatestSort);
         indicatorContainer.innerHTML = html;
+        setupLatestMore();
 
         if (deferredCategories.length) {
             scheduleDeferredCategoryRender(financialData, deferredCategories, filterCategory, indicatorContainer, forceLatestSort);
         }
     }
 
-    if (typeof lucide !== 'undefined') lucide.createIcons();
+
 
     setupChartIconHandlers(SELECTORS, DATA_ATTRS);
     setupCategoryFilterHandlers(SELECTORS);
@@ -397,7 +431,7 @@ function scheduleDeferredCategoryRender(financialData, categories, filterCategor
         const html = renderCategoryView(financialData, nextBatch, filterCategory, forceLatestSort);
         indicatorContainer.insertAdjacentHTML('beforeend', html);
 
-        if (typeof lucide !== 'undefined') lucide.createIcons();
+
         setupChartIconHandlers(SELECTORS, DATA_ATTRS);
         setupCategoryFilterHandlers(SELECTORS);
         setupExpandHandlers(SELECTORS);
@@ -457,15 +491,21 @@ function renderLatestUpdatesView(financialData) {
         return 0;
     });
 
+    const INITIAL_COUNT = 12;
+    const first = filteredIndicators.slice(0, INITIAL_COUNT);
+    const rest = filteredIndicators.slice(INITIAL_COUNT);
+    window.__latestRestIndicators = rest;
+
     return `
         <div class="category" data-category="latest-updates">
             <h2 class="category-title">
-                <span class="category-icon"><i data-lucide="clock"></i></span>
+                <span class="category-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></span>
                 <button type="button" class="category-name latest-updates-sort-btn" title="Sort by last updated">Latest Updates</button>
             </h2>
-            <div class="indicators-grid">
-                ${filteredIndicators.map(indicator => createIndicatorCard(indicator, MONTHS, MONTH_LABELS, DATA_ATTRS)).join('')}
+            <div class="indicators-grid" id="latestIndicatorsGrid">
+                ${first.map(indicator => createIndicatorCard(indicator, MONTHS, MONTH_LABELS, DATA_ATTRS)).join('')}
             </div>
+            ${rest.length ? `<div class="latest-more-wrap"><button type="button" class="load-more" id="loadMoreIndicators">Show ${rest.length} more</button></div>` : ''}
         </div>
     `;
 }
@@ -562,7 +602,7 @@ function renderCategoryView(financialData, categories, filterCategory, forceLate
             return a.name.localeCompare(b.name);
         });
 
-        const icon = categoryIcons[category] || '<i data-lucide="bar-chart-2"></i>';
+        const icon = (typeof getCategoryIcon === 'function') ? getCategoryIcon(category) : '';
         html += `
             <div class="category" data-category="${category}">
                 <h2 class="category-title">
@@ -582,8 +622,8 @@ function renderCategoryView(financialData, categories, filterCategory, forceLate
 function handleEmptyState(container, filterCategory) {
     const visibleCategories = container.querySelectorAll('.category');
     if (visibleCategories.length === 0 && filterCategory !== 'all') {
-        container.innerHTML = '<div class="empty-state"><i data-lucide="search-x"></i><p>No indicators in this category.</p></div>';
-        if (typeof lucide !== 'undefined') lucide.createIcons();
+        container.innerHTML = '<div class="empty-state"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path><path d="m8.5 8.5 5 5"></path><path d="m13.5 8.5-5 5"></path></svg><p>No indicators in this category.</p></div>';
+
     }
 }
 
@@ -597,36 +637,147 @@ function makeCardsFocusable(container) {
    Data Fetching (DIP: uses Services.dataService)
    ========================================= */
 
-async function fetchFinancialData() {
+async function mergeEarningsData(data) {
+    if (!ENABLE_EARNINGS || !data) return false;
     try {
-        const [data, predData, earningsData, tickerConfig] = await Promise.all([
-            Services.dataService.fetchJSON('json/financials-data.json'),
-            Services.dataService.fetchJSON('json/financials-prediction-markets.json'),
+        const [earningsData, tickerConfig] = await Promise.all([
             Services.dataService.fetchJSON('json/earnings.json').catch(() => null),
             Services.dataService.fetchJSON(EARNINGS_TICKERS_FILE, { noCacheBust: true, cache: 'no-cache' }).catch(() => null)
         ]);
+        if (!(earningsData && earningsData.earnings && earningsData.earnings.length)) return false;
 
-        // Merge prediction market indicators
-        if (predData && predData.indices) {
-            data.indices = data.indices.concat(predData.indices);
-        }
-
-        if (ENABLE_EARNINGS && earningsData && earningsData.earnings && earningsData.earnings.length) {
-            const configuredTickers = getConfiguredTickers(tickerConfig);
-            const earningsIndicators = convertEarningsToIndicators(earningsData.earnings, configuredTickers);
-            data.indices = data.indices.filter(item => item.category !== 'Earnings');
-            if (earningsIndicators.length > 0) {
-                try {
-                    await loadScriptOnce('js/earnings-cards.js?v=20261215');
-                } catch (err) {
-                    console.error('Failed to load earnings cards script:', err);
-                }
+        const configuredTickers = getConfiguredTickers(tickerConfig);
+        const earningsIndicators = convertEarningsToIndicators(earningsData.earnings, configuredTickers);
+        data.indices = (data.indices || []).filter(item => item.category !== 'Earnings');
+        if (earningsIndicators.length > 0) {
+            try {
+                await loadScriptOnce('js/earnings-cards.js?v=20261215');
+            } catch (err) {
+                console.error('Failed to load earnings cards script:', err);
             }
-            data.indices.push(...earningsIndicators);
+        }
+        data.indices.push(...earningsIndicators);
+        return earningsIndicators.length > 0;
+    } catch (err) {
+        console.error('Failed to load earnings data:', err);
+        return false;
+    }
+}
+
+async function mergePredictionMarkets(data) {
+    try {
+        const predData = await Services.dataService.fetchJSON('json/financials-prediction-markets.json').catch(() => null);
+        if (predData && predData.indices) {
+            data.indices = (data.indices || []).filter(item => item.category !== 'Prediction Markets');
+            data.indices = data.indices.concat(predData.indices);
+            return true;
+        }
+    } catch (err) {
+        console.error('Failed to load prediction markets:', err);
+    }
+    return false;
+}
+
+async function fetchFinancialData() {
+    try {
+        const urlParams = new URLSearchParams(window.location.search);
+        const initialFilter = urlParams.get('filter') || 'all';
+        const wantsEarnings = initialFilter === 'Earnings';
+        const wantsPredictions = initialFilter === 'Sports' || initialFilter === 'Prediction Markets';
+        const isDefaultView = !wantsEarnings && !wantsPredictions && initialFilter !== '13F Holdings' && initialFilter !== 'Elections';
+
+        let data = null;
+        let renderedFromSnapshot = false;
+
+        if (isDefaultView) {
+            const latest = await (window.__latestFinancialsPromise || Services.dataService.fetchJSON('json/financials-latest.json').catch(() => null));
+            if (latest && Array.isArray(latest.indices) && latest.indices.length) {
+                data = latest;
+                DashboardState.setData(data);
+                initializeDashboard();
+                renderedFromSnapshot = true;
+            }
         }
 
-        DashboardState.setData(data);
-        initializeDashboard();
+        if (!renderedFromSnapshot) {
+            data = await Services.dataService.fetchJSON('json/financials-data.json');
+            if (wantsPredictions) {
+                await mergePredictionMarkets(data);
+            }
+            if (wantsEarnings) {
+                await mergeEarningsData(data);
+            }
+            DashboardState.setData(data);
+            initializeDashboard();
+        }
+
+        const loadPredLater = async () => {
+            const added = await mergePredictionMarkets(data);
+            if (!added) return;
+            DashboardState.setData(data);
+            if (typeof setupFilters === 'function') setupFilters(data);
+            const active = (document.getElementById('categories')?.dataset.filter || 'latest');
+            if (active === 'Sports' || active === 'Prediction Markets') {
+                renderDashboard(active, false);
+                applyInitialSort();
+                setupChartIconHandlers(SELECTORS, DATA_ATTRS);
+                setupCategoryFilterHandlers(SELECTORS);
+                setupExpandHandlers(SELECTORS);
+                setupInfoHandlers(SELECTORS);
+                setupCategorySortHandlers();
+                makeCardsFocusable(document.getElementById('indicator-categories'));
+            }
+        };
+
+        const loadEarningsLater = async () => {
+            const added = await mergeEarningsData(data);
+            if (!added) return;
+            DashboardState.setData(data);
+            if (typeof setupFilters === 'function') setupFilters(data);
+            const active = (document.getElementById('categories')?.dataset.filter || 'latest');
+            if (active === 'Earnings') {
+                renderDashboard('Earnings', false);
+                applyInitialSort();
+                setupChartIconHandlers(SELECTORS, DATA_ATTRS);
+                setupCategoryFilterHandlers(SELECTORS);
+                setupExpandHandlers(SELECTORS);
+                setupInfoHandlers(SELECTORS);
+                setupCategorySortHandlers();
+                makeCardsFocusable(document.getElementById('indicator-categories'));
+            }
+        };
+
+        const schedule = (fn, timeout) => {
+            if ('requestIdleCallback' in window) requestIdleCallback(() => { fn(); }, { timeout });
+            else setTimeout(fn, timeout);
+        };
+
+        if (renderedFromSnapshot) {
+            // Finish loading full data in background, then enable filters/search and lazy extras.
+            (async () => {
+                const full = await Services.dataService.fetchJSON('json/financials-data.json').catch(() => null);
+                if (!full) return;
+                data = full;
+                DashboardState.setData(data);
+                const all = (data.indices || []).filter(ind => !(ind.category === 'Prediction Markets' && ind.game_time_iso) && ind.category !== 'Earnings');
+                all.sort((a, b) => {
+                    const da = a.lastUpdated ? new Date(a.lastUpdated).getTime() : 0;
+                    const db = b.lastUpdated ? new Date(b.lastUpdated).getTime() : 0;
+                    return db - da;
+                });
+                window.__latestRestIndicators = all.slice(12);
+                const btn = document.getElementById('loadMoreIndicators');
+                if (btn) btn.textContent = `Show ${window.__latestRestIndicators.length} more`;
+                if (typeof setupLatestMore === 'function') setupLatestMore();
+                if (typeof setupFilters === 'function') setupFilters(data);
+                // Prediction markets/earnings stay lazy.
+                schedule(loadPredLater, 2000);
+                schedule(loadEarningsLater, 3000);
+            })().catch(err => console.error('Background full financials load failed:', err));
+        } else {
+            if (!wantsPredictions) schedule(loadPredLater, 2000);
+            if (!wantsEarnings) schedule(loadEarningsLater, 3000);
+        }
     } catch (error) {
         console.error('Could not load financial data:', error);
         document.getElementById('categories').innerHTML =
@@ -1127,7 +1278,7 @@ function setupKeyboardNavigation() {
 
 document.addEventListener('DOMContentLoaded', function () {
     fetchFinancialData();
-    if (typeof lucide !== 'undefined') lucide.createIcons();
+
 
     const categoriesEl = document.getElementById('categories');
     if (categoriesEl) {

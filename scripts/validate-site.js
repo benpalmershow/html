@@ -98,7 +98,7 @@ function listFiles(dir, predicate = () => true) {
     for (const entry of fs.readdirSync(current, { withFileTypes: true })) {
       const fullPath = path.join(current, entry.name);
       if (entry.isDirectory()) {
-        if (entry.name !== 'node_modules' && entry.name !== '.git') stack.push(fullPath);
+        if (!['node_modules', '.git', '.venv', '__pycache__', 'lighthouse-report'].includes(entry.name)) stack.push(fullPath);
       } else if (predicate(fullPath)) {
         results.push(fullPath);
       }

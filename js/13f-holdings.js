@@ -248,7 +248,7 @@ function createFirmCardHTML(firmIdx, firmName, totalValue, firmHoldings, descrip
         ? `<div class="indicator-agency">Updated <span class="indicator-date">${formatUpdatedDate(lastUpdated)}</span></div>`
         : '';
 
-    const ownershipInfoBtn = `<button class="info-btn info-btn-ownership" data-firm="${firmIdx}" title="How institutional ownership is reported" aria-label="Show institutional ownership details" aria-expanded="false"><i data-lucide="info" class="info-icon"></i></button>`;
+    const ownershipInfoBtn = `<button class="info-btn info-btn-ownership" data-firm="${firmIdx}" title="How institutional ownership is reported" aria-label="Show institutional ownership details" aria-expanded="false"><svg class="info-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg></button>`;
     const ownershipExplanation = `<div class="explanation-text explanation-text-ownership" data-firm="${firmIdx}" style="display:none;">
         ${description ? `<div class="explanation-body"><div class="explanation-header">About ${HtmlUtils.escapeHtml(firmName)}</div>${HtmlUtils.sanitizeHtml(description)}</div>` : ''}
         <div class="explanation-header">How institutional ownership is reported</div>
@@ -278,8 +278,8 @@ function createFirmCardHTML(firmIdx, firmName, totalValue, firmHoldings, descrip
             <h3 class="firm-card-title">${HtmlUtils.escapeHtml(firmName)}</h3>
             <div class="indicator-actions">
                 ${ownershipInfoBtn}
-                <button class="firm-sort-toggle" aria-label="Sort holdings: currently sorted by percentage" title="Sort: percentage" data-firm="${firmIdx}"><i data-lucide="arrow-up-down"></i></button>
-                <button class="expand-toggle" aria-label="Toggle firm details" aria-expanded="false"><i data-lucide="chevron-down"></i></button>
+                <button class="firm-sort-toggle" aria-label="Sort holdings: currently sorted by percentage" title="Sort: percentage" data-firm="${firmIdx}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 16-4 4-4-4"></path><path d="M17 20V4"></path><path d="m3 8 4-4 4 4"></path><path d="M7 4v16"></path></svg></button>
+                <button class="expand-toggle" aria-label="Toggle firm details" aria-expanded="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
             </div>
         </div>
         ${updatedHtml}
@@ -567,9 +567,7 @@ function initializeFirmCards() {
         updateFirmDisplay();
     }
 
-    if (typeof lucide !== 'undefined') {
-        setTimeout(() => lucide.createIcons(), 100);
-    }
+
 }
 
 // Escape key closes open ownership explanations

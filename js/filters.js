@@ -5,29 +5,27 @@ let currentCategory = 'all';
 
 const boundIconHandlers = new Set();
 
-const DEFAULT_CATEGORY_ICON = 'bar-chart-2';
+const DEFAULT_CATEGORY_ICON_SVG = '<svg class="filter-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"></path><path d="M18 17V9"></path><path d="M13 17V5"></path><path d="M8 17v-3"></path></svg>';
 
-const categoryIconNames = {
-    'Employment Indicators': 'users',
-    'Housing Market': 'home',
-    'Business Indicators': 'briefcase',
-    'Consumer Indicators': 'shopping-cart',
-    'Trade & Tariffs': 'ship',
-    'Government': 'landmark',
-    'Commodities': 'package',
-    'Prediction Markets': 'trending-up',
-    'Financial Markets': 'bar-chart-2',
-    'Earnings': 'circle-dollar-sign',
-    'Elections': 'vote'
+const categoryIcons = {
+    'Employment Indicators': '<svg class="filter-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>',
+    'Housing Market': '<svg class="filter-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>',
+    'Business Indicators': '<svg class="filter-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path><rect width="20" height="14" x="2" y="6" rx="2"></rect></svg>',
+    'Consumer Indicators': '<svg class="filter-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"></circle><circle cx="19" cy="21" r="1"></circle><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path></svg>',
+    'Trade & Tariffs': '<svg class="filter-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76"></path><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"></path><path d="M12 10v4"></path><path d="M12 2v3"></path></svg>',
+    'Government': '<svg class="filter-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" x2="21" y1="22" y2="22"></line><line x1="6" x2="6" y1="18" y2="11"></line><line x1="10" x2="10" y1="18" y2="11"></line><line x1="14" x2="14" y1="18" y2="11"></line><line x1="18" x2="18" y1="18" y2="11"></line><polygon points="12 2 20 7 4 7"></polygon></svg>',
+    'Commodities': '<svg class="filter-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"></path><path d="M12 22V12"></path><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"></path></svg>',
+    'Prediction Markets': '<svg class="filter-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg>',
+    'Financial Markets': DEFAULT_CATEGORY_ICON_SVG,
+    'Earnings': '<svg class="filter-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"></path><path d="M12 18V6"></path></svg>',
+    'Elections': '<svg class="filter-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 12 2 2 4-4"></path><path d="M5 7c0-1.1.9-2 2-2h10a2 2 0 0 1 2 2v12H5V7Z"></path><path d="M22 19H2"></path></svg>',
+    'Sports': '<svg class="filter-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>',
+    '13F Holdings': '<svg class="filter-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"></path><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"></path><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"></path><path d="M10 6h4"></path><path d="M10 10h4"></path><path d="M10 14h4"></path><path d="M10 18h4"></path></svg>'
 };
 
-function getCategoryIconName(category) {
-    return categoryIconNames[category] || DEFAULT_CATEGORY_ICON;
+function getCategoryIcon(category) {
+    return categoryIcons[category] || DEFAULT_CATEGORY_ICON_SVG;
 }
-
-const categoryIcons = Object.fromEntries(
-    Object.entries(categoryIconNames).map(([category, name]) => [category, `<i data-lucide="${name}" class="filter-icon"></i>`])
-);
 
 /* =========================================
    Filter Click Handler (SRP: filter state management)
@@ -90,24 +88,18 @@ const createFilterBtn = (id, icon, text, isLatest = false) => {
           return btn;
       };
 
-      // Create buttons
-      const allBtn = createFilterBtn('all', '<i data-lucide="list" class="filter-icon"></i>', 'All');
-      buttonsContainer.appendChild(allBtn);
+      // Build buttons in a fragment to avoid repeated layout work.
+      const frag = document.createDocumentFragment();
+      frag.appendChild(createFilterBtn('all', '<svg class="filter-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" x2="21" y1="6" y2="6"></line><line x1="8" x2="21" y1="12" y2="12"></line><line x1="8" x2="21" y1="18" y2="18"></line><line x1="3" x2="3.01" y1="6" y2="6"></line><line x1="3" x2="3.01" y1="12" y2="12"></line><line x1="3" x2="3.01" y1="18" y2="18"></line></svg>', 'All'));
+      frag.appendChild(createFilterBtn('Sports', getCategoryIcon('Sports'), 'Sports'));
 
-      const sportsBtn = createFilterBtn('Sports', '<i data-lucide="trophy" class="filter-icon"></i>', 'Sports');
-      buttonsContainer.appendChild(sportsBtn);
+      categories.forEach(category => {
+        frag.appendChild(createFilterBtn(category, getCategoryIcon(category), category));
+      });
 
-       categories.forEach(category => {
-         const icon = categoryIcons[category] || `<i data-lucide="${getCategoryIconName(category)}" class="filter-icon"></i>`;
-         const btn = createFilterBtn(category, icon, category);
-         buttonsContainer.appendChild(btn);
-     });
-
-      const th13fBtn = createFilterBtn('13F Holdings', '<i data-lucide="building-2" class="filter-icon"></i>', '13F Holdings');
-      buttonsContainer.appendChild(th13fBtn);
-
-      const fecBtn = createFilterBtn('Elections', '<i data-lucide="vote" class="filter-icon"></i>', 'Elections');
-      buttonsContainer.appendChild(fecBtn);
+      frag.appendChild(createFilterBtn('13F Holdings', getCategoryIcon('13F Holdings'), '13F Holdings'));
+      frag.appendChild(createFilterBtn('Elections', getCategoryIcon('Elections'), 'Elections'));
+      buttonsContainer.appendChild(frag);
 
       // Use event delegation on the buttons container
       buttonsContainer.addEventListener('click', function (e) {
@@ -132,7 +124,6 @@ const isLatest = btn.dataset.isLatest === 'true' || category === 'all';
             window.scrollTo(0, 0);
       });
 
-     if (typeof lucide !== 'undefined') lucide.createIcons();
  }
 
 /* =========================================
@@ -172,10 +163,29 @@ function setupCategoryFilterHandlers(SELECTORS) {
 }
 
 function setupChartIconHandlers(SELECTORS, DATA_ATTRS) {
-    setupIconHandlers(SELECTORS.CHART_BTN, function () {
+    setupIconHandlers(SELECTORS.CHART_BTN, async function () {
         const indicator = this.closest(SELECTORS.INDICATOR);
         const indicatorName = indicator.getAttribute(DATA_ATTRS.INDICATOR_NAME);
-        toggleChartOverlay(indicator, indicatorName);
+        if (typeof toggleChartOverlay !== 'function') {
+            try {
+                if (typeof loadScriptOnce === 'function') {
+                    await loadScriptOnce('js/charts.js?v=20260816');
+                } else {
+                    await new Promise((resolve, reject) => {
+                        const s = document.createElement('script');
+                        s.src = 'js/charts.js?v=20260816';
+                        s.onload = resolve; s.onerror = reject;
+                        document.head.appendChild(s);
+                    });
+                }
+            } catch (err) {
+                console.error('Failed to load charts:', err);
+                return;
+            }
+        }
+        if (typeof toggleChartOverlay === 'function') {
+            toggleChartOverlay(indicator, indicatorName);
+        }
     });
 }
 

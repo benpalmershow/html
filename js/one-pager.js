@@ -277,7 +277,9 @@ async function loadLatestMedia(limit = LIMITS.media) {
       'fas fa-balance-scale': 'scale',
       'fas fa-film': 'film'
     };
-    const iconName = MEDIA_CATEGORY_ICONS[mediaType] || legacyIconNames[item.icon] || 'play-circle';
+    const rawIcon = item.icon || '';
+    const normalizedIcon = rawIcon.includes('fa-') ? legacyIconNames[rawIcon] : rawIcon;
+    const iconName = MEDIA_CATEGORY_ICONS[mediaType] || normalizedIcon || 'play-circle';
     const iconHtml = `<i data-lucide="${iconName}" class="media-bullet-icon"></i>`;
 
     // Calculate time ago

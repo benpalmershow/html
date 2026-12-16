@@ -75,9 +75,13 @@
     };
 
     function getLinkIconName(iconClass) {
-        const icon = String(iconClass || '');
-        const key = Object.keys(LINK_ICON_NAMES).find(name => icon.includes(name));
-        return key ? LINK_ICON_NAMES[key] : 'link';
+        const icon = String(iconClass || '').trim();
+        if (!icon) return 'link';
+        if (icon.includes('fa-') || icon.includes('fa ')) {
+            const key = Object.keys(LINK_ICON_NAMES).find(name => icon.includes(name));
+            return key ? LINK_ICON_NAMES[key] : 'link';
+        }
+        return icon;
     }
 
     const MEDIA_TYPE_ICONS = {
@@ -775,9 +779,22 @@
         container.appendChild(stageInfo);
     }
     function getPlatformClass(link) {
-        if (!link.icon) return 'media-link';
-        const platform = Object.keys(PLATFORM_ICONS).find(p => link.icon.includes(p));
-        return platform ? PLATFORM_ICONS[platform] : 'media-link';
+        if (!link) return 'media-link';
+        const icon = String(link.icon || '').toLowerCase();
+        if (icon) {
+            const platform = Object.keys(PLATFORM_ICONS).find(p => icon.includes(p));
+            if (platform) return PLATFORM_ICONS[platform];
+        }
+        const url = String(link.url || '').toLowerCase();
+        const name = String(link.name || '').toLowerCase();
+        if (url.includes('spotify.com') || name === 'spotify' || icon === 'music-2') return 'spotify-link';
+        if (url.includes('apple.com') || name === 'apple' || icon === 'apple') return 'apple-link';
+        if (url.includes('youtube.com') || url.includes('youtu.be') || name === 'youtube' || icon === 'youtube') return 'youtube-link';
+        if (url.includes('soundcloud.com') || name === 'soundcloud') return 'soundcloud-link';
+        if (url.includes('amazon.com') || name === 'amazon' || icon === 'shopping-cart') return 'amazon-link';
+        if (url.includes('google.com') || name === 'google') return 'google-link';
+        if (url.includes('rss') || name === 'rss') return 'rss-link';
+        return 'media-link';
     }
 
     function getMediaTypeIcon(mediaType) {

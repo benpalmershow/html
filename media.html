@@ -281,9 +281,42 @@
  
 
    <!-- Back to top button -->
-   <script src="js/back-to-top.js" data-threshold="300" data-duration="400" data-label="Back to top" data-position="right" defer></script>
+  <script>
+    (function() {
+      function loadBackToTop() {
+        var s = document.createElement('script');
+        s.src = 'js/back-to-top.js';
+        s.dataset.threshold = '300';
+        s.dataset.duration = '400';
+        s.dataset.label = 'Back to top';
+        s.dataset.position = 'right';
+        s.defer = true;
+        document.head.appendChild(s);
+      }
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(loadBackToTop, { timeout: 2500 });
+      } else {
+        window.addEventListener('load', function() { setTimeout(loadBackToTop, 1500); });
+      }
+    })();
+  </script>
 
  
-  <script src="/_vercel/speed-insights/script.js" defer></script>
+  <script>
+    (function() {
+      function loadSpeedInsights() {
+        if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') return;
+        var s = document.createElement('script');
+        s.src = '/_vercel/speed-insights/script.js';
+        s.defer = true;
+        document.head.appendChild(s);
+      }
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(loadSpeedInsights, { timeout: 2500 });
+      } else {
+        window.addEventListener('load', function() { setTimeout(loadSpeedInsights, 1500); });
+      }
+    })();
+  </script>
 </body>
 </html>

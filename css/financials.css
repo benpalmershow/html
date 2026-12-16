@@ -141,7 +141,9 @@
     flex-direction: column;
     gap: 0.35rem;
     overflow: clip;
-    contain: layout style;
+    contain: layout style paint;
+    content-visibility: auto;
+    contain-intrinsic-size: auto 220px;
     container: indicator / inline-size;
     min-inline-size: 0;
     inline-size: 100%;
@@ -1065,6 +1067,7 @@
 #fec-campaign-anchor { display: block; pointer-events: none; }
 #categories #latest-13f-filings,
 #categories #fec-campaign { display: block; }
+#fec-campaign { min-height: 289px; }
 
 html[data-initial-filter="Elections"] #categories #indicator-categories,
 html[data-initial-filter="Elections"] #categories #latest-13f-filings { display: none; }

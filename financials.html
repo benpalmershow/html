@@ -81,16 +81,18 @@
   </script>
 
   <!-- Critical CSS - loaded synchronously for first paint -->
-  <link rel="preload" href="fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/space-mono-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/theme.css?v=20261208">
   <link rel="stylesheet" href="css/body.css?v=20261128">
   <link rel="stylesheet" href="css/nav.css?v=20261128-icons">
   <script src="js/nav-scroll.js?v=20261204a" defer></script>
   <link rel="stylesheet" href="css/filter-bar.css?v=20261204">
   <link rel="stylesheet" href="css/financials.css?v=20261210">
-  <link rel="stylesheet" href="css/components/13f-holdings.css?v=20261208">
-  <link rel="stylesheet" href="css/components/earnings-cards.css?v=20261209o">
+  <link rel="preload" href="css/components/13f-holdings.css?v=20261208" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="css/components/earnings-cards.css?v=20261209o" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript>
+    <link rel="stylesheet" href="css/components/13f-holdings.css?v=20261208">
+    <link rel="stylesheet" href="css/components/earnings-cards.css?v=20261209o">
+  </noscript>
   <!-- Force a style resolution so the @view-transition opt-in is set before first paint (avoids aborted-transition console errors) -->
   <script>getComputedStyle(document.documentElement).color</script>
   
@@ -106,16 +108,6 @@
     <link rel="stylesheet" href="css/components/footer.css?v=20260816">
   </noscript>
 
-  <!-- Preload critical resources -->
-  <link rel="preload" href="js/services.js?v=20261208" as="script">
-  <link rel="preload" href="js/utils.js?v=20260816" as="script">
-  <link rel="preload" href="js/color-scales.js?v=20261208a" as="script">
-  <link rel="preload" href="js/indicators.js?v=20261209" as="script">
-  <link rel="preload" href="js/charts.js?v=20260816" as="script">
-  <link rel="preload" href="js/filters.js?v=20261209" as="script">
-  <link rel="preload" href="js/financials.js?v=20261209" as="script">
-  <!-- Tracked earnings tickers (source of truth for the Earnings section) -->
-  <link rel="preload" href="json/earnings-tickers.json" as="fetch" crossorigin="anonymous">
 
    <!-- DNS prefetch for CDN resources -->
    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
@@ -125,6 +117,7 @@
 <body>
   
   <!-- Dark Mode Toggle -->
+  <script>window.__latestFinancialsPromise = fetch('json/financials-latest.json', {credentials:'same-origin'}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});</script>
   <script src="js/dark-mode-toggle.js" defer></script>
 
    <header class="page-header" role="banner">
@@ -182,6 +175,7 @@
                </div>
              </div>
            </div>
+           </div>
 
         <noscript>
           <div class="category dashboard-noscript">
@@ -194,7 +188,7 @@
            <div id="fec-campaign-anchor"></div>
            <div class="category contained-category" id="fec-campaign" data-category="Elections">
              <h2 class="category-title">
-               <span class="category-icon"><i data-lucide="vote"></i></span>
+               <span class="category-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 12 2 2 4-4"></path><path d="M5 7c0-1.1.9-2 2-2h10a2 2 0 0 1 2 2v12H5V7Z"></path><path d="M22 19H2"></path></svg></span>
                <button type="button" class="category-name category-sort-btn" data-category="Elections" title="Reset sort for Elections">Elections</button>
              </h2>
              <div class="indicators-grid contained-grid" id="fecCardsContainer">
@@ -208,7 +202,7 @@
            <div id="latest-13f-filings-anchor"></div>
             <div class="category contained-category" id="latest-13f-filings" data-category="13F Holdings">
               <h2 class="category-title">
-                <span class="category-icon"><i data-lucide="building-2"></i></span>
+                <span class="category-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"></path><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"></path><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"></path><path d="M10 6h4"></path><path d="M10 10h4"></path><path d="M10 14h4"></path><path d="M10 18h4"></path></svg></span>
                 <button type="button" class="category-name category-sort-btn" data-category="13F Holdings" title="Reset sort for 13F Holdings">13F Holdings</button>
               </h2>
                 <div class="indicators-grid contained-grid contained-grid-firm" id="firmCardsContainer">
@@ -254,9 +248,44 @@
        </div>
    </footer>
 
-  <!-- Component Loaders (consolidates footer, error-handling, scripts-unified, fonts) -->
-  <script src="js/component-loaders.js?v=20260816" defer></script>
-  <script src="js/analytics.js" defer></script>
+  <script>
+    (function() {
+      function loadAnalytics() {
+        var s = document.createElement('script');
+        s.src = 'js/analytics.js';
+        s.defer = true;
+        document.head.appendChild(s);
+      }
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(loadAnalytics, { timeout: 3000 });
+      } else {
+        window.addEventListener('load', function() { setTimeout(loadAnalytics, 1500); });
+      }
+    })();
+  </script>
+  <script>
+    window.addEventListener('error', (event) => {
+      console.error('Global Error:', event.error);
+    });
+    window.addEventListener('unhandledrejection', function(event) {
+      console.error('Unhandled promise rejection:', event.reason);
+    });
+    if ('serviceWorker' in navigator) {
+      const isLocalPreview = window.location.hostname === 'localhost'
+        || window.location.hostname === '127.0.0.1'
+        || window.location.protocol === 'file:';
+      window.addEventListener('load', () => {
+        if (isLocalPreview) {
+          navigator.serviceWorker.getRegistrations().then(regs => Promise.all(regs.map(r => r.unregister()))).catch(() => {});
+          if (window.caches) caches.keys().then(keys => Promise.all(keys.map(k => caches.delete(k)))).catch(() => {});
+          return;
+        }
+        navigator.serviceWorker.register('/sw.js').catch(error => {
+          console.error('Service worker registration failed:', error);
+        });
+      });
+    }
+  </script>
 
   <!-- Critical Financials Module Scripts (loaded in dependency order) -->
   <script src="js/services.js?v=20261208" defer></script>
@@ -264,7 +293,6 @@
   <script src="js/utils.js?v=20260816" defer></script>
   <script src="js/color-scales.js?v=20261208a" defer></script>
   <script src="js/indicators.js?v=20261209" defer></script>
-  <script src="js/charts.js?v=20260816" defer></script>
   <script src="js/filters.js?v=20261209" defer></script>
   <script src="js/financials.js?v=20261209" defer></script>
 
@@ -300,9 +328,22 @@
   </script>
  
    <!-- Vercel Speed Insights -->
-  <script src="/_vercel/speed-insights/script.js" defer></script>
-  <!-- Load Lucide icons on-demand after page load -->
-  <script src="js/lucide-loader.js?v=20261208" defer></script>
+  <script>
+    (function() {
+      function loadSpeedInsights() {
+        if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') return;
+        var s = document.createElement('script');
+        s.src = '/_vercel/speed-insights/script.js';
+        s.defer = true;
+        document.head.appendChild(s);
+      }
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(loadSpeedInsights, { timeout: 2500 });
+      } else {
+        window.addEventListener('load', function() { setTimeout(loadSpeedInsights, 1500); });
+      }
+    })();
+  </script>
 
 <!-- Chart Modal Popup - lazy loaded via JS when needed -->
     <dialog id="chartModal" class="chart-modal chart-modal-layout" aria-labelledby="chartModalTitle">

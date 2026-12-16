@@ -349,7 +349,7 @@ SOURCE_REGISTRY = {
         "source": "sp_global",
         "api_id": None,
         "implemented": False,
-        "note": "S&P Global Composite PMI (Flash) is behind a paywall at pmi.spglobal.com; no free public machine-readable source identified (Trading Economics calendar table is dynamic/paywalled; FRED does not carry S&P Global PMI). Kept manual like Conference Board Consumer Confidence — update from the S&P Global release manually per documentation/financial_fetch.md.",
+        "note": "Now covered by scripts/fetch_sp_global_pmi.py — S&P Global US Composite PMI (Flash & Final) via Helious keyless API at https://api.helious.io/v1/series/sp-global-pmi. No API key required.",
     },
     "waymo-trips-per-week": {
         "agency": "Robotaxi Tracker",

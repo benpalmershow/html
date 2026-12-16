@@ -90,6 +90,7 @@ jobs:
           run fetch-treasury python3 scripts/fetch_treasury.py
           run fetch-usda python3 scripts/fetch_usda.py
           run fetch-other-indicators python3 scripts/fetch_other_indicators.py
+          run fetch-sp-global-pmi python3 scripts/fetch_sp_global_pmi.py
           run fetch-crack-spread python3 scripts/fetch_crack_spread.py
           run fetch-petroleum-exports python3 scripts/fetch_petroleum_exports.py
           run fetch-gas-prices python3 scripts/fetch_gas_prices.py

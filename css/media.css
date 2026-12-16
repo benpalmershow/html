@@ -1100,22 +1100,31 @@ MEDIA LINKS ORDER
 
 /* Art Lightbox */
 .art-lightbox {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(0, 0, 0, 0.92);
+    border: none;
+    padding: 2rem;
+    background: transparent;
+    max-width: none;
+    max-height: none;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    overflow: visible;
+}
+
+.art-lightbox[open] {
     display: flex;
     align-items: center;
     justify-content: center;
-    z-index: 10000;
-    padding: 2rem;
-    box-sizing: border-box;
 }
 
-.art-lightbox[hidden] {
-    display: none;
+.art-lightbox::backdrop {
+    background: rgba(0, 0, 0, 0.92);
+    overflow: hidden;
+    overscroll-behavior: contain;
+}
+
+.art-lightbox:modal {
+    overscroll-behavior: contain;
 }
 
 .art-lightbox-img {
@@ -1127,7 +1136,7 @@ MEDIA LINKS ORDER
 }
 
 .art-lightbox-close {
-    position: absolute;
+    position: fixed;
     top: 1rem;
     right: 1.5rem;
     background: transparent;
@@ -1138,7 +1147,6 @@ MEDIA LINKS ORDER
     cursor: pointer;
     z-index: 10001;
     padding: 0.5rem;
-    line-height: 1;
 }
 
 .art-lightbox-close:hover {

@@ -1295,6 +1295,12 @@ mark.journal-hl {
 
 .image-lightbox::backdrop {
   background: rgba(0, 0, 0, 0.82);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.image-lightbox:modal {
+  overscroll-behavior: contain;
 }
 
 .image-lightbox img {

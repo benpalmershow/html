@@ -141,6 +141,47 @@
     return parsedDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
   }
 
+  function formatTimeAgoCompact(dateString) {
+    const postDate = new Date(dateString);
+    if (Number.isNaN(postDate.getTime())) return '';
+    const now = new Date();
+    const diffMins = Math.floor((now - postDate) / 60000);
+    if (diffMins < 1) return 'now';
+    if (diffMins < 60) return `${diffMins}m`;
+    if (diffMins < 1440) return `${Math.floor(diffMins / 60)}h`;
+    if (diffMins < 10080) return `${Math.floor(diffMins / 1440)}d`;
+    return postDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  }
+
+  function parseJournalDateParts(dateString) {
+    const parts = String(dateString || '').split('/');
+    if (parts.length !== 3) return new Date(0);
+    const month = Number.parseInt(parts[0], 10);
+    const day = Number.parseInt(parts[1], 10);
+    const year = Number.parseInt(parts[2], 10);
+    if (Number.isNaN(month) || Number.isNaN(day) || Number.isNaN(year)) return new Date(0);
+    return new Date(2000 + year, month - 1, day);
+  }
+
+  function formatJournalTimeAgo(date, time) {
+    const now = new Date();
+    let entryDateTime;
+    if (date) {
+      entryDateTime = parseJournalDateParts(date);
+      if (time) {
+        const [hours, minutes] = String(time).split(':').map(Number);
+        entryDateTime = new Date(entryDateTime.getFullYear(), entryDateTime.getMonth(), entryDateTime.getDate(), hours, minutes);
+      }
+    }
+    if (!entryDateTime || entryDateTime.getTime() <= 0) return '';
+    const diffMins = Math.floor((now - entryDateTime) / 60000);
+    if (diffMins < 1) return 'now';
+    if (diffMins < 60) return `${diffMins}m`;
+    if (diffMins < 1440) return `${Math.floor(diffMins / 60)}h`;
+    if (diffMins < 10080) return `${Math.floor(diffMins / 1440)}d`;
+    return entryDateTime.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  }
+
   function parseNumericValue(value) {
     if (value === null || value === undefined || value === '') return null;
     const text = String(value).trim().replace(/,/g, '');
@@ -286,6 +327,8 @@
     titleCaseCategory,
     formatDate,
     formatDateShort,
+    formatTimeAgoCompact,
+    formatJournalTimeAgo,
     parseNumericValue,
     getBinaryPair,
     getBinaryProbabilityEntries,

@@ -847,10 +847,11 @@
 
         img.src = src;
         img.alt = alt || '';
-        lightbox.hidden = false;
-        document.body.style.overflow = 'hidden';
-
-        closeBtn.focus();
+        if (typeof lightbox.showModal === 'function') {
+            lightbox.showModal();
+        } else {
+            lightbox.setAttribute('open', '');
+        }
     }
 
     function closeArtLightbox() {
@@ -859,9 +860,12 @@
 
         if (!lightbox) return;
 
-        lightbox.hidden = true;
+        if (typeof lightbox.close === 'function') {
+            lightbox.close();
+        } else {
+            lightbox.removeAttribute('open');
+        }
         if (img) img.remove();
-        document.body.style.overflow = '';
     }
 
     function setupArtLightbox() {
@@ -876,12 +880,6 @@
 
         lightbox.addEventListener('click', (e) => {
             if (e.target === lightbox) {
-                closeArtLightbox();
-            }
-        });
-
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && !lightbox.hidden) {
                 closeArtLightbox();
             }
         });

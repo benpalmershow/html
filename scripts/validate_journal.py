@@ -12,8 +12,13 @@ import sys
 from pathlib import Path
 
 JOURNAL_PATH = Path("json/journal.json")
-ARTICLE_DIR = Path("article/posts")
-ARTICLE_DOCS_DIR = Path("article/docs")
+ARTICLE_SOURCE_DIRS = [
+    Path("article"),
+    Path("article/posts"),
+    Path("article/docs"),
+    Path("article/archive/posts"),
+]
+EXCLUDED_DIRS = {Path("article/draft")}
 
 CATEGORIES = {"economy", "policy", "trade", "society", "dispatches"}
 TYPES = {"note", "essay", "data", "curation", "dispatch", "verse"}
@@ -28,19 +33,72 @@ def load_journal():
 
 def extract_frontmatter_tags(filepath):
     """Extract tags from markdown frontmatter."""
+    data = read_markdown_frontmatter(filepath)
+    tags = data.get("tags", [])
+    if isinstance(tags, list):
+        return [str(tag).strip() for tag in tags if str(tag).strip()]
+    if isinstance(tags, str):
+        return [part.strip().strip("'\"") for part in tags.strip("[]").split(",") if part.strip()]
+    return []
+
+
+def read_markdown_frontmatter(filepath):
     try:
         with open(filepath) as f:
             content = f.read()
-        match = re.match(r'^---\n(.*?)\n---', content, re.DOTALL)
-        if match:
-            fm = match.group(1)
-            tags_match = re.search(r'tags:\s*(\[.*?\])', fm, re.DOTALL)
-            if tags_match:
-                tags_str = tags_match.group(1)
-                return re.findall(r'"([^"]+)"', tags_str)
     except Exception:
-        pass
-    return []
+        return {}
+    match = re.match(r'^---\n(.*?)\n---', content, re.DOTALL)
+    if not match:
+        return {}
+    fm = match.group(1)
+    data = {}
+    title_match = re.search(r'^title:\s*"?([^"\n]+)"?', fm, re.MULTILINE)
+    if title_match:
+        data["title"] = title_match.group(1).strip()
+    tags_match = re.search(r'tags:\s*(\[.*?\])', fm, re.DOTALL)
+    if tags_match:
+        data["tags"] = re.findall(r'"([^"]+)"', tags_match.group(1))
+    return data
+
+def iter_article_markdown_files():
+    files = []
+    for directory in ARTICLE_SOURCE_DIRS:
+        if not directory.exists():
+            continue
+        for md_file in directory.glob("*.md"):
+            if any(part in EXCLUDED_DIRS for part in [md_file.parent, *md_file.parents]):
+                continue
+            rel = md_file
+            if any(str(rel).startswith(str(excluded) + '/') or str(rel) == str(excluded) for excluded in EXCLUDED_DIRS):
+                continue
+            files.append(md_file)
+    # de-dupe while preserving order
+    seen = set()
+    out = []
+    for f in files:
+        key = str(f)
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append(f)
+    return out
+
+
+def markdown_title(md_file):
+    try:
+        content = md_file.read_text()
+    except Exception:
+        return ''
+    meta = read_markdown_frontmatter(md_file)
+    title = str(meta.get('title', '')).strip()
+    if title:
+        return title
+    match = re.search(r'^#\s+(.+)$', content, re.MULTILINE)
+    if match:
+        return match.group(1).strip()
+    return ''
+
 
 def check_duplicate_titles(journal_data):
     """Check for duplicate titles in journal.json and markdown files."""
@@ -61,27 +119,20 @@ def check_duplicate_titles(journal_data):
                 else:
                     all_titles[key] = f"journal.json ({day['date']})"
 
-    # Check markdown files
-    for md_file in list(ARTICLE_DIR.glob("*.md")) + list(ARTICLE_DOCS_DIR.glob("*.md")):
-        try:
-            with open(md_file) as f:
-                content = f.read()
-            match = re.match(r'^---\n(.*?)\n---', content, re.DOTALL)
-            if match:
-                fm = match.group(1)
-                title_match = re.search(r'title:\s*"([^"]+)"', fm)
-                if title_match:
-                    title = title_match.group(1).strip()
-                    key = title.lower()
-                    if key in all_titles:
-                        duplicates.append({
-                            'title': title,
-                            'locations': [all_titles[key], str(md_file)]
-                        })
-                    else:
-                        all_titles[key] = str(md_file)
-        except Exception:
-            pass
+    # Check markdown files (same published source surface as build-article-index.js)
+    for md_file in iter_article_markdown_files():
+        title = markdown_title(md_file).strip()
+        if not title:
+            continue
+        key = title.lower()
+        location = str(md_file)
+        if key in all_titles:
+            duplicates.append({
+                'title': title,
+                'locations': [all_titles[key], location]
+            })
+        else:
+            all_titles[key] = location
 
     return duplicates
 

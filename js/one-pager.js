@@ -29,6 +29,9 @@ const MONTHS = [
 
 // Shared time formatting utility (compact format: "now", "5m", "2h", "3d", "Jan 5")
 function formatTimeAgo(dateString) {
+  if (window.HtmlUtils && typeof window.HtmlUtils.formatTimeAgoCompact === 'function') {
+    return window.HtmlUtils.formatTimeAgoCompact(dateString);
+  }
   const postDate = new Date(dateString);
   if (isNaN(postDate)) return '';
 
@@ -44,6 +47,9 @@ function formatTimeAgo(dateString) {
 
 // Format time ago for journal entries (date is "M/D/YY", optional time "HH:MM")
 function formatJournalTimeAgo(date, time) {
+  if (window.HtmlUtils && typeof window.HtmlUtils.formatJournalTimeAgo === 'function') {
+    return window.HtmlUtils.formatJournalTimeAgo(date, time);
+  }
   const now = new Date();
   let entryDateTime;
 

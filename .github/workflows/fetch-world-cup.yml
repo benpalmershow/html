@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: fetch-world-cup
+  group: financials-data
   cancel-in-progress: false
 
 jobs:
@@ -78,7 +78,7 @@ jobs:
         uses: ./.github/actions/commit-changes
         with:
           message: "chore: update World Cup scores [skip ci]"
-          files: json/world-cup.json
+          files: json/world-cup.json json/fetch-status.json
 
       - name: Upload logs on failure
         if: failure()

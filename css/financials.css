@@ -981,6 +981,12 @@
   transition-duration: 0.3s;
   transition-timing-function: ease-out;
   transition-behavior: allow-discrete;
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.chart-modal:modal {
+  overscroll-behavior: contain;
 }
 @media (prefers-reduced-motion: reduce) {
   .chart-modal {

@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
+export GIT_EDITOR=true
 branch="${1:-$(git branch --show-current)}"
 
 # Register the JSON-aware merge driver for json/fetch-status.json so a rebase
@@ -16,9 +17,22 @@ for i in 1 2 3 4 5 6 7 8; do
   echo "Push failed (attempt $i); rebasing onto origin/${branch}..." >&2
   git fetch origin "$branch"
   if ! git rebase "origin/${branch}"; then
-    echo "Rebase conflict; aborting. json/fetch-status.json is auto-merged, so a remaining conflict (e.g. json/financials-data.json) means two financials-data writers overlapped - check the 'financials-data' concurrency group." >&2
-    git rebase --abort || true
-    exit 1
+    # Data files (financials-data.json, financials-prediction-markets.json,
+    # data/nfl-games.yml) are full-file rewrites from the API: the freshly
+    # fetched local copy is the newest, so take --theirs on conflict and
+    # continue. fetch-status.json uses the deep-merge driver configured above.
+    # If any conflict remains after auto-resolution, abort and surface it.
+    for f in json/financials-data.json json/financials-prediction-markets.json data/nfl-games.yml; do
+      if [ -f "$f" ] && git ls-files -u -- "$f" | grep -q .; then
+        git checkout --theirs -- "$f"
+        git add -- "$f"
+      fi
+    done
+    if ! git rebase --continue; then
+      echo "Rebase conflict could not be auto-resolved; aborting. Two financials-data writers may have overlapped - check the 'financials-data' concurrency group." >&2
+      git rebase --abort || true
+      exit 1
+    fi
   fi
   sleep "$((i * 3))"
 done

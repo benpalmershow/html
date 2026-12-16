@@ -1,0 +1,597 @@
+{
+  "firmIndex": 16,
+  "name": "ACADEMY CAPITAL MANAGEMENT",
+  "shortName": "ACADEMY",
+  "period": "2026-09-30",
+  "previousPeriod": "2026-06-30",
+  "filingDate": "2026-11-05",
+  "totalValue": 743140133,
+  "holdings": [
+    {
+      "ticker": "AAPL",
+      "name": "APPLE INC",
+      "value": 79500880,
+      "pct": 10.7,
+      "firm": "ACADEMY CAPITAL MANAGEMENT",
+      "firmIndex": 16,
+      "link": "https://www.perplexity.ai/finance/AAPL",
+      "cusip": "037833100",
+      "shares": 238727
+    },
+    {
+      "ticker": "TSM",
+      "name": "TAIWAN SEMICONDUCTOR MANUFAC",
+      "value": 66941321,
+      "pct": 9.0,
+      "firm": "ACADEMY CAPITAL MANAGEMENT",
+      "firmIndex": 16,
+      "link": "https://www.perplexity.ai/finance/TSM",
+      "cusip": "874039100",
+      "shares": 146740
+    },
+    {
+      "ticker": "GOOG",
+      "name": "ALPHABET INC",
+      "value": 65825516,
+      "pct": 8.9,
+      "firm": "ACADEMY CAPITAL MANAGEMENT",
+      "firmIndex": 16,
+      "link": "https://www.perplexity.ai/finance/GOOG",
+      "cusip": "02079K107",
+      "shares": 193184
+    },
+    {
+      "ticker": "AMZN",
+      "name": "AMAZON COM INC",
+      "value": 60312239,
+      "pct": 8.1,
+      "firm": "ACADEMY CAPITAL MANAGEMENT",
+      "firmIndex": 16,
+      "link": "https://www.perplexity.ai/finance/AMZN",
+      "cusip": "023135106",
+      "shares": 242072
+    },
+    {
+      "ticker": "MSFT",
+      "name": "MICROSOFT CORP",
+      "value": 59481013,
+      "pct": 8.0,
+      "firm": "ACADEMY CAPITAL MANAGEMENT",
+      "firmIndex": 16,
+      "link": "https://www.perplexity.ai/finance/MSFT",
+      "cusip": "594918104",
+      "shares": 115970
+    },
+    {
+      "ticker": "META",
+      "name": "META PLATFORMS INC",
+      "value": 59271137,
+      "pct": 8.0,
+      "firm": "ACADEMY CAPITAL MANAGEMENT",
+      "firmIndex": 16,
+      "link": "https://www.perplexity.ai/finance/META",
+      "cusip": "30303M102",
+      "shares": 81733
+    },
+    {
+      "ticker": "MA",
+      "name": "MASTERCARD INCORPORATED",
+      "value": 53601781,
+      "pct": 7.2,
+      "firm": "ACADEMY CAPITAL MANAGEMENT",
+      "firmIndex": 16,
+      "link": "https://www.perplexity.ai/finance/MA",
+      "cusip": "57636Q104",
+      "shares": 97198
+    },
+    {
+      "ticker": "BRKB",
+      "name": "BERKSHIRE HATHAWAY INC DEL",
+      "value": 50523999,
+      "pct": 6.8,
+      "firm": "ACADEMY CAPITAL MANAGEMENT",
+      "firmIndex": 16,
+      "link": "https://www.perplexity.ai/finance/BRKB",
+      "cusip": "084670702",
+      "shares": 101464
+    },
+    {
+      "ticker": "GOOGL",
+      "name": "ALPHABET INC",
+      "value": 49996238,
+      "pct": 6.7,
+      "firm": "ACADEMY CAPITAL MANAGEMENT",
+      "firmIndex": 16,
+      "link": "https://www.perplexity.ai/finance/GOOGL",
+      "cusip": "02079K305",
+      "shares": 145304
+    },
+    {
+      "ticker": "PRI",
+      "name": "PRIMERICA INC",
+      "value": 35026630,
+      "pct": 4.7,
+      "firm": "ACADEMY CAPITAL MANAGEMENT",
+      "firmIndex": 16,
+      "link": "https://www.perplexity.ai/finance/PRI",
+      "cusip": "74164M108",
+      "shares": 128590
+    },
+    {
+      "ticker": "UNH",
+      "name": "UNITEDHEALTH GROUP INC",
+      "value": 30868858,
+      "pct": 4.2,
+      "firm": "ACADEMY CAPITAL MANAGEMENT",
+      "firmIndex": 16,
+      "link": "https://www.perplexity.ai/finance/UNH",
+      "cusip": "91324P102",
+      "shares": 84093
+    },
+    {
+      "ticker": "ZTS",
+      "name": "ZOETIS INC",
+      "value": 26969114,
+      "pct": 3.6,
+      "firm": "ACADEMY CAPITAL MANAGEMENT",
+      "firmIndex": 16,
+      "link": "https://www.perplexity.ai/finance/ZTS",
+      "cusip": "98978V103",
+      "shares": 386211
+    },
+    {
+      "ticker": "NVO",
+      "name": "NOVO-NORDISK A S",
+      "value": 17992351,
+      "pct": 2.4,
+      "firm": "ACADEMY CAPITAL MANAGEMENT",
+      "firmIndex": 16,
+      "link": "https://www.perplexity.ai/finance/NVO",
+      "cusip": "670100205",
+      "shares": 474607
+    },
+    {
+      "ticker": "45168d104",
+      "name": "IDEXX LABS INC",
+      "value": 17960203,
+      "pct": 2.4,
+      "firm": "ACADEMY CAPITAL MANAGEMENT",
+      "firmIndex": 16,
+      "link": "https://www.perplexity.ai/finance/45168d104",
+      "cusip": "45168D104",
+      "shares": 34394
+    },
+    {
+      "ticker": "SPGI",
+      "name": "S&P GLOBAL INC",
+      "value": 16030077,
+      "pct": 2.2,
+      "firm": "ACADEMY CAPITAL MANAGEMENT",
+      "firmIndex": 16,
+      "link": "https://www.perplexity.ai/finance/SPGI",
+      "cusip": "78409V104",
+      "shares": 40637
+    },
+    {
+      "ticker": "NFLX",
+      "name": "NETFLIX INC.",
+      "value": 13458164,
+      "pct": 1.8,
+      "firm": "ACADEMY CAPITAL MANAGEMENT",
+      "firmIndex": 16,
+      "link": "https://www.perplexity.ai/finance/NFLX",
+      "cusip": "64110L106",
+      "shares": 193420
+    },
+    {
+      "ticker": "73278l105",
+      "name": "POOL CORP",
+      "value": 9646157,
+      "pct": 1.3,
+      "firm": "ACADEMY CAPITAL MANAGEMENT",
+      "firmIndex": 16,
+      "link": "https://www.perplexity.ai/finance/73278l105",
+      "cusip": "73278L105",
+      "shares": 59592
+    },
+    {
+      "ticker": "XOM",
+      "name": "EXXONMOBIL HOLDINGS CORP",
+      "value": 7283225,
+      "pct": 1.0,
+      "firm": "ACADEMY CAPITAL MANAGEMENT",
+      "firmIndex": 16,
+      "link": "https://www.perplexity.ai/finance/XOM",
+      "cusip": "30233Q108",
+      "shares": 44751
+    },
+    {
+      "ticker": "C",
+      "name": "CITIGROUP INC",
+      "value": 6538740,
+      "pct": 0.9,
+      "firm": "ACADEMY CAPITAL MANAGEMENT",
+      "firmIndex": 16,
+      "link": "https://www.perplexity.ai/finance/C",
+      "cusip": "172967424",
+      "shares": 50500
+    },
+    {
+      "ticker": "CME",
+      "name": "CME GROUP INC",
+      "value": 3118872,
+      "pct": 0.4,
+      "firm": "ACADEMY CAPITAL MANAGEMENT",
+      "firmIndex": 16,
+      "link": "https://www.perplexity.ai/finance/CME",
+      "cusip": "12572Q105",
+      "shares": 11905
+    },
+    {
+      "ticker": "BABA",
+      "name": "ALIBABA GROUP HLDG LTD",
+      "value": 2518694,
+      "pct": 0.3,
+      "firm": "ACADEMY CAPITAL MANAGEMENT",
+      "firmIndex": 16,
+      "link": "https://www.perplexity.ai/finance/BABA",
+      "cusip": "01609W102",
+      "shares": 23421
+    },
+    {
+      "ticker": "TRV",
+      "name": "TRAVELERS COMPANIES INC",
+      "value": 2495570,
+      "pct": 0.3,
+      "firm": "ACADEMY CAPITAL MANAGEMENT",
+      "firmIndex": 16,
+      "link": "https://www.perplexity.ai/finance/TRV",
+      "cusip": "89417E109",
+      "shares": 7000
+    },
+    {
+      "ticker": "EFX",
+      "name": "EQUIFAX INC",
+      "value": 900981,
+      "pct": 0.1,
+      "firm": "ACADEMY CAPITAL MANAGEMENT",
+      "firmIndex": 16,
+      "link": "https://www.perplexity.ai/finance/EFX",
+      "cusip": "294429105",
+      "shares": 6565
+    },
+    {
+      "ticker": "V",
+      "name": "VISA INC",
+      "value": 899762,
+      "pct": 0.1,
+      "firm": "ACADEMY CAPITAL MANAGEMENT",
+      "firmIndex": 16,
+      "link": "https://www.perplexity.ai/finance/V",
+      "cusip": "92826C839",
+      "shares": 2504
+    },
+    {
+      "ticker": "PB",
+      "name": "PROSPERITY BANCSHARES INC",
+      "value": 874171,
+      "pct": 0.1,
+      "firm": "ACADEMY CAPITAL MANAGEMENT",
+      "firmIndex": 16,
+      "link": "https://www.perplexity.ai/finance/PB",
+      "cusip": "743606105",
+      "shares": 13203
+    },
+    {
+      "ticker": "GLW",
+      "name": "CORNING INC",
+      "value": 801858,
+      "pct": 0.1,
+      "firm": "ACADEMY CAPITAL MANAGEMENT",
+      "firmIndex": 16,
+      "link": "https://www.perplexity.ai/finance/GLW",
+      "cusip": "219350105",
+      "shares": 5215
+    },
+    {
+      "ticker": "HBAN",
+      "name": "HUNTINGTON BANCSHARES INC",
+      "value": 791246,
+      "pct": 0.1,
+      "firm": "ACADEMY CAPITAL MANAGEMENT",
+      "firmIndex": 16,
+      "link": "https://www.perplexity.ai/finance/HBAN",
+      "cusip": "446150104",
+      "shares": 51851
+    },
+    {
+      "ticker": "JNJ",
+      "name": "JOHNSON & JOHNSON",
+      "value": 482621,
+      "pct": 0.1,
+      "firm": "ACADEMY CAPITAL MANAGEMENT",
+      "firmIndex": 16,
+      "link": "https://www.perplexity.ai/finance/JNJ",
+      "cusip": "478160104",
+      "shares": 1823
+    },
+    {
+      "ticker": "NEE",
+      "name": "NEXTERA ENERGY INC",
+      "value": 478374,
+      "pct": 0.1,
+      "firm": "ACADEMY CAPITAL MANAGEMENT",
+      "firmIndex": 16,
+      "link": "https://www.perplexity.ai/finance/NEE",
+      "cusip": "65339F101",
+      "shares": 6316
+    },
+    {
+      "ticker": "RTX",
+      "name": "RTX CORPORATION",
+      "value": 363131,
+      "pct": 0.0,
+      "firm": "ACADEMY CAPITAL MANAGEMENT",
+      "firmIndex": 16,
+      "link": "https://www.perplexity.ai/finance/RTX",
+      "cusip": "75513E101",
+      "shares": 1956
+    },
+    {
+      "ticker": "MRK",
+      "name": "MERCK & CO INC",
+      "value": 358770,
+      "pct": 0.0,
+      "firm": "ACADEMY CAPITAL MANAGEMENT",
+      "firmIndex": 16,
+      "link": "https://www.perplexity.ai/finance/MRK",
+      "cusip": "58933Y105",
+      "shares": 2469
+    },
+    {
+      "ticker": "CVX",
+      "name": "CHEVRON CORPORATION",
+      "value": 356346,
+      "pct": 0.0,
+      "firm": "ACADEMY CAPITAL MANAGEMENT",
+      "firmIndex": 16,
+      "link": "https://www.perplexity.ai/finance/CVX",
+      "cusip": "166764100",
+      "shares": 1745
+    },
+    {
+      "ticker": "MBGL",
+      "name": "MOBILITY GLOBAL INC",
+      "value": 293299,
+      "pct": 0.0,
+      "firm": "ACADEMY CAPITAL MANAGEMENT",
+      "firmIndex": 16,
+      "link": "https://www.perplexity.ai/finance/MBGL",
+      "cusip": "60744M106",
+      "shares": 17102
+    },
+    {
+      "ticker": "LUV",
+      "name": "SOUTHWEST AIRLS CO",
+      "value": 250714,
+      "pct": 0.0,
+      "firm": "ACADEMY CAPITAL MANAGEMENT",
+      "firmIndex": 16,
+      "link": "https://www.perplexity.ai/finance/LUV",
+      "cusip": "844741108",
+      "shares": 6021
+    },
+    {
+      "ticker": "BHC",
+      "name": "BAUSCH HEALTH COS INC",
+      "value": 246539,
+      "pct": 0.0,
+      "firm": "ACADEMY CAPITAL MANAGEMENT",
+      "firmIndex": 16,
+      "link": "https://www.perplexity.ai/finance/BHC",
+      "cusip": "071734107",
+      "shares": 42288
+    },
+    {
+      "ticker": "EMR",
+      "name": "EMERSON ELEC CO",
+      "value": 243042,
+      "pct": 0.0,
+      "firm": "ACADEMY CAPITAL MANAGEMENT",
+      "firmIndex": 16,
+      "link": "https://www.perplexity.ai/finance/EMR",
+      "cusip": "291011104",
+      "shares": 1567
+    },
+    {
+      "ticker": "TSLA",
+      "name": "TESLA INC",
+      "value": 230272,
+      "pct": 0.0,
+      "firm": "ACADEMY CAPITAL MANAGEMENT",
+      "firmIndex": 16,
+      "link": "https://www.perplexity.ai/finance/TSLA",
+      "cusip": "88160R101",
+      "shares": 649
+    },
+    {
+      "ticker": "KO",
+      "name": "COCA COLA CO",
+      "value": 208228,
+      "pct": 0.0,
+      "firm": "ACADEMY CAPITAL MANAGEMENT",
+      "firmIndex": 16,
+      "link": "https://www.perplexity.ai/finance/KO",
+      "cusip": "191216100",
+      "shares": 2419
+    }
+  ],
+  "previous": {
+    "period": "2026-06-30",
+    "total": 756257690,
+    "holdings": {
+      "037833100": {
+        "ticker": "AAPL",
+        "value": 79100620,
+        "pct": 10.5,
+        "shares": 273364
+      },
+      "874039100": {
+        "ticker": "TSM",
+        "value": 70967857,
+        "pct": 9.4,
+        "shares": 148602
+      },
+      "02079k107": {
+        "ticker": "02079k107",
+        "value": 70326803,
+        "pct": 9.3,
+        "shares": 199040
+      },
+      "023135106": {
+        "ticker": "AMZN",
+        "value": 58676448,
+        "pct": 7.8,
+        "shares": 246188
+      },
+      "02079k305": {
+        "ticker": "02079k305",
+        "value": 55623965,
+        "pct": 7.4,
+        "shares": 155648
+      },
+      "084670702": {
+        "ticker": "BRKB",
+        "value": 52544953,
+        "pct": 6.9,
+        "shares": 105008
+      },
+      "57636q104": {
+        "ticker": "MA",
+        "value": 51080602,
+        "pct": 6.8,
+        "shares": 99456
+      },
+      "30303m102": {
+        "ticker": "30303m102",
+        "value": 47834024,
+        "pct": 6.3,
+        "shares": 84919
+      },
+      "594918104": {
+        "ticker": "MSFT",
+        "value": 45812824,
+        "pct": 6.1,
+        "shares": 122816
+      },
+      "74164m108": {
+        "ticker": "PRI",
+        "value": 36878929,
+        "pct": 4.9,
+        "shares": 129764
+      },
+      "98978v103": {
+        "ticker": "ZTS",
+        "value": 35816892,
+        "pct": 4.7,
+        "shares": 498426
+      },
+      "91324p102": {
+        "ticker": "UNH",
+        "value": 35311509,
+        "pct": 4.7,
+        "shares": 84959
+      },
+      "670100205": {
+        "ticker": "NVO",
+        "value": 22972081,
+        "pct": 3.0,
+        "shares": 479184
+      },
+      "45168d104": {
+        "ticker": "45168d104",
+        "value": 18320638,
+        "pct": 2.4,
+        "shares": 34801
+      },
+      "78409v104": {
+        "ticker": "78409v104",
+        "value": 16745309,
+        "pct": 2.2,
+        "shares": 41117
+      },
+      "64110l106": {
+        "ticker": "NFLX",
+        "value": 13959200,
+        "pct": 1.8,
+        "shares": 195507
+      },
+      "73278l105": {
+        "ticker": "73278l105",
+        "value": 13024659,
+        "pct": 1.7,
+        "shares": 60608
+      },
+      "172967424": {
+        "ticker": "C",
+        "value": 7837760,
+        "pct": 1.0,
+        "shares": 56000
+      },
+      "30231g102": {
+        "ticker": "30231g102",
+        "value": 6118357,
+        "pct": 0.8,
+        "shares": 44751
+      },
+      "89417E109": {
+        "ticker": "TRV",
+        "value": 3174764,
+        "pct": 0.4,
+        "shares": 9617
+      },
+      "219350105": {
+        "ticker": "GLW",
+        "value": 1332067,
+        "pct": 0.2,
+        "shares": 5215
+      },
+      "446150104": {
+        "ticker": "HBAN",
+        "value": 919318,
+        "pct": 0.1,
+        "shares": 51851
+      },
+      "478160104": {
+        "ticker": "JNJ",
+        "value": 462987,
+        "pct": 0.1,
+        "shares": 1823
+      },
+      "844741108": {
+        "ticker": "LUV",
+        "value": 335310,
+        "pct": 0.0,
+        "shares": 6521
+      },
+      "166764100": {
+        "ticker": "CVX",
+        "value": 289251,
+        "pct": 0.0,
+        "shares": 1745
+      },
+      "291011104": {
+        "ticker": "EMR",
+        "value": 224316,
+        "pct": 0.0,
+        "shares": 1567
+      },
+      "071734107": {
+        "ticker": "BHC",
+        "value": 208480,
+        "pct": 0.0,
+        "shares": 42288
+      }
+    }
+  }
+}

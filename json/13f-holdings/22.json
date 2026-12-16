@@ -1,0 +1,113 @@
+{
+  "firmIndex": 22,
+  "name": "Thrive Capital Management, LLC",
+  "shortName": "Thrive",
+  "period": "2026-09-30",
+  "previousPeriod": "2026-06-30",
+  "filingDate": "2026-11-12",
+  "totalValue": 7678097267,
+  "holdings": [
+    {
+      "ticker": "SPCX",
+      "name": "SPACE EXPLORATION TECHN CORP",
+      "value": 7071165286,
+      "pct": 92.1,
+      "firm": "Thrive Capital Management, LLC",
+      "firmIndex": 22,
+      "link": "https://www.perplexity.ai/finance/SPCX",
+      "cusip": "84615Q103",
+      "shares": 46872367
+    },
+    {
+      "ticker": "AMZN",
+      "name": "AMAZON COM INC",
+      "value": 225241068,
+      "pct": 2.9,
+      "firm": "Thrive Capital Management, LLC",
+      "firmIndex": 22,
+      "link": "https://www.perplexity.ai/finance/AMZN",
+      "cusip": "023135106",
+      "shares": 904038
+    },
+    {
+      "ticker": "SHOP",
+      "name": "SHOPIFY INC",
+      "value": 132849661,
+      "pct": 1.7,
+      "firm": "Thrive Capital Management, LLC",
+      "firmIndex": 22,
+      "link": "https://www.perplexity.ai/finance/SHOP",
+      "cusip": "82509L107",
+      "shares": 895817
+    },
+    {
+      "ticker": "OSCR",
+      "name": "OSCAR HEALTH INC",
+      "value": 131862500,
+      "pct": 1.7,
+      "firm": "Thrive Capital Management, LLC",
+      "firmIndex": 22,
+      "link": "https://www.perplexity.ai/finance/OSCR",
+      "cusip": "687793AB5",
+      "shares": 35000000
+    },
+    {
+      "ticker": "FIG",
+      "name": "FIGMA INC",
+      "value": 92417289,
+      "pct": 1.2,
+      "firm": "Thrive Capital Management, LLC",
+      "firmIndex": 22,
+      "link": "https://www.perplexity.ai/finance/FIG",
+      "cusip": "316841105",
+      "shares": 4396636
+    },
+    {
+      "ticker": "SECZ",
+      "name": "SECURITIZE CORP",
+      "value": 24561463,
+      "pct": 0.3,
+      "firm": "Thrive Capital Management, LLC",
+      "firmIndex": 22,
+      "link": "https://www.perplexity.ai/finance/SECZ",
+      "cusip": "81517B101",
+      "shares": 1683445
+    }
+  ],
+  "previous": {
+    "period": "2026-06-30",
+    "total": 3809888970,
+    "holdings": {
+      "84615Q103": {
+        "ticker": "SPCX",
+        "value": 3231681066,
+        "pct": 84.8,
+        "shares": 18914205
+      },
+      "023135106": {
+        "ticker": "AMZN",
+        "value": 215468417,
+        "pct": 5.7,
+        "shares": 904038
+      },
+      "687793109": {
+        "ticker": "OSCR",
+        "value": 180919957,
+        "pct": 4.7,
+        "shares": 6343617
+      },
+      "82509L107": {
+        "ticker": "SHOP",
+        "value": 102284385,
+        "pct": 2.7,
+        "shares": 895817
+      },
+      "316841105": {
+        "ticker": "FIG",
+        "value": 79535145,
+        "pct": 2.1,
+        "shares": 4396636
+      }
+    }
+  }
+}

@@ -1,0 +1,521 @@
+{
+  "firmIndex": 5,
+  "name": "BERKSHIRE HATHAWAY INC",
+  "shortName": "BERKSHIRE",
+  "period": "2026-09-30",
+  "previousPeriod": "2026-06-30",
+  "filingDate": "2026-11-16",
+  "totalValue": 304196581325,
+  "holdings": [
+    {
+      "ticker": "AAPL",
+      "name": "APPLE INC",
+      "value": 75901188420,
+      "pct": 25.0,
+      "firm": "BERKSHIRE HATHAWAY INC",
+      "firmIndex": 5,
+      "link": "https://www.perplexity.ai/finance/AAPL",
+      "cusip": "037833100",
+      "shares": 227917808
+    },
+    {
+      "ticker": "AXP",
+      "name": "AMERICAN EXPRESS CO",
+      "value": 46104813870,
+      "pct": 15.2,
+      "firm": "BERKSHIRE HATHAWAY INC",
+      "firmIndex": 5,
+      "link": "https://www.perplexity.ai/finance/AXP",
+      "cusip": "025816109",
+      "shares": 151610700
+    },
+    {
+      "ticker": "KO",
+      "name": "COCA COLA CO",
+      "value": 34432000000,
+      "pct": 11.3,
+      "firm": "BERKSHIRE HATHAWAY INC",
+      "firmIndex": 5,
+      "link": "https://www.perplexity.ai/finance/KO",
+      "cusip": "191216100",
+      "shares": 400000000
+    },
+    {
+      "ticker": "GOOGL",
+      "name": "ALPHABET INC",
+      "value": 27110464741,
+      "pct": 8.9,
+      "firm": "BERKSHIRE HATHAWAY INC",
+      "firmIndex": 5,
+      "link": "https://www.perplexity.ai/finance/GOOGL",
+      "cusip": "02079K305",
+      "shares": 78791167
+    },
+    {
+      "ticker": "BAC",
+      "name": "BANK OF AMER CORP",
+      "value": 24812509222,
+      "pct": 8.2,
+      "firm": "BERKSHIRE HATHAWAY INC",
+      "firmIndex": 5,
+      "link": "https://www.perplexity.ai/finance/BAC",
+      "cusip": "060505104",
+      "shares": 455860908
+    },
+    {
+      "ticker": "CVX",
+      "name": "CHEVRON CORPORATION",
+      "value": 17230393553,
+      "pct": 5.7,
+      "firm": "BERKSHIRE HATHAWAY INC",
+      "firmIndex": 5,
+      "link": "https://www.perplexity.ai/finance/CVX",
+      "cusip": "166764100",
+      "shares": 84375856
+    },
+    {
+      "ticker": "OXY",
+      "name": "OCCIDENTAL PETE CORP",
+      "value": 14656559963,
+      "pct": 4.8,
+      "firm": "BERKSHIRE HATHAWAY INC",
+      "firmIndex": 5,
+      "link": "https://www.perplexity.ai/finance/OXY",
+      "cusip": "674599105",
+      "shares": 264941431
+    },
+    {
+      "ticker": "MCO",
+      "name": "MOODYS CORP",
+      "value": 11203286284,
+      "pct": 3.7,
+      "firm": "BERKSHIRE HATHAWAY INC",
+      "firmIndex": 5,
+      "link": "https://www.perplexity.ai/finance/MCO",
+      "cusip": "615369105",
+      "shares": 24669778
+    },
+    {
+      "ticker": "CB",
+      "name": "CHUBB LIMITED",
+      "value": 11139546771,
+      "pct": 3.7,
+      "firm": "BERKSHIRE HATHAWAY INC",
+      "firmIndex": 5,
+      "link": "https://www.perplexity.ai/finance/CB",
+      "cusip": "H1467J104",
+      "shares": 34249183
+    },
+    {
+      "ticker": "GOOG",
+      "name": "ALPHABET INC",
+      "value": 9264186660,
+      "pct": 3.0,
+      "firm": "BERKSHIRE HATHAWAY INC",
+      "firmIndex": 5,
+      "link": "https://www.perplexity.ai/finance/GOOG",
+      "cusip": "02079K107",
+      "shares": 27188433
+    },
+    {
+      "ticker": "KHC",
+      "name": "KRAFT HEINZ CO",
+      "value": 7398423065,
+      "pct": 2.4,
+      "firm": "BERKSHIRE HATHAWAY INC",
+      "firmIndex": 5,
+      "link": "https://www.perplexity.ai/finance/KHC",
+      "cusip": "500754106",
+      "shares": 325634818
+    },
+    {
+      "ticker": "DAL",
+      "name": "DELTA AIR LINES INC",
+      "value": 5378997000,
+      "pct": 1.8,
+      "firm": "BERKSHIRE HATHAWAY INC",
+      "firmIndex": 5,
+      "link": "https://www.perplexity.ai/finance/DAL",
+      "cusip": "247361702",
+      "shares": 64450000
+    },
+    {
+      "ticker": "DVA",
+      "name": "DAVITA INC",
+      "value": 5019719296,
+      "pct": 1.7,
+      "firm": "BERKSHIRE HATHAWAY INC",
+      "firmIndex": 5,
+      "link": "https://www.perplexity.ai/finance/DVA",
+      "cusip": "23918K108",
+      "shares": 28697229
+    },
+    {
+      "ticker": "SIRI",
+      "name": "SIRIUSXM HOLDINGS INC",
+      "value": 3230008188,
+      "pct": 1.1,
+      "firm": "BERKSHIRE HATHAWAY INC",
+      "firmIndex": 5,
+      "link": "https://www.perplexity.ai/finance/SIRI",
+      "cusip": "829933100",
+      "shares": 124807117
+    },
+    {
+      "ticker": "LEN",
+      "name": "LENNAR CORP",
+      "value": 2124149633,
+      "pct": 0.7,
+      "firm": "BERKSHIRE HATHAWAY INC",
+      "firmIndex": 5,
+      "link": "https://www.perplexity.ai/finance/LEN",
+      "cusip": "526057104",
+      "shares": 26034436
+    },
+    {
+      "ticker": "KR",
+      "name": "KROGER CO",
+      "value": 2051700000,
+      "pct": 0.7,
+      "firm": "BERKSHIRE HATHAWAY INC",
+      "firmIndex": 5,
+      "link": "https://www.perplexity.ai/finance/KR",
+      "cusip": "501044101",
+      "shares": 35000000
+    },
+    {
+      "ticker": "VRSN",
+      "name": "VERISIGN INC",
+      "value": 1670101573,
+      "pct": 0.5,
+      "firm": "BERKSHIRE HATHAWAY INC",
+      "firmIndex": 5,
+      "link": "https://www.perplexity.ai/finance/VRSN",
+      "cusip": "92343E102",
+      "shares": 5922136
+    },
+    {
+      "ticker": "530909308",
+      "name": "LIBERTY LIVE HOLDINGS INC",
+      "value": 1029599657,
+      "pct": 0.3,
+      "firm": "BERKSHIRE HATHAWAY INC",
+      "firmIndex": 5,
+      "link": "https://www.perplexity.ai/finance/530909308",
+      "cusip": "530909308",
+      "shares": 10587143
+    },
+    {
+      "ticker": "ALLY",
+      "name": "ALLY FINL INC",
+      "value": 1015740001,
+      "pct": 0.3,
+      "firm": "BERKSHIRE HATHAWAY INC",
+      "firmIndex": 5,
+      "link": "https://www.perplexity.ai/finance/ALLY",
+      "cusip": "02005N100",
+      "shares": 27000000
+    },
+    {
+      "ticker": "NYT",
+      "name": "NEW YORK TIMES CO MTN BE",
+      "value": 1000090000,
+      "pct": 0.3,
+      "firm": "BERKSHIRE HATHAWAY INC",
+      "firmIndex": 5,
+      "link": "https://www.perplexity.ai/finance/NYT",
+      "cusip": "650111107",
+      "shares": 15700000
+    },
+    {
+      "ticker": "T19377109",
+      "name": "BENDING SPOONS SPA",
+      "value": 689379305,
+      "pct": 0.2,
+      "firm": "BERKSHIRE HATHAWAY INC",
+      "firmIndex": 5,
+      "link": "https://www.perplexity.ai/finance/T19377109",
+      "cusip": "T19377109",
+      "shares": 20689655
+    },
+    {
+      "ticker": "530909100",
+      "name": "LIBERTY LIVE HOLDINGS INC",
+      "value": 471930689,
+      "pct": 0.2,
+      "firm": "BERKSHIRE HATHAWAY INC",
+      "firmIndex": 5,
+      "link": "https://www.perplexity.ai/finance/530909100",
+      "cusip": "530909100",
+      "shares": 4986588
+    },
+    {
+      "ticker": "NUE",
+      "name": "NUCOR CORP",
+      "value": 369506390,
+      "pct": 0.1,
+      "firm": "BERKSHIRE HATHAWAY INC",
+      "firmIndex": 5,
+      "link": "https://www.perplexity.ai/finance/NUE",
+      "cusip": "670346105",
+      "shares": 1580776
+    },
+    {
+      "ticker": "LPX",
+      "name": "LOUISIANA PAC CORP",
+      "value": 365662388,
+      "pct": 0.1,
+      "firm": "BERKSHIRE HATHAWAY INC",
+      "firmIndex": 5,
+      "link": "https://www.perplexity.ai/finance/LPX",
+      "cusip": "546347105",
+      "shares": 5664793
+    },
+    {
+      "ticker": "COF",
+      "name": "CAPITAL ONE FINL CORP",
+      "value": 222030500,
+      "pct": 0.1,
+      "firm": "BERKSHIRE HATHAWAY INC",
+      "firmIndex": 5,
+      "link": "https://www.perplexity.ai/finance/COF",
+      "cusip": "14040H105",
+      "shares": 1150000
+    },
+    {
+      "ticker": "M",
+      "name": "MACYS INC",
+      "value": 171658476,
+      "pct": 0.1,
+      "firm": "BERKSHIRE HATHAWAY INC",
+      "firmIndex": 5,
+      "link": "https://www.perplexity.ai/finance/M",
+      "cusip": "55616P104",
+      "shares": 7538800
+    },
+    {
+      "ticker": "NVR",
+      "name": "NVR INC",
+      "value": 68387582,
+      "pct": 0.0,
+      "firm": "BERKSHIRE HATHAWAY INC",
+      "firmIndex": 5,
+      "link": "https://www.perplexity.ai/finance/NVR",
+      "cusip": "62944T105",
+      "shares": 11112
+    },
+    {
+      "ticker": "LENB",
+      "name": "LENNAR CORP",
+      "value": 44234470,
+      "pct": 0.0,
+      "firm": "BERKSHIRE HATHAWAY INC",
+      "firmIndex": 5,
+      "link": "https://www.perplexity.ai/finance/LENB",
+      "cusip": "526057302",
+      "shares": 553000
+    },
+    {
+      "ticker": "JEF",
+      "name": "JEFFERIES FINANCIAL GROUP IN",
+      "value": 19826607,
+      "pct": 0.0,
+      "firm": "BERKSHIRE HATHAWAY INC",
+      "firmIndex": 5,
+      "link": "https://www.perplexity.ai/finance/JEF",
+      "cusip": "47233W109",
+      "shares": 433558
+    },
+    {
+      "ticker": "DHI",
+      "name": "D R HORTON INC",
+      "value": 487021,
+      "pct": 0.0,
+      "firm": "BERKSHIRE HATHAWAY INC",
+      "firmIndex": 5,
+      "link": "https://www.perplexity.ai/finance/DHI",
+      "cusip": "23331A109",
+      "shares": 3564
+    }
+  ],
+  "previous": {
+    "period": "2026-06-30",
+    "total": 299253556246,
+    "holdings": {
+      "037833100": {
+        "ticker": "AAPL",
+        "value": 65950296923,
+        "pct": 22.0,
+        "shares": 227917808
+      },
+      "025816109": {
+        "ticker": "AXP",
+        "value": 51282319275,
+        "pct": 17.1,
+        "shares": 151610700
+      },
+      "191216100": {
+        "ticker": "KO",
+        "value": 32508000000,
+        "pct": 10.9,
+        "shares": 400000000
+      },
+      "02079K305": {
+        "ticker": "GOOGL",
+        "value": 28157599351,
+        "pct": 9.4,
+        "shares": 78791167
+      },
+      "060505104": {
+        "ticker": "BAC",
+        "value": 27543790975,
+        "pct": 9.2,
+        "shares": 483394015
+      },
+      "166764100": {
+        "ticker": "CVX",
+        "value": 13986141890,
+        "pct": 4.7,
+        "shares": 84375856
+      },
+      "674599105": {
+        "ticker": "OXY",
+        "value": 12868205304,
+        "pct": 4.3,
+        "shares": 264941431
+      },
+      "H1467J104": {
+        "ticker": "CB",
+        "value": 11670066615,
+        "pct": 3.9,
+        "shares": 34249183
+      },
+      "615369105": {
+        "ticker": "MCO",
+        "value": 11173435852,
+        "pct": 3.7,
+        "shares": 24669778
+      },
+      "02079K107": {
+        "ticker": "GOOG",
+        "value": 9606489032,
+        "pct": 3.2,
+        "shares": 27188433
+      },
+      "500754106": {
+        "ticker": "KHC",
+        "value": 7691494401,
+        "pct": 2.6,
+        "shares": 325634818
+      },
+      "23918K108": {
+        "ticker": "DVA",
+        "value": 6425268898,
+        "pct": 2.1,
+        "shares": 28880209
+      },
+      "247361702": {
+        "ticker": "DAL",
+        "value": 5368591200,
+        "pct": 1.8,
+        "shares": 57320000
+      },
+      "829933100": {
+        "ticker": "SIRI",
+        "value": 3686802237,
+        "pct": 1.2,
+        "shares": 124807117
+      },
+      "92343E102": {
+        "ticker": "VRSN",
+        "value": 2261494212,
+        "pct": 0.8,
+        "shares": 8989880
+      },
+      "501044101": {
+        "ticker": "KR",
+        "value": 2165670000,
+        "pct": 0.7,
+        "shares": 39000000
+      },
+      "02005N100": {
+        "ticker": "ALLY",
+        "value": 1240650000,
+        "pct": 0.4,
+        "shares": 27000000
+      },
+      "526057104": {
+        "ticker": "LEN",
+        "value": 1186481443,
+        "pct": 0.4,
+        "shares": 13111741
+      },
+      "530909308": {
+        "ticker": "530909308",
+        "value": 1118425787,
+        "pct": 0.4,
+        "shares": 10587143
+      },
+      "650111107": {
+        "ticker": "NYT",
+        "value": 1098686000,
+        "pct": 0.4,
+        "shares": 15700000
+      },
+      "14040H105": {
+        "ticker": "COF",
+        "value": 601860000,
+        "pct": 0.2,
+        "shares": 3000000
+      },
+      "530909100": {
+        "ticker": "530909100",
+        "value": 504941901,
+        "pct": 0.2,
+        "shares": 4986588
+      },
+      "546347105": {
+        "ticker": "LPX",
+        "value": 445592617,
+        "pct": 0.1,
+        "shares": 5664793
+      },
+      "670346105": {
+        "ticker": "NUE",
+        "value": 413814258,
+        "pct": 0.1,
+        "shares": 1857752
+      },
+      "55616P104": {
+        "ticker": "M",
+        "value": 173031882,
+        "pct": 0.1,
+        "shares": 7347426
+      },
+      "62944T105": {
+        "ticker": "NVR",
+        "value": 75710501,
+        "pct": 0.0,
+        "shares": 11112
+      },
+      "526057302": {
+        "ticker": "LENB",
+        "value": 26445959,
+        "pct": 0.0,
+        "shares": 298117
+      },
+      "47233W109": {
+        "ticker": "JEF",
+        "value": 21669229,
+        "pct": 0.0,
+        "shares": 433558
+      },
+      "23331A109": {
+        "ticker": "DHI",
+        "value": 580504,
+        "pct": 0.0,
+        "shares": 3564
+      }
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "firmIndex": 3,
+  "name": "AOZORA BANK, LTD.",
+  "shortName": "AOZORA",
+  "period": "2026-09-30",
+  "previousPeriod": "2026-06-30",
+  "filingDate": "2026-11-12",
+  "totalValue": 92984,
+  "holdings": [
+    {
+      "ticker": "LQD",
+      "name": "ISHARES TR",
+      "value": 92984,
+      "pct": 100.0,
+      "firm": "AOZORA BANK, LTD.",
+      "firmIndex": 3,
+      "link": "https://www.perplexity.ai/finance/LQD",
+      "cusip": "464287242",
+      "shares": 910000
+    }
+  ],
+  "previous": {
+    "period": "2026-06-30",
+    "total": 198507,
+    "holdings": {
+      "464287242": {
+        "ticker": "LQD",
+        "value": 198507,
+        "pct": 100.0,
+        "shares": 1820000
+      }
+    }
+  }
+}

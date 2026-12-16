@@ -1,0 +1,3981 @@
+{
+  "firmIndex": 8,
+  "name": "Strategic Advocates LLC",
+  "shortName": "Strategic",
+  "period": "2026-09-30",
+  "previousPeriod": "2026-06-30",
+  "filingDate": "2026-11-03",
+  "totalValue": 25934275,
+  "holdings": [
+    {
+      "ticker": "QQQ",
+      "name": "INVESCO QQQ TRUST SERIES I",
+      "value": 1933801,
+      "pct": 7.5,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/QQQ",
+      "cusip": "46090E103",
+      "shares": 2614
+    },
+    {
+      "ticker": "KOMP",
+      "name": "STATE STREET SPDR S&P KENSHO NEW ECONOMIES COMPOSITE ETF",
+      "value": 1772089,
+      "pct": 6.8,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/KOMP",
+      "cusip": "78468R648",
+      "shares": 26668
+    },
+    {
+      "ticker": "RPV",
+      "name": "INVESCO S&P 500 PURE VALUE ETF",
+      "value": 1473592,
+      "pct": 5.7,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/RPV",
+      "cusip": "46137V258",
+      "shares": 12844
+    },
+    {
+      "ticker": "BIV",
+      "name": "VANGUARD INTERMEDIATE-TERM BOND ETF",
+      "value": 1190788,
+      "pct": 4.6,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/BIV",
+      "cusip": "921937819",
+      "shares": 16344
+    },
+    {
+      "ticker": "IEMG",
+      "name": "ISHARES CORE MSCI EMERGING MARKETS ETF",
+      "value": 1060599,
+      "pct": 4.1,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/IEMG",
+      "cusip": "46434G103",
+      "shares": 13068
+    },
+    {
+      "ticker": "VIOG",
+      "name": "VANGUARD S&P SMALL-CAP 600 GROWTH ETF",
+      "value": 929093,
+      "pct": 3.6,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/VIOG",
+      "cusip": "921932794",
+      "shares": 6735
+    },
+    {
+      "ticker": "GLD",
+      "name": "SPDR GOLD SHARES",
+      "value": 808904,
+      "pct": 3.1,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/GLD",
+      "cusip": "78463V107",
+      "shares": 2124
+    },
+    {
+      "ticker": "IGSB",
+      "name": "ISHARES 1-5 YEAR INVESTMENT GRADE CORPORATE BOND ETF",
+      "value": 796393,
+      "pct": 3.1,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/IGSB",
+      "cusip": "464288646",
+      "shares": 15545
+    },
+    {
+      "ticker": "SPLB",
+      "name": "STATE STREET SPDR PORTFOLIO LONG TERM CORPORATE BOND ETF",
+      "value": 736920,
+      "pct": 2.8,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/SPLB",
+      "cusip": "78464A367",
+      "shares": 36159
+    },
+    {
+      "ticker": "NVDA",
+      "name": "NVIDIA CORPORATION COM",
+      "value": 596985,
+      "pct": 2.3,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/NVDA",
+      "cusip": "67066G104",
+      "shares": 2614
+    },
+    {
+      "ticker": "VDC",
+      "name": "VANGUARD CONSUMER STAPLES ETF",
+      "value": 544216,
+      "pct": 2.1,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/VDC",
+      "cusip": "92204A207",
+      "shares": 2494
+    },
+    {
+      "ticker": "VYM",
+      "name": "VANGUARD HIGH DIVIDEND YIELD INDEX ETF",
+      "value": 491518,
+      "pct": 1.9,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/VYM",
+      "cusip": "921946406",
+      "shares": 3167
+    },
+    {
+      "ticker": "VWOB",
+      "name": "VANGUARD EMERGING MARKETS GOVERNMENT BOND ETF",
+      "value": 485154,
+      "pct": 1.9,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/VWOB",
+      "cusip": "921946885",
+      "shares": 7685
+    },
+    {
+      "ticker": "INTC",
+      "name": "INTEL CORP COM",
+      "value": 468897,
+      "pct": 1.8,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/INTC",
+      "cusip": "458140100",
+      "shares": 3900
+    },
+    {
+      "ticker": "HYS",
+      "name": "PIMCO 0-5 YEAR HIGH YIELD CORPORATE BOND INDEX EXCHANGE-TRADED FUND",
+      "value": 451133,
+      "pct": 1.7,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/HYS",
+      "cusip": "72201R783",
+      "shares": 4986
+    },
+    {
+      "ticker": "VDE",
+      "name": "VANGUARD ENERGY ETF",
+      "value": 366701,
+      "pct": 1.4,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/VDE",
+      "cusip": "92204A306",
+      "shares": 2130
+    },
+    {
+      "ticker": "FDLO",
+      "name": "FIDELITY LOW VOLATILITY FACTOR ETF",
+      "value": 364535,
+      "pct": 1.4,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/FDLO",
+      "cusip": "316092824",
+      "shares": 5159
+    },
+    {
+      "ticker": "TSLA",
+      "name": "TESLA INC COM",
+      "value": 357648,
+      "pct": 1.4,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/TSLA",
+      "cusip": "88160R101",
+      "shares": 1008
+    },
+    {
+      "ticker": "AAPL",
+      "name": "APPLE INC COM",
+      "value": 350670,
+      "pct": 1.4,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/AAPL",
+      "cusip": "037833100",
+      "shares": 1053
+    },
+    {
+      "ticker": "TWST",
+      "name": "TWIST BIOSCIENCE CORP COM",
+      "value": 342615,
+      "pct": 1.3,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/TWST",
+      "cusip": "90184D100",
+      "shares": 1773
+    },
+    {
+      "ticker": "AVGO",
+      "name": "BROADCOM INC COM",
+      "value": 297107,
+      "pct": 1.1,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/AVGO",
+      "cusip": "11135F101",
+      "shares": 846
+    },
+    {
+      "ticker": "APH",
+      "name": "AMPHENOL CORP CL A",
+      "value": 294713,
+      "pct": 1.1,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/APH",
+      "cusip": "032095101",
+      "shares": 3496
+    },
+    {
+      "ticker": "DDOG",
+      "name": "DATADOG INC CL A COM",
+      "value": 280422,
+      "pct": 1.1,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/DDOG",
+      "cusip": "23804L103",
+      "shares": 1024
+    },
+    {
+      "ticker": "IYH",
+      "name": "ISHARES U.S. HEALTHCARE ETF",
+      "value": 277223,
+      "pct": 1.1,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/IYH",
+      "cusip": "464287762",
+      "shares": 3874
+    },
+    {
+      "ticker": "ANET",
+      "name": "ARISTA NETWORKS INC COM SHS",
+      "value": 276272,
+      "pct": 1.1,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/ANET",
+      "cusip": "040413205",
+      "shares": 1357
+    },
+    {
+      "ticker": "SCHR",
+      "name": "SCHWAB INTERMEDIATE-TERM US TREASURY ETF",
+      "value": 265108,
+      "pct": 1.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/SCHR",
+      "cusip": "808524854",
+      "shares": 11186
+    },
+    {
+      "ticker": "SCHF",
+      "name": "SCHWAB INTERNATIONAL EQUITY ETF",
+      "value": 262833,
+      "pct": 1.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/SCHF",
+      "cusip": "808524805",
+      "shares": 9568
+    },
+    {
+      "ticker": "PLTR",
+      "name": "PALANTIR TECHNOLOGIES INC CL A",
+      "value": 247841,
+      "pct": 1.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/PLTR",
+      "cusip": "69608A108",
+      "shares": 1325
+    },
+    {
+      "ticker": "ISRG",
+      "name": "INTUITIVE SURGICAL INC COM NEW",
+      "value": 231372,
+      "pct": 0.9,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/ISRG",
+      "cusip": "46120E602",
+      "shares": 569
+    },
+    {
+      "ticker": "AMD",
+      "name": "ADVANCED MICRO DEVICES INC COM",
+      "value": 231245,
+      "pct": 0.9,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/AMD",
+      "cusip": "007903107",
+      "shares": 378
+    },
+    {
+      "ticker": "MUC",
+      "name": "BLACKROCK MUNIHLDNGS CALI COM",
+      "value": 220555,
+      "pct": 0.9,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/MUC",
+      "cusip": "09254L107",
+      "shares": 22621
+    },
+    {
+      "ticker": "IONQ",
+      "name": "IONQ INC COM",
+      "value": 212458,
+      "pct": 0.8,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/IONQ",
+      "cusip": "46222L108",
+      "shares": 4844
+    },
+    {
+      "ticker": "AMZN",
+      "name": "AMAZON COM INC COM",
+      "value": 200815,
+      "pct": 0.8,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/AMZN",
+      "cusip": "023135106",
+      "shares": 806
+    },
+    {
+      "ticker": "XLU",
+      "name": "STATE STREET UTILITIES SELECT SECTOR SPDR ETF",
+      "value": 191521,
+      "pct": 0.7,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/XLU",
+      "cusip": "81369Y886",
+      "shares": 4856
+    },
+    {
+      "ticker": "META",
+      "name": "META PLATFORMS INC CL A",
+      "value": 191448,
+      "pct": 0.7,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/META",
+      "cusip": "30303M102",
+      "shares": 264
+    },
+    {
+      "ticker": "GE",
+      "name": "GE AEROSPACE COM NEW",
+      "value": 191121,
+      "pct": 0.7,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/GE",
+      "cusip": "369604301",
+      "shares": 612
+    },
+    {
+      "ticker": "GOOGL",
+      "name": "ALPHABET INC CAP STK CL A",
+      "value": 180986,
+      "pct": 0.7,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/GOOGL",
+      "cusip": "02079K305",
+      "shares": 526
+    },
+    {
+      "ticker": "LRCX",
+      "name": "LAM RESEARCH CORP COM NEW",
+      "value": 180681,
+      "pct": 0.7,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/LRCX",
+      "cusip": "512807306",
+      "shares": 550
+    },
+    {
+      "ticker": "SPHY",
+      "name": "STATE STREET SPDR PORTFOLIO HIGH YIELD BOND ETF",
+      "value": 174463,
+      "pct": 0.7,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/SPHY",
+      "cusip": "78468R606",
+      "shares": 7723
+    },
+    {
+      "ticker": "SCHQ",
+      "name": "SCHWAB LONG-TERM U.S. TREASURY ETF",
+      "value": 165125,
+      "pct": 0.6,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/SCHQ",
+      "cusip": "808524680",
+      "shares": 5802
+    },
+    {
+      "ticker": "AXP",
+      "name": "AMERICAN EXPRESS CO COM",
+      "value": 164822,
+      "pct": 0.6,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/AXP",
+      "cusip": "025816109",
+      "shares": 542
+    },
+    {
+      "ticker": "FCX",
+      "name": "FREEPORT MCMORAN INC CL B",
+      "value": 155190,
+      "pct": 0.6,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/FCX",
+      "cusip": "35671D857",
+      "shares": 2217
+    },
+    {
+      "ticker": "EME",
+      "name": "EMCOR GROUP INC COM",
+      "value": 135054,
+      "pct": 0.5,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/EME",
+      "cusip": "29084Q100",
+      "shares": 179
+    },
+    {
+      "ticker": "QBTS",
+      "name": "D-WAVE QUANTUM INC COM",
+      "value": 131185,
+      "pct": 0.5,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/QBTS",
+      "cusip": "26740W109",
+      "shares": 7917
+    },
+    {
+      "ticker": "PWR",
+      "name": "QUANTA SVCS INC COM",
+      "value": 127859,
+      "pct": 0.5,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/PWR",
+      "cusip": "74762E102",
+      "shares": 199
+    },
+    {
+      "ticker": "FIX",
+      "name": "COMFORT SYS USA INC COM",
+      "value": 124057,
+      "pct": 0.5,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/FIX",
+      "cusip": "199908104",
+      "shares": 75
+    },
+    {
+      "ticker": "NTAP",
+      "name": "NETAPP INC COM",
+      "value": 123527,
+      "pct": 0.5,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/NTAP",
+      "cusip": "64110D104",
+      "shares": 588
+    },
+    {
+      "ticker": "IBKR",
+      "name": "INTERACTIVE BROKERS GROUP INC COM CL A",
+      "value": 119930,
+      "pct": 0.5,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/IBKR",
+      "cusip": "45841N107",
+      "shares": 1404
+    },
+    {
+      "ticker": "S",
+      "name": "SENTINELONE INC CL A",
+      "value": 118800,
+      "pct": 0.5,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/S",
+      "cusip": "81730H109",
+      "shares": 5000
+    },
+    {
+      "ticker": "APP",
+      "name": "APPLOVIN CORP COM CL A",
+      "value": 118495,
+      "pct": 0.5,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/APP",
+      "cusip": "03831W108",
+      "shares": 408
+    },
+    {
+      "ticker": "FBTC",
+      "name": "FIDELITY WISE ORIGIN BITCOIN FUND",
+      "value": 115570,
+      "pct": 0.4,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/FBTC",
+      "cusip": "315948109",
+      "shares": 1591
+    },
+    {
+      "ticker": "MSTR",
+      "name": "STRATEGY INC CL A NEW",
+      "value": 115430,
+      "pct": 0.4,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/MSTR",
+      "cusip": "594972408",
+      "shares": 754
+    },
+    {
+      "ticker": "VRT",
+      "name": "VERTIV HOLDINGS CO COM CL A",
+      "value": 111244,
+      "pct": 0.4,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/VRT",
+      "cusip": "92537N108",
+      "shares": 461
+    },
+    {
+      "ticker": "NAC",
+      "name": "NUVEEN CA DIVI ADV MUN COM",
+      "value": 106600,
+      "pct": 0.4,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/NAC",
+      "cusip": "67066Y105",
+      "shares": 10400
+    },
+    {
+      "ticker": "RGTI",
+      "name": "RIGETTI COMPUTING INC COMMON STOCK",
+      "value": 92882,
+      "pct": 0.4,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/RGTI",
+      "cusip": "76655K103",
+      "shares": 5901
+    },
+    {
+      "ticker": "IBM",
+      "name": "INTERNATIONAL BUSINESS MACHS COM",
+      "value": 91491,
+      "pct": 0.4,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/IBM",
+      "cusip": "459200101",
+      "shares": 416
+    },
+    {
+      "ticker": "NET",
+      "name": "CLOUDFLARE INC CL A COM",
+      "value": 89946,
+      "pct": 0.3,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/NET",
+      "cusip": "18915M107",
+      "shares": 259
+    },
+    {
+      "ticker": "HWM",
+      "name": "HOWMET AEROSPACE INC COM",
+      "value": 89341,
+      "pct": 0.3,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/HWM",
+      "cusip": "443201108",
+      "shares": 395
+    },
+    {
+      "ticker": "DNA",
+      "name": "GINKGO BIOWORKS HOLDINGS INC CL A NEW",
+      "value": 86436,
+      "pct": 0.3,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/DNA",
+      "cusip": "37611X209",
+      "shares": 6737
+    },
+    {
+      "ticker": "MSFT",
+      "name": "MICROSOFT CORP COM",
+      "value": 83603,
+      "pct": 0.3,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/MSFT",
+      "cusip": "594918104",
+      "shares": 163
+    },
+    {
+      "ticker": "WGMI",
+      "name": "COINSHARES BITCOIN MINING AND DIGITAL POWER ETF",
+      "value": 80874,
+      "pct": 0.3,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/WGMI",
+      "cusip": "91917A207",
+      "shares": 1800
+    },
+    {
+      "ticker": "BE",
+      "name": "BLOOM ENERGY CORP COM CL A",
+      "value": 68414,
+      "pct": 0.3,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/BE",
+      "cusip": "093712107",
+      "shares": 247
+    },
+    {
+      "ticker": "IWP",
+      "name": "ISHARES RUSSELL MID-CAP GROWTH ETF",
+      "value": 68289,
+      "pct": 0.3,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/IWP",
+      "cusip": "464287481",
+      "shares": 496
+    },
+    {
+      "ticker": "DIS",
+      "name": "DISNEY WALT CO COM",
+      "value": 66821,
+      "pct": 0.3,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/DIS",
+      "cusip": "254687106",
+      "shares": 637
+    },
+    {
+      "ticker": "KO",
+      "name": "COCA COLA CO COM",
+      "value": 66425,
+      "pct": 0.3,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/KO",
+      "cusip": "191216100",
+      "shares": 772
+    },
+    {
+      "ticker": "HD",
+      "name": "HOME DEPOT INC COM",
+      "value": 65717,
+      "pct": 0.3,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/HD",
+      "cusip": "437076102",
+      "shares": 231
+    },
+    {
+      "ticker": "CRSP",
+      "name": "CRISPR THERAPEUTICS AG NAMEN AKT",
+      "value": 63452,
+      "pct": 0.2,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/CRSP",
+      "cusip": "H17182108",
+      "shares": 1147
+    },
+    {
+      "ticker": "NPO",
+      "name": "ENPRO INC COM",
+      "value": 61252,
+      "pct": 0.2,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/NPO",
+      "cusip": "29355X107",
+      "shares": 200
+    },
+    {
+      "ticker": "ET",
+      "name": "ENERGY TRANSFER L P COM UT LTD PTN",
+      "value": 59310,
+      "pct": 0.2,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/ET",
+      "cusip": "29273V100",
+      "shares": 3000
+    },
+    {
+      "ticker": "MPWR",
+      "name": "MONOLITHIC PWR SYS INC COM",
+      "value": 56583,
+      "pct": 0.2,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/MPWR",
+      "cusip": "609839105",
+      "shares": 42
+    },
+    {
+      "ticker": "QYLD",
+      "name": "GLOBAL X NASDAQ 100 COVERED CALL ETF",
+      "value": 55836,
+      "pct": 0.2,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/QYLD",
+      "cusip": "37954Y483",
+      "shares": 3010
+    },
+    {
+      "ticker": "AGX",
+      "name": "ARGAN INC COM",
+      "value": 55559,
+      "pct": 0.2,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/AGX",
+      "cusip": "04010E109",
+      "shares": 147
+    },
+    {
+      "ticker": "CLF",
+      "name": "CLEVELAND-CLIFFS INC NEW COM",
+      "value": 55050,
+      "pct": 0.2,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/CLF",
+      "cusip": "185899101",
+      "shares": 5000
+    },
+    {
+      "ticker": "746729722",
+      "name": "PUTNAM FOCUSED U.S. RESEARCH ETF",
+      "value": 52679,
+      "pct": 0.2,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/746729722",
+      "cusip": "746729722",
+      "shares": 1596
+    },
+    {
+      "ticker": "VZ",
+      "name": "VERIZON COMMUNICATIONS INC COM",
+      "value": 52547,
+      "pct": 0.2,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/VZ",
+      "cusip": "92343V104",
+      "shares": 1146
+    },
+    {
+      "ticker": "LVS",
+      "name": "LAS VEGAS SANDS CORP COM",
+      "value": 52367,
+      "pct": 0.2,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/LVS",
+      "cusip": "517834107",
+      "shares": 1385
+    },
+    {
+      "ticker": "SPCX",
+      "name": "SPACE EXPLORATION TECHN CORP CLASS A COM STK",
+      "value": 52047,
+      "pct": 0.2,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/SPCX",
+      "cusip": "84615Q103",
+      "shares": 345
+    },
+    {
+      "ticker": "VGSH",
+      "name": "VANGUARD SHORT-TERM TREASURY ETF",
+      "value": 49789,
+      "pct": 0.2,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/VGSH",
+      "cusip": "92206C102",
+      "shares": 865
+    },
+    {
+      "ticker": "SPLG",
+      "name": "STATE STREET SPDR PORTFOLIO S&P 500 ETF",
+      "value": 49637,
+      "pct": 0.2,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/SPLG",
+      "cusip": "78464A854",
+      "shares": 553
+    },
+    {
+      "ticker": "IDXX",
+      "name": "IDEXX LABS INC COM",
+      "value": 49608,
+      "pct": 0.2,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/IDXX",
+      "cusip": "45168D104",
+      "shares": 95
+    },
+    {
+      "ticker": "PANW",
+      "name": "PALO ALTO NETWORKS INC COM",
+      "value": 48472,
+      "pct": 0.2,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/PANW",
+      "cusip": "697435105",
+      "shares": 122
+    },
+    {
+      "ticker": "GFS",
+      "name": "GLOBALFOUNDRIES INC ORDINARY SHARES",
+      "value": 47920,
+      "pct": 0.2,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/GFS",
+      "cusip": "G39387108",
+      "shares": 1000
+    },
+    {
+      "ticker": "MDB",
+      "name": "MONGODB INC CL A",
+      "value": 47760,
+      "pct": 0.2,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/MDB",
+      "cusip": "60937P106",
+      "shares": 137
+    },
+    {
+      "ticker": "RIO",
+      "name": "RIO TINTO PLC SPONSORED ADR",
+      "value": 47085,
+      "pct": 0.2,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/RIO",
+      "cusip": "767204100",
+      "shares": 500
+    },
+    {
+      "ticker": "RMBS",
+      "name": "RAMBUS INC DEL COM",
+      "value": 45480,
+      "pct": 0.2,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/RMBS",
+      "cusip": "750917106",
+      "shares": 426
+    },
+    {
+      "ticker": "PHYS",
+      "name": "SPROTT ASSET MANAGEMENT LP PHYSICAL GOLD TR",
+      "value": 45154,
+      "pct": 0.2,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/PHYS",
+      "cusip": "85207H104",
+      "shares": 1444
+    },
+    {
+      "ticker": "VUG",
+      "name": "VANGUARD MORNINGSTAR GROWTH ETF",
+      "value": 44875,
+      "pct": 0.2,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/VUG",
+      "cusip": "922908736",
+      "shares": 498
+    },
+    {
+      "ticker": "VGT",
+      "name": "VANGUARD INFORMATION TECHNOLOGY ETF",
+      "value": 40369,
+      "pct": 0.2,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/VGT",
+      "cusip": "92204A702",
+      "shares": 321
+    },
+    {
+      "ticker": "ARTY",
+      "name": "ISHARES FUTURE AI & TECH ETF",
+      "value": 40335,
+      "pct": 0.2,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/ARTY",
+      "cusip": "46435U556",
+      "shares": 515
+    },
+    {
+      "ticker": "BRKB",
+      "name": "BERKSHIRE HATHAWAY INC DEL CL B NEW",
+      "value": 40334,
+      "pct": 0.2,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/BRKB",
+      "cusip": "084670702",
+      "shares": 81
+    },
+    {
+      "ticker": "VOO",
+      "name": "VANGUARD S&P 500 ETF",
+      "value": 40295,
+      "pct": 0.2,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/VOO",
+      "cusip": "922908363",
+      "shares": 57
+    },
+    {
+      "ticker": "SLYG",
+      "name": "STATE STREET SPDR S&P 600 SMALL CAP GROWTH ETF",
+      "value": 40007,
+      "pct": 0.2,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/SLYG",
+      "cusip": "78464A201",
+      "shares": 374
+    },
+    {
+      "ticker": "BWXT",
+      "name": "BWX TECHNOLOGIES INC COM",
+      "value": 38908,
+      "pct": 0.2,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/BWXT",
+      "cusip": "05605H100",
+      "shares": 284
+    },
+    {
+      "ticker": "CBL",
+      "name": "CBL & ASSOC PPTYS INC COMMON STOCK",
+      "value": 38206,
+      "pct": 0.1,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/CBL",
+      "cusip": "124830878",
+      "shares": 716
+    },
+    {
+      "ticker": "THNQ",
+      "name": "ROBO GLOBAL ARTIFICIAL INTELLIGENCE ETF",
+      "value": 36623,
+      "pct": 0.1,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/THNQ",
+      "cusip": "301505731",
+      "shares": 377
+    },
+    {
+      "ticker": "JPM",
+      "name": "JPMORGAN CHASE & CO COM",
+      "value": 36060,
+      "pct": 0.1,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/JPM",
+      "cusip": "46625H100",
+      "shares": 109
+    },
+    {
+      "ticker": "VOE",
+      "name": "VANGUARD MORNINGSTAR MID-CAP VALUE ETF",
+      "value": 34796,
+      "pct": 0.1,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/VOE",
+      "cusip": "922908512",
+      "shares": 178
+    },
+    {
+      "ticker": "DY",
+      "name": "DYCOM INDS INC COM",
+      "value": 33904,
+      "pct": 0.1,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/DY",
+      "cusip": "267475101",
+      "shares": 126
+    },
+    {
+      "ticker": "SMH",
+      "name": "VANECK SEMICONDUCTOR ETF",
+      "value": 32886,
+      "pct": 0.1,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/SMH",
+      "cusip": "92189F676",
+      "shares": 54
+    },
+    {
+      "ticker": "CSCO",
+      "name": "CISCO SYS INC COM",
+      "value": 32612,
+      "pct": 0.1,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/CSCO",
+      "cusip": "17275R102",
+      "shares": 303
+    },
+    {
+      "ticker": "BA",
+      "name": "BOEING CO COM",
+      "value": 32559,
+      "pct": 0.1,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/BA",
+      "cusip": "097023105",
+      "shares": 175
+    },
+    {
+      "ticker": "SCCO",
+      "name": "SOUTHERN COPPER CORP COM",
+      "value": 31814,
+      "pct": 0.1,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/SCCO",
+      "cusip": "84265V105",
+      "shares": 157
+    },
+    {
+      "ticker": "ALB",
+      "name": "ALBEMARLE CORP COM",
+      "value": 31734,
+      "pct": 0.1,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/ALB",
+      "cusip": "012653101",
+      "shares": 300
+    },
+    {
+      "ticker": "ARKQ",
+      "name": "ARK AUTONOMOUS TECHNOLOGY & ROBOTICS ETF",
+      "value": 30555,
+      "pct": 0.1,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/ARKQ",
+      "cusip": "00214Q203",
+      "shares": 252
+    },
+    {
+      "ticker": "STLA",
+      "name": "STELLANTIS N.V SHS",
+      "value": 30520,
+      "pct": 0.1,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/STLA",
+      "cusip": "N82405106",
+      "shares": 7000
+    },
+    {
+      "ticker": "SYM",
+      "name": "SYMBOTIC INC CLASS A COM",
+      "value": 29449,
+      "pct": 0.1,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/SYM",
+      "cusip": "87151X101",
+      "shares": 700
+    },
+    {
+      "ticker": "NFLX",
+      "name": "NETFLIX INC. COM",
+      "value": 29293,
+      "pct": 0.1,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/NFLX",
+      "cusip": "64110L106",
+      "shares": 421
+    },
+    {
+      "ticker": "AOA",
+      "name": "ISHARES CORE 80/20 AGGRESSIVE ALLOCATION ETF",
+      "value": 28889,
+      "pct": 0.1,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/AOA",
+      "cusip": "464289859",
+      "shares": 297
+    },
+    {
+      "ticker": "CCJ",
+      "name": "CAMECO CORP COM",
+      "value": 28601,
+      "pct": 0.1,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/CCJ",
+      "cusip": "13321L108",
+      "shares": 330
+    },
+    {
+      "ticker": "UEC",
+      "name": "URANIUM ENERGY CORP COM",
+      "value": 28350,
+      "pct": 0.1,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/UEC",
+      "cusip": "916896103",
+      "shares": 3000
+    },
+    {
+      "ticker": "FSK",
+      "name": "FS KKR CAP CORP COM",
+      "value": 27761,
+      "pct": 0.1,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/FSK",
+      "cusip": "302635206",
+      "shares": 2526
+    },
+    {
+      "ticker": "260557103",
+      "name": "DOW HLDGS INC COM",
+      "value": 27540,
+      "pct": 0.1,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/260557103",
+      "cusip": "260557103",
+      "shares": 1000
+    },
+    {
+      "ticker": "HALO",
+      "name": "HALOZYME THERAPEUTICS INC COM",
+      "value": 26717,
+      "pct": 0.1,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/HALO",
+      "cusip": "40637H109",
+      "shares": 242
+    },
+    {
+      "ticker": "CME",
+      "name": "CME GROUP INC COM",
+      "value": 26460,
+      "pct": 0.1,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/CME",
+      "cusip": "12572Q105",
+      "shares": 101
+    },
+    {
+      "ticker": "ENSG",
+      "name": "ENSIGN GROUP INC COM",
+      "value": 25800,
+      "pct": 0.1,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/ENSG",
+      "cusip": "29358P101",
+      "shares": 150
+    },
+    {
+      "ticker": "PEGA",
+      "name": "PEGASYSTEMS INC COM",
+      "value": 25626,
+      "pct": 0.1,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/PEGA",
+      "cusip": "705573103",
+      "shares": 770
+    },
+    {
+      "ticker": "PKB",
+      "name": "INVESCO BUILDING & CONSTRUCTION ETF",
+      "value": 25303,
+      "pct": 0.1,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/PKB",
+      "cusip": "46137V779",
+      "shares": 279
+    },
+    {
+      "ticker": "KTOS",
+      "name": "KRATOS DEFENSE & SEC SOLUTIONS COM NEW",
+      "value": 25230,
+      "pct": 0.1,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/KTOS",
+      "cusip": "50077B207",
+      "shares": 591
+    },
+    {
+      "ticker": "BIP",
+      "name": "BROOKFIELD INFRASTRUCTURE PART LP INT UNIT",
+      "value": 24885,
+      "pct": 0.1,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/BIP",
+      "cusip": "G16252101",
+      "shares": 700
+    },
+    {
+      "ticker": "DELL",
+      "name": "DELL TECHNOLOGIES INC CL C",
+      "value": 24746,
+      "pct": 0.1,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/DELL",
+      "cusip": "24703L202",
+      "shares": 46
+    },
+    {
+      "ticker": "F",
+      "name": "FORD MTR CO COM",
+      "value": 24120,
+      "pct": 0.1,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/F",
+      "cusip": "345370860",
+      "shares": 2000
+    },
+    {
+      "ticker": "SPG",
+      "name": "SIMON PPTY GROUP INC NEW COM",
+      "value": 24091,
+      "pct": 0.1,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/SPG",
+      "cusip": "828806109",
+      "shares": 120
+    },
+    {
+      "ticker": "FLR",
+      "name": "FLUOR CORP COM",
+      "value": 23940,
+      "pct": 0.1,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/FLR",
+      "cusip": "343412102",
+      "shares": 500
+    },
+    {
+      "ticker": "OLN",
+      "name": "OLIN CORP COM PAR $1",
+      "value": 23250,
+      "pct": 0.1,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/OLN",
+      "cusip": "680665205",
+      "shares": 1500
+    },
+    {
+      "ticker": "WMT",
+      "name": "WALMART INC COM",
+      "value": 22966,
+      "pct": 0.1,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/WMT",
+      "cusip": "931142103",
+      "shares": 221
+    },
+    {
+      "ticker": "KMT",
+      "name": "KENNAMETAL INC COM",
+      "value": 22901,
+      "pct": 0.1,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/KMT",
+      "cusip": "489170100",
+      "shares": 745
+    },
+    {
+      "ticker": "RKLB",
+      "name": "ROCKET LAB CORP COM",
+      "value": 22716,
+      "pct": 0.1,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/RKLB",
+      "cusip": "773121108",
+      "shares": 326
+    },
+    {
+      "ticker": "CHAT",
+      "name": "ROUNDHILL GENERATIVE AI & TECHNOLOGY ETF",
+      "value": 22627,
+      "pct": 0.1,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/CHAT",
+      "cusip": "88636J600",
+      "shares": 246
+    },
+    {
+      "ticker": "WMS",
+      "name": "ADVANCED DRAIN SYS INC DEL COM",
+      "value": 22301,
+      "pct": 0.1,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/WMS",
+      "cusip": "00790R104",
+      "shares": 176
+    },
+    {
+      "ticker": "OKLO",
+      "name": "OKLO INC COM CL A",
+      "value": 22064,
+      "pct": 0.1,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/OKLO",
+      "cusip": "02156V109",
+      "shares": 596
+    },
+    {
+      "ticker": "SPY",
+      "name": "STATE STREET SPDR S&P 500 ETF",
+      "value": 21779,
+      "pct": 0.1,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/SPY",
+      "cusip": "78462F103",
+      "shares": 29
+    },
+    {
+      "ticker": "QCOM",
+      "name": "QUALCOMM INC COM",
+      "value": 21533,
+      "pct": 0.1,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/QCOM",
+      "cusip": "747525103",
+      "shares": 117
+    },
+    {
+      "ticker": "AMGN",
+      "name": "AMGEN INC COM",
+      "value": 21497,
+      "pct": 0.1,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/AMGN",
+      "cusip": "031162100",
+      "shares": 51
+    },
+    {
+      "ticker": "MEDP",
+      "name": "MEDPACE HLDGS INC COM",
+      "value": 21222,
+      "pct": 0.1,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/MEDP",
+      "cusip": "58506Q109",
+      "shares": 34
+    },
+    {
+      "ticker": "BKSY",
+      "name": "BLACKSKY TECHNOLOGY INC CL A NEW",
+      "value": 20735,
+      "pct": 0.1,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/BKSY",
+      "cusip": "09263B207",
+      "shares": 973
+    },
+    {
+      "ticker": "VOT",
+      "name": "VANGUARD MORNINGSTAR MID-CAP GROWTH ETF",
+      "value": 19571,
+      "pct": 0.1,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/VOT",
+      "cusip": "922908538",
+      "shares": 67
+    },
+    {
+      "ticker": "BMI",
+      "name": "BADGER METER INC COM",
+      "value": 19396,
+      "pct": 0.1,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/BMI",
+      "cusip": "056525108",
+      "shares": 157
+    },
+    {
+      "ticker": "MS",
+      "name": "MORGAN STANLEY COM NEW",
+      "value": 19372,
+      "pct": 0.1,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/MS",
+      "cusip": "617446448",
+      "shares": 103
+    },
+    {
+      "ticker": "CRS",
+      "name": "CARPENTER TECHNOLOGY CORP COM",
+      "value": 17497,
+      "pct": 0.1,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/CRS",
+      "cusip": "144285103",
+      "shares": 45
+    },
+    {
+      "ticker": "88636X732",
+      "name": "YIELDMAX MSTR OPTION INCOME STRATEGY ETF",
+      "value": 16810,
+      "pct": 0.1,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/88636X732",
+      "cusip": "88636X732",
+      "shares": 1047
+    },
+    {
+      "ticker": "DBX",
+      "name": "DROPBOX INC CL A",
+      "value": 16282,
+      "pct": 0.1,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/DBX",
+      "cusip": "26210C104",
+      "shares": 481
+    },
+    {
+      "ticker": "STIP",
+      "name": "ISHARES 0-5 YEAR TIPS BOND ETF",
+      "value": 15753,
+      "pct": 0.1,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/STIP",
+      "cusip": "46429B747",
+      "shares": 158
+    },
+    {
+      "ticker": "29415C101",
+      "name": "EOS ENERGY ENTERPRISES INC COM CL A",
+      "value": 15325,
+      "pct": 0.1,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/29415C101",
+      "cusip": "29415C101",
+      "shares": 5000
+    },
+    {
+      "ticker": "TIP",
+      "name": "ISHARES TIPS BOND ETF",
+      "value": 14878,
+      "pct": 0.1,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/TIP",
+      "cusip": "464287176",
+      "shares": 143
+    },
+    {
+      "ticker": "CI",
+      "name": "THE CIGNA GROUP COM",
+      "value": 14407,
+      "pct": 0.1,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/CI",
+      "cusip": "125523100",
+      "shares": 53
+    },
+    {
+      "ticker": "IDOG",
+      "name": "ALPS INTERNATIONAL SECTOR DIVIDEND DOGS ETF",
+      "value": 14391,
+      "pct": 0.1,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/IDOG",
+      "cusip": "00162Q718",
+      "shares": 342
+    },
+    {
+      "ticker": "PL",
+      "name": "PLANET LABS PBC COM CL A",
+      "value": 14243,
+      "pct": 0.1,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/PL",
+      "cusip": "72703X106",
+      "shares": 869
+    },
+    {
+      "ticker": "IYC",
+      "name": "ISHARES U.S. CONSUMER DISCRETIONARY ETF",
+      "value": 14089,
+      "pct": 0.1,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/IYC",
+      "cusip": "464287580",
+      "shares": 149
+    },
+    {
+      "ticker": "AMAT",
+      "name": "APPLIED MATLS INC COM",
+      "value": 13807,
+      "pct": 0.1,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/AMAT",
+      "cusip": "038222105",
+      "shares": 27
+    },
+    {
+      "ticker": "MAIN",
+      "name": "MAIN STR CAP CORP COM",
+      "value": 12882,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/MAIN",
+      "cusip": "56035L104",
+      "shares": 234
+    },
+    {
+      "ticker": "CL",
+      "name": "COLGATE PALMOLIVE CO COM",
+      "value": 12798,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/CL",
+      "cusip": "194162103",
+      "shares": 150
+    },
+    {
+      "ticker": "PG",
+      "name": "PROCTER & GAMBLE CO COM",
+      "value": 12639,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/PG",
+      "cusip": "742718109",
+      "shares": 87
+    },
+    {
+      "ticker": "SCHD",
+      "name": "SCHWAB US DIVIDEND EQUITY ETF",
+      "value": 12574,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/SCHD",
+      "cusip": "808524797",
+      "shares": 387
+    },
+    {
+      "ticker": "SMR",
+      "name": "NUSCALE PWR CORP CL A COM",
+      "value": 11818,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/SMR",
+      "cusip": "67079K100",
+      "shares": 1496
+    },
+    {
+      "ticker": "GILD",
+      "name": "GILEAD SCIENCES INC COM",
+      "value": 11775,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/GILD",
+      "cusip": "375558103",
+      "shares": 79
+    },
+    {
+      "ticker": "LNG",
+      "name": "CHENIERE ENERGY INC COM NEW",
+      "value": 11568,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/LNG",
+      "cusip": "16411R208",
+      "shares": 43
+    },
+    {
+      "ticker": "AOR",
+      "name": "ISHARES CORE 60/40 BALANCED ALLOCATION ETF",
+      "value": 11032,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/AOR",
+      "cusip": "464289867",
+      "shares": 161
+    },
+    {
+      "ticker": "TMO",
+      "name": "THERMO FISHER SCIENTIFIC INC COM",
+      "value": 10801,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/TMO",
+      "cusip": "883556102",
+      "shares": 16
+    },
+    {
+      "ticker": "MU",
+      "name": "MICRON TECHNOLOGY INC COM",
+      "value": 10651,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/MU",
+      "cusip": "595112103",
+      "shares": 10
+    },
+    {
+      "ticker": "GD",
+      "name": "GENERAL DYNAMICS CORP COM",
+      "value": 10619,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/GD",
+      "cusip": "369550108",
+      "shares": 32
+    },
+    {
+      "ticker": "IEI",
+      "name": "ISHARES 3-7 YEAR TREASURY BOND ETF",
+      "value": 10323,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/IEI",
+      "cusip": "464288661",
+      "shares": 91
+    },
+    {
+      "ticker": "PATH",
+      "name": "UIPATH INC CL A",
+      "value": 10156,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/PATH",
+      "cusip": "90364P105",
+      "shares": 791
+    },
+    {
+      "ticker": "GWW",
+      "name": "WW GRAINGER INC COM",
+      "value": 9966,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/GWW",
+      "cusip": "384802104",
+      "shares": 8
+    },
+    {
+      "ticker": "WELL",
+      "name": "WELLTOWER INC COM",
+      "value": 9440,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/WELL",
+      "cusip": "95040Q104",
+      "shares": 41
+    },
+    {
+      "ticker": "YUM",
+      "name": "YUM BRANDS INC COM",
+      "value": 9407,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/YUM",
+      "cusip": "988498101",
+      "shares": 69
+    },
+    {
+      "ticker": "HCA",
+      "name": "HCA HEALTHCARE INC COM",
+      "value": 9388,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/HCA",
+      "cusip": "40412C101",
+      "shares": 22
+    },
+    {
+      "ticker": "Y73760400",
+      "name": "SEANERGY MARITIME HLDGS CORP SHS",
+      "value": 9255,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/Y73760400",
+      "cusip": "Y73760400",
+      "shares": 564
+    },
+    {
+      "ticker": "GS",
+      "name": "GOLDMAN SACHS GROUP INC COM",
+      "value": 9004,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/GS",
+      "cusip": "38141G104",
+      "shares": 10
+    },
+    {
+      "ticker": "ALAB",
+      "name": "ASTERA LABS INC COM",
+      "value": 8543,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/ALAB",
+      "cusip": "04626A103",
+      "shares": 24
+    },
+    {
+      "ticker": "NOW",
+      "name": "SERVICENOW INC COM",
+      "value": 8041,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/NOW",
+      "cusip": "81762P102",
+      "shares": 60
+    },
+    {
+      "ticker": "46434V621",
+      "name": "ISHARES CORE DIVIDEND GROWTH ETF",
+      "value": 7539,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/46434V621",
+      "cusip": "46434V621",
+      "shares": 100
+    },
+    {
+      "ticker": "FTEC",
+      "name": "FIDELITY MSCI INFORMATION TECHNOLOGY INDEX ETF",
+      "value": 7502,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/FTEC",
+      "cusip": "316092808",
+      "shares": 25
+    },
+    {
+      "ticker": "CAT",
+      "name": "CATERPILLAR INC COM",
+      "value": 7297,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/CAT",
+      "cusip": "149123101",
+      "shares": 9
+    },
+    {
+      "ticker": "IDRV",
+      "name": "ISHARES SELF-DRIVING EV & TECH ETF",
+      "value": 6968,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/IDRV",
+      "cusip": "46435U366",
+      "shares": 212
+    },
+    {
+      "ticker": "CLSK",
+      "name": "CLEANSPARK INC COM NEW",
+      "value": 6788,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/CLSK",
+      "cusip": "18452B209",
+      "shares": 527
+    },
+    {
+      "ticker": "ETG",
+      "name": "EATON VANCE TX ADV GLBL DIV FD COM",
+      "value": 6612,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/ETG",
+      "cusip": "27828S101",
+      "shares": 286
+    },
+    {
+      "ticker": "AIQ",
+      "name": "GLOBAL X ARTIFICIAL INTELLIGENCE & TECHNOLOGY ETF",
+      "value": 6516,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/AIQ",
+      "cusip": "37954Y632",
+      "shares": 100
+    },
+    {
+      "ticker": "AXON",
+      "name": "AXON ENTERPRISE INC COM",
+      "value": 6338,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/AXON",
+      "cusip": "05464C101",
+      "shares": 15
+    },
+    {
+      "ticker": "AIO",
+      "name": "VIRTUS ARTIFICIAL INTELLIGENCE COM",
+      "value": 6317,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/AIO",
+      "cusip": "92838Y100",
+      "shares": 254
+    },
+    {
+      "ticker": "BSX",
+      "name": "BOSTON SCIENTIFIC CORP COM",
+      "value": 6024,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/BSX",
+      "cusip": "101137107",
+      "shares": 138
+    },
+    {
+      "ticker": "LGI",
+      "name": "LAZARD GLOBAL TOTAL RETURN & COM",
+      "value": 5957,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/LGI",
+      "cusip": "52106W103",
+      "shares": 350
+    },
+    {
+      "ticker": "BLOK",
+      "name": "AMPLIFY BLOCKCHAIN TECHNOLOGY ETF",
+      "value": 5817,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/BLOK",
+      "cusip": "032108607",
+      "shares": 95
+    },
+    {
+      "ticker": "MGK",
+      "name": "VANGUARD MORNINGSTAR MEGA CAP GROWTH ETF",
+      "value": 5559,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/MGK",
+      "cusip": "921910816",
+      "shares": 60
+    },
+    {
+      "ticker": "STRV",
+      "name": "STRIVE 500 ETF",
+      "value": 5473,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/STRV",
+      "cusip": "02072L680",
+      "shares": 111
+    },
+    {
+      "ticker": "REZ",
+      "name": "ISHARES RESIDENTIAL AND MULTISECTOR REAL ESTATE ETF",
+      "value": 5389,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/REZ",
+      "cusip": "464288562",
+      "shares": 61
+    },
+    {
+      "ticker": "HON",
+      "name": "HONEYWELL INTL INC COM",
+      "value": 5063,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/HON",
+      "cusip": "438516205",
+      "shares": 24
+    },
+    {
+      "ticker": "IYW",
+      "name": "ISHARES U.S. TECHNOLOGY ETF",
+      "value": 5033,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/IYW",
+      "cusip": "464287721",
+      "shares": 19
+    },
+    {
+      "ticker": "VOD",
+      "name": "VODAFONE GROUP PLC SPONSORED ADR",
+      "value": 4797,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/VOD",
+      "cusip": "92857W308",
+      "shares": 297
+    },
+    {
+      "ticker": "PEP",
+      "name": "PEPSICO INC COM",
+      "value": 4689,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/PEP",
+      "cusip": "713448108",
+      "shares": 37
+    },
+    {
+      "ticker": "CMG",
+      "name": "CHIPOTLE MEXICAN GRILL INC COM",
+      "value": 4154,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/CMG",
+      "cusip": "169656105",
+      "shares": 130
+    },
+    {
+      "ticker": "SUN",
+      "name": "SUNOCO LP/SUNOCO FIN CORP COM UT REP LP",
+      "value": 4081,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/SUN",
+      "cusip": "86765K109",
+      "shares": 56
+    },
+    {
+      "ticker": "XAR",
+      "name": "STATE STREET SPDR S&P AEROSPACE & DEFENSE ETF",
+      "value": 3931,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/XAR",
+      "cusip": "78464A631",
+      "shares": 17
+    },
+    {
+      "ticker": "COIN",
+      "name": "COINBASE GLOBAL INC COM CL A",
+      "value": 3915,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/COIN",
+      "cusip": "19260Q107",
+      "shares": 21
+    },
+    {
+      "ticker": "SO",
+      "name": "SOUTHERN CO COM",
+      "value": 3896,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/SO",
+      "cusip": "842587107",
+      "shares": 47
+    },
+    {
+      "ticker": "HONA",
+      "name": "HONEYWELL AEROSPACE INC COM",
+      "value": 3719,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/HONA",
+      "cusip": "43849R105",
+      "shares": 24
+    },
+    {
+      "ticker": "GSY",
+      "name": "INVESCO ULTRA SHORT DURATION ETF",
+      "value": 3495,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/GSY",
+      "cusip": "46090A887",
+      "shares": 70
+    },
+    {
+      "ticker": "NEWS",
+      "name": "NOBLE CORP PLC WT EXP 020428",
+      "value": 3262,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/NEWS",
+      "cusip": "G65431135",
+      "shares": 140
+    },
+    {
+      "ticker": "FBOT",
+      "name": "FIDELITY DISRUPTIVE AUTOMATION ETF",
+      "value": 3216,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/FBOT",
+      "cusip": "316092170",
+      "shares": 83
+    },
+    {
+      "ticker": "BFAM",
+      "name": "BRIGHT HORIZONS FAM SOL IN DEL COM",
+      "value": 3186,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/BFAM",
+      "cusip": "109194100",
+      "shares": 50
+    },
+    {
+      "ticker": "98850P109",
+      "name": "YUM CHINA HLDGS INC COM",
+      "value": 2836,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/98850P109",
+      "cusip": "98850P109",
+      "shares": 69
+    },
+    {
+      "ticker": "644323107",
+      "name": "FS SPECIALTY LENDING FD COM SH BEN INT",
+      "value": 2768,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/644323107",
+      "cusip": "644323107",
+      "shares": 238
+    },
+    {
+      "ticker": "OWNB",
+      "name": "BITWISE BITCOIN STANDARD CORPORATIONS ETF",
+      "value": 2737,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/OWNB",
+      "cusip": "091748509",
+      "shares": 122
+    },
+    {
+      "ticker": "NEWSA",
+      "name": "NOBLE CORP PLC WT EXP 020428",
+      "value": 2661,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/NEWSA",
+      "cusip": "G65431150",
+      "shares": 140
+    },
+    {
+      "ticker": "003057106",
+      "name": "ABRDN INCOME CREDIT STRATEGIES COM",
+      "value": 2608,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/003057106",
+      "cusip": "003057106",
+      "shares": 586
+    },
+    {
+      "ticker": "OKE",
+      "name": "ONEOK INC COM",
+      "value": 2217,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/OKE",
+      "cusip": "30609A109",
+      "shares": 26
+    },
+    {
+      "ticker": "IWV",
+      "name": "ISHARES RUSSELL 3000 ETF",
+      "value": 2158,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/IWV",
+      "cusip": "464287689",
+      "shares": 5
+    },
+    {
+      "ticker": "RIVN",
+      "name": "RIVIAN AUTOMOTIVE INC COM CL A",
+      "value": 1972,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/RIVN",
+      "cusip": "76954A103",
+      "shares": 132
+    },
+    {
+      "ticker": "USO",
+      "name": "UNITED STATES OIL FUND LP",
+      "value": 1894,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/USO",
+      "cusip": "91232N207",
+      "shares": 13
+    },
+    {
+      "ticker": "VCLT",
+      "name": "VANGUARD LONG-TERM CORPORATE BOND ETF",
+      "value": 1850,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/VCLT",
+      "cusip": "92206C813",
+      "shares": 27
+    },
+    {
+      "ticker": "SPYD",
+      "name": "STATE STREET SPDR PORTFOLIO S&P 500 HIGH DIVIDEND ETF",
+      "value": 1724,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/SPYD",
+      "cusip": "78468R788",
+      "shares": 38
+    },
+    {
+      "ticker": "NE",
+      "name": "NOBLE CORP PLC ORD SHS A",
+      "value": 1419,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/NE",
+      "cusip": "G65431127",
+      "shares": 34
+    },
+    {
+      "ticker": "BP",
+      "name": "BP PLC SPONSORED ADR",
+      "value": 1320,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/BP",
+      "cusip": "055622104",
+      "shares": 30
+    },
+    {
+      "ticker": "CUT",
+      "name": "INVESCO MSCI GLOBAL TIMBER ETF",
+      "value": 1095,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/CUT",
+      "cusip": "46138E545",
+      "shares": 39
+    },
+    {
+      "ticker": "ELF",
+      "name": "E L F BEAUTY INC COM",
+      "value": 1010,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/ELF",
+      "cusip": "26856L103",
+      "shares": 10
+    },
+    {
+      "ticker": "TTD",
+      "name": "THE TRADE DESK INC COM CL A",
+      "value": 901,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/TTD",
+      "cusip": "88339J105",
+      "shares": 74
+    },
+    {
+      "ticker": "PGR",
+      "name": "PROGRESSIVE CORP COM",
+      "value": 829,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/PGR",
+      "cusip": "743315103",
+      "shares": 4
+    },
+    {
+      "ticker": "ENPH",
+      "name": "ENPHASE ENERGY INC COM",
+      "value": 726,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/ENPH",
+      "cusip": "29355A107",
+      "shares": 22
+    },
+    {
+      "ticker": "XLF",
+      "name": "STATE STREET FINANCIAL SELECT SECTOR SPDR ETF",
+      "value": 641,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/XLF",
+      "cusip": "81369Y605",
+      "shares": 12
+    },
+    {
+      "ticker": "APLD",
+      "name": "APPLIED DIGITAL CORP COM NEW",
+      "value": 609,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/APLD",
+      "cusip": "038169207",
+      "shares": 25
+    },
+    {
+      "ticker": "EZM",
+      "name": "WISDOMTREE U.S. MIDCAP FUND",
+      "value": 573,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/EZM",
+      "cusip": "97717W570",
+      "shares": 8
+    },
+    {
+      "ticker": "ULTA",
+      "name": "ULTA BEAUTY INC COM",
+      "value": 546,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/ULTA",
+      "cusip": "90384S303",
+      "shares": 1
+    },
+    {
+      "ticker": "SPEM",
+      "name": "STATE STREET SPDR PORTFOLIO EMERGING MARKETS ETF",
+      "value": 466,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/SPEM",
+      "cusip": "78463X509",
+      "shares": 9
+    },
+    {
+      "ticker": "RVTY",
+      "name": "REVVITY INC COM",
+      "value": 459,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/RVTY",
+      "cusip": "714046109",
+      "shares": 3
+    },
+    {
+      "ticker": "STRK",
+      "name": "STRATEGY INC SERIES A PERP PF",
+      "value": 445,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/STRK",
+      "cusip": "594972887",
+      "shares": 6
+    },
+    {
+      "ticker": "SOFI",
+      "name": "SOFI TECHNOLOGIES INC COM",
+      "value": 424,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/SOFI",
+      "cusip": "83406F102",
+      "shares": 27
+    },
+    {
+      "ticker": "AGG",
+      "name": "ISHARES CORE U.S. AGGREGATE BOND ETF",
+      "value": 378,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/AGG",
+      "cusip": "464287226",
+      "shares": 4
+    },
+    {
+      "ticker": "PHB",
+      "name": "INVESCO BLOOMBERG ENHANCED FALLEN ANGELS ETF",
+      "value": 366,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/PHB",
+      "cusip": "46138E719",
+      "shares": 21
+    },
+    {
+      "ticker": "CRCL",
+      "name": "CIRCLE INTERNET GROUP INC COM CL A",
+      "value": 329,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/CRCL",
+      "cusip": "172573107",
+      "shares": 4
+    },
+    {
+      "ticker": "SCHA",
+      "name": "SCHWAB U.S. SMALL-CAP ETF",
+      "value": 326,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/SCHA",
+      "cusip": "808524607",
+      "shares": 10
+    },
+    {
+      "ticker": "CLH",
+      "name": "CLEAN HARBORS INC COM",
+      "value": 310,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/CLH",
+      "cusip": "184496107",
+      "shares": 1
+    },
+    {
+      "ticker": "QQQM",
+      "name": "INVESCO NASDAQ 100 ETF",
+      "value": 305,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/QQQM",
+      "cusip": "46138G649",
+      "shares": 1
+    },
+    {
+      "ticker": "SCHO",
+      "name": "SCHWAB SHORT-TERM US TREASURY ETF",
+      "value": 286,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/SCHO",
+      "cusip": "808524862",
+      "shares": 12
+    },
+    {
+      "ticker": "ZTS",
+      "name": "ZOETIS INC CL A",
+      "value": 279,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/ZTS",
+      "cusip": "98978V103",
+      "shares": 4
+    },
+    {
+      "ticker": "VST",
+      "name": "VISTRA CORP COM",
+      "value": 277,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/VST",
+      "cusip": "92840M102",
+      "shares": 2
+    },
+    {
+      "ticker": "IBND",
+      "name": "STATE STREET SPDR BLOOMBERG INTERNATIONAL CORPORATE BOND ETF",
+      "value": 269,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/IBND",
+      "cusip": "78464A151",
+      "shares": 9
+    },
+    {
+      "ticker": "ONDS",
+      "name": "ONDAS INC COM NEW",
+      "value": 257,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/ONDS",
+      "cusip": "68236H204",
+      "shares": 35
+    },
+    {
+      "ticker": "MNST",
+      "name": "MONSTER BEVERAGE CORP NEW COM",
+      "value": 250,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/MNST",
+      "cusip": "61174X109",
+      "shares": 6
+    },
+    {
+      "ticker": "BMNR",
+      "name": "BITMINE IMMERSION TECHS INC COM NEW",
+      "value": 238,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/BMNR",
+      "cusip": "09175A206",
+      "shares": 9
+    },
+    {
+      "ticker": "IGLB",
+      "name": "ISHARES 10 YEAR INVESTMENT GRADE CORPORATE BOND ETF",
+      "value": 228,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/IGLB",
+      "cusip": "464289511",
+      "shares": 5
+    },
+    {
+      "ticker": "FITB",
+      "name": "FIFTH THIRD BANCORP COM",
+      "value": 202,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/FITB",
+      "cusip": "316773100",
+      "shares": 4
+    },
+    {
+      "ticker": "CQP",
+      "name": "CHENIERE ENERGY PARTNERS L P COM UNIT",
+      "value": 183,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/CQP",
+      "cusip": "16411Q101",
+      "shares": 3
+    },
+    {
+      "ticker": "IBLC",
+      "name": "ISHARES BLOCKCHAIN AND TECH ETF",
+      "value": 183,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/IBLC",
+      "cusip": "46436E361",
+      "shares": 4
+    },
+    {
+      "ticker": "LDOS",
+      "name": "LEIDOS HOLDINGS INC COM",
+      "value": 122,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/LDOS",
+      "cusip": "525327102",
+      "shares": 1
+    },
+    {
+      "ticker": "QRVO",
+      "name": "QORVO INC COM",
+      "value": 114,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/QRVO",
+      "cusip": "74736K101",
+      "shares": 1
+    },
+    {
+      "ticker": "NKE",
+      "name": "NIKE INC CL B",
+      "value": 106,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/NKE",
+      "cusip": "654106103",
+      "shares": 3
+    },
+    {
+      "ticker": "ETHE",
+      "name": "GRAYSCALE ETHEREUM STAKING ETF",
+      "value": 86,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/ETHE",
+      "cusip": "389638107",
+      "shares": 4
+    },
+    {
+      "ticker": "ETH",
+      "name": "GRAYSCALE ETHEREUM STAKING MINI ETF",
+      "value": 76,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/ETH",
+      "cusip": "38964R203",
+      "shares": 3
+    },
+    {
+      "ticker": "URBN",
+      "name": "URBAN OUTFITTERS INC COM",
+      "value": 76,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/URBN",
+      "cusip": "917047102",
+      "shares": 1
+    },
+    {
+      "ticker": "BITW",
+      "name": "BITWISE 10 CRYPTO INDEX ETF",
+      "value": 55,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/BITW",
+      "cusip": "091749101",
+      "shares": 1
+    },
+    {
+      "ticker": "AI",
+      "name": "C3 AI INC CL A",
+      "value": 55,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/AI",
+      "cusip": "12468P104",
+      "shares": 5
+    },
+    {
+      "ticker": "U",
+      "name": "UNITY SOFTWARE INC COM",
+      "value": 41,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/U",
+      "cusip": "91332U101",
+      "shares": 1
+    },
+    {
+      "ticker": "N5505D105",
+      "name": "MAGNUM ICE CREAM CO NV ORD SHS",
+      "value": 18,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/N5505D105",
+      "cusip": "N5505D105",
+      "shares": 1
+    },
+    {
+      "ticker": "SNAP",
+      "name": "SNAP INC CL A",
+      "value": 5,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/SNAP",
+      "cusip": "83304A106",
+      "shares": 1
+    },
+    {
+      "ticker": "PIN",
+      "name": "INVESCO INDIA ETF",
+      "value": 0,
+      "pct": 0.0,
+      "firm": "Strategic Advocates LLC",
+      "firmIndex": 8,
+      "link": "https://www.perplexity.ai/finance/PIN",
+      "cusip": "46137R109",
+      "shares": 0
+    }
+  ],
+  "previous": {
+    "period": "2026-06-30",
+    "total": 25831533,
+    "holdings": {
+      "46090E103": {
+        "ticker": "QQQ",
+        "value": 1823359,
+        "pct": 7.1,
+        "shares": 2476
+      },
+      "78468R648": {
+        "ticker": "KOMP",
+        "value": 1686328,
+        "pct": 6.5,
+        "shares": 23585
+      },
+      "46137V258": {
+        "ticker": "RPV",
+        "value": 1416490,
+        "pct": 5.5,
+        "shares": 12445
+      },
+      "921937819": {
+        "ticker": "BIV",
+        "value": 1105937,
+        "pct": 4.3,
+        "shares": 14419
+      },
+      "46434G103": {
+        "ticker": "IEMG",
+        "value": 1066399,
+        "pct": 4.1,
+        "shares": 12873
+      },
+      "921932794": {
+        "ticker": "VIOG",
+        "value": 994622,
+        "pct": 3.9,
+        "shares": 6483
+      },
+      "78464A367": {
+        "ticker": "SPLB",
+        "value": 831846,
+        "pct": 3.2,
+        "shares": 37136
+      },
+      "78463V107": {
+        "ticker": "GLD",
+        "value": 771756,
+        "pct": 3.0,
+        "shares": 2095
+      },
+      "464288646": {
+        "ticker": "IGSB",
+        "value": 728237,
+        "pct": 2.8,
+        "shares": 13895
+      },
+      "92204A207": {
+        "ticker": "VDC",
+        "value": 555156,
+        "pct": 2.1,
+        "shares": 2462
+      },
+      "458140100": {
+        "ticker": "INTC",
+        "value": 544557,
+        "pct": 2.1,
+        "shares": 3900
+      },
+      "67066G104": {
+        "ticker": "NVDA",
+        "value": 543645,
+        "pct": 2.1,
+        "shares": 2717
+      },
+      "921946406": {
+        "ticker": "VYM",
+        "value": 493844,
+        "pct": 1.9,
+        "shares": 3125
+      },
+      "921946885": {
+        "ticker": "VWOB",
+        "value": 460460,
+        "pct": 1.8,
+        "shares": 6848
+      },
+      "88160R101": {
+        "ticker": "TSLA",
+        "value": 387373,
+        "pct": 1.5,
+        "shares": 921
+      },
+      "46222L108": {
+        "ticker": "IONQ",
+        "value": 373459,
+        "pct": 1.4,
+        "shares": 7012
+      },
+      "72201R783": {
+        "ticker": "HYS",
+        "value": 356218,
+        "pct": 1.4,
+        "shares": 3809
+      },
+      "316092824": {
+        "ticker": "FDLO",
+        "value": 349055,
+        "pct": 1.4,
+        "shares": 5108
+      },
+      "037833100": {
+        "ticker": "AAPL",
+        "value": 322058,
+        "pct": 1.2,
+        "shares": 1113
+      },
+      "92204A306": {
+        "ticker": "VDE",
+        "value": 316624,
+        "pct": 1.2,
+        "shares": 2109
+      },
+      "23804L103": {
+        "ticker": "DDOG",
+        "value": 311911,
+        "pct": 1.2,
+        "shares": 1198
+      },
+      "11135F101": {
+        "ticker": "AVGO",
+        "value": 311644,
+        "pct": 1.2,
+        "shares": 825
+      },
+      "040413205": {
+        "ticker": "ANET",
+        "value": 278094,
+        "pct": 1.1,
+        "shares": 1637
+      },
+      "808524854": {
+        "ticker": "SCHR",
+        "value": 272074,
+        "pct": 1.1,
+        "shares": 11033
+      },
+      "808524805": {
+        "ticker": "SCHF",
+        "value": 260712,
+        "pct": 1.0,
+        "shares": 9412
+      },
+      "464287762": {
+        "ticker": "IYH",
+        "value": 259061,
+        "pct": 1.0,
+        "shares": 3866
+      },
+      "369604301": {
+        "ticker": "GE",
+        "value": 251147,
+        "pct": 1.0,
+        "shares": 672
+      },
+      "09254L107": {
+        "ticker": "MUC",
+        "value": 248605,
+        "pct": 1.0,
+        "shares": 22621
+      },
+      "26740W109": {
+        "ticker": "QBTS",
+        "value": 234670,
+        "pct": 0.9,
+        "shares": 9782
+      },
+      "032095101": {
+        "ticker": "APH",
+        "value": 231332,
+        "pct": 0.9,
+        "shares": 1312
+      },
+      "81369Y886": {
+        "ticker": "XLU",
+        "value": 218403,
+        "pct": 0.8,
+        "shares": 4817
+      },
+      "023135106": {
+        "ticker": "AMZN",
+        "value": 201397,
+        "pct": 0.8,
+        "shares": 845
+      },
+      "90184D100": {
+        "ticker": "TWST",
+        "value": 182406,
+        "pct": 0.7,
+        "shares": 1773
+      },
+      "808524680": {
+        "ticker": "SCHQ",
+        "value": 180194,
+        "pct": 0.7,
+        "shares": 5757
+      },
+      "92537N108": {
+        "ticker": "VRT",
+        "value": 169084,
+        "pct": 0.7,
+        "shares": 505
+      },
+      "69608A108": {
+        "ticker": "PLTR",
+        "value": 168821,
+        "pct": 0.7,
+        "shares": 1447
+      },
+      "007903107": {
+        "ticker": "AMD",
+        "value": 167302,
+        "pct": 0.6,
+        "shares": 288
+      },
+      "29084Q100": {
+        "ticker": "EME",
+        "value": 157677,
+        "pct": 0.6,
+        "shares": 190
+      },
+      "025816109": {
+        "ticker": "AXP",
+        "value": 157286,
+        "pct": 0.6,
+        "shares": 465
+      },
+      "35671D857": {
+        "ticker": "FCX",
+        "value": 156533,
+        "pct": 0.6,
+        "shares": 2489
+      },
+      "74762E102": {
+        "ticker": "PWR",
+        "value": 156249,
+        "pct": 0.6,
+        "shares": 217
+      },
+      "697435105": {
+        "ticker": "PANW",
+        "value": 147662,
+        "pct": 0.6,
+        "shares": 433
+      },
+      "78468R606": {
+        "ticker": "SPHY",
+        "value": 145867,
+        "pct": 0.6,
+        "shares": 6223
+      },
+      "199908104": {
+        "ticker": "FIX",
+        "value": 144682,
+        "pct": 0.6,
+        "shares": 73
+      },
+      "02079K305": {
+        "ticker": "GOOGL",
+        "value": 144020,
+        "pct": 0.6,
+        "shares": 403
+      },
+      "30303M102": {
+        "ticker": "META",
+        "value": 140823,
+        "pct": 0.5,
+        "shares": 250
+      },
+      "46120E602": {
+        "ticker": "ISRG",
+        "value": 139188,
+        "pct": 0.5,
+        "shares": 350
+      },
+      "76655K103": {
+        "ticker": "RGTI",
+        "value": 139123,
+        "pct": 0.5,
+        "shares": 7201
+      },
+      "45841N107": {
+        "ticker": "IBKR",
+        "value": 137610,
+        "pct": 0.5,
+        "shares": 1581
+      },
+      "443201108": {
+        "ticker": "HWM",
+        "value": 131741,
+        "pct": 0.5,
+        "shares": 490
+      },
+      "64110D104": {
+        "ticker": "NTAP",
+        "value": 129070,
+        "pct": 0.5,
+        "shares": 834
+      },
+      "67066Y105": {
+        "ticker": "NAC",
+        "value": 126048,
+        "pct": 0.5,
+        "shares": 10400
+      },
+      "91917A207": {
+        "ticker": "WGMI",
+        "value": 113526,
+        "pct": 0.4,
+        "shares": 1800
+      },
+      "512807306": {
+        "ticker": "LRCX",
+        "value": 108333,
+        "pct": 0.4,
+        "shares": 250
+      },
+      "04010E109": {
+        "ticker": "AGX",
+        "value": 107804,
+        "pct": 0.4,
+        "shares": 135
+      },
+      "03831W108": {
+        "ticker": "APP",
+        "value": 103561,
+        "pct": 0.4,
+        "shares": 201
+      },
+      "594918104": {
+        "ticker": "MSFT",
+        "value": 103327,
+        "pct": 0.4,
+        "shares": 277
+      },
+      "459200101": {
+        "ticker": "IBM",
+        "value": 101517,
+        "pct": 0.4,
+        "shares": 361
+      },
+      "29273V100": {
+        "ticker": "ET",
+        "value": 95600,
+        "pct": 0.4,
+        "shares": 5000
+      },
+      "81730H109": {
+        "ticker": "S",
+        "value": 84850,
+        "pct": 0.3,
+        "shares": 5000
+      },
+      "G39387108": {
+        "ticker": "GFS",
+        "value": 82410,
+        "pct": 0.3,
+        "shares": 1000
+      },
+      "315948109": {
+        "ticker": "FBTC",
+        "value": 81221,
+        "pct": 0.3,
+        "shares": 1591
+      },
+      "29355X107": {
+        "ticker": "NPO",
+        "value": 75386,
+        "pct": 0.3,
+        "shares": 200
+      },
+      "922908538": {
+        "ticker": "VOT",
+        "value": 75350,
+        "pct": 0.3,
+        "shares": 246
+      },
+      "18915M107": {
+        "ticker": "NET",
+        "value": 75301,
+        "pct": 0.3,
+        "shares": 307
+      },
+      "464287481": {
+        "ticker": "IWP",
+        "value": 73498,
+        "pct": 0.3,
+        "shares": 502
+      },
+      "64110L106": {
+        "ticker": "NFLX",
+        "value": 69044,
+        "pct": 0.3,
+        "shares": 967
+      },
+      "05605H100": {
+        "ticker": "BWXT",
+        "value": 68711,
+        "pct": 0.3,
+        "shares": 353
+      },
+      "093712107": {
+        "ticker": "BE",
+        "value": 67502,
+        "pct": 0.3,
+        "shares": 223
+      },
+      "517834107": {
+        "ticker": "LVS",
+        "value": 67253,
+        "pct": 0.3,
+        "shares": 1456
+      },
+      "37611X209": {
+        "ticker": "DNA",
+        "value": 66764,
+        "pct": 0.3,
+        "shares": 6737
+      },
+      "437076102": {
+        "ticker": "HD",
+        "value": 65951,
+        "pct": 0.3,
+        "shares": 187
+      },
+      "594972408": {
+        "ticker": "MSTR",
+        "value": 65545,
+        "pct": 0.3,
+        "shares": 754
+      },
+      "609839105": {
+        "ticker": "MPWR",
+        "value": 63589,
+        "pct": 0.2,
+        "shares": 46
+      },
+      "191216100": {
+        "ticker": "KO",
+        "value": 62876,
+        "pct": 0.2,
+        "shares": 774
+      },
+      "H17182108": {
+        "ticker": "CRSP",
+        "value": 62557,
+        "pct": 0.2,
+        "shares": 1147
+      },
+      "254687106": {
+        "ticker": "DIS",
+        "value": 61311,
+        "pct": 0.2,
+        "shares": 637
+      },
+      "04626A103": {
+        "ticker": "ALAB",
+        "value": 57962,
+        "pct": 0.2,
+        "shares": 120
+      },
+      "37954Y483": {
+        "ticker": "QYLD",
+        "value": 55474,
+        "pct": 0.2,
+        "shares": 3010
+      },
+      "45168D104": {
+        "ticker": "IDXX",
+        "value": 54750,
+        "pct": 0.2,
+        "shares": 104
+      },
+      "750917106": {
+        "ticker": "RMBS",
+        "value": 53494,
+        "pct": 0.2,
+        "shares": 403
+      },
+      "92206C102": {
+        "ticker": "VGSH",
+        "value": 50343,
+        "pct": 0.2,
+        "shares": 865
+      },
+      "92343V104": {
+        "ticker": "VZ",
+        "value": 48503,
+        "pct": 0.2,
+        "shares": 1146
+      },
+      "60937P106": {
+        "ticker": "MDB",
+        "value": 48370,
+        "pct": 0.2,
+        "shares": 144
+      },
+      "767204100": {
+        "ticker": "RIO",
+        "value": 47465,
+        "pct": 0.2,
+        "shares": 500
+      },
+      "185899101": {
+        "ticker": "CLF",
+        "value": 46950,
+        "pct": 0.2,
+        "shares": 5000
+      },
+      "46435U556": {
+        "ticker": "ARTY",
+        "value": 46762,
+        "pct": 0.2,
+        "shares": 614
+      },
+      "267475101": {
+        "ticker": "DY",
+        "value": 46514,
+        "pct": 0.2,
+        "shares": 92
+      },
+      "78464A201": {
+        "ticker": "SLYG",
+        "value": 45150,
+        "pct": 0.2,
+        "shares": 379
+      },
+      "922908736": {
+        "ticker": "VUG",
+        "value": 43931,
+        "pct": 0.2,
+        "shares": 510
+      },
+      "85207H104": {
+        "ticker": "PHYS",
+        "value": 43565,
+        "pct": 0.2,
+        "shares": 1444
+      },
+      "40637H109": {
+        "ticker": "HALO",
+        "value": 43440,
+        "pct": 0.2,
+        "shares": 555
+      },
+      "301505731": {
+        "ticker": "THNQ",
+        "value": 41865,
+        "pct": 0.2,
+        "shares": 459
+      },
+      "78464A854": {
+        "ticker": "SPLG",
+        "value": 40688,
+        "pct": 0.2,
+        "shares": 463
+      },
+      "084670702": {
+        "ticker": "BRKB",
+        "value": 40532,
+        "pct": 0.2,
+        "shares": 81
+      },
+      "012653101": {
+        "ticker": "ALB",
+        "value": 40509,
+        "pct": 0.2,
+        "shares": 300
+      },
+      "922908363": {
+        "ticker": "VOO",
+        "value": 39488,
+        "pct": 0.2,
+        "shares": 57
+      },
+      "92204A702": {
+        "ticker": "VGT",
+        "value": 38393,
+        "pct": 0.1,
+        "shares": 321
+      },
+      "00214Q203": {
+        "ticker": "ARKQ",
+        "value": 38344,
+        "pct": 0.1,
+        "shares": 290
+      },
+      "124830878": {
+        "ticker": "CBL",
+        "value": 38012,
+        "pct": 0.1,
+        "shares": 716
+      },
+      "097023105": {
+        "ticker": "BA",
+        "value": 37882,
+        "pct": 0.1,
+        "shares": 175
+      },
+      "N82405106": {
+        "ticker": "STLA",
+        "value": 34440,
+        "pct": 0.1,
+        "shares": 6000
+      },
+      "81762P102": {
+        "ticker": "NOW",
+        "value": 34252,
+        "pct": 0.1,
+        "shares": 345
+      },
+      "13321L108": {
+        "ticker": "CCJ",
+        "value": 33614,
+        "pct": 0.1,
+        "shares": 330
+      },
+      "773121108": {
+        "ticker": "RKLB",
+        "value": 33138,
+        "pct": 0.1,
+        "shares": 326
+      },
+      "101137107": {
+        "ticker": "BSX",
+        "value": 32053,
+        "pct": 0.1,
+        "shares": 751
+      },
+      "916896103": {
+        "ticker": "UEC",
+        "value": 31980,
+        "pct": 0.1,
+        "shares": 3000
+      },
+      "87151X101": {
+        "ticker": "SYM",
+        "value": 31465,
+        "pct": 0.1,
+        "shares": 700
+      },
+      "46137V779": {
+        "ticker": "PKB",
+        "value": 31242,
+        "pct": 0.1,
+        "shares": 279
+      },
+      "02156V109": {
+        "ticker": "OKLO",
+        "value": 31189,
+        "pct": 0.1,
+        "shares": 596
+      },
+      "46625H100": {
+        "ticker": "JPM",
+        "value": 30114,
+        "pct": 0.1,
+        "shares": 92
+      },
+      "464289859": {
+        "ticker": "AOA",
+        "value": 29866,
+        "pct": 0.1,
+        "shares": 306
+      },
+      "58506Q109": {
+        "ticker": "MEDP",
+        "value": 29127,
+        "pct": 0.1,
+        "shares": 55
+      },
+      "72703X106": {
+        "ticker": "PL",
+        "value": 28790,
+        "pct": 0.1,
+        "shares": 869
+      },
+      "345370860": {
+        "ticker": "F",
+        "value": 27800,
+        "pct": 0.1,
+        "shares": 2000
+      },
+      "260557103": {
+        "ticker": "260557103",
+        "value": 27360,
+        "pct": 0.1,
+        "shares": 1000
+      },
+      "09263B207": {
+        "ticker": "BKSY",
+        "value": 27166,
+        "pct": 0.1,
+        "shares": 973
+      },
+      "50077B207": {
+        "ticker": "KTOS",
+        "value": 26575,
+        "pct": 0.1,
+        "shares": 533
+      },
+      "302635206": {
+        "ticker": "FSK",
+        "value": 26523,
+        "pct": 0.1,
+        "shares": 2526
+      },
+      "343412102": {
+        "ticker": "FLR",
+        "value": 26195,
+        "pct": 0.1,
+        "shares": 500
+      },
+      "489170100": {
+        "ticker": "KMT",
+        "value": 26112,
+        "pct": 0.1,
+        "shares": 745
+      },
+      "705573103": {
+        "ticker": "PEGA",
+        "value": 26014,
+        "pct": 0.1,
+        "shares": 868
+      },
+      "G16252101": {
+        "ticker": "BIP",
+        "value": 25543,
+        "pct": 0.1,
+        "shares": 700
+      },
+      "29358P101": {
+        "ticker": "ENSG",
+        "value": 24366,
+        "pct": 0.1,
+        "shares": 152
+      },
+      "88636J600": {
+        "ticker": "CHAT",
+        "value": 24275,
+        "pct": 0.1,
+        "shares": 246
+      },
+      "17275R102": {
+        "ticker": "CSCO",
+        "value": 23609,
+        "pct": 0.1,
+        "shares": 201
+      },
+      "78462F103": {
+        "ticker": "SPY",
+        "value": 21326,
+        "pct": 0.1,
+        "shares": 29
+      },
+      "84265V105": {
+        "ticker": "SCCO",
+        "value": 20911,
+        "pct": 0.1,
+        "shares": 120
+      },
+      "056525108": {
+        "ticker": "BMI",
+        "value": 20328,
+        "pct": 0.1,
+        "shares": 137
+      },
+      "680665205": {
+        "ticker": "OLN",
+        "value": 19820,
+        "pct": 0.1,
+        "shares": 1000
+      },
+      "84615Q103": {
+        "ticker": "SPCX",
+        "value": 19649,
+        "pct": 0.1,
+        "shares": 115
+      },
+      "00790R104": {
+        "ticker": "WMS",
+        "value": 18364,
+        "pct": 0.1,
+        "shares": 117
+      },
+      "92189F676": {
+        "ticker": "SMH",
+        "value": 17709,
+        "pct": 0.1,
+        "shares": 27
+      },
+      "29415C101": {
+        "ticker": "29415C101",
+        "value": 17640,
+        "pct": 0.1,
+        "shares": 3000
+      },
+      "46429B747": {
+        "ticker": "STIP",
+        "value": 16141,
+        "pct": 0.1,
+        "shares": 158
+      },
+      "464287176": {
+        "ticker": "TIP",
+        "value": 15648,
+        "pct": 0.1,
+        "shares": 143
+      },
+      "747525103": {
+        "ticker": "QCOM",
+        "value": 15522,
+        "pct": 0.1,
+        "shares": 84
+      },
+      "922908512": {
+        "ticker": "VOE",
+        "value": 15405,
+        "pct": 0.1,
+        "shares": 78
+      },
+      "464287580": {
+        "ticker": "IYC",
+        "value": 15029,
+        "pct": 0.1,
+        "shares": 149
+      },
+      "595112103": {
+        "ticker": "MU",
+        "value": 15006,
+        "pct": 0.1,
+        "shares": 13
+      },
+      "67079K100": {
+        "ticker": "SMR",
+        "value": 15005,
+        "pct": 0.1,
+        "shares": 1496
+      },
+      "00162Q718": {
+        "ticker": "IDOG",
+        "value": 14084,
+        "pct": 0.1,
+        "shares": 342
+      },
+      "808524797": {
+        "ticker": "SCHD",
+        "value": 13557,
+        "pct": 0.1,
+        "shares": 428
+      },
+      "617446448": {
+        "ticker": "MS",
+        "value": 13379,
+        "pct": 0.1,
+        "shares": 64
+      },
+      "26210C104": {
+        "ticker": "DBX",
+        "value": 13213,
+        "pct": 0.1,
+        "shares": 481
+      },
+      "369550108": {
+        "ticker": "GD",
+        "value": 13107,
+        "pct": 0.1,
+        "shares": 37
+      },
+      "16411R208": {
+        "ticker": "LNG",
+        "value": 12907,
+        "pct": 0.0,
+        "shares": 54
+      },
+      "12572Q105": {
+        "ticker": "CME",
+        "value": 12808,
+        "pct": 0.0,
+        "shares": 58
+      },
+      "828806109": {
+        "ticker": "SPG",
+        "value": 12748,
+        "pct": 0.0,
+        "shares": 57
+      },
+      "90364P105": {
+        "ticker": "PATH",
+        "value": 11924,
+        "pct": 0.0,
+        "shares": 1097
+      },
+      "88636X732": {
+        "ticker": "88636X732",
+        "value": 11836,
+        "pct": 0.0,
+        "shares": 968
+      },
+      "375558103": {
+        "ticker": "GILD",
+        "value": 11750,
+        "pct": 0.0,
+        "shares": 93
+      },
+      "149123101": {
+        "ticker": "CAT",
+        "value": 11714,
+        "pct": 0.0,
+        "shares": 11
+      },
+      "931142103": {
+        "ticker": "WMT",
+        "value": 11326,
+        "pct": 0.0,
+        "shares": 100
+      },
+      "464289867": {
+        "ticker": "AOR",
+        "value": 11190,
+        "pct": 0.0,
+        "shares": 161
+      },
+      "842587107": {
+        "ticker": "SO",
+        "value": 11102,
+        "pct": 0.0,
+        "shares": 116
+      },
+      "988498101": {
+        "ticker": "YUM",
+        "value": 11030,
+        "pct": 0.0,
+        "shares": 69
+      },
+      "384802104": {
+        "ticker": "GWW",
+        "value": 10883,
+        "pct": 0.0,
+        "shares": 8
+      },
+      "464288661": {
+        "ticker": "IEI",
+        "value": 10688,
+        "pct": 0.0,
+        "shares": 91
+      },
+      "40412C101": {
+        "ticker": "HCA",
+        "value": 10137,
+        "pct": 0.0,
+        "shares": 26
+      },
+      "38141G104": {
+        "ticker": "GS",
+        "value": 10114,
+        "pct": 0.0,
+        "shares": 10
+      },
+      "883556102": {
+        "ticker": "TMO",
+        "value": 9526,
+        "pct": 0.0,
+        "shares": 19
+      },
+      "46435U366": {
+        "ticker": "IDRV",
+        "value": 9525,
+        "pct": 0.0,
+        "shares": 250
+      },
+      "169656105": {
+        "ticker": "CMG",
+        "value": 9350,
+        "pct": 0.0,
+        "shares": 275
+      },
+      "95040Q104": {
+        "ticker": "WELL",
+        "value": 9306,
+        "pct": 0.0,
+        "shares": 41
+      },
+      "92838Y100": {
+        "ticker": "AIO",
+        "value": 9067,
+        "pct": 0.0,
+        "shares": 323
+      },
+      "031162100": {
+        "ticker": "AMGN",
+        "value": 9053,
+        "pct": 0.0,
+        "shares": 25
+      },
+      "27828S101": {
+        "ticker": "ETG",
+        "value": 8639,
+        "pct": 0.0,
+        "shares": 367
+      },
+      "24703L202": {
+        "ticker": "DELL",
+        "value": 8629,
+        "pct": 0.0,
+        "shares": 20
+      },
+      "05464C101": {
+        "ticker": "AXON",
+        "value": 8409,
+        "pct": 0.0,
+        "shares": 15
+      },
+      "52106W103": {
+        "ticker": "LGI",
+        "value": 8334,
+        "pct": 0.0,
+        "shares": 451
+      },
+      "18452B209": {
+        "ticker": "CLSK",
+        "value": 7668,
+        "pct": 0.0,
+        "shares": 527
+      },
+      "46434V621": {
+        "ticker": "46434V621",
+        "value": 7579,
+        "pct": 0.0,
+        "shares": 100
+      },
+      "Y73760400": {
+        "ticker": "Y73760400",
+        "value": 7575,
+        "pct": 0.0,
+        "shares": 564
+      },
+      "316092808": {
+        "ticker": "FTEC",
+        "value": 7140,
+        "pct": 0.0,
+        "shares": 25
+      },
+      "37954Y632": {
+        "ticker": "AIQ",
+        "value": 6561,
+        "pct": 0.0,
+        "shares": 100
+      },
+      "438516205": {
+        "ticker": "HON",
+        "value": 6269,
+        "pct": 0.0,
+        "shares": 28
+      },
+      "43849R105": {
+        "ticker": "HONA",
+        "value": 6190,
+        "pct": 0.0,
+        "shares": 28
+      },
+      "032108607": {
+        "ticker": "BLOK",
+        "value": 5950,
+        "pct": 0.0,
+        "shares": 95
+      },
+      "464288562": {
+        "ticker": "REZ",
+        "value": 5776,
+        "pct": 0.0,
+        "shares": 61
+      },
+      "02072L680": {
+        "ticker": "STRV",
+        "value": 5361,
+        "pct": 0.0,
+        "shares": 111
+      },
+      "921910816": {
+        "ticker": "MGK",
+        "value": 5275,
+        "pct": 0.0,
+        "shares": 60
+      },
+      "713448108": {
+        "ticker": "PEP",
+        "value": 5010,
+        "pct": 0.0,
+        "shares": 37
+      },
+      "78464A631": {
+        "ticker": "XAR",
+        "value": 4824,
+        "pct": 0.0,
+        "shares": 17
+      },
+      "464287721": {
+        "ticker": "IYW",
+        "value": 4792,
+        "pct": 0.0,
+        "shares": 19
+      },
+      "92857W308": {
+        "ticker": "VOD",
+        "value": 3928,
+        "pct": 0.0,
+        "shares": 297
+      },
+      "86765K109": {
+        "ticker": "SUN",
+        "value": 3780,
+        "pct": 0.0,
+        "shares": 56
+      },
+      "109194100": {
+        "ticker": "BFAM",
+        "value": 3544,
+        "pct": 0.0,
+        "shares": 50
+      },
+      "46090A887": {
+        "ticker": "GSY",
+        "value": 3511,
+        "pct": 0.0,
+        "shares": 70
+      },
+      "19260Q107": {
+        "ticker": "COIN",
+        "value": 3070,
+        "pct": 0.0,
+        "shares": 21
+      },
+      "316092170": {
+        "ticker": "FBOT",
+        "value": 3009,
+        "pct": 0.0,
+        "shares": 76
+      },
+      "98850P109": {
+        "ticker": "98850P109",
+        "value": 2820,
+        "pct": 0.0,
+        "shares": 69
+      },
+      "G65431135": {
+        "ticker": "NEWS",
+        "value": 2544,
+        "pct": 0.0,
+        "shares": 140
+      },
+      "125523100": {
+        "ticker": "CI",
+        "value": 1930,
+        "pct": 0.0,
+        "shares": 7
+      },
+      "038222105": {
+        "ticker": "AMAT",
+        "value": 1446,
+        "pct": 0.0,
+        "shares": 2
+      }
+    }
+  }
+}

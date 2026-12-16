@@ -1,0 +1,2057 @@
+{
+  "firmIndex": 4,
+  "name": "ARGA Investment Management, LP",
+  "shortName": "ARGA",
+  "period": "2026-09-30",
+  "previousPeriod": "2026-06-30",
+  "filingDate": "2026-10-30",
+  "totalValue": 3937095228,
+  "holdings": [
+    {
+      "ticker": "XP",
+      "name": "XP INC - CLASS A",
+      "value": 570306647,
+      "pct": 14.5,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/XP",
+      "cusip": "G98239109",
+      "shares": 27163927
+    },
+    {
+      "ticker": "PBR",
+      "name": "PETROLEO BRASILEIRO-SPON ADR",
+      "value": 356924271,
+      "pct": 9.1,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/PBR",
+      "cusip": "71654V408",
+      "shares": 17102265
+    },
+    {
+      "ticker": "BBD",
+      "name": "BANCO BRADESCO-ADR",
+      "value": 289497704,
+      "pct": 7.4,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/BBD",
+      "cusip": "059460303",
+      "shares": 82243666
+    },
+    {
+      "ticker": "AEM",
+      "name": "AGNICO EAGLE MINES LTD",
+      "value": 275810327,
+      "pct": 7.0,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/AEM",
+      "cusip": "008474108",
+      "shares": 1505201
+    },
+    {
+      "ticker": "TSM",
+      "name": "TAIWAN SEMICONDUCTOR-SP ADR",
+      "value": 274163803,
+      "pct": 7.0,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/TSM",
+      "cusip": "874039100",
+      "shares": 600986
+    },
+    {
+      "ticker": "MGA",
+      "name": "MAGNA INTERNATIONAL INC",
+      "value": 256705617,
+      "pct": 6.5,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/MGA",
+      "cusip": "559222401",
+      "shares": 4030060
+    },
+    {
+      "ticker": "NOK",
+      "name": "NOKIA CORP-SPON ADR",
+      "value": 221211097,
+      "pct": 5.6,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/NOK",
+      "cusip": "654902204",
+      "shares": 21815690
+    },
+    {
+      "ticker": "EEM",
+      "name": "ISHARES MSCI EMERGING MARKET",
+      "value": 147154667,
+      "pct": 3.7,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/EEM",
+      "cusip": "464287234",
+      "shares": 2203244
+    },
+    {
+      "ticker": "TME",
+      "name": "TENCENT MUSIC ENTERTAINM-ADR",
+      "value": 142095933,
+      "pct": 3.6,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/TME",
+      "cusip": "88034P109",
+      "shares": 17918781
+    },
+    {
+      "ticker": "TCOM",
+      "name": "TRIP.COM GROUP LTD-ADR",
+      "value": 113465268,
+      "pct": 2.9,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/TCOM",
+      "cusip": "89677Q107",
+      "shares": 2901925
+    },
+    {
+      "ticker": "AU",
+      "name": "ANGLOGOLD ASHANTI PLC",
+      "value": 106822841,
+      "pct": 2.7,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/AU",
+      "cusip": "G0378L100",
+      "shares": 1137018
+    },
+    {
+      "ticker": "BIDU",
+      "name": "BAIDU INC - SPON ADR",
+      "value": 97262606,
+      "pct": 2.5,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/BIDU",
+      "cusip": "056752108",
+      "shares": 1119634
+    },
+    {
+      "ticker": "BABA",
+      "name": "ALIBABA GROUP HOLDING-SP ADR",
+      "value": 93497534,
+      "pct": 2.4,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/BABA",
+      "cusip": "01609W102",
+      "shares": 869421
+    },
+    {
+      "ticker": "ITUB",
+      "name": "ITAU UNIBANCO H-SPON PRF ADR",
+      "value": 73464437,
+      "pct": 1.9,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/ITUB",
+      "cusip": "465562106",
+      "shares": 8612478
+    },
+    {
+      "ticker": "QCOM",
+      "name": "QUALCOMM INC",
+      "value": 66800447,
+      "pct": 1.7,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/QCOM",
+      "cusip": "747525103",
+      "shares": 362967
+    },
+    {
+      "ticker": "MLCO",
+      "name": "MELCO RESORTS & ENTERT-ADR",
+      "value": 54236815,
+      "pct": 1.4,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/MLCO",
+      "cusip": "585464100",
+      "shares": 12106432
+    },
+    {
+      "ticker": "GOOGL",
+      "name": "ALPHABET INC-CL A",
+      "value": 48141953,
+      "pct": 1.2,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/GOOGL",
+      "cusip": "02079K305",
+      "shares": 139915
+    },
+    {
+      "ticker": "META",
+      "name": "META PLATFORMS INC-CLASS A",
+      "value": 47880735,
+      "pct": 1.2,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/META",
+      "cusip": "30303M102",
+      "shares": 66026
+    },
+    {
+      "ticker": "HUM",
+      "name": "HUMANA INC",
+      "value": 47693197,
+      "pct": 1.2,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/HUM",
+      "cusip": "444859102",
+      "shares": 124992
+    },
+    {
+      "ticker": "BMRN",
+      "name": "BIOMARIN PHARMACEUTICAL INC",
+      "value": 44252460,
+      "pct": 1.1,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/BMRN",
+      "cusip": "09061G101",
+      "shares": 737541
+    },
+    {
+      "ticker": "LVS",
+      "name": "LAS VEGAS SANDS CORP",
+      "value": 38825198,
+      "pct": 1.0,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/LVS",
+      "cusip": "517834107",
+      "shares": 1026850
+    },
+    {
+      "ticker": "MHK",
+      "name": "MOHAWK INDUSTRIES INC",
+      "value": 33117525,
+      "pct": 0.8,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/MHK",
+      "cusip": "608190104",
+      "shares": 265535
+    },
+    {
+      "ticker": "ORCL",
+      "name": "ORACLE CORP",
+      "value": 30701653,
+      "pct": 0.8,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/ORCL",
+      "cusip": "68389X105",
+      "shares": 223610
+    },
+    {
+      "ticker": "TROW",
+      "name": "T ROWE PRICE GROUP INC",
+      "value": 30044333,
+      "pct": 0.8,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/TROW",
+      "cusip": "74144T108",
+      "shares": 288749
+    },
+    {
+      "ticker": "HDB",
+      "name": "HDFC BANK LTD-ADR",
+      "value": 27333102,
+      "pct": 0.7,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/HDB",
+      "cusip": "40415F101",
+      "shares": 1223505
+    },
+    {
+      "ticker": "ACGL",
+      "name": "ARCH CAPITAL GROUP LTD",
+      "value": 26656204,
+      "pct": 0.7,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/ACGL",
+      "cusip": "G0450A105",
+      "shares": 288612
+    },
+    {
+      "ticker": "CMCSA",
+      "name": "COMCAST CORP-CLASS A",
+      "value": 23623156,
+      "pct": 0.6,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/CMCSA",
+      "cusip": "20030N101",
+      "shares": 1085623
+    },
+    {
+      "ticker": "CNC",
+      "name": "CENTENE CORP",
+      "value": 22957688,
+      "pct": 0.6,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/CNC",
+      "cusip": "15135B101",
+      "shares": 369570
+    },
+    {
+      "ticker": "NXPI",
+      "name": "NXP SEMICONDUCTORS NV",
+      "value": 22601217,
+      "pct": 0.6,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/NXPI",
+      "cusip": "N6596X109",
+      "shares": 95151
+    },
+    {
+      "ticker": "CI",
+      "name": "THE CIGNA GROUP",
+      "value": 22044598,
+      "pct": 0.6,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/CI",
+      "cusip": "125523100",
+      "shares": 81097
+    },
+    {
+      "ticker": "ELV",
+      "name": "ELEVANCE HEALTH INC",
+      "value": 21863349,
+      "pct": 0.6,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/ELV",
+      "cusip": "036752103",
+      "shares": 56230
+    },
+    {
+      "ticker": "ARW",
+      "name": "ARROW ELECTRONICS INC",
+      "value": 18274408,
+      "pct": 0.5,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/ARW",
+      "cusip": "042735100",
+      "shares": 80504
+    },
+    {
+      "ticker": "SLM",
+      "name": "SLM CORP",
+      "value": 18242971,
+      "pct": 0.5,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/SLM",
+      "cusip": "78442P106",
+      "shares": 806141
+    },
+    {
+      "ticker": "LYB",
+      "name": "LYONDELLBASELL INDU-CL A",
+      "value": 16807274,
+      "pct": 0.4,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/LYB",
+      "cusip": "N53745100",
+      "shares": 292453
+    },
+    {
+      "ticker": "BRKB",
+      "name": "BERKSHIRE HATHAWAY INC-CL B",
+      "value": 16538413,
+      "pct": 0.4,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/BRKB",
+      "cusip": "084670702",
+      "shares": 33213
+    },
+    {
+      "ticker": "LCII",
+      "name": "LCI INDUSTRIES",
+      "value": 16192320,
+      "pct": 0.4,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/LCII",
+      "cusip": "50189K103",
+      "shares": 193526
+    },
+    {
+      "ticker": "DVN",
+      "name": "DEVON ENERGY CORP",
+      "value": 15377084,
+      "pct": 0.4,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/DVN",
+      "cusip": "25179M103",
+      "shares": 333994
+    },
+    {
+      "ticker": "WFC",
+      "name": "WELLS FARGO & CO",
+      "value": 14945175,
+      "pct": 0.4,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/WFC",
+      "cusip": "949746101",
+      "shares": 186698
+    },
+    {
+      "ticker": "AA",
+      "name": "ALCOA CORP",
+      "value": 14931966,
+      "pct": 0.4,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/AA",
+      "cusip": "013872106",
+      "shares": 355523
+    },
+    {
+      "ticker": "SLGN",
+      "name": "SILGAN HOLDINGS INC",
+      "value": 14844922,
+      "pct": 0.4,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/SLGN",
+      "cusip": "827048109",
+      "shares": 427192
+    },
+    {
+      "ticker": "SON",
+      "name": "SONOCO PRODUCTS CO",
+      "value": 14237914,
+      "pct": 0.4,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/SON",
+      "cusip": "835495102",
+      "shares": 291641
+    },
+    {
+      "ticker": "OC",
+      "name": "OWENS CORNING",
+      "value": 12047801,
+      "pct": 0.3,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/OC",
+      "cusip": "690742101",
+      "shares": 103202
+    },
+    {
+      "ticker": "JBS",
+      "name": "JBS NV-A",
+      "value": 10392106,
+      "pct": 0.3,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/JBS",
+      "cusip": "N4732M103",
+      "shares": 920470
+    },
+    {
+      "ticker": "RY",
+      "name": "ROYAL BANK OF CANADA",
+      "value": 6259724,
+      "pct": 0.2,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/RY",
+      "cusip": "780087102",
+      "shares": 31826
+    },
+    {
+      "ticker": "CRM",
+      "name": "SALESFORCE INC",
+      "value": 6192192,
+      "pct": 0.2,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/CRM",
+      "cusip": "79466L302",
+      "shares": 26973
+    },
+    {
+      "ticker": "CNQ",
+      "name": "CANADIAN NATURAL RESOURCES",
+      "value": 4769123,
+      "pct": 0.1,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/CNQ",
+      "cusip": "136385101",
+      "shares": 101320
+    },
+    {
+      "ticker": "ABEV",
+      "name": "AMBEV SA-ADR",
+      "value": 3795288,
+      "pct": 0.1,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/ABEV",
+      "cusip": "02319V103",
+      "shares": 1299756
+    },
+    {
+      "ticker": "RNR",
+      "name": "RENAISSANCERE HOLDINGS LTD",
+      "value": 3666646,
+      "pct": 0.1,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/RNR",
+      "cusip": "G7496G103",
+      "shares": 11522
+    },
+    {
+      "ticker": "ACLS",
+      "name": "AXCELIS TECHNOLOGIES INC",
+      "value": 3293930,
+      "pct": 0.1,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/ACLS",
+      "cusip": "054540208",
+      "shares": 25110
+    },
+    {
+      "ticker": "CPRI",
+      "name": "CAPRI HOLDINGS LTD",
+      "value": 3266027,
+      "pct": 0.1,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/CPRI",
+      "cusip": "G1890L107",
+      "shares": 231305
+    },
+    {
+      "ticker": "WAY",
+      "name": "WAYSTAR HOLDING CORP",
+      "value": 3264476,
+      "pct": 0.1,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/WAY",
+      "cusip": "946784105",
+      "shares": 128827
+    },
+    {
+      "ticker": "AER",
+      "name": "AERCAP HOLDINGS NV",
+      "value": 3218436,
+      "pct": 0.1,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/AER",
+      "cusip": "N00985106",
+      "shares": 22425
+    },
+    {
+      "ticker": "WCC",
+      "name": "WESCO INTERNATIONAL INC",
+      "value": 2750144,
+      "pct": 0.1,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/WCC",
+      "cusip": "95082P105",
+      "shares": 7648
+    },
+    {
+      "ticker": "CNMD",
+      "name": "CONMED CORP",
+      "value": 2650551,
+      "pct": 0.1,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/CNMD",
+      "cusip": "207410101",
+      "shares": 57334
+    },
+    {
+      "ticker": "AVT",
+      "name": "AVNET INC",
+      "value": 2587606,
+      "pct": 0.1,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/AVT",
+      "cusip": "053807103",
+      "shares": 25889
+    },
+    {
+      "ticker": "WD",
+      "name": "WALKER & DUNLOP INC",
+      "value": 2441374,
+      "pct": 0.1,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/WD",
+      "cusip": "93148P102",
+      "shares": 69535
+    },
+    {
+      "ticker": "COLB",
+      "name": "COLUMBIA BANKING SYSTEM INC",
+      "value": 2370740,
+      "pct": 0.1,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/COLB",
+      "cusip": "197236102",
+      "shares": 82893
+    },
+    {
+      "ticker": "IBN",
+      "name": "ICICI BANK LTD-SPON ADR",
+      "value": 2362660,
+      "pct": 0.1,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/IBN",
+      "cusip": "45104G104",
+      "shares": 85759
+    },
+    {
+      "ticker": "ONTO",
+      "name": "ONTO INNOVATION INC",
+      "value": 2340971,
+      "pct": 0.1,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/ONTO",
+      "cusip": "683344105",
+      "shares": 7605
+    },
+    {
+      "ticker": "UBS",
+      "name": "UBS GROUP AG-REG",
+      "value": 2309452,
+      "pct": 0.1,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/UBS",
+      "cusip": "H42097107",
+      "shares": 47907
+    },
+    {
+      "ticker": "VALE",
+      "name": "VALE SA-SP ADR",
+      "value": 2284300,
+      "pct": 0.1,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/VALE",
+      "cusip": "91912E105",
+      "shares": 170343
+    },
+    {
+      "ticker": "RDY",
+      "name": "DR. REDDY'S LABORATORIES-ADR",
+      "value": 2062436,
+      "pct": 0.1,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/RDY",
+      "cusip": "256135203",
+      "shares": 163426
+    },
+    {
+      "ticker": "OPCH",
+      "name": "OPTION CARE HEALTH INC",
+      "value": 2023628,
+      "pct": 0.1,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/OPCH",
+      "cusip": "68404L201",
+      "shares": 89979
+    },
+    {
+      "ticker": "BCC",
+      "name": "BOISE CASCADE CO",
+      "value": 2019179,
+      "pct": 0.1,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/BCC",
+      "cusip": "09739D100",
+      "shares": 27231
+    },
+    {
+      "ticker": "ASO",
+      "name": "ACADEMY SPORTS & OUTDOORS IN",
+      "value": 2005257,
+      "pct": 0.1,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/ASO",
+      "cusip": "00402L107",
+      "shares": 41698
+    },
+    {
+      "ticker": "MAN",
+      "name": "MANPOWERGROUP INC",
+      "value": 1908339,
+      "pct": 0.0,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/MAN",
+      "cusip": "56418H100",
+      "shares": 34335
+    },
+    {
+      "ticker": "CRC",
+      "name": "CALIFORNIA RESOURCES CORP",
+      "value": 1907083,
+      "pct": 0.0,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/CRC",
+      "cusip": "13057Q305",
+      "shares": 37541
+    },
+    {
+      "ticker": "BAX",
+      "name": "BAXTER INTERNATIONAL INC",
+      "value": 1903752,
+      "pct": 0.0,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/BAX",
+      "cusip": "071813109",
+      "shares": 79323
+    },
+    {
+      "ticker": "AZN",
+      "name": "ASTRAZENECA PLC",
+      "value": 1895719,
+      "pct": 0.0,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/AZN",
+      "cusip": "G0593M107",
+      "shares": 11643
+    },
+    {
+      "ticker": "NSP",
+      "name": "INSPERITY INC",
+      "value": 1890017,
+      "pct": 0.0,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/NSP",
+      "cusip": "45778Q107",
+      "shares": 40567
+    },
+    {
+      "ticker": "ABM",
+      "name": "ABM INDUSTRIES INC",
+      "value": 1846848,
+      "pct": 0.0,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/ABM",
+      "cusip": "000957100",
+      "shares": 38396
+    },
+    {
+      "ticker": "OLED",
+      "name": "UNIVERSAL DISPLAY CORP",
+      "value": 1722768,
+      "pct": 0.0,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/OLED",
+      "cusip": "91347P105",
+      "shares": 22362
+    },
+    {
+      "ticker": "MSM",
+      "name": "MSC INDUSTRIAL DIRECT CO-A",
+      "value": 1645105,
+      "pct": 0.0,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/MSM",
+      "cusip": "553530106",
+      "shares": 13297
+    },
+    {
+      "ticker": "BANC",
+      "name": "BANC OF CALIFORNIA INC",
+      "value": 1643518,
+      "pct": 0.0,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/BANC",
+      "cusip": "05990K106",
+      "shares": 95387
+    },
+    {
+      "ticker": "OLN",
+      "name": "OLIN CORP",
+      "value": 1606188,
+      "pct": 0.0,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/OLN",
+      "cusip": "680665205",
+      "shares": 103625
+    },
+    {
+      "ticker": "CHRD",
+      "name": "CHORD ENERGY CORP",
+      "value": 1595433,
+      "pct": 0.0,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/CHRD",
+      "cusip": "674215207",
+      "shares": 11900
+    },
+    {
+      "ticker": "PVH",
+      "name": "PVH CORP",
+      "value": 1575858,
+      "pct": 0.0,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/PVH",
+      "cusip": "693656100",
+      "shares": 21281
+    },
+    {
+      "ticker": "PNR",
+      "name": "PENTAIR PLC",
+      "value": 1502266,
+      "pct": 0.0,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/PNR",
+      "cusip": "G7S00T104",
+      "shares": 28350
+    },
+    {
+      "ticker": "SWKS",
+      "name": "SKYWORKS SOLUTIONS INC",
+      "value": 1499490,
+      "pct": 0.0,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/SWKS",
+      "cusip": "83088M102",
+      "shares": 17542
+    },
+    {
+      "ticker": "PTEN",
+      "name": "PATTERSON-UTI ENERGY INC",
+      "value": 1497744,
+      "pct": 0.0,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/PTEN",
+      "cusip": "703481101",
+      "shares": 137156
+    },
+    {
+      "ticker": "DG",
+      "name": "DOLLAR GENERAL CORP",
+      "value": 1468801,
+      "pct": 0.0,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/DG",
+      "cusip": "256677105",
+      "shares": 12283
+    },
+    {
+      "ticker": "AVTR",
+      "name": "AVANTOR INC",
+      "value": 1464801,
+      "pct": 0.0,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/AVTR",
+      "cusip": "05352A100",
+      "shares": 97329
+    },
+    {
+      "ticker": "CNM",
+      "name": "CORE & MAIN INC-CLASS A",
+      "value": 1438070,
+      "pct": 0.0,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/CNM",
+      "cusip": "21874C102",
+      "shares": 34669
+    },
+    {
+      "ticker": "WYNN",
+      "name": "WYNN RESORTS LTD",
+      "value": 1292406,
+      "pct": 0.0,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/WYNN",
+      "cusip": "983134107",
+      "shares": 16271
+    },
+    {
+      "ticker": "FAF",
+      "name": "FIRST AMERICAN FINANCIAL",
+      "value": 1282586,
+      "pct": 0.0,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/FAF",
+      "cusip": "31847R102",
+      "shares": 21116
+    },
+    {
+      "ticker": "JAZZ",
+      "name": "JAZZ PHARMACEUTICALS PLC",
+      "value": 1203672,
+      "pct": 0.0,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/JAZZ",
+      "cusip": "G50871105",
+      "shares": 5199
+    },
+    {
+      "ticker": "CALM",
+      "name": "CAL-MAINE FOODS INC",
+      "value": 1187375,
+      "pct": 0.0,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/CALM",
+      "cusip": "128030202",
+      "shares": 17446
+    },
+    {
+      "ticker": "INMD",
+      "name": "INMODE LTD",
+      "value": 1175161,
+      "pct": 0.0,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/INMD",
+      "cusip": "M5425M103",
+      "shares": 82933
+    },
+    {
+      "ticker": "BLDR",
+      "name": "BUILDERS FIRSTSOURCE INC",
+      "value": 1149550,
+      "pct": 0.0,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/BLDR",
+      "cusip": "12008R107",
+      "shares": 20164
+    },
+    {
+      "ticker": "ACHC",
+      "name": "ACADIA HEALTHCARE CO INC",
+      "value": 1095710,
+      "pct": 0.0,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/ACHC",
+      "cusip": "00404A109",
+      "shares": 39844
+    },
+    {
+      "ticker": "VSH",
+      "name": "VISHAY INTERTECHNOLOGY INC",
+      "value": 1032844,
+      "pct": 0.0,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/VSH",
+      "cusip": "928298108",
+      "shares": 31731
+    },
+    {
+      "ticker": "NSIT",
+      "name": "INSIGHT ENTERPRISES INC",
+      "value": 1025147,
+      "pct": 0.0,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/NSIT",
+      "cusip": "45765U103",
+      "shares": 6558
+    },
+    {
+      "ticker": "SARO",
+      "name": "STANDARDAERO INC",
+      "value": 1000461,
+      "pct": 0.0,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/SARO",
+      "cusip": "85423L103",
+      "shares": 46860
+    },
+    {
+      "ticker": "PATK",
+      "name": "PATRICK INDUSTRIES INC",
+      "value": 996502,
+      "pct": 0.0,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/PATK",
+      "cusip": "703343103",
+      "shares": 14702
+    },
+    {
+      "ticker": "FOUR",
+      "name": "SHIFT4 PAYMENTS INC-CLASS A",
+      "value": 889927,
+      "pct": 0.0,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/FOUR",
+      "cusip": "82452J109",
+      "shares": 24604
+    },
+    {
+      "ticker": "VSCO",
+      "name": "VICTORIA'S SECRET & CO",
+      "value": 884954,
+      "pct": 0.0,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/VSCO",
+      "cusip": "926400102",
+      "shares": 10004
+    },
+    {
+      "ticker": "MAT",
+      "name": "MATTEL INC",
+      "value": 866374,
+      "pct": 0.0,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/MAT",
+      "cusip": "577081102",
+      "shares": 68434
+    },
+    {
+      "ticker": "THO",
+      "name": "THOR INDUSTRIES INC",
+      "value": 839910,
+      "pct": 0.0,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/THO",
+      "cusip": "885160101",
+      "shares": 12155
+    },
+    {
+      "ticker": "ICHR",
+      "name": "ICHOR HOLDINGS LTD",
+      "value": 836533,
+      "pct": 0.0,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/ICHR",
+      "cusip": "G4740B105",
+      "shares": 13523
+    },
+    {
+      "ticker": "78392B206",
+      "name": "SK HYNIX INC-ADR",
+      "value": 796080,
+      "pct": 0.0,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/78392B206",
+      "cusip": "78392B206",
+      "shares": 4323
+    },
+    {
+      "ticker": "NVST",
+      "name": "ENVISTA HOLDINGS CORP",
+      "value": 794694,
+      "pct": 0.0,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/NVST",
+      "cusip": "29415F104",
+      "shares": 33860
+    },
+    {
+      "ticker": "MOH",
+      "name": "MOLINA HEALTHCARE INC",
+      "value": 769637,
+      "pct": 0.0,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/MOH",
+      "cusip": "60855R100",
+      "shares": 4070
+    },
+    {
+      "ticker": "VET",
+      "name": "VERMILION ENERGY INC",
+      "value": 750233,
+      "pct": 0.0,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/VET",
+      "cusip": "923725105",
+      "shares": 65954
+    },
+    {
+      "ticker": "PSIX",
+      "name": "POWER SOLUTIONS INTERNATIONA",
+      "value": 746461,
+      "pct": 0.0,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/PSIX",
+      "cusip": "73933G202",
+      "shares": 16238
+    },
+    {
+      "ticker": "IVZ",
+      "name": "INVESCO LTD",
+      "value": 703663,
+      "pct": 0.0,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/IVZ",
+      "cusip": "G491BT108",
+      "shares": 23331
+    },
+    {
+      "ticker": "UGI",
+      "name": "UGI CORP",
+      "value": 614095,
+      "pct": 0.0,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/UGI",
+      "cusip": "902681105",
+      "shares": 17216
+    },
+    {
+      "ticker": "BRBR",
+      "name": "BELLRING BRANDS INC",
+      "value": 561378,
+      "pct": 0.0,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/BRBR",
+      "cusip": "07831C103",
+      "shares": 73001
+    },
+    {
+      "ticker": "FOXF",
+      "name": "FOX FACTORY HOLDING CORP",
+      "value": 560046,
+      "pct": 0.0,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/FOXF",
+      "cusip": "35138V102",
+      "shares": 30487
+    },
+    {
+      "ticker": "FIBK",
+      "name": "FIRST INTERSTATE BANCSYS-A",
+      "value": 554327,
+      "pct": 0.0,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/FIBK",
+      "cusip": "32055Y201",
+      "shares": 15510
+    },
+    {
+      "ticker": "AGO",
+      "name": "ASSURED GUARANTY LTD",
+      "value": 537561,
+      "pct": 0.0,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/AGO",
+      "cusip": "G0585R106",
+      "shares": 7938
+    },
+    {
+      "ticker": "KFY",
+      "name": "KORN FERRY",
+      "value": 519099,
+      "pct": 0.0,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/KFY",
+      "cusip": "500643200",
+      "shares": 7251
+    },
+    {
+      "ticker": "KEP",
+      "name": "KOREA ELEC POWER CORP-SP ADR",
+      "value": 429259,
+      "pct": 0.0,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/KEP",
+      "cusip": "500631106",
+      "shares": 39166
+    },
+    {
+      "ticker": "HAYW",
+      "name": "HAYWARD HOLDINGS INC",
+      "value": 408596,
+      "pct": 0.0,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/HAYW",
+      "cusip": "421298100",
+      "shares": 33382
+    },
+    {
+      "ticker": "PLOW",
+      "name": "DOUGLAS DYNAMICS INC",
+      "value": 400075,
+      "pct": 0.0,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/PLOW",
+      "cusip": "25960R105",
+      "shares": 10193
+    },
+    {
+      "ticker": "JBI",
+      "name": "JANUS INTERNATIONAL GROUP IN",
+      "value": 323323,
+      "pct": 0.0,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/JBI",
+      "cusip": "47103N106",
+      "shares": 79052
+    },
+    {
+      "ticker": "APAM",
+      "name": "ARTISAN PARTNERS ASSET MA -A",
+      "value": 320926,
+      "pct": 0.0,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/APAM",
+      "cusip": "04316A108",
+      "shares": 8885
+    },
+    {
+      "ticker": "LZB",
+      "name": "LA-Z-BOY INC",
+      "value": 288486,
+      "pct": 0.0,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/LZB",
+      "cusip": "505336107",
+      "shares": 9733
+    },
+    {
+      "ticker": "UCTT",
+      "name": "ULTRA CLEAN HOLDINGS INC",
+      "value": 286304,
+      "pct": 0.0,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/UCTT",
+      "cusip": "90385V107",
+      "shares": 3532
+    },
+    {
+      "ticker": "REPX",
+      "name": "RILEY EXPLORATION PERMIAN IN",
+      "value": 285631,
+      "pct": 0.0,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/REPX",
+      "cusip": "76665T102",
+      "shares": 7139
+    },
+    {
+      "ticker": "TTAM",
+      "name": "TITAN AMERICA SA",
+      "value": 276008,
+      "pct": 0.0,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/TTAM",
+      "cusip": "B9151N105",
+      "shares": 20250
+    },
+    {
+      "ticker": "TNET",
+      "name": "TRINET GROUP INC",
+      "value": 274863,
+      "pct": 0.0,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/TNET",
+      "cusip": "896288107",
+      "shares": 4395
+    },
+    {
+      "ticker": "CC",
+      "name": "CHEMOURS CO/THE",
+      "value": 273436,
+      "pct": 0.0,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/CC",
+      "cusip": "163851108",
+      "shares": 20150
+    },
+    {
+      "ticker": "SMPL",
+      "name": "SIMPLY GOOD FOODS CO/THE",
+      "value": 260690,
+      "pct": 0.0,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/SMPL",
+      "cusip": "82900L102",
+      "shares": 27470
+    },
+    {
+      "ticker": "XRAY",
+      "name": "DENTSPLY SIRONA INC",
+      "value": 234303,
+      "pct": 0.0,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/XRAY",
+      "cusip": "24906P109",
+      "shares": 26445
+    },
+    {
+      "ticker": "MSFT",
+      "name": "MICROSOFT CORP",
+      "value": 220034,
+      "pct": 0.0,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/MSFT",
+      "cusip": "594918104",
+      "shares": 429
+    },
+    {
+      "ticker": "INDV",
+      "name": "INDIVIOR PHARMACEUTICALS INC",
+      "value": 212232,
+      "pct": 0.0,
+      "firm": "ARGA Investment Management, LP",
+      "firmIndex": 4,
+      "link": "https://www.perplexity.ai/finance/INDV",
+      "cusip": "45579U109",
+      "shares": 5920
+    }
+  ],
+  "previous": {
+    "period": "2026-06-30",
+    "total": 3919912659,
+    "holdings": {
+      "G98239109": {
+        "ticker": "XP",
+        "value": 400701391,
+        "pct": 10.2,
+        "shares": 24643382
+      },
+      "N00985106": {
+        "ticker": "AER",
+        "value": 367494470,
+        "pct": 9.4,
+        "shares": 2520884
+      },
+      "874039100": {
+        "ticker": "TSM",
+        "value": 292106168,
+        "pct": 7.5,
+        "shares": 611651
+      },
+      "71654V408": {
+        "ticker": "PBR",
+        "value": 279752305,
+        "pct": 7.1,
+        "shares": 17311405
+      },
+      "89677Q107": {
+        "ticker": "TCOM",
+        "value": 260043807,
+        "pct": 6.6,
+        "shares": 6527204
+      },
+      "059460303": {
+        "ticker": "BBD",
+        "value": 245391141,
+        "pct": 6.3,
+        "shares": 70717908
+      },
+      "008474108": {
+        "ticker": "AEM",
+        "value": 243363601,
+        "pct": 6.2,
+        "shares": 1568225
+      },
+      "559222401": {
+        "ticker": "MGA",
+        "value": 238883129,
+        "pct": 6.1,
+        "shares": 3632267
+      },
+      "88034P109": {
+        "ticker": "TME",
+        "value": 151857358,
+        "pct": 3.9,
+        "shares": 18186510
+      },
+      "056752108": {
+        "ticker": "BIDU",
+        "value": 129379480,
+        "pct": 3.3,
+        "shares": 1132028
+      },
+      "01609W102": {
+        "ticker": "BABA",
+        "value": 84420457,
+        "pct": 2.2,
+        "shares": 879563
+      },
+      "G0378L100": {
+        "ticker": "AU",
+        "value": 72219077,
+        "pct": 1.8,
+        "shares": 892806
+      },
+      "79466L302": {
+        "ticker": "CRM",
+        "value": 68446321,
+        "pct": 1.7,
+        "shares": 436910
+      },
+      "444859102": {
+        "ticker": "HUM",
+        "value": 66165730,
+        "pct": 1.7,
+        "shares": 166572
+      },
+      "585464100": {
+        "ticker": "MLCO",
+        "value": 65374466,
+        "pct": 1.7,
+        "shares": 12405022
+      },
+      "654902204": {
+        "ticker": "NOK",
+        "value": 62366585,
+        "pct": 1.6,
+        "shares": 4696279
+      },
+      "036752103": {
+        "ticker": "ELV",
+        "value": 61865198,
+        "pct": 1.6,
+        "shares": 159970
+      },
+      "465562106": {
+        "ticker": "ITUB",
+        "value": 61349657,
+        "pct": 1.6,
+        "shares": 7509138
+      },
+      "09061G101": {
+        "ticker": "BMRN",
+        "value": 59474983,
+        "pct": 1.5,
+        "shares": 1039409
+      },
+      "517834107": {
+        "ticker": "LVS",
+        "value": 58400373,
+        "pct": 1.5,
+        "shares": 1264351
+      },
+      "125523100": {
+        "ticker": "CI",
+        "value": 41344557,
+        "pct": 1.1,
+        "shares": 149973
+      },
+      "N6596X109": {
+        "ticker": "NXPI",
+        "value": 36140177,
+        "pct": 0.9,
+        "shares": 128599
+      },
+      "74144T108": {
+        "ticker": "TROW",
+        "value": 35822923,
+        "pct": 0.9,
+        "shares": 315093
+      },
+      "40415F101": {
+        "ticker": "HDB",
+        "value": 34121120,
+        "pct": 0.9,
+        "shares": 1320988
+      },
+      "084670702": {
+        "ticker": "BRKB",
+        "value": 33285442,
+        "pct": 0.8,
+        "shares": 66519
+      },
+      "608190104": {
+        "ticker": "MHK",
+        "value": 32903240,
+        "pct": 0.8,
+        "shares": 271188
+      },
+      "747525103": {
+        "ticker": "QCOM",
+        "value": 30738708,
+        "pct": 0.8,
+        "shares": 166344
+      },
+      "136375102": {
+        "ticker": "CNI",
+        "value": 30232408,
+        "pct": 0.8,
+        "shares": 253298
+      },
+      "58933Y105": {
+        "ticker": "MRK",
+        "value": 25667618,
+        "pct": 0.7,
+        "shares": 199748
+      },
+      "042735100": {
+        "ticker": "ARW",
+        "value": 24026765,
+        "pct": 0.6,
+        "shares": 112585
+      },
+      "013872106": {
+        "ticker": "AA",
+        "value": 23330304,
+        "pct": 0.6,
+        "shares": 447455
+      },
+      "50189K103": {
+        "ticker": "LCII",
+        "value": 22888080,
+        "pct": 0.6,
+        "shares": 216170
+      },
+      "15135B101": {
+        "ticker": "CNC",
+        "value": 21497038,
+        "pct": 0.5,
+        "shares": 334897
+      },
+      "835495102": {
+        "ticker": "SON",
+        "value": 19253950,
+        "pct": 0.5,
+        "shares": 341685
+      },
+      "67077M108": {
+        "ticker": "NTR",
+        "value": 19225369,
+        "pct": 0.5,
+        "shares": 305118
+      },
+      "83088M102": {
+        "ticker": "SWKS",
+        "value": 18831857,
+        "pct": 0.5,
+        "shares": 277756
+      },
+      "827048109": {
+        "ticker": "SLGN",
+        "value": 18419428,
+        "pct": 0.5,
+        "shares": 397056
+      },
+      "703481101": {
+        "ticker": "PTEN",
+        "value": 18230057,
+        "pct": 0.5,
+        "shares": 1985845
+      },
+      "690742101": {
+        "ticker": "OC",
+        "value": 17612291,
+        "pct": 0.4,
+        "shares": 110797
+      },
+      "N4732M103": {
+        "ticker": "JBS",
+        "value": 11282575,
+        "pct": 0.3,
+        "shares": 952116
+      },
+      "136385101": {
+        "ticker": "CNQ",
+        "value": 11059142,
+        "pct": 0.3,
+        "shares": 279700
+      },
+      "780087102": {
+        "ticker": "RY",
+        "value": 6594785,
+        "pct": 0.2,
+        "shares": 31843
+      },
+      "02319V103": {
+        "ticker": "ABEV",
+        "value": 3875099,
+        "pct": 0.1,
+        "shares": 1234108
+      },
+      "H42097107": {
+        "ticker": "UBS",
+        "value": 3733594,
+        "pct": 0.1,
+        "shares": 75301
+      },
+      "78442P106": {
+        "ticker": "SLM",
+        "value": 3697643,
+        "pct": 0.1,
+        "shares": 142546
+      },
+      "G7496G103": {
+        "ticker": "RNR",
+        "value": 3630723,
+        "pct": 0.1,
+        "shares": 11457
+      },
+      "053807103": {
+        "ticker": "AVT",
+        "value": 3303216,
+        "pct": 0.1,
+        "shares": 37190
+      },
+      "683344105": {
+        "ticker": "ONTO",
+        "value": 2878112,
+        "pct": 0.1,
+        "shares": 7605
+      },
+      "G1890L107": {
+        "ticker": "CPRI",
+        "value": 2869901,
+        "pct": 0.1,
+        "shares": 154545
+      },
+      "054540208": {
+        "ticker": "ACLS",
+        "value": 2819205,
+        "pct": 0.1,
+        "shares": 14881
+      },
+      "N53745100": {
+        "ticker": "LYB",
+        "value": 2753700,
+        "pct": 0.1,
+        "shares": 52302
+      },
+      "95082P105": {
+        "ticker": "WCC",
+        "value": 2663611,
+        "pct": 0.1,
+        "shares": 7711
+      },
+      "197236102": {
+        "ticker": "COLB",
+        "value": 2656721,
+        "pct": 0.1,
+        "shares": 82893
+      },
+      "45765U103": {
+        "ticker": "NSIT",
+        "value": 2504695,
+        "pct": 0.1,
+        "shares": 20564
+      },
+      "45104G104": {
+        "ticker": "IBN",
+        "value": 2489584,
+        "pct": 0.1,
+        "shares": 85759
+      },
+      "M5425M103": {
+        "ticker": "INMD",
+        "value": 2377256,
+        "pct": 0.1,
+        "shares": 162603
+      },
+      "256135203": {
+        "ticker": "RDY",
+        "value": 2368043,
+        "pct": 0.1,
+        "shares": 163426
+      },
+      "G0593M107": {
+        "ticker": "AZN",
+        "value": 2177666,
+        "pct": 0.1,
+        "shares": 11643
+      },
+      "56418H100": {
+        "ticker": "MAN",
+        "value": 2165265,
+        "pct": 0.1,
+        "shares": 64118
+      },
+      "09739D100": {
+        "ticker": "BCC",
+        "value": 2113943,
+        "pct": 0.1,
+        "shares": 27231
+      },
+      "13057Q305": {
+        "ticker": "CRC",
+        "value": 1984793,
+        "pct": 0.1,
+        "shares": 37541
+      },
+      "93148P102": {
+        "ticker": "WD",
+        "value": 1948906,
+        "pct": 0.0,
+        "shares": 35629
+      },
+      "05990K106": {
+        "ticker": "BANC",
+        "value": 1948756,
+        "pct": 0.0,
+        "shares": 95387
+      },
+      "207410101": {
+        "ticker": "CNMD",
+        "value": 1876542,
+        "pct": 0.0,
+        "shares": 57334
+      },
+      "00402L107": {
+        "ticker": "ASO",
+        "value": 1852775,
+        "pct": 0.0,
+        "shares": 39312
+      },
+      "05352A100": {
+        "ticker": "AVTR",
+        "value": 1847330,
+        "pct": 0.0,
+        "shares": 186599
+      },
+      "12008R107": {
+        "ticker": "BLDR",
+        "value": 1826466,
+        "pct": 0.0,
+        "shares": 20412
+      },
+      "45778Q107": {
+        "ticker": "NSP",
+        "value": 1765342,
+        "pct": 0.0,
+        "shares": 42734
+      },
+      "071813109": {
+        "ticker": "BAX",
+        "value": 1726089,
+        "pct": 0.0,
+        "shares": 80961
+      },
+      "000957100": {
+        "ticker": "ABM",
+        "value": 1698639,
+        "pct": 0.0,
+        "shares": 38396
+      },
+      "553530106": {
+        "ticker": "MSM",
+        "value": 1581678,
+        "pct": 0.0,
+        "shares": 13297
+      },
+      "983134107": {
+        "ticker": "WYNN",
+        "value": 1577712,
+        "pct": 0.0,
+        "shares": 16250
+      },
+      "693656100": {
+        "ticker": "PVH",
+        "value": 1577654,
+        "pct": 0.0,
+        "shares": 21245
+      },
+      "949746101": {
+        "ticker": "WFC",
+        "value": 1553797,
+        "pct": 0.0,
+        "shares": 18802
+      },
+      "G4740B105": {
+        "ticker": "ICHR",
+        "value": 1518362,
+        "pct": 0.0,
+        "shares": 13523
+      },
+      "256677105": {
+        "ticker": "DG",
+        "value": 1451652,
+        "pct": 0.0,
+        "shares": 12611
+      },
+      "31847R102": {
+        "ticker": "FAF",
+        "value": 1448346,
+        "pct": 0.0,
+        "shares": 21116
+      },
+      "674215207": {
+        "ticker": "CHRD",
+        "value": 1362799,
+        "pct": 0.0,
+        "shares": 11923
+      },
+      "G491BT108": {
+        "ticker": "IVZ",
+        "value": 1331455,
+        "pct": 0.0,
+        "shares": 50453
+      },
+      "946784105": {
+        "ticker": "WAY",
+        "value": 1323158,
+        "pct": 0.0,
+        "shares": 64450
+      },
+      "G50871105": {
+        "ticker": "JAZZ",
+        "value": 1249911,
+        "pct": 0.0,
+        "shares": 5187
+      },
+      "680665205": {
+        "ticker": "OLN",
+        "value": 1216413,
+        "pct": 0.0,
+        "shares": 61373
+      },
+      "00404A109": {
+        "ticker": "ACHC",
+        "value": 1176593,
+        "pct": 0.0,
+        "shares": 39844
+      },
+      "21874C102": {
+        "ticker": "CNM",
+        "value": 1132186,
+        "pct": 0.0,
+        "shares": 23465
+      },
+      "926400102": {
+        "ticker": "VSCO",
+        "value": 1030227,
+        "pct": 0.0,
+        "shares": 12341
+      },
+      "923725105": {
+        "ticker": "VET",
+        "value": 986044,
+        "pct": 0.0,
+        "shares": 105369
+      },
+      "60855R100": {
+        "ticker": "MOH",
+        "value": 930809,
+        "pct": 0.0,
+        "shares": 4070
+      },
+      "577081102": {
+        "ticker": "MAT",
+        "value": 925296,
+        "pct": 0.0,
+        "shares": 66664
+      },
+      "885160101": {
+        "ticker": "THO",
+        "value": 913570,
+        "pct": 0.0,
+        "shares": 12155
+      },
+      "29415F104": {
+        "ticker": "NVST",
+        "value": 893687,
+        "pct": 0.0,
+        "shares": 33916
+      },
+      "G0585R106": {
+        "ticker": "AGO",
+        "value": 636310,
+        "pct": 0.0,
+        "shares": 7938
+      },
+      "73933G202": {
+        "ticker": "PSIX",
+        "value": 631496,
+        "pct": 0.0,
+        "shares": 16238
+      },
+      "32055Y201": {
+        "ticker": "FIBK",
+        "value": 598066,
+        "pct": 0.0,
+        "shares": 15510
+      },
+      "902681105": {
+        "ticker": "UGI",
+        "value": 594641,
+        "pct": 0.0,
+        "shares": 17216
+      },
+      "25960R105": {
+        "ticker": "PLOW",
+        "value": 549912,
+        "pct": 0.0,
+        "shares": 10193
+      },
+      "35138V102": {
+        "ticker": "FOXF",
+        "value": 516602,
+        "pct": 0.0,
+        "shares": 30487
+      },
+      "90385V107": {
+        "ticker": "UCTT",
+        "value": 506480,
+        "pct": 0.0,
+        "shares": 3552
+      },
+      "500643200": {
+        "ticker": "KFY",
+        "value": 482772,
+        "pct": 0.0,
+        "shares": 7251
+      },
+      "47103N106": {
+        "ticker": "JBI",
+        "value": 438739,
+        "pct": 0.0,
+        "shares": 79052
+      },
+      "163851108": {
+        "ticker": "CC",
+        "value": 413478,
+        "pct": 0.0,
+        "shares": 20150
+      },
+      "505336107": {
+        "ticker": "LZB",
+        "value": 390488,
+        "pct": 0.0,
+        "shares": 9733
+      },
+      "82452J109": {
+        "ticker": "FOUR",
+        "value": 352056,
+        "pct": 0.0,
+        "shares": 7238
+      },
+      "04316A108": {
+        "ticker": "APAM",
+        "value": 306799,
+        "pct": 0.0,
+        "shares": 8885
+      },
+      "82900L102": {
+        "ticker": "SMPL",
+        "value": 299849,
+        "pct": 0.0,
+        "shares": 22579
+      },
+      "91347P105": {
+        "ticker": "OLED",
+        "value": 286180,
+        "pct": 0.0,
+        "shares": 3305
+      },
+      "896288107": {
+        "ticker": "TNET",
+        "value": 246361,
+        "pct": 0.0,
+        "shares": 4978
+      },
+      "45579U109": {
+        "ticker": "INDV",
+        "value": 242898,
+        "pct": 0.0,
+        "shares": 5920
+      },
+      "76665T102": {
+        "ticker": "REPX",
+        "value": 235301,
+        "pct": 0.0,
+        "shares": 7139
+      },
+      "07831C103": {
+        "ticker": "BRBR",
+        "value": 190399,
+        "pct": 0.0,
+        "shares": 14714
+      }
+    }
+  }
+}

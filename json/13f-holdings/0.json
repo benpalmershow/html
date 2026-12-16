@@ -1,0 +1,890 @@
+{
+  "firmIndex": 0,
+  "name": "ABBINGTON INVESTMENT GROUP",
+  "shortName": "ABBINGTON",
+  "period": "2026-09-30",
+  "previousPeriod": "2026-06-30",
+  "filingDate": "2026-11-03",
+  "totalValue": 154283299,
+  "holdings": [
+    {
+      "ticker": "AHLT",
+      "name": "AMERICAN BEACON SELECT FUNDS",
+      "value": 17234439,
+      "pct": 11.2,
+      "firm": "ABBINGTON INVESTMENT GROUP",
+      "firmIndex": 0,
+      "link": "https://www.perplexity.ai/finance/AHLT",
+      "cusip": "02368W309",
+      "shares": 554518
+    },
+    {
+      "ticker": "PBR",
+      "name": "PETROLEO BRASILEIRO S A",
+      "value": 9845891,
+      "pct": 6.4,
+      "firm": "ABBINGTON INVESTMENT GROUP",
+      "firmIndex": 0,
+      "link": "https://www.perplexity.ai/finance/PBR",
+      "cusip": "71654V408",
+      "shares": 471775
+    },
+    {
+      "ticker": "ASMF",
+      "name": "VIRTUS ETF TR II",
+      "value": 9137869,
+      "pct": 5.9,
+      "firm": "ABBINGTON INVESTMENT GROUP",
+      "firmIndex": 0,
+      "link": "https://www.perplexity.ai/finance/ASMF",
+      "cusip": "92790A876",
+      "shares": 333015
+    },
+    {
+      "ticker": "GDXJ",
+      "name": "VANECK ETF TRUST",
+      "value": 8958720,
+      "pct": 5.8,
+      "firm": "ABBINGTON INVESTMENT GROUP",
+      "firmIndex": 0,
+      "link": "https://www.perplexity.ai/finance/GDXJ",
+      "cusip": "92189F791",
+      "shares": 78619
+    },
+    {
+      "ticker": "KMLM",
+      "name": "KRANESHARES TRUST",
+      "value": 8678637,
+      "pct": 5.6,
+      "firm": "ABBINGTON INVESTMENT GROUP",
+      "firmIndex": 0,
+      "link": "https://www.perplexity.ai/finance/KMLM",
+      "cusip": "500767652",
+      "shares": 279147
+    },
+    {
+      "ticker": "MOS",
+      "name": "MOSAIC CO",
+      "value": 8269484,
+      "pct": 5.4,
+      "firm": "ABBINGTON INVESTMENT GROUP",
+      "firmIndex": 0,
+      "link": "https://www.perplexity.ai/finance/MOS",
+      "cusip": "61945C103",
+      "shares": 381964
+    },
+    {
+      "ticker": "FNDE",
+      "name": "SCHWAB STRATEGIC TR",
+      "value": 7511964,
+      "pct": 4.9,
+      "firm": "ABBINGTON INVESTMENT GROUP",
+      "firmIndex": 0,
+      "link": "https://www.perplexity.ai/finance/FNDE",
+      "cusip": "808524730",
+      "shares": 179413
+    },
+    {
+      "ticker": "FNDC",
+      "name": "SCHWAB STRATEGIC TR",
+      "value": 6289363,
+      "pct": 4.1,
+      "firm": "ABBINGTON INVESTMENT GROUP",
+      "firmIndex": 0,
+      "link": "https://www.perplexity.ai/finance/FNDC",
+      "cusip": "808524748",
+      "shares": 126218
+    },
+    {
+      "ticker": "BHP",
+      "name": "BHP BILLITON LIMITED",
+      "value": 5707363,
+      "pct": 3.7,
+      "firm": "ABBINGTON INVESTMENT GROUP",
+      "firmIndex": 0,
+      "link": "https://www.perplexity.ai/finance/BHP",
+      "cusip": "088606108",
+      "shares": 67271
+    },
+    {
+      "ticker": "MBB",
+      "name": "ISHARES TR",
+      "value": 5699294,
+      "pct": 3.7,
+      "firm": "ABBINGTON INVESTMENT GROUP",
+      "firmIndex": 0,
+      "link": "https://www.perplexity.ai/finance/MBB",
+      "cusip": "464288588",
+      "shares": 63594
+    },
+    {
+      "ticker": "HL",
+      "name": "HECLA MINING COMPANY",
+      "value": 5448030,
+      "pct": 3.5,
+      "firm": "ABBINGTON INVESTMENT GROUP",
+      "firmIndex": 0,
+      "link": "https://www.perplexity.ai/finance/HL",
+      "cusip": "422704106",
+      "shares": 319907
+    },
+    {
+      "ticker": "SCHP",
+      "name": "SCHWAB STRATEGIC TR",
+      "value": 4059633,
+      "pct": 2.6,
+      "firm": "ABBINGTON INVESTMENT GROUP",
+      "firmIndex": 0,
+      "link": "https://www.perplexity.ai/finance/SCHP",
+      "cusip": "808524870",
+      "shares": 161545
+    },
+    {
+      "ticker": "EXK",
+      "name": "ENDEAVOUR SILVER CORP",
+      "value": 3987620,
+      "pct": 2.6,
+      "firm": "ABBINGTON INVESTMENT GROUP",
+      "firmIndex": 0,
+      "link": "https://www.perplexity.ai/finance/EXK",
+      "cusip": "29258Y103",
+      "shares": 464759
+    },
+    {
+      "ticker": "XOP",
+      "name": "SPDR SERIES TRUST",
+      "value": 3987131,
+      "pct": 2.6,
+      "firm": "ABBINGTON INVESTMENT GROUP",
+      "firmIndex": 0,
+      "link": "https://www.perplexity.ai/finance/XOP",
+      "cusip": "78468R556",
+      "shares": 22232
+    },
+    {
+      "ticker": "PPLT",
+      "name": "ABRDN PLATINUM ETF TRUST",
+      "value": 3675999,
+      "pct": 2.4,
+      "firm": "ABBINGTON INVESTMENT GROUP",
+      "firmIndex": 0,
+      "link": "https://www.perplexity.ai/finance/PPLT",
+      "cusip": "003260106",
+      "shares": 238546
+    },
+    {
+      "ticker": "GDX",
+      "name": "VANECK ETF TRUST",
+      "value": 3447164,
+      "pct": 2.2,
+      "firm": "ABBINGTON INVESTMENT GROUP",
+      "firmIndex": 0,
+      "link": "https://www.perplexity.ai/finance/GDX",
+      "cusip": "92189F106",
+      "shares": 39260
+    },
+    {
+      "ticker": "AG",
+      "name": "FIRST MAJESTIC SILVER CORP",
+      "value": 3389155,
+      "pct": 2.2,
+      "firm": "ABBINGTON INVESTMENT GROUP",
+      "firmIndex": 0,
+      "link": "https://www.perplexity.ai/finance/AG",
+      "cusip": "32076V103",
+      "shares": 191585
+    },
+    {
+      "ticker": "PSLV",
+      "name": "SPROTT ASSET MANAGEMENT LP",
+      "value": 3316757,
+      "pct": 2.1,
+      "firm": "ABBINGTON INVESTMENT GROUP",
+      "firmIndex": 0,
+      "link": "https://www.perplexity.ai/finance/PSLV",
+      "cusip": "85207K107",
+      "shares": 171233
+    },
+    {
+      "ticker": "74350P667",
+      "name": "PROSHARES TR",
+      "value": 3058266,
+      "pct": 2.0,
+      "firm": "ABBINGTON INVESTMENT GROUP",
+      "firmIndex": 0,
+      "link": "https://www.perplexity.ai/finance/74350P667",
+      "cusip": "74350P667",
+      "shares": 56094
+    },
+    {
+      "ticker": "VALE",
+      "name": "VALE S A",
+      "value": 2918185,
+      "pct": 1.9,
+      "firm": "ABBINGTON INVESTMENT GROUP",
+      "firmIndex": 0,
+      "link": "https://www.perplexity.ai/finance/VALE",
+      "cusip": "91912E105",
+      "shares": 217613
+    },
+    {
+      "ticker": "HP",
+      "name": "HELMERICH & PAYNE INC",
+      "value": 2492018,
+      "pct": 1.6,
+      "firm": "ABBINGTON INVESTMENT GROUP",
+      "firmIndex": 0,
+      "link": "https://www.perplexity.ai/finance/HP",
+      "cusip": "423452101",
+      "shares": 67099
+    },
+    {
+      "ticker": "NTR",
+      "name": "NUTRIEN LTD",
+      "value": 2304818,
+      "pct": 1.5,
+      "firm": "ABBINGTON INVESTMENT GROUP",
+      "firmIndex": 0,
+      "link": "https://www.perplexity.ai/finance/NTR",
+      "cusip": "67077M108",
+      "shares": 32809
+    },
+    {
+      "ticker": "EWW",
+      "name": "ISHARES INC",
+      "value": 2232689,
+      "pct": 1.4,
+      "firm": "ABBINGTON INVESTMENT GROUP",
+      "firmIndex": 0,
+      "link": "https://www.perplexity.ai/finance/EWW",
+      "cusip": "464286822",
+      "shares": 31407
+    },
+    {
+      "ticker": "RIO",
+      "name": "RIO TINTO PLC",
+      "value": 2189501,
+      "pct": 1.4,
+      "firm": "ABBINGTON INVESTMENT GROUP",
+      "firmIndex": 0,
+      "link": "https://www.perplexity.ai/finance/RIO",
+      "cusip": "767204100",
+      "shares": 23252
+    },
+    {
+      "ticker": "EWZ",
+      "name": "ISHARES INC",
+      "value": 2031124,
+      "pct": 1.3,
+      "firm": "ABBINGTON INVESTMENT GROUP",
+      "firmIndex": 0,
+      "link": "https://www.perplexity.ai/finance/EWZ",
+      "cusip": "464286400",
+      "shares": 54527
+    },
+    {
+      "ticker": "RRC",
+      "name": "RANGE RES CORP",
+      "value": 1694772,
+      "pct": 1.1,
+      "firm": "ABBINGTON INVESTMENT GROUP",
+      "firmIndex": 0,
+      "link": "https://www.perplexity.ai/finance/RRC",
+      "cusip": "75281A109",
+      "shares": 45758
+    },
+    {
+      "ticker": "SLV",
+      "name": "ISHARES SILVER TR",
+      "value": 1600093,
+      "pct": 1.0,
+      "firm": "ABBINGTON INVESTMENT GROUP",
+      "firmIndex": 0,
+      "link": "https://www.perplexity.ai/finance/SLV",
+      "cusip": "46428Q109",
+      "shares": 29354
+    },
+    {
+      "ticker": "DBMF",
+      "name": "IM GLOBAL PARTNER FUNDS",
+      "value": 1450693,
+      "pct": 0.9,
+      "firm": "ABBINGTON INVESTMENT GROUP",
+      "firmIndex": 0,
+      "link": "https://www.perplexity.ai/finance/DBMF",
+      "cusip": "53700T827",
+      "shares": 44595
+    },
+    {
+      "ticker": "FSM",
+      "name": "FORTUNA MNG CORP",
+      "value": 1434897,
+      "pct": 0.9,
+      "firm": "ABBINGTON INVESTMENT GROUP",
+      "firmIndex": 0,
+      "link": "https://www.perplexity.ai/finance/FSM",
+      "cusip": "349942102",
+      "shares": 127660
+    },
+    {
+      "ticker": "CDE",
+      "name": "COEUR MNG INC",
+      "value": 1274843,
+      "pct": 0.8,
+      "firm": "ABBINGTON INVESTMENT GROUP",
+      "firmIndex": 0,
+      "link": "https://www.perplexity.ai/finance/CDE",
+      "cusip": "192108504",
+      "shares": 72434
+    },
+    {
+      "ticker": "NEM",
+      "name": "NEWMONT CORP",
+      "value": 1240933,
+      "pct": 0.8,
+      "firm": "ABBINGTON INVESTMENT GROUP",
+      "firmIndex": 0,
+      "link": "https://www.perplexity.ai/finance/NEM",
+      "cusip": "651639106",
+      "shares": 10760
+    },
+    {
+      "ticker": "SLB",
+      "name": "SLB LIMITED",
+      "value": 993260,
+      "pct": 0.6,
+      "firm": "ABBINGTON INVESTMENT GROUP",
+      "firmIndex": 0,
+      "link": "https://www.perplexity.ai/finance/SLB",
+      "cusip": "806857108",
+      "shares": 20386
+    },
+    {
+      "ticker": "XOM",
+      "name": "EXXONMOBIL HOLDINGS CORP",
+      "value": 979196,
+      "pct": 0.6,
+      "firm": "ABBINGTON INVESTMENT GROUP",
+      "firmIndex": 0,
+      "link": "https://www.perplexity.ai/finance/XOM",
+      "cusip": "30233Q108",
+      "shares": 6017
+    },
+    {
+      "ticker": "IEMG",
+      "name": "ISHARES INC",
+      "value": 877490,
+      "pct": 0.6,
+      "firm": "ABBINGTON INVESTMENT GROUP",
+      "firmIndex": 0,
+      "link": "https://www.perplexity.ai/finance/IEMG",
+      "cusip": "46434G103",
+      "shares": 10812
+    },
+    {
+      "ticker": "EU",
+      "name": "ENCORE ENERGY CORP",
+      "value": 795590,
+      "pct": 0.5,
+      "firm": "ABBINGTON INVESTMENT GROUP",
+      "firmIndex": 0,
+      "link": "https://www.perplexity.ai/finance/EU",
+      "cusip": "29259W700",
+      "shares": 736658
+    },
+    {
+      "ticker": "SILJ",
+      "name": "AMPLIFY ETF TR",
+      "value": 781397,
+      "pct": 0.5,
+      "firm": "ABBINGTON INVESTMENT GROUP",
+      "firmIndex": 0,
+      "link": "https://www.perplexity.ai/finance/SILJ",
+      "cusip": "032108649",
+      "shares": 28643
+    },
+    {
+      "ticker": "PICK",
+      "name": "ISHARES INC",
+      "value": 738141,
+      "pct": 0.5,
+      "firm": "ABBINGTON INVESTMENT GROUP",
+      "firmIndex": 0,
+      "link": "https://www.perplexity.ai/finance/PICK",
+      "cusip": "46434G848",
+      "shares": 12311
+    },
+    {
+      "ticker": "PAAS",
+      "name": "PAN AMERN SILVER CORP",
+      "value": 612058,
+      "pct": 0.4,
+      "firm": "ABBINGTON INVESTMENT GROUP",
+      "firmIndex": 0,
+      "link": "https://www.perplexity.ai/finance/PAAS",
+      "cusip": "697900108",
+      "shares": 13449
+    },
+    {
+      "ticker": "KMI",
+      "name": "KINDER MORGAN INC DEL",
+      "value": 568422,
+      "pct": 0.4,
+      "firm": "ABBINGTON INVESTMENT GROUP",
+      "firmIndex": 0,
+      "link": "https://www.perplexity.ai/finance/KMI",
+      "cusip": "49456B101",
+      "shares": 18853
+    },
+    {
+      "ticker": "AEM",
+      "name": "AGNICO EAGLE MINES LTD",
+      "value": 541186,
+      "pct": 0.4,
+      "firm": "ABBINGTON INVESTMENT GROUP",
+      "firmIndex": 0,
+      "link": "https://www.perplexity.ai/finance/AEM",
+      "cusip": "008474108",
+      "shares": 2953
+    },
+    {
+      "ticker": "OUNZ",
+      "name": "VANECK MERK GOLD ETF",
+      "value": 534858,
+      "pct": 0.3,
+      "firm": "ABBINGTON INVESTMENT GROUP",
+      "firmIndex": 0,
+      "link": "https://www.perplexity.ai/finance/OUNZ",
+      "cusip": "921078101",
+      "shares": 13405
+    },
+    {
+      "ticker": "EMLC",
+      "name": "VANECK ETF TRUST",
+      "value": 523791,
+      "pct": 0.3,
+      "firm": "ABBINGTON INVESTMENT GROUP",
+      "firmIndex": 0,
+      "link": "https://www.perplexity.ai/finance/EMLC",
+      "cusip": "92189H300",
+      "shares": 21096
+    },
+    {
+      "ticker": "XLE",
+      "name": "SELECT SECTOR SPDR TR",
+      "value": 426126,
+      "pct": 0.3,
+      "firm": "ABBINGTON INVESTMENT GROUP",
+      "firmIndex": 0,
+      "link": "https://www.perplexity.ai/finance/XLE",
+      "cusip": "81369Y506",
+      "shares": 6929
+    },
+    {
+      "ticker": "EWJ",
+      "name": "ISHARES INC",
+      "value": 351616,
+      "pct": 0.2,
+      "firm": "ABBINGTON INVESTMENT GROUP",
+      "firmIndex": 0,
+      "link": "https://www.perplexity.ai/finance/EWJ",
+      "cusip": "46434G822",
+      "shares": 3608
+    },
+    {
+      "ticker": "WMB",
+      "name": "WILLIAMS COS INC",
+      "value": 235629,
+      "pct": 0.2,
+      "firm": "ABBINGTON INVESTMENT GROUP",
+      "firmIndex": 0,
+      "link": "https://www.perplexity.ai/finance/WMB",
+      "cusip": "969457100",
+      "shares": 3467
+    },
+    {
+      "ticker": "SBSW",
+      "name": "SIBANYE STILLWATER LTD",
+      "value": 229842,
+      "pct": 0.1,
+      "firm": "ABBINGTON INVESTMENT GROUP",
+      "firmIndex": 0,
+      "link": "https://www.perplexity.ai/finance/SBSW",
+      "cusip": "82575P107",
+      "shares": 22511
+    },
+    {
+      "ticker": "PCT",
+      "name": "PURECYCLE TECHNOLOGIES INC",
+      "value": 135082,
+      "pct": 0.1,
+      "firm": "ABBINGTON INVESTMENT GROUP",
+      "firmIndex": 0,
+      "link": "https://www.perplexity.ai/finance/PCT",
+      "cusip": "74623V103",
+      "shares": 30630
+    },
+    {
+      "ticker": "03062D803",
+      "name": "AMERICAS GOLD AND SILVER COR",
+      "value": 127694,
+      "pct": 0.1,
+      "firm": "ABBINGTON INVESTMENT GROUP",
+      "firmIndex": 0,
+      "link": "https://www.perplexity.ai/finance/03062D803",
+      "cusip": "03062D803",
+      "shares": 29287
+    },
+    {
+      "ticker": "HPK",
+      "name": "HIGHPEAK ENERGY INC",
+      "value": 98784,
+      "pct": 0.1,
+      "firm": "ABBINGTON INVESTMENT GROUP",
+      "firmIndex": 0,
+      "link": "https://www.perplexity.ai/finance/HPK",
+      "cusip": "43114Q105",
+      "shares": 12106
+    },
+    {
+      "ticker": "ASM",
+      "name": "AVINO SILVER & GOLD MINES LT",
+      "value": 87978,
+      "pct": 0.1,
+      "firm": "ABBINGTON INVESTMENT GROUP",
+      "firmIndex": 0,
+      "link": "https://www.perplexity.ai/finance/ASM",
+      "cusip": "053906103",
+      "shares": 15852
+    },
+    {
+      "ticker": "GGB",
+      "name": "GERDAU SA",
+      "value": 77814,
+      "pct": 0.1,
+      "firm": "ABBINGTON INVESTMENT GROUP",
+      "firmIndex": 0,
+      "link": "https://www.perplexity.ai/finance/GGB",
+      "cusip": "373737105",
+      "shares": 16486
+    }
+  ],
+  "previous": {
+    "period": "2026-06-30",
+    "total": 157087768,
+    "holdings": {
+      "02368W309": {
+        "ticker": "AHLT",
+        "value": 16025862,
+        "pct": 10.2,
+        "shares": 554449
+      },
+      "82889N699": {
+        "ticker": "CTA",
+        "value": 13937872,
+        "pct": 8.9,
+        "shares": 537313
+      },
+      "92790A876": {
+        "ticker": "ASMF",
+        "value": 8500562,
+        "pct": 5.4,
+        "shares": 330337
+      },
+      "61945C103": {
+        "ticker": "MOS",
+        "value": 8079597,
+        "pct": 5.1,
+        "shares": 381294
+      },
+      "92189F791": {
+        "ticker": "GDXJ",
+        "value": 7723804,
+        "pct": 4.9,
+        "shares": 78613
+      },
+      "71654V408": {
+        "ticker": "PBR",
+        "value": 7602522,
+        "pct": 4.8,
+        "shares": 470455
+      },
+      "808524730": {
+        "ticker": "FNDE",
+        "value": 7117984,
+        "pct": 4.5,
+        "shares": 179386
+      },
+      "500767652": {
+        "ticker": "KMLM",
+        "value": 6954926,
+        "pct": 4.4,
+        "shares": 252724
+      },
+      "808524748": {
+        "ticker": "FNDC",
+        "value": 6201898,
+        "pct": 3.9,
+        "shares": 127718
+      },
+      "82889N525": {
+        "ticker": "MTBA",
+        "value": 5964178,
+        "pct": 3.8,
+        "shares": 121545
+      },
+      "088606108": {
+        "ticker": "BHP",
+        "value": 5576332,
+        "pct": 3.5,
+        "shares": 66933
+      },
+      "422704106": {
+        "ticker": "HL",
+        "value": 4856907,
+        "pct": 3.1,
+        "shares": 314772
+      },
+      "808524870": {
+        "ticker": "SCHP",
+        "value": 4238415,
+        "pct": 2.7,
+        "shares": 159941
+      },
+      "29258Y103": {
+        "ticker": "EXK",
+        "value": 3847784,
+        "pct": 2.4,
+        "shares": 464709
+      },
+      "78468R556": {
+        "ticker": "XOP",
+        "value": 3437428,
+        "pct": 2.2,
+        "shares": 22283
+      },
+      "003260106": {
+        "ticker": "PPLT",
+        "value": 3370155,
+        "pct": 2.1,
+        "shares": 238510
+      },
+      "91912E105": {
+        "ticker": "VALE",
+        "value": 3259538,
+        "pct": 2.1,
+        "shares": 216726
+      },
+      "32076V103": {
+        "ticker": "AG",
+        "value": 3248044,
+        "pct": 2.1,
+        "shares": 191512
+      },
+      "85207K107": {
+        "ticker": "PSLV",
+        "value": 3230711,
+        "pct": 2.1,
+        "shares": 171210
+      },
+      "74350P667": {
+        "ticker": "74350P667",
+        "value": 3180037,
+        "pct": 2.0,
+        "shares": 55917
+      },
+      "92189F106": {
+        "ticker": "GDX",
+        "value": 2962285,
+        "pct": 1.9,
+        "shares": 39260
+      },
+      "464286822": {
+        "ticker": "EWW",
+        "value": 2363969,
+        "pct": 1.5,
+        "shares": 31407
+      },
+      "423452101": {
+        "ticker": "HP",
+        "value": 2208058,
+        "pct": 1.4,
+        "shares": 67442
+      },
+      "767204100": {
+        "ticker": "RIO",
+        "value": 2188594,
+        "pct": 1.4,
+        "shares": 23056
+      },
+      "67077M108": {
+        "ticker": "NTR",
+        "value": 2059242,
+        "pct": 1.3,
+        "shares": 32712
+      },
+      "464286400": {
+        "ticker": "EWZ",
+        "value": 1881177,
+        "pct": 1.2,
+        "shares": 54527
+      },
+      "75281A109": {
+        "ticker": "RRC",
+        "value": 1700492,
+        "pct": 1.1,
+        "shares": 45725
+      },
+      "46428Q109": {
+        "ticker": "SLV",
+        "value": 1569564,
+        "pct": 1.0,
+        "shares": 29354
+      },
+      "192108504": {
+        "ticker": "CDE",
+        "value": 1181801,
+        "pct": 0.8,
+        "shares": 72414
+      },
+      "349942102": {
+        "ticker": "FSM",
+        "value": 1078450,
+        "pct": 0.7,
+        "shares": 127627
+      },
+      "651639106": {
+        "ticker": "NEM",
+        "value": 1004882,
+        "pct": 0.6,
+        "shares": 10760
+      },
+      "806857108": {
+        "ticker": "SLB",
+        "value": 991595,
+        "pct": 0.6,
+        "shares": 21329
+      },
+      "29259W700": {
+        "ticker": "EU",
+        "value": 964742,
+        "pct": 0.6,
+        "shares": 736444
+      },
+      "53700T827": {
+        "ticker": "DBMF",
+        "value": 909957,
+        "pct": 0.6,
+        "shares": 29727
+      },
+      "46434G103": {
+        "ticker": "IEMG",
+        "value": 895655,
+        "pct": 0.6,
+        "shares": 10812
+      },
+      "30231G102": {
+        "ticker": "XOM",
+        "value": 854493,
+        "pct": 0.5,
+        "shares": 6250
+      },
+      "032108649": {
+        "ticker": "SILJ",
+        "value": 742441,
+        "pct": 0.5,
+        "shares": 28643
+      },
+      "46434G848": {
+        "ticker": "PICK",
+        "value": 715858,
+        "pct": 0.5,
+        "shares": 12311
+      },
+      "49456B101": {
+        "ticker": "KMI",
+        "value": 602734,
+        "pct": 0.4,
+        "shares": 18853
+      },
+      "697900108": {
+        "ticker": "PAAS",
+        "value": 556142,
+        "pct": 0.4,
+        "shares": 12417
+      },
+      "92189H300": {
+        "ticker": "EMLC",
+        "value": 536790,
+        "pct": 0.3,
+        "shares": 21001
+      },
+      "921078101": {
+        "ticker": "OUNZ",
+        "value": 517297,
+        "pct": 0.3,
+        "shares": 13405
+      },
+      "008474108": {
+        "ticker": "AEM",
+        "value": 457205,
+        "pct": 0.3,
+        "shares": 2947
+      },
+      "81369Y506": {
+        "ticker": "XLE",
+        "value": 366851,
+        "pct": 0.2,
+        "shares": 6907
+      },
+      "46434G822": {
+        "ticker": "EWJ",
+        "value": 336498,
+        "pct": 0.2,
+        "shares": 3608
+      },
+      "969457100": {
+        "ticker": "WMB",
+        "value": 256944,
+        "pct": 0.2,
+        "shares": 3456
+      },
+      "74623V103": {
+        "ticker": "PCT",
+        "value": 248414,
+        "pct": 0.2,
+        "shares": 30630
+      },
+      "82575P107": {
+        "ticker": "SBSW",
+        "value": 191119,
+        "pct": 0.1,
+        "shares": 22511
+      },
+      "03062D803": {
+        "ticker": "03062D803",
+        "value": 138237,
+        "pct": 0.1,
+        "shares": 29287
+      },
+      "053906103": {
+        "ticker": "ASM",
+        "value": 100502,
+        "pct": 0.1,
+        "shares": 15852
+      },
+      "43114Q105": {
+        "ticker": "HPK",
+        "value": 84620,
+        "pct": 0.1,
+        "shares": 12106
+      },
+      "373737105": {
+        "ticker": "GGB",
+        "value": 66604,
+        "pct": 0.0,
+        "shares": 16486
+      }
+    }
+  }
+}

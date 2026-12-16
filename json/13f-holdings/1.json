@@ -1,0 +1,526 @@
+{
+  "firmIndex": 1,
+  "name": "AF Advisors, Inc.",
+  "shortName": "AF",
+  "period": "2026-09-30",
+  "previousPeriod": "2026-06-30",
+  "filingDate": "2026-11-06",
+  "totalValue": 126430473,
+  "holdings": [
+    {
+      "ticker": "FICO",
+      "name": "FAIR ISAAC CORP",
+      "value": 73425400,
+      "pct": 58.1,
+      "firm": "AF Advisors, Inc.",
+      "firmIndex": 1,
+      "link": "https://www.perplexity.ai/finance/FICO",
+      "cusip": "303250104",
+      "shares": 123931
+    },
+    {
+      "ticker": "VYM",
+      "name": "VANGUARD WHITEHALL FDS",
+      "value": 18457016,
+      "pct": 14.6,
+      "firm": "AF Advisors, Inc.",
+      "firmIndex": 1,
+      "link": "https://www.perplexity.ai/finance/VYM",
+      "cusip": "921946406",
+      "shares": 118924
+    },
+    {
+      "ticker": "SPMD",
+      "name": "SPDR SERIES TRUST",
+      "value": 8069120,
+      "pct": 6.4,
+      "firm": "AF Advisors, Inc.",
+      "firmIndex": 1,
+      "link": "https://www.perplexity.ai/finance/SPMD",
+      "cusip": "78464A847",
+      "shares": 128000
+    },
+    {
+      "ticker": "SPSM",
+      "name": "SPDR SERIES TRUST",
+      "value": 7929000,
+      "pct": 6.3,
+      "firm": "AF Advisors, Inc.",
+      "firmIndex": 1,
+      "link": "https://www.perplexity.ai/finance/SPSM",
+      "cusip": "78468R853",
+      "shares": 150000
+    },
+    {
+      "ticker": "WFC",
+      "name": "WELLS FARGO & CO",
+      "value": 2324652,
+      "pct": 1.8,
+      "firm": "AF Advisors, Inc.",
+      "firmIndex": 1,
+      "link": "https://www.perplexity.ai/finance/WFC",
+      "cusip": "949746101",
+      "shares": 29040
+    },
+    {
+      "ticker": "VTI",
+      "name": "VANGUARD INDEX FDS",
+      "value": 1862872,
+      "pct": 1.5,
+      "firm": "AF Advisors, Inc.",
+      "firmIndex": 1,
+      "link": "https://www.perplexity.ai/finance/VTI",
+      "cusip": "922908769",
+      "shares": 4978
+    },
+    {
+      "ticker": "NVDA",
+      "name": "NVIDIA CORPORATION",
+      "value": 1323245,
+      "pct": 1.0,
+      "firm": "AF Advisors, Inc.",
+      "firmIndex": 1,
+      "link": "https://www.perplexity.ai/finance/NVDA",
+      "cusip": "67066G104",
+      "shares": 5794
+    },
+    {
+      "ticker": "SCHD",
+      "name": "SCHWAB STRATEGIC TR",
+      "value": 1238994,
+      "pct": 1.0,
+      "firm": "AF Advisors, Inc.",
+      "firmIndex": 1,
+      "link": "https://www.perplexity.ai/finance/SCHD",
+      "cusip": "808524797",
+      "shares": 38088
+    },
+    {
+      "ticker": "VAW",
+      "name": "VANGUARD WORLD FD",
+      "value": 1094598,
+      "pct": 0.9,
+      "firm": "AF Advisors, Inc.",
+      "firmIndex": 1,
+      "link": "https://www.perplexity.ai/finance/VAW",
+      "cusip": "92204A801",
+      "shares": 5017
+    },
+    {
+      "ticker": "CAT",
+      "name": "CATERPILLAR INC",
+      "value": 1093774,
+      "pct": 0.9,
+      "firm": "AF Advisors, Inc.",
+      "firmIndex": 1,
+      "link": "https://www.perplexity.ai/finance/CAT",
+      "cusip": "149123101",
+      "shares": 1349
+    },
+    {
+      "ticker": "COST",
+      "name": "COSTCO WHOLESALE CORPORATION",
+      "value": 1006244,
+      "pct": 0.8,
+      "firm": "AF Advisors, Inc.",
+      "firmIndex": 1,
+      "link": "https://www.perplexity.ai/finance/COST",
+      "cusip": "22160K105",
+      "shares": 1105
+    },
+    {
+      "ticker": "VUG",
+      "name": "VANGUARD INDEX FDS",
+      "value": 883995,
+      "pct": 0.7,
+      "firm": "AF Advisors, Inc.",
+      "firmIndex": 1,
+      "link": "https://www.perplexity.ai/finance/VUG",
+      "cusip": "922908736",
+      "shares": 9810
+    },
+    {
+      "ticker": "CVX",
+      "name": "CHEVRON CORPORATION",
+      "value": 867893,
+      "pct": 0.7,
+      "firm": "AF Advisors, Inc.",
+      "firmIndex": 1,
+      "link": "https://www.perplexity.ai/finance/CVX",
+      "cusip": "166764100",
+      "shares": 4250
+    },
+    {
+      "ticker": "AMZN",
+      "name": "AMAZON COM INC",
+      "value": 697869,
+      "pct": 0.6,
+      "firm": "AF Advisors, Inc.",
+      "firmIndex": 1,
+      "link": "https://www.perplexity.ai/finance/AMZN",
+      "cusip": "023135106",
+      "shares": 2801
+    },
+    {
+      "ticker": "SCHB",
+      "name": "SCHWAB STRATEGIC TR",
+      "value": 593703,
+      "pct": 0.5,
+      "firm": "AF Advisors, Inc.",
+      "firmIndex": 1,
+      "link": "https://www.perplexity.ai/finance/SCHB",
+      "cusip": "808524102",
+      "shares": 20256
+    },
+    {
+      "ticker": "AAPL",
+      "name": "APPLE INC",
+      "value": 587917,
+      "pct": 0.5,
+      "firm": "AF Advisors, Inc.",
+      "firmIndex": 1,
+      "link": "https://www.perplexity.ai/finance/AAPL",
+      "cusip": "037833100",
+      "shares": 1765
+    },
+    {
+      "ticker": "GOOG",
+      "name": "ALPHABET INC",
+      "value": 565628,
+      "pct": 0.4,
+      "firm": "AF Advisors, Inc.",
+      "firmIndex": 1,
+      "link": "https://www.perplexity.ai/finance/GOOG",
+      "cusip": "02079K107",
+      "shares": 1660
+    },
+    {
+      "ticker": "ITOT",
+      "name": "ISHARES TR",
+      "value": 561860,
+      "pct": 0.4,
+      "firm": "AF Advisors, Inc.",
+      "firmIndex": 1,
+      "link": "https://www.perplexity.ai/finance/ITOT",
+      "cusip": "464287150",
+      "shares": 3379
+    },
+    {
+      "ticker": "TSLA",
+      "name": "TESLA INC",
+      "value": 438900,
+      "pct": 0.3,
+      "firm": "AF Advisors, Inc.",
+      "firmIndex": 1,
+      "link": "https://www.perplexity.ai/finance/TSLA",
+      "cusip": "88160R101",
+      "shares": 1237
+    },
+    {
+      "ticker": "SPY",
+      "name": "STATE STR SPDR S&P 500 ETF T",
+      "value": 419447,
+      "pct": 0.3,
+      "firm": "AF Advisors, Inc.",
+      "firmIndex": 1,
+      "link": "https://www.perplexity.ai/finance/SPY",
+      "cusip": "78462F103",
+      "shares": 550
+    },
+    {
+      "ticker": "DVY",
+      "name": "ISHARES TR",
+      "value": 390030,
+      "pct": 0.3,
+      "firm": "AF Advisors, Inc.",
+      "firmIndex": 1,
+      "link": "https://www.perplexity.ai/finance/DVY",
+      "cusip": "464287168",
+      "shares": 2565
+    },
+    {
+      "ticker": "VGT",
+      "name": "VANGUARD WORLD FD",
+      "value": 361827,
+      "pct": 0.3,
+      "firm": "AF Advisors, Inc.",
+      "firmIndex": 1,
+      "link": "https://www.perplexity.ai/finance/VGT",
+      "cusip": "92204A702",
+      "shares": 2879
+    },
+    {
+      "ticker": "ROST",
+      "name": "ROSS STORES INC",
+      "value": 306086,
+      "pct": 0.2,
+      "firm": "AF Advisors, Inc.",
+      "firmIndex": 1,
+      "link": "https://www.perplexity.ai/finance/ROST",
+      "cusip": "778296103",
+      "shares": 1311
+    },
+    {
+      "ticker": "COF",
+      "name": "CAPITAL ONE FINL CORP",
+      "value": 282990,
+      "pct": 0.2,
+      "firm": "AF Advisors, Inc.",
+      "firmIndex": 1,
+      "link": "https://www.perplexity.ai/finance/COF",
+      "cusip": "14040H105",
+      "shares": 1466
+    },
+    {
+      "ticker": "VIG",
+      "name": "VANGUARD SPECIALIZED FUNDS",
+      "value": 268307,
+      "pct": 0.2,
+      "firm": "AF Advisors, Inc.",
+      "firmIndex": 1,
+      "link": "https://www.perplexity.ai/finance/VIG",
+      "cusip": "921908844",
+      "shares": 1150
+    },
+    {
+      "ticker": "MSFT",
+      "name": "MICROSOFT CORP",
+      "value": 258562,
+      "pct": 0.2,
+      "firm": "AF Advisors, Inc.",
+      "firmIndex": 1,
+      "link": "https://www.perplexity.ai/finance/MSFT",
+      "cusip": "594918104",
+      "shares": 504
+    },
+    {
+      "ticker": "MMM",
+      "name": "3M CO",
+      "value": 246225,
+      "pct": 0.2,
+      "firm": "AF Advisors, Inc.",
+      "firmIndex": 1,
+      "link": "https://www.perplexity.ai/finance/MMM",
+      "cusip": "88579Y101",
+      "shares": 1500
+    },
+    {
+      "ticker": "VXF",
+      "name": "VANGUARD INDEX FDS",
+      "value": 231630,
+      "pct": 0.2,
+      "firm": "AF Advisors, Inc.",
+      "firmIndex": 1,
+      "link": "https://www.perplexity.ai/finance/VXF",
+      "cusip": "922908652",
+      "shares": 1000
+    },
+    {
+      "ticker": "AXON",
+      "name": "AXON ENTERPRISE INC",
+      "value": 224781,
+      "pct": 0.2,
+      "firm": "AF Advisors, Inc.",
+      "firmIndex": 1,
+      "link": "https://www.perplexity.ai/finance/AXON",
+      "cusip": "05464C101",
+      "shares": 532
+    },
+    {
+      "ticker": "VB",
+      "name": "VANGUARD INDEX FDS",
+      "value": 209540,
+      "pct": 0.2,
+      "firm": "AF Advisors, Inc.",
+      "firmIndex": 1,
+      "link": "https://www.perplexity.ai/finance/VB",
+      "cusip": "922908751",
+      "shares": 737
+    },
+    {
+      "ticker": "META",
+      "name": "META PLATFORMS INC",
+      "value": 208368,
+      "pct": 0.2,
+      "firm": "AF Advisors, Inc.",
+      "firmIndex": 1,
+      "link": "https://www.perplexity.ai/finance/META",
+      "cusip": "30303M102",
+      "shares": 287
+    }
+  ],
+  "previous": {
+    "period": "2026-06-30",
+    "total": 203598155,
+    "holdings": {
+      "303250104": {
+        "ticker": "FICO",
+        "value": 150351115,
+        "pct": 73.8,
+        "shares": 125840
+      },
+      "921946406": {
+        "ticker": "VYM",
+        "value": 18782522,
+        "pct": 9.2,
+        "shares": 118854
+      },
+      "78468R853": {
+        "ticker": "SPSM",
+        "value": 8650500,
+        "pct": 4.2,
+        "shares": 150000
+      },
+      "78464A847": {
+        "ticker": "SPMD",
+        "value": 8647680,
+        "pct": 4.2,
+        "shares": 128000
+      },
+      "949746101": {
+        "ticker": "WFC",
+        "value": 2399866,
+        "pct": 1.2,
+        "shares": 29040
+      },
+      "922908769": {
+        "ticker": "VTI",
+        "value": 1837570,
+        "pct": 0.9,
+        "shares": 4966
+      },
+      "149123101": {
+        "ticker": "CAT",
+        "value": 1436564,
+        "pct": 0.7,
+        "shares": 1349
+      },
+      "67066G104": {
+        "ticker": "NVDA",
+        "value": 1159332,
+        "pct": 0.6,
+        "shares": 5794
+      },
+      "92204A801": {
+        "ticker": "VAW",
+        "value": 1147867,
+        "pct": 0.6,
+        "shares": 5017
+      },
+      "808524797": {
+        "ticker": "SCHD",
+        "value": 1137699,
+        "pct": 0.6,
+        "shares": 35878
+      },
+      "922908736": {
+        "ticker": "VUG",
+        "value": 845048,
+        "pct": 0.4,
+        "shares": 9810
+      },
+      "166764100": {
+        "ticker": "CVX",
+        "value": 704480,
+        "pct": 0.3,
+        "shares": 4250
+      },
+      "023135106": {
+        "ticker": "AMZN",
+        "value": 678316,
+        "pct": 0.3,
+        "shares": 2846
+      },
+      "808524102": {
+        "ticker": "SCHB",
+        "value": 586614,
+        "pct": 0.3,
+        "shares": 20256
+      },
+      "464287150": {
+        "ticker": "ITOT",
+        "value": 555068,
+        "pct": 0.3,
+        "shares": 3379
+      },
+      "88160R101": {
+        "ticker": "TSLA",
+        "value": 521123,
+        "pct": 0.3,
+        "shares": 1239
+      },
+      "037833100": {
+        "ticker": "AAPL",
+        "value": 502123,
+        "pct": 0.2,
+        "shares": 1735
+      },
+      "78462F103": {
+        "ticker": "SPY",
+        "value": 410724,
+        "pct": 0.2,
+        "shares": 550
+      },
+      "464287168": {
+        "ticker": "DVY",
+        "value": 400339,
+        "pct": 0.2,
+        "shares": 2561
+      },
+      "92204A702": {
+        "ticker": "VGT",
+        "value": 343762,
+        "pct": 0.2,
+        "shares": 2876
+      },
+      "05464C101": {
+        "ticker": "AXON",
+        "value": 298245,
+        "pct": 0.1,
+        "shares": 532
+      },
+      "14040H105": {
+        "ticker": "COF",
+        "value": 294031,
+        "pct": 0.1,
+        "shares": 1466
+      },
+      "778296103": {
+        "ticker": "ROST",
+        "value": 279116,
+        "pct": 0.1,
+        "shares": 1311
+      },
+      "921908844": {
+        "ticker": "VIG",
+        "value": 272113,
+        "pct": 0.1,
+        "shares": 1150
+      },
+      "922908652": {
+        "ticker": "VXF",
+        "value": 246210,
+        "pct": 0.1,
+        "shares": 1000
+      },
+      "88579Y101": {
+        "ticker": "MMM",
+        "value": 242865,
+        "pct": 0.1,
+        "shares": 1500
+      },
+      "02079K107": {
+        "ticker": "GOOG",
+        "value": 233198,
+        "pct": 0.1,
+        "shares": 660
+      },
+      "922908751": {
+        "ticker": "VB",
+        "value": 223262,
+        "pct": 0.1,
+        "shares": 737
+      }
+    }
+  }
+}

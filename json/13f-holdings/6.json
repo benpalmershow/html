@@ -1,0 +1,932 @@
+{
+  "firmIndex": 6,
+  "name": "EQUITEC PROPRIETARY MARKETS, LLC",
+  "shortName": "EQUITEC",
+  "period": "2026-09-30",
+  "previousPeriod": "2026-06-30",
+  "filingDate": "2026-11-04",
+  "totalValue": 400294018,
+  "holdings": [
+    {
+      "ticker": "APLD",
+      "name": "APPLIED DIGITAL CORP",
+      "value": 204319640,
+      "pct": 51.0,
+      "firm": "EQUITEC PROPRIETARY MARKETS, LLC",
+      "firmIndex": 6,
+      "link": "https://www.perplexity.ai/finance/APLD",
+      "cusip": "038169207",
+      "shares": 8384064
+    },
+    {
+      "ticker": "GSAT",
+      "name": "GLOBALSTAR INC",
+      "value": 50629212,
+      "pct": 12.6,
+      "firm": "EQUITEC PROPRIETARY MARKETS, LLC",
+      "firmIndex": 6,
+      "link": "https://www.perplexity.ai/finance/GSAT",
+      "cusip": "378973507",
+      "shares": 610800
+    },
+    {
+      "ticker": "ZIM",
+      "name": "ZIM INTEGRATED SHIPPING SERV",
+      "value": 42232528,
+      "pct": 10.6,
+      "firm": "EQUITEC PROPRIETARY MARKETS, LLC",
+      "firmIndex": 6,
+      "link": "https://www.perplexity.ai/finance/ZIM",
+      "cusip": "M9T951109",
+      "shares": 1440400
+    },
+    {
+      "ticker": "WBD",
+      "name": "WARNER BROS DISCOVERY INC",
+      "value": 33786289,
+      "pct": 8.4,
+      "firm": "EQUITEC PROPRIETARY MARKETS, LLC",
+      "firmIndex": 6,
+      "link": "https://www.perplexity.ai/finance/WBD",
+      "cusip": "934423104",
+      "shares": 1091641
+    },
+    {
+      "ticker": "RILY",
+      "name": "BRC GROUP HOLDINGS INC",
+      "value": 16317190,
+      "pct": 4.1,
+      "firm": "EQUITEC PROPRIETARY MARKETS, LLC",
+      "firmIndex": 6,
+      "link": "https://www.perplexity.ai/finance/RILY",
+      "cusip": "05580M108",
+      "shares": 3340264
+    },
+    {
+      "ticker": "PEN",
+      "name": "PENUMBRA INC",
+      "value": 15948834,
+      "pct": 4.0,
+      "firm": "EQUITEC PROPRIETARY MARKETS, LLC",
+      "firmIndex": 6,
+      "link": "https://www.perplexity.ai/finance/PEN",
+      "cusip": "70975L107",
+      "shares": 50100
+    },
+    {
+      "ticker": "AMZN",
+      "name": "AMAZON COM INC",
+      "value": 9193635,
+      "pct": 2.3,
+      "firm": "EQUITEC PROPRIETARY MARKETS, LLC",
+      "firmIndex": 6,
+      "link": "https://www.perplexity.ai/finance/AMZN",
+      "cusip": "023135106",
+      "shares": 36900
+    },
+    {
+      "ticker": "BW",
+      "name": "BABCOCK & WILCOX ENTERPRISES",
+      "value": 4069400,
+      "pct": 1.0,
+      "firm": "EQUITEC PROPRIETARY MARKETS, LLC",
+      "firmIndex": 6,
+      "link": "https://www.perplexity.ai/finance/BW",
+      "cusip": "05614L209",
+      "shares": 696815
+    },
+    {
+      "ticker": "RGR",
+      "name": "STURM RUGER & CO INC",
+      "value": 3279456,
+      "pct": 0.8,
+      "firm": "EQUITEC PROPRIETARY MARKETS, LLC",
+      "firmIndex": 6,
+      "link": "https://www.perplexity.ai/finance/RGR",
+      "cusip": "864159108",
+      "shares": 77200
+    },
+    {
+      "ticker": "PSQ",
+      "name": "PERSHING SQUARE USA LTD",
+      "value": 3256972,
+      "pct": 0.8,
+      "firm": "EQUITEC PROPRIETARY MARKETS, LLC",
+      "firmIndex": 6,
+      "link": "https://www.perplexity.ai/finance/PSQ",
+      "cusip": "71531T105",
+      "shares": 87789
+    },
+    {
+      "ticker": "BHF",
+      "name": "BRIGHTHOUSE FINL INC",
+      "value": 3025487,
+      "pct": 0.8,
+      "firm": "EQUITEC PROPRIETARY MARKETS, LLC",
+      "firmIndex": 6,
+      "link": "https://www.perplexity.ai/finance/BHF",
+      "cusip": "10922N103",
+      "shares": 60631
+    },
+    {
+      "ticker": "LNTH",
+      "name": "LANTHEUS HLDGS INC",
+      "value": 3015759,
+      "pct": 0.8,
+      "firm": "EQUITEC PROPRIETARY MARKETS, LLC",
+      "firmIndex": 6,
+      "link": "https://www.perplexity.ai/finance/LNTH",
+      "cusip": "516544103",
+      "shares": 30300
+    },
+    {
+      "ticker": "INDV",
+      "name": "INDIVIOR PHARMACEUTICALS INC",
+      "value": 2151000,
+      "pct": 0.5,
+      "firm": "EQUITEC PROPRIETARY MARKETS, LLC",
+      "firmIndex": 6,
+      "link": "https://www.perplexity.ai/finance/INDV",
+      "cusip": "45579U109",
+      "shares": 60000
+    },
+    {
+      "ticker": "AES",
+      "name": "AES CORP",
+      "value": 1671780,
+      "pct": 0.4,
+      "firm": "EQUITEC PROPRIETARY MARKETS, LLC",
+      "firmIndex": 6,
+      "link": "https://www.perplexity.ai/finance/AES",
+      "cusip": "00130H105",
+      "shares": 112200
+    },
+    {
+      "ticker": "BSX",
+      "name": "BOSTON SCIENTIFIC CORP",
+      "value": 1490036,
+      "pct": 0.4,
+      "firm": "EQUITEC PROPRIETARY MARKETS, LLC",
+      "firmIndex": 6,
+      "link": "https://www.perplexity.ai/finance/BSX",
+      "cusip": "101137107",
+      "shares": 34136
+    },
+    {
+      "ticker": "69932A204",
+      "name": "PARAMOUNT SKYDANCE CORP",
+      "value": 1253029,
+      "pct": 0.3,
+      "firm": "EQUITEC PROPRIETARY MARKETS, LLC",
+      "firmIndex": 6,
+      "link": "https://www.perplexity.ai/finance/69932A204",
+      "cusip": "69932A204",
+      "shares": 121300
+    },
+    {
+      "ticker": "PSNL",
+      "name": "PERSONALIS INC",
+      "value": 980056,
+      "pct": 0.2,
+      "firm": "EQUITEC PROPRIETARY MARKETS, LLC",
+      "firmIndex": 6,
+      "link": "https://www.perplexity.ai/finance/PSNL",
+      "cusip": "71535D106",
+      "shares": 60200
+    },
+    {
+      "ticker": "ABUS",
+      "name": "ARBUTUS BIOPHARMA CORP",
+      "value": 764800,
+      "pct": 0.2,
+      "firm": "EQUITEC PROPRIETARY MARKETS, LLC",
+      "firmIndex": 6,
+      "link": "https://www.perplexity.ai/finance/ABUS",
+      "cusip": "03879J100",
+      "shares": 160000
+    },
+    {
+      "ticker": "MMED",
+      "name": "MINIMED GROUP INC",
+      "value": 486750,
+      "pct": 0.1,
+      "firm": "EQUITEC PROPRIETARY MARKETS, LLC",
+      "firmIndex": 6,
+      "link": "https://www.perplexity.ai/finance/MMED",
+      "cusip": "60365F109",
+      "shares": 52500
+    },
+    {
+      "ticker": "97785W106",
+      "name": "WOLFSPEED INC",
+      "value": 438828,
+      "pct": 0.1,
+      "firm": "EQUITEC PROPRIETARY MARKETS, LLC",
+      "firmIndex": 6,
+      "link": "https://www.perplexity.ai/finance/97785W106",
+      "cusip": "97785W106",
+      "shares": 15600
+    },
+    {
+      "ticker": "ACLS",
+      "name": "AXCELIS TECHNOLOGIES INC",
+      "value": 335558,
+      "pct": 0.1,
+      "firm": "EQUITEC PROPRIETARY MARKETS, LLC",
+      "firmIndex": 6,
+      "link": "https://www.perplexity.ai/finance/ACLS",
+      "cusip": "054540208",
+      "shares": 2558
+    },
+    {
+      "ticker": "OGN",
+      "name": "ORGANON & CO",
+      "value": 221940,
+      "pct": 0.1,
+      "firm": "EQUITEC PROPRIETARY MARKETS, LLC",
+      "firmIndex": 6,
+      "link": "https://www.perplexity.ai/finance/OGN",
+      "cusip": "68622V106",
+      "shares": 16200
+    },
+    {
+      "ticker": "GFL",
+      "name": "GFL ENVIRONMENTAL INC",
+      "value": 209150,
+      "pct": 0.1,
+      "firm": "EQUITEC PROPRIETARY MARKETS, LLC",
+      "firmIndex": 6,
+      "link": "https://www.perplexity.ai/finance/GFL",
+      "cusip": "36168Q104",
+      "shares": 5000
+    },
+    {
+      "ticker": "AMPG",
+      "name": "AMPLITECH GROUP INC",
+      "value": 204100,
+      "pct": 0.1,
+      "firm": "EQUITEC PROPRIETARY MARKETS, LLC",
+      "firmIndex": 6,
+      "link": "https://www.perplexity.ai/finance/AMPG",
+      "cusip": "03211Q200",
+      "shares": 65000
+    },
+    {
+      "ticker": "SUPN",
+      "name": "SUPERNUS PHARMACEUTICALS",
+      "value": 172160,
+      "pct": 0.0,
+      "firm": "EQUITEC PROPRIETARY MARKETS, LLC",
+      "firmIndex": 6,
+      "link": "https://www.perplexity.ai/finance/SUPN",
+      "cusip": "868459108",
+      "shares": 4000
+    },
+    {
+      "ticker": "SSTI",
+      "name": "SOUNDTHINKING INC",
+      "value": 160383,
+      "pct": 0.0,
+      "firm": "EQUITEC PROPRIETARY MARKETS, LLC",
+      "firmIndex": 6,
+      "link": "https://www.perplexity.ai/finance/SSTI",
+      "cusip": "82536T107",
+      "shares": 19300
+    },
+    {
+      "ticker": "VECO",
+      "name": "VEECO INSTRS INC DEL",
+      "value": 155700,
+      "pct": 0.0,
+      "firm": "EQUITEC PROPRIETARY MARKETS, LLC",
+      "firmIndex": 6,
+      "link": "https://www.perplexity.ai/finance/VECO",
+      "cusip": "922417100",
+      "shares": 3000
+    },
+    {
+      "ticker": "ATKR",
+      "name": "ATKORE INC",
+      "value": 85275,
+      "pct": 0.0,
+      "firm": "EQUITEC PROPRIETARY MARKETS, LLC",
+      "firmIndex": 6,
+      "link": "https://www.perplexity.ai/finance/ATKR",
+      "cusip": "047649108",
+      "shares": 900
+    },
+    {
+      "ticker": "TECH",
+      "name": "BIO-TECHNE CORP",
+      "value": 68847,
+      "pct": 0.0,
+      "firm": "EQUITEC PROPRIETARY MARKETS, LLC",
+      "firmIndex": 6,
+      "link": "https://www.perplexity.ai/finance/TECH",
+      "cusip": "09073M104",
+      "shares": 950
+    },
+    {
+      "ticker": "LFCR",
+      "name": "LIFECORE BIOMEDICAL INC",
+      "value": 65800,
+      "pct": 0.0,
+      "firm": "EQUITEC PROPRIETARY MARKETS, LLC",
+      "firmIndex": 6,
+      "link": "https://www.perplexity.ai/finance/LFCR",
+      "cusip": "514766104",
+      "shares": 10000
+    },
+    {
+      "ticker": "TLT",
+      "name": "ISHARES TR",
+      "value": 62224,
+      "pct": 0.0,
+      "firm": "EQUITEC PROPRIETARY MARKETS, LLC",
+      "firmIndex": 6,
+      "link": "https://www.perplexity.ai/finance/TLT",
+      "cusip": "464287432",
+      "shares": 800
+    },
+    {
+      "ticker": "IONQ",
+      "name": "IONQ INC",
+      "value": 52632,
+      "pct": 0.0,
+      "firm": "EQUITEC PROPRIETARY MARKETS, LLC",
+      "firmIndex": 6,
+      "link": "https://www.perplexity.ai/finance/IONQ",
+      "cusip": "46222L108",
+      "shares": 1200
+    },
+    {
+      "ticker": "LVWR",
+      "name": "LIVEWIRE GROUP INC",
+      "value": 49572,
+      "pct": 0.0,
+      "firm": "EQUITEC PROPRIETARY MARKETS, LLC",
+      "firmIndex": 6,
+      "link": "https://www.perplexity.ai/finance/LVWR",
+      "cusip": "53838J105",
+      "shares": 32400
+    },
+    {
+      "ticker": "REAX",
+      "name": "REAL REMAX GROUP INC",
+      "value": 40900,
+      "pct": 0.0,
+      "firm": "EQUITEC PROPRIETARY MARKETS, LLC",
+      "firmIndex": 6,
+      "link": "https://www.perplexity.ai/finance/REAX",
+      "cusip": "776105108",
+      "shares": 2500
+    },
+    {
+      "ticker": "ATUS",
+      "name": "OPTIMUM COMMUNICATIONS INC",
+      "value": 21077,
+      "pct": 0.0,
+      "firm": "EQUITEC PROPRIETARY MARKETS, LLC",
+      "firmIndex": 6,
+      "link": "https://www.perplexity.ai/finance/ATUS",
+      "cusip": "02156K103",
+      "shares": 21300
+    },
+    {
+      "ticker": "GOOG",
+      "name": "ALPHABET INC",
+      "value": 13630,
+      "pct": 0.0,
+      "firm": "EQUITEC PROPRIETARY MARKETS, LLC",
+      "firmIndex": 6,
+      "link": "https://www.perplexity.ai/finance/GOOG",
+      "cusip": "02079K107",
+      "shares": 40
+    },
+    {
+      "ticker": "LVWRWS",
+      "name": "LIVEWIRE GROUP INC",
+      "value": 13167,
+      "pct": 0.0,
+      "firm": "EQUITEC PROPRIETARY MARKETS, LLC",
+      "firmIndex": 6,
+      "link": "https://www.perplexity.ai/finance/LVWRWS",
+      "cusip": "53838J113",
+      "shares": 360730
+    },
+    {
+      "ticker": "PMCB",
+      "name": "PHARMACYTE BIOTECH INC",
+      "value": 9126,
+      "pct": 0.0,
+      "firm": "EQUITEC PROPRIETARY MARKETS, LLC",
+      "firmIndex": 6,
+      "link": "https://www.perplexity.ai/finance/PMCB",
+      "cusip": "71715X203",
+      "shares": 22227
+    },
+    {
+      "ticker": "AWRE",
+      "name": "AWARE INC MASS",
+      "value": 7840,
+      "pct": 0.0,
+      "firm": "EQUITEC PROPRIETARY MARKETS, LLC",
+      "firmIndex": 6,
+      "link": "https://www.perplexity.ai/finance/AWRE",
+      "cusip": "05453N100",
+      "shares": 7000
+    },
+    {
+      "ticker": "DRTSW",
+      "name": "ALPHA TAU MEDICAL LTD",
+      "value": 7781,
+      "pct": 0.0,
+      "firm": "EQUITEC PROPRIETARY MARKETS, LLC",
+      "firmIndex": 6,
+      "link": "https://www.perplexity.ai/finance/DRTSW",
+      "cusip": "M0740A116",
+      "shares": 1900
+    },
+    {
+      "ticker": "TMC",
+      "name": "TMC THE METALS COMPANY INC",
+      "value": 7680,
+      "pct": 0.0,
+      "firm": "EQUITEC PROPRIETARY MARKETS, LLC",
+      "firmIndex": 6,
+      "link": "https://www.perplexity.ai/finance/TMC",
+      "cusip": "87261Y106",
+      "shares": 2000
+    },
+    {
+      "ticker": "JD",
+      "name": "JD.COM INC",
+      "value": 3325,
+      "pct": 0.0,
+      "firm": "EQUITEC PROPRIETARY MARKETS, LLC",
+      "firmIndex": 6,
+      "link": "https://www.perplexity.ai/finance/JD",
+      "cusip": "47215P106",
+      "shares": 125
+    },
+    {
+      "ticker": "GME",
+      "name": "GAMESTOP CORP",
+      "value": 3081,
+      "pct": 0.0,
+      "firm": "EQUITEC PROPRIETARY MARKETS, LLC",
+      "firmIndex": 6,
+      "link": "https://www.perplexity.ai/finance/GME",
+      "cusip": "36467W109",
+      "shares": 125
+    },
+    {
+      "ticker": "NIOBW",
+      "name": "NIOCORP DEVS LTD",
+      "value": 3040,
+      "pct": 0.0,
+      "firm": "EQUITEC PROPRIETARY MARKETS, LLC",
+      "firmIndex": 6,
+      "link": "https://www.perplexity.ai/finance/NIOBW",
+      "cusip": "654484153",
+      "shares": 4000
+    },
+    {
+      "ticker": "SABR",
+      "name": "SABRE CORP",
+      "value": 2120,
+      "pct": 0.0,
+      "firm": "EQUITEC PROPRIETARY MARKETS, LLC",
+      "firmIndex": 6,
+      "link": "https://www.perplexity.ai/finance/SABR",
+      "cusip": "78573M104",
+      "shares": 1000
+    },
+    {
+      "ticker": "MJ",
+      "name": "AMPLIFY ETF TR",
+      "value": 2060,
+      "pct": 0.0,
+      "firm": "EQUITEC PROPRIETARY MARKETS, LLC",
+      "firmIndex": 6,
+      "link": "https://www.perplexity.ai/finance/MJ",
+      "cusip": "032108474",
+      "shares": 83
+    },
+    {
+      "ticker": "SPY",
+      "name": "STATE STR SPDR S&P 500 ETF T",
+      "value": 1525,
+      "pct": 0.0,
+      "firm": "EQUITEC PROPRIETARY MARKETS, LLC",
+      "firmIndex": 6,
+      "link": "https://www.perplexity.ai/finance/SPY",
+      "cusip": "78462F103",
+      "shares": 2
+    },
+    {
+      "ticker": "03211Q143",
+      "name": "AMPLITECH GROUP INC",
+      "value": 795,
+      "pct": 0.0,
+      "firm": "EQUITEC PROPRIETARY MARKETS, LLC",
+      "firmIndex": 6,
+      "link": "https://www.perplexity.ai/finance/03211Q143",
+      "cusip": "03211Q143",
+      "shares": 7100
+    },
+    {
+      "ticker": "HE",
+      "name": "HAWAIIAN ELEC INDS INC MTN B",
+      "value": 671,
+      "pct": 0.0,
+      "firm": "EQUITEC PROPRIETARY MARKETS, LLC",
+      "firmIndex": 6,
+      "link": "https://www.perplexity.ai/finance/HE",
+      "cusip": "419870100",
+      "shares": 75
+    },
+    {
+      "ticker": "ICUCW",
+      "name": "SEASTAR MEDICAL HOLDING CORP",
+      "value": 582,
+      "pct": 0.0,
+      "firm": "EQUITEC PROPRIETARY MARKETS, LLC",
+      "firmIndex": 6,
+      "link": "https://www.perplexity.ai/finance/ICUCW",
+      "cusip": "81256L112",
+      "shares": 35700
+    },
+    {
+      "ticker": "CLSKW",
+      "name": "CLEANSPARK INC",
+      "value": 481,
+      "pct": 0.0,
+      "firm": "EQUITEC PROPRIETARY MARKETS, LLC",
+      "firmIndex": 6,
+      "link": "https://www.perplexity.ai/finance/CLSKW",
+      "cusip": "18452B118",
+      "shares": 2045
+    },
+    {
+      "ticker": "AMC",
+      "name": "AMC ENTMT HLDGS INC",
+      "value": 450,
+      "pct": 0.0,
+      "firm": "EQUITEC PROPRIETARY MARKETS, LLC",
+      "firmIndex": 6,
+      "link": "https://www.perplexity.ai/finance/AMC",
+      "cusip": "00165C302",
+      "shares": 150
+    },
+    {
+      "ticker": "74347Y680",
+      "name": "PROSHARES TR II",
+      "value": 345,
+      "pct": 0.0,
+      "firm": "EQUITEC PROPRIETARY MARKETS, LLC",
+      "firmIndex": 6,
+      "link": "https://www.perplexity.ai/finance/74347Y680",
+      "cusip": "74347Y680",
+      "shares": 20
+    },
+    {
+      "ticker": "862945300",
+      "name": "STRIVE INC",
+      "value": 235,
+      "pct": 0.0,
+      "firm": "EQUITEC PROPRIETARY MARKETS, LLC",
+      "firmIndex": 6,
+      "link": "https://www.perplexity.ai/finance/862945300",
+      "cusip": "862945300",
+      "shares": 8
+    },
+    {
+      "ticker": "BNZIW",
+      "name": "BANZAI INTERNATIONAL INC",
+      "value": 41,
+      "pct": 0.0,
+      "firm": "EQUITEC PROPRIETARY MARKETS, LLC",
+      "firmIndex": 6,
+      "link": "https://www.perplexity.ai/finance/BNZIW",
+      "cusip": "06682J118",
+      "shares": 5000
+    },
+    {
+      "ticker": "36467W117",
+      "name": "GAMESTOP CORP NEW",
+      "value": 27,
+      "pct": 0.0,
+      "firm": "EQUITEC PROPRIETARY MARKETS, LLC",
+      "firmIndex": 6,
+      "link": "https://www.perplexity.ai/finance/36467W117",
+      "cusip": "36467W117",
+      "shares": 12
+    },
+    {
+      "ticker": "ANGHW",
+      "name": "ANGHAMI INC",
+      "value": 17,
+      "pct": 0.0,
+      "firm": "EQUITEC PROPRIETARY MARKETS, LLC",
+      "firmIndex": 6,
+      "link": "https://www.perplexity.ai/finance/ANGHW",
+      "cusip": "G0369L119",
+      "shares": 2500
+    }
+  ],
+  "previous": {
+    "period": "2026-06-30",
+    "total": 559320036,
+    "holdings": {
+      "038169207": {
+        "ticker": "APLD",
+        "value": 312348857,
+        "pct": 55.8,
+        "shares": 8373964
+      },
+      "378973507": {
+        "ticker": "GSAT",
+        "value": 41287191,
+        "pct": 7.4,
+        "shares": 507900
+      },
+      "M9T951109": {
+        "ticker": "ZIM",
+        "value": 40840800,
+        "pct": 7.3,
+        "shares": 1570800
+      },
+      "285512109": {
+        "ticker": "EA",
+        "value": 31036161,
+        "pct": 5.5,
+        "shares": 151400
+      },
+      "05580M108": {
+        "ticker": "RILY",
+        "value": 27316792,
+        "pct": 4.9,
+        "shares": 3397611
+      },
+      "G4474Y214": {
+        "ticker": "JHG",
+        "value": 18949646,
+        "pct": 3.4,
+        "shares": 364767
+      },
+      "70975L107": {
+        "ticker": "PEN",
+        "value": 14650800,
+        "pct": 2.6,
+        "shares": 46400
+      },
+      "934423104": {
+        "ticker": "WBD",
+        "value": 11913642,
+        "pct": 2.1,
+        "shares": 447500
+      },
+      "05614L209": {
+        "ticker": "BW",
+        "value": 9830816,
+        "pct": 1.8,
+        "shares": 697221
+      },
+      "023135106": {
+        "ticker": "AMZN",
+        "value": 8389568,
+        "pct": 1.5,
+        "shares": 35200
+      },
+      "10922N103": {
+        "ticker": "BHF",
+        "value": 6964266,
+        "pct": 1.2,
+        "shares": 110020
+      },
+      "97785W106": {
+        "ticker": "97785W106",
+        "value": 5761050,
+        "pct": 1.0,
+        "shares": 119400
+      },
+      "71531U102": {
+        "ticker": "PS",
+        "value": 3828190,
+        "pct": 0.7,
+        "shares": 116500
+      },
+      "71531T105": {
+        "ticker": "PSQ",
+        "value": 3681519,
+        "pct": 0.7,
+        "shares": 98489
+      },
+      "89055F103": {
+        "ticker": "BLD",
+        "value": 3088935,
+        "pct": 0.6,
+        "shares": 8719
+      },
+      "101137107": {
+        "ticker": "BSX",
+        "value": 3044108,
+        "pct": 0.5,
+        "shares": 71324
+      },
+      "29664W105": {
+        "ticker": "ESPR",
+        "value": 2602892,
+        "pct": 0.5,
+        "shares": 823700
+      },
+      "03211Q200": {
+        "ticker": "AMPG",
+        "value": 1951438,
+        "pct": 0.3,
+        "shares": 280379
+      },
+      "00130H105": {
+        "ticker": "AES",
+        "value": 1788520,
+        "pct": 0.3,
+        "shares": 122000
+      },
+      "69932A204": {
+        "ticker": "69932A204",
+        "value": 1196018,
+        "pct": 0.2,
+        "shares": 121300
+      },
+      "02156K103": {
+        "ticker": "ATUS",
+        "value": 533165,
+        "pct": 0.1,
+        "shares": 367700
+      },
+      "03211Q143": {
+        "ticker": "03211Q143",
+        "value": 485402,
+        "pct": 0.1,
+        "shares": 334760
+      },
+      "054540208": {
+        "ticker": "ACLS",
+        "value": 284175,
+        "pct": 0.1,
+        "shares": 1500
+      },
+      "68622V106": {
+        "ticker": "OGN",
+        "value": 219348,
+        "pct": 0.0,
+        "shares": 16200
+      },
+      "464287432": {
+        "ticker": "TLT",
+        "value": 69136,
+        "pct": 0.0,
+        "shares": 800
+      },
+      "09073M104": {
+        "ticker": "TECH",
+        "value": 67118,
+        "pct": 0.0,
+        "shares": 950
+      },
+      "53838J105": {
+        "ticker": "LVWR",
+        "value": 22400,
+        "pct": 0.0,
+        "shares": 20000
+      },
+      "02079K107": {
+        "ticker": "GOOG",
+        "value": 17667,
+        "pct": 0.0,
+        "shares": 50
+      },
+      "71715X203": {
+        "ticker": "PMCB",
+        "value": 17115,
+        "pct": 0.0,
+        "shares": 22227
+      },
+      "05453N100": {
+        "ticker": "AWRE",
+        "value": 9450,
+        "pct": 0.0,
+        "shares": 7000
+      },
+      "87261Y106": {
+        "ticker": "TMC",
+        "value": 8860,
+        "pct": 0.0,
+        "shares": 2000
+      },
+      "53838J113": {
+        "ticker": "LVWRWS",
+        "value": 6694,
+        "pct": 0.0,
+        "shares": 334699
+      },
+      "M0740A116": {
+        "ticker": "DRTSW",
+        "value": 5605,
+        "pct": 0.0,
+        "shares": 1900
+      },
+      "654484153": {
+        "ticker": "NIOBW",
+        "value": 5600,
+        "pct": 0.0,
+        "shares": 4000
+      },
+      "47215P106": {
+        "ticker": "JD",
+        "value": 3185,
+        "pct": 0.0,
+        "shares": 125
+      },
+      "36467W109": {
+        "ticker": "GME",
+        "value": 2760,
+        "pct": 0.0,
+        "shares": 125
+      },
+      "032108474": {
+        "ticker": "MJ",
+        "value": 2137,
+        "pct": 0.0,
+        "shares": 83
+      },
+      "78573M104": {
+        "ticker": "SABR",
+        "value": 2090,
+        "pct": 0.0,
+        "shares": 1000
+      },
+      "78462F103": {
+        "ticker": "SPY",
+        "value": 1494,
+        "pct": 0.0,
+        "shares": 2
+      },
+      "419870100": {
+        "ticker": "HE",
+        "value": 1015,
+        "pct": 0.0,
+        "shares": 75
+      },
+      "81256L112": {
+        "ticker": "ICUCW",
+        "value": 618,
+        "pct": 0.0,
+        "shares": 35700
+      },
+      "18452B118": {
+        "ticker": "CLSKW",
+        "value": 614,
+        "pct": 0.0,
+        "shares": 2045
+      },
+      "74347Y680": {
+        "ticker": "74347Y680",
+        "value": 498,
+        "pct": 0.0,
+        "shares": 20
+      },
+      "00165C302": {
+        "ticker": "AMC",
+        "value": 285,
+        "pct": 0.0,
+        "shares": 150
+      },
+      "862945300": {
+        "ticker": "862945300",
+        "value": 87,
+        "pct": 0.0,
+        "shares": 8
+      },
+      "06682J118": {
+        "ticker": "BNZIW",
+        "value": 49,
+        "pct": 0.0,
+        "shares": 5000
+      },
+      "36467W117": {
+        "ticker": "36467W117",
+        "value": 33,
+        "pct": 0.0,
+        "shares": 12
+      },
+      "G0369L119": {
+        "ticker": "ANGHW",
+        "value": 16,
+        "pct": 0.0,
+        "shares": 2500
+      }
+    }
+  }
+}

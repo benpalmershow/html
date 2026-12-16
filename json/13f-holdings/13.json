@@ -1,0 +1,1007 @@
+{
+  "firmIndex": 13,
+  "name": "Gilbert Capital Group, Inc.",
+  "shortName": "Gilbert",
+  "period": "2026-09-30",
+  "previousPeriod": "2026-06-30",
+  "filingDate": "2026-10-28",
+  "totalValue": 142369023,
+  "holdings": [
+    {
+      "ticker": "IVV",
+      "name": "ISHARES TR",
+      "value": 27326303,
+      "pct": 19.2,
+      "firm": "Gilbert Capital Group, Inc.",
+      "firmIndex": 13,
+      "link": "https://www.perplexity.ai/finance/IVV",
+      "cusip": "464287200",
+      "shares": 35681
+    },
+    {
+      "ticker": "DYNF",
+      "name": "BLACKROCK ETF TRUST",
+      "value": 9874263,
+      "pct": 6.9,
+      "firm": "Gilbert Capital Group, Inc.",
+      "firmIndex": 13,
+      "link": "https://www.perplexity.ai/finance/DYNF",
+      "cusip": "09290C103",
+      "shares": 142568
+    },
+    {
+      "ticker": "FELC",
+      "name": "FIDELITY COVINGTON TRUST",
+      "value": 9251893,
+      "pct": 6.5,
+      "firm": "Gilbert Capital Group, Inc.",
+      "firmIndex": 13,
+      "link": "https://www.perplexity.ai/finance/FELC",
+      "cusip": "316092113",
+      "shares": 213571
+    },
+    {
+      "ticker": "DSI",
+      "name": "ISHARES TR",
+      "value": 6083864,
+      "pct": 4.3,
+      "firm": "Gilbert Capital Group, Inc.",
+      "firmIndex": 13,
+      "link": "https://www.perplexity.ai/finance/DSI",
+      "cusip": "464288570",
+      "shares": 41619
+    },
+    {
+      "ticker": "FBCG",
+      "name": "FIDELITY COVINGTON TRUST",
+      "value": 5829476,
+      "pct": 4.1,
+      "firm": "Gilbert Capital Group, Inc.",
+      "firmIndex": 13,
+      "link": "https://www.perplexity.ai/finance/FBCG",
+      "cusip": "316092352",
+      "shares": 92224
+    },
+    {
+      "ticker": "LDRC",
+      "name": "ISHARES TR",
+      "value": 5794697,
+      "pct": 4.1,
+      "firm": "Gilbert Capital Group, Inc.",
+      "firmIndex": 13,
+      "link": "https://www.perplexity.ai/finance/LDRC",
+      "cusip": "46438G539",
+      "shares": 235221
+    },
+    {
+      "ticker": "IWD",
+      "name": "ISHARES TR",
+      "value": 5507275,
+      "pct": 3.9,
+      "firm": "Gilbert Capital Group, Inc.",
+      "firmIndex": 13,
+      "link": "https://www.perplexity.ai/finance/IWD",
+      "cusip": "464287598",
+      "shares": 22213
+    },
+    {
+      "ticker": "ISTB",
+      "name": "ISHARES TR",
+      "value": 5012060,
+      "pct": 3.5,
+      "firm": "Gilbert Capital Group, Inc.",
+      "firmIndex": 13,
+      "link": "https://www.perplexity.ai/finance/ISTB",
+      "cusip": "46432F859",
+      "shares": 106075
+    },
+    {
+      "ticker": "GVI",
+      "name": "ISHARES TR",
+      "value": 4237207,
+      "pct": 3.0,
+      "firm": "Gilbert Capital Group, Inc.",
+      "firmIndex": 13,
+      "link": "https://www.perplexity.ai/finance/GVI",
+      "cusip": "464288612",
+      "shares": 41110
+    },
+    {
+      "ticker": "VTIP",
+      "name": "VANGUARD MALVERN FDS",
+      "value": 4208361,
+      "pct": 3.0,
+      "firm": "Gilbert Capital Group, Inc.",
+      "firmIndex": 13,
+      "link": "https://www.perplexity.ai/finance/VTIP",
+      "cusip": "922020805",
+      "shares": 85501
+    },
+    {
+      "ticker": "QQQM",
+      "name": "INVESCO EXCH TRADED FD TR II",
+      "value": 3917366,
+      "pct": 2.8,
+      "firm": "Gilbert Capital Group, Inc.",
+      "firmIndex": 13,
+      "link": "https://www.perplexity.ai/finance/QQQM",
+      "cusip": "46138G649",
+      "shares": 12859
+    },
+    {
+      "ticker": "GSLC",
+      "name": "GOLDMAN SACHS ETF TR",
+      "value": 3853424,
+      "pct": 2.7,
+      "firm": "Gilbert Capital Group, Inc.",
+      "firmIndex": 13,
+      "link": "https://www.perplexity.ai/finance/GSLC",
+      "cusip": "381430503",
+      "shares": 26568
+    },
+    {
+      "ticker": "ESGU",
+      "name": "ISHARES TR",
+      "value": 3721310,
+      "pct": 2.6,
+      "firm": "Gilbert Capital Group, Inc.",
+      "firmIndex": 13,
+      "link": "https://www.perplexity.ai/finance/ESGU",
+      "cusip": "46435G425",
+      "shares": 22310
+    },
+    {
+      "ticker": "46138G581",
+      "name": "INVESCO EXCH TRADED FD TR II",
+      "value": 3690279,
+      "pct": 2.6,
+      "firm": "Gilbert Capital Group, Inc.",
+      "firmIndex": 13,
+      "link": "https://www.perplexity.ai/finance/46138G581",
+      "cusip": "46138G581",
+      "shares": 81770
+    },
+    {
+      "ticker": "SCHO",
+      "name": "SCHWAB STRATEGIC TR",
+      "value": 3600745,
+      "pct": 2.5,
+      "firm": "Gilbert Capital Group, Inc.",
+      "firmIndex": 13,
+      "link": "https://www.perplexity.ai/finance/SCHO",
+      "cusip": "808524797",
+      "shares": 110690
+    },
+    {
+      "ticker": "IEMG",
+      "name": "ISHARES INC",
+      "value": 2784105,
+      "pct": 2.0,
+      "firm": "Gilbert Capital Group, Inc.",
+      "firmIndex": 13,
+      "link": "https://www.perplexity.ai/finance/IEMG",
+      "cusip": "46434G103",
+      "shares": 34304
+    },
+    {
+      "ticker": "LDRT",
+      "name": "ISHARES TR",
+      "value": 2782210,
+      "pct": 2.0,
+      "firm": "Gilbert Capital Group, Inc.",
+      "firmIndex": 13,
+      "link": "https://www.perplexity.ai/finance/LDRT",
+      "cusip": "46438G521",
+      "shares": 113144
+    },
+    {
+      "ticker": "RSP",
+      "name": "INVESCO EXCHANGE TRADED FD T",
+      "value": 2386405,
+      "pct": 1.7,
+      "firm": "Gilbert Capital Group, Inc.",
+      "firmIndex": 13,
+      "link": "https://www.perplexity.ai/finance/RSP",
+      "cusip": "46137V357",
+      "shares": 11472
+    },
+    {
+      "ticker": "EFIV",
+      "name": "SPDR SERIES TRUST",
+      "value": 2065466,
+      "pct": 1.5,
+      "firm": "Gilbert Capital Group, Inc.",
+      "firmIndex": 13,
+      "link": "https://www.perplexity.ai/finance/EFIV",
+      "cusip": "78468R531",
+      "shares": 27889
+    },
+    {
+      "ticker": "SPIB",
+      "name": "SPDR SERIES TRUST",
+      "value": 1876921,
+      "pct": 1.3,
+      "firm": "Gilbert Capital Group, Inc.",
+      "firmIndex": 13,
+      "link": "https://www.perplexity.ai/finance/SPIB",
+      "cusip": "78464A375",
+      "shares": 58145
+    },
+    {
+      "ticker": "AAPL",
+      "name": "APPLE INC",
+      "value": 1716052,
+      "pct": 1.2,
+      "firm": "Gilbert Capital Group, Inc.",
+      "firmIndex": 13,
+      "link": "https://www.perplexity.ai/finance/AAPL",
+      "cusip": "037833100",
+      "shares": 5153
+    },
+    {
+      "ticker": "SPSB",
+      "name": "SPDR SERIES TRUST",
+      "value": 1646032,
+      "pct": 1.2,
+      "firm": "Gilbert Capital Group, Inc.",
+      "firmIndex": 13,
+      "link": "https://www.perplexity.ai/finance/SPSB",
+      "cusip": "78464A474",
+      "shares": 55628
+    },
+    {
+      "ticker": "BAI",
+      "name": "BLACKROCK ETF TRUST",
+      "value": 1519287,
+      "pct": 1.1,
+      "firm": "Gilbert Capital Group, Inc.",
+      "firmIndex": 13,
+      "link": "https://www.perplexity.ai/finance/BAI",
+      "cusip": "09290C780",
+      "shares": 32195
+    },
+    {
+      "ticker": "VCIT",
+      "name": "VANGUARD SCOTTSDALE FDS",
+      "value": 1386402,
+      "pct": 1.0,
+      "firm": "Gilbert Capital Group, Inc.",
+      "firmIndex": 13,
+      "link": "https://www.perplexity.ai/finance/VCIT",
+      "cusip": "92206C870",
+      "shares": 17704
+    },
+    {
+      "ticker": "MTUM",
+      "name": "ISHARES TR",
+      "value": 1345838,
+      "pct": 0.9,
+      "firm": "Gilbert Capital Group, Inc.",
+      "firmIndex": 13,
+      "link": "https://www.perplexity.ai/finance/MTUM",
+      "cusip": "46432F396",
+      "shares": 4241
+    },
+    {
+      "ticker": "EUSA",
+      "name": "ISHARES INC",
+      "value": 1339198,
+      "pct": 0.9,
+      "firm": "Gilbert Capital Group, Inc.",
+      "firmIndex": 13,
+      "link": "https://www.perplexity.ai/finance/EUSA",
+      "cusip": "464286681",
+      "shares": 12028
+    },
+    {
+      "ticker": "BSCS",
+      "name": "INVESCO EXCH TRD SLF IDX FD",
+      "value": 1194822,
+      "pct": 0.8,
+      "firm": "Gilbert Capital Group, Inc.",
+      "firmIndex": 13,
+      "link": "https://www.perplexity.ai/finance/BSCS",
+      "cusip": "46138J643",
+      "shares": 59370
+    },
+    {
+      "ticker": "SCHO",
+      "name": "SCHWAB STRATEGIC TR",
+      "value": 1137172,
+      "pct": 0.8,
+      "firm": "Gilbert Capital Group, Inc.",
+      "firmIndex": 13,
+      "link": "https://www.perplexity.ai/finance/SCHO",
+      "cusip": "808524862",
+      "shares": 47660
+    },
+    {
+      "ticker": "ABBV",
+      "name": "ABBVIE INC",
+      "value": 1024648,
+      "pct": 0.7,
+      "firm": "Gilbert Capital Group, Inc.",
+      "firmIndex": 13,
+      "link": "https://www.perplexity.ai/finance/ABBV",
+      "cusip": "00287Y109",
+      "shares": 3917
+    },
+    {
+      "ticker": "DGRO",
+      "name": "ISHARES TR",
+      "value": 944938,
+      "pct": 0.7,
+      "firm": "Gilbert Capital Group, Inc.",
+      "firmIndex": 13,
+      "link": "https://www.perplexity.ai/finance/DGRO",
+      "cusip": "46434V621",
+      "shares": 12534
+    },
+    {
+      "ticker": "AVGO",
+      "name": "BROADCOM INC",
+      "value": 849881,
+      "pct": 0.6,
+      "firm": "Gilbert Capital Group, Inc.",
+      "firmIndex": 13,
+      "link": "https://www.perplexity.ai/finance/AVGO",
+      "cusip": "11135F101",
+      "shares": 2420
+    },
+    {
+      "ticker": "IBDS",
+      "name": "ISHARES TR",
+      "value": 840269,
+      "pct": 0.6,
+      "firm": "Gilbert Capital Group, Inc.",
+      "firmIndex": 13,
+      "link": "https://www.perplexity.ai/finance/IBDS",
+      "cusip": "46435UAA9",
+      "shares": 34837
+    },
+    {
+      "ticker": "BK",
+      "name": "BANK OF NY MELLON CORP",
+      "value": 838131,
+      "pct": 0.6,
+      "firm": "Gilbert Capital Group, Inc.",
+      "firmIndex": 13,
+      "link": "https://www.perplexity.ai/finance/BK",
+      "cusip": "064058100",
+      "shares": 5795
+    },
+    {
+      "ticker": "JPIE",
+      "name": "J P MORGAN EXCHANGE TRADED F",
+      "value": 836211,
+      "pct": 0.6,
+      "firm": "Gilbert Capital Group, Inc.",
+      "firmIndex": 13,
+      "link": "https://www.perplexity.ai/finance/JPIE",
+      "cusip": "46641Q159",
+      "shares": 18628
+    },
+    {
+      "ticker": "IBDT",
+      "name": "ISHARES TR",
+      "value": 823430,
+      "pct": 0.6,
+      "firm": "Gilbert Capital Group, Inc.",
+      "firmIndex": 13,
+      "link": "https://www.perplexity.ai/finance/IBDT",
+      "cusip": "46435U515",
+      "shares": 32990
+    },
+    {
+      "ticker": "XOM",
+      "name": "EXXONMOBIL HOLDINGS CORP",
+      "value": 786897,
+      "pct": 0.6,
+      "firm": "Gilbert Capital Group, Inc.",
+      "firmIndex": 13,
+      "link": "https://www.perplexity.ai/finance/XOM",
+      "cusip": "30233Q108",
+      "shares": 4835
+    },
+    {
+      "ticker": "ESG",
+      "name": "FLEXSHARES TR",
+      "value": 771142,
+      "pct": 0.5,
+      "firm": "Gilbert Capital Group, Inc.",
+      "firmIndex": 13,
+      "link": "https://www.perplexity.ai/finance/ESG",
+      "cusip": "33939L696",
+      "shares": 4295
+    },
+    {
+      "ticker": "EXPD",
+      "name": "EXPEDITORS INTL WASH INC",
+      "value": 757024,
+      "pct": 0.5,
+      "firm": "Gilbert Capital Group, Inc.",
+      "firmIndex": 13,
+      "link": "https://www.perplexity.ai/finance/EXPD",
+      "cusip": "302130109",
+      "shares": 4100
+    },
+    {
+      "ticker": "JNJ",
+      "name": "JOHNSON & JOHNSON",
+      "value": 752921,
+      "pct": 0.5,
+      "firm": "Gilbert Capital Group, Inc.",
+      "firmIndex": 13,
+      "link": "https://www.perplexity.ai/finance/JNJ",
+      "cusip": "478160104",
+      "shares": 2844
+    },
+    {
+      "ticker": "IWB",
+      "name": "ISHARES TR",
+      "value": 722402,
+      "pct": 0.5,
+      "firm": "Gilbert Capital Group, Inc.",
+      "firmIndex": 13,
+      "link": "https://www.perplexity.ai/finance/IWB",
+      "cusip": "464287622",
+      "shares": 1736
+    },
+    {
+      "ticker": "IBDU",
+      "name": "ISHARES TR",
+      "value": 705297,
+      "pct": 0.5,
+      "firm": "Gilbert Capital Group, Inc.",
+      "firmIndex": 13,
+      "link": "https://www.perplexity.ai/finance/IBDU",
+      "cusip": "46436E205",
+      "shares": 31084
+    },
+    {
+      "ticker": "GOOGL",
+      "name": "ALPHABET INC",
+      "value": 675083,
+      "pct": 0.5,
+      "firm": "Gilbert Capital Group, Inc.",
+      "firmIndex": 13,
+      "link": "https://www.perplexity.ai/finance/GOOGL",
+      "cusip": "02079K305",
+      "shares": 1962
+    },
+    {
+      "ticker": "SPY",
+      "name": "STATE STR SPDR S&P 500 ETF T",
+      "value": 490372,
+      "pct": 0.3,
+      "firm": "Gilbert Capital Group, Inc.",
+      "firmIndex": 13,
+      "link": "https://www.perplexity.ai/finance/SPY",
+      "cusip": "78462F103",
+      "shares": 643
+    },
+    {
+      "ticker": "IBDV",
+      "name": "ISHARES TR",
+      "value": 479055,
+      "pct": 0.3,
+      "firm": "Gilbert Capital Group, Inc.",
+      "firmIndex": 13,
+      "link": "https://www.perplexity.ai/finance/IBDV",
+      "cusip": "46436E726",
+      "shares": 22661
+    },
+    {
+      "ticker": "IQDF",
+      "name": "FLEXSHARES TR",
+      "value": 476989,
+      "pct": 0.3,
+      "firm": "Gilbert Capital Group, Inc.",
+      "firmIndex": 13,
+      "link": "https://www.perplexity.ai/finance/IQDF",
+      "cusip": "33939L837",
+      "shares": 13866
+    },
+    {
+      "ticker": "OEF",
+      "name": "ISHARES TR",
+      "value": 463844,
+      "pct": 0.3,
+      "firm": "Gilbert Capital Group, Inc.",
+      "firmIndex": 13,
+      "link": "https://www.perplexity.ai/finance/OEF",
+      "cusip": "464287101",
+      "shares": 1214
+    },
+    {
+      "ticker": "LDRI",
+      "name": "ISHARES TR",
+      "value": 458125,
+      "pct": 0.3,
+      "firm": "Gilbert Capital Group, Inc.",
+      "firmIndex": 13,
+      "link": "https://www.perplexity.ai/finance/LDRI",
+      "cusip": "46438G513",
+      "shares": 18510
+    },
+    {
+      "ticker": "IJH",
+      "name": "ISHARES TR",
+      "value": 429902,
+      "pct": 0.3,
+      "firm": "Gilbert Capital Group, Inc.",
+      "firmIndex": 13,
+      "link": "https://www.perplexity.ai/finance/IJH",
+      "cusip": "464287507",
+      "shares": 5975
+    },
+    {
+      "ticker": "ABT",
+      "name": "ABBOTT LABORATORIES",
+      "value": 377926,
+      "pct": 0.3,
+      "firm": "Gilbert Capital Group, Inc.",
+      "firmIndex": 13,
+      "link": "https://www.perplexity.ai/finance/ABT",
+      "cusip": "002824100",
+      "shares": 3824
+    },
+    {
+      "ticker": "RWL",
+      "name": "INVESCO EXCH TRADED FD TR II",
+      "value": 371886,
+      "pct": 0.3,
+      "firm": "Gilbert Capital Group, Inc.",
+      "firmIndex": 13,
+      "link": "https://www.perplexity.ai/finance/RWL",
+      "cusip": "46138G698",
+      "shares": 2890
+    },
+    {
+      "ticker": "VCSH",
+      "name": "VANGUARD SCOTTSDALE FDS",
+      "value": 306220,
+      "pct": 0.2,
+      "firm": "Gilbert Capital Group, Inc.",
+      "firmIndex": 13,
+      "link": "https://www.perplexity.ai/finance/VCSH",
+      "cusip": "92206C409",
+      "shares": 3964
+    },
+    {
+      "ticker": "BSCU",
+      "name": "INVESCO EXCH TRD SLF IDX FD",
+      "value": 273606,
+      "pct": 0.2,
+      "firm": "Gilbert Capital Group, Inc.",
+      "firmIndex": 13,
+      "link": "https://www.perplexity.ai/finance/BSCU",
+      "cusip": "46138J460",
+      "shares": 16952
+    },
+    {
+      "ticker": "PWR",
+      "name": "QUANTA SVCS INC",
+      "value": 273067,
+      "pct": 0.2,
+      "firm": "Gilbert Capital Group, Inc.",
+      "firmIndex": 13,
+      "link": "https://www.perplexity.ai/finance/PWR",
+      "cusip": "74762E102",
+      "shares": 425
+    },
+    {
+      "ticker": "VIG",
+      "name": "VANGUARD SPECIALIZED FUNDS",
+      "value": 262241,
+      "pct": 0.2,
+      "firm": "Gilbert Capital Group, Inc.",
+      "firmIndex": 13,
+      "link": "https://www.perplexity.ai/finance/VIG",
+      "cusip": "921908844",
+      "shares": 1124
+    },
+    {
+      "ticker": "TILT",
+      "name": "FLEXSHARES TR",
+      "value": 226534,
+      "pct": 0.2,
+      "firm": "Gilbert Capital Group, Inc.",
+      "firmIndex": 13,
+      "link": "https://www.perplexity.ai/finance/TILT",
+      "cusip": "33939L100",
+      "shares": 817
+    },
+    {
+      "ticker": "TJX",
+      "name": "TJX COS INC NEW",
+      "value": 224927,
+      "pct": 0.2,
+      "firm": "Gilbert Capital Group, Inc.",
+      "firmIndex": 13,
+      "link": "https://www.perplexity.ai/finance/TJX",
+      "cusip": "872540109",
+      "shares": 1700
+    },
+    {
+      "ticker": "IYW",
+      "name": "ISHARES TR",
+      "value": 220927,
+      "pct": 0.2,
+      "firm": "Gilbert Capital Group, Inc.",
+      "firmIndex": 13,
+      "link": "https://www.perplexity.ai/finance/IYW",
+      "cusip": "464287721",
+      "shares": 834
+    },
+    {
+      "ticker": "QDF",
+      "name": "FLEXSHARES TR",
+      "value": 208093,
+      "pct": 0.1,
+      "firm": "Gilbert Capital Group, Inc.",
+      "firmIndex": 13,
+      "link": "https://www.perplexity.ai/finance/QDF",
+      "cusip": "33939L860",
+      "shares": 2306
+    },
+    {
+      "ticker": "FLRN",
+      "name": "SPDR SERIES TRUST",
+      "value": 205857,
+      "pct": 0.1,
+      "firm": "Gilbert Capital Group, Inc.",
+      "firmIndex": 13,
+      "link": "https://www.perplexity.ai/finance/FLRN",
+      "cusip": "78468R200",
+      "shares": 6675
+    },
+    {
+      "ticker": "DGRW",
+      "name": "WISDOMTREE TR",
+      "value": 202745,
+      "pct": 0.1,
+      "firm": "Gilbert Capital Group, Inc.",
+      "firmIndex": 13,
+      "link": "https://www.perplexity.ai/finance/DGRW",
+      "cusip": "97717X669",
+      "shares": 2085
+    }
+  ],
+  "previous": {
+    "period": "2026-06-30",
+    "total": 142755295,
+    "holdings": {
+      "464287200": {
+        "ticker": "IVV",
+        "value": 27343465,
+        "pct": 19.2,
+        "shares": 36512
+      },
+      "09290C103": {
+        "ticker": "DYNF",
+        "value": 9771805,
+        "pct": 6.8,
+        "shares": 143682
+      },
+      "46138G649": {
+        "ticker": "QQQM",
+        "value": 8104761,
+        "pct": 5.7,
+        "shares": 26751
+      },
+      "46432F859": {
+        "ticker": "ISTB",
+        "value": 6321252,
+        "pct": 4.4,
+        "shares": 131010
+      },
+      "46138E339": {
+        "ticker": "SPMO",
+        "value": 6025931,
+        "pct": 4.2,
+        "shares": 37303
+      },
+      "316092352": {
+        "ticker": "FBCG",
+        "value": 5926536,
+        "pct": 4.2,
+        "shares": 95420
+      },
+      "464288570": {
+        "ticker": "DSI",
+        "value": 5913031,
+        "pct": 4.1,
+        "shares": 41527
+      },
+      "316092113": {
+        "ticker": "FELC",
+        "value": 5898411,
+        "pct": 4.1,
+        "shares": 140740
+      },
+      "46138E362": {
+        "ticker": "SPHD",
+        "value": 5877968,
+        "pct": 4.1,
+        "shares": 115617
+      },
+      "464288612": {
+        "ticker": "GVI",
+        "value": 4440500,
+        "pct": 3.1,
+        "shares": 41854
+      },
+      "46438G539": {
+        "ticker": "LDRC",
+        "value": 4300339,
+        "pct": 3.0,
+        "shares": 170750
+      },
+      "381430503": {
+        "ticker": "GSLC",
+        "value": 3804786,
+        "pct": 2.7,
+        "shares": 26815
+      },
+      "46435G425": {
+        "ticker": "ESGU",
+        "value": 3649678,
+        "pct": 2.6,
+        "shares": 22299
+      },
+      "09290C780": {
+        "ticker": "BAI",
+        "value": 3520061,
+        "pct": 2.5,
+        "shares": 66769
+      },
+      "922020805": {
+        "ticker": "VTIP",
+        "value": 3341093,
+        "pct": 2.3,
+        "shares": 66516
+      },
+      "46434G103": {
+        "ticker": "IEMG",
+        "value": 2959386,
+        "pct": 2.1,
+        "shares": 35724
+      },
+      "46137V357": {
+        "ticker": "RSP",
+        "value": 2030466,
+        "pct": 1.4,
+        "shares": 9543
+      },
+      "78468R531": {
+        "ticker": "EFIV",
+        "value": 1987559,
+        "pct": 1.4,
+        "shares": 27253
+      },
+      "78464A474": {
+        "ticker": "SPSB",
+        "value": 1960195,
+        "pct": 1.4,
+        "shares": 65318
+      },
+      "78464A375": {
+        "ticker": "SPIB",
+        "value": 1877578,
+        "pct": 1.3,
+        "shares": 56114
+      },
+      "92206C870": {
+        "ticker": "VCIT",
+        "value": 1795240,
+        "pct": 1.3,
+        "shares": 21721
+      },
+      "808524862": {
+        "ticker": "SCHO",
+        "value": 1637002,
+        "pct": 1.1,
+        "shares": 67813
+      },
+      "46438G521": {
+        "ticker": "LDRT",
+        "value": 1560753,
+        "pct": 1.1,
+        "shares": 62169
+      },
+      "037833100": {
+        "ticker": "AAPL",
+        "value": 1491650,
+        "pct": 1.0,
+        "shares": 5155
+      },
+      "46432F396": {
+        "ticker": "MTUM",
+        "value": 1448457,
+        "pct": 1.0,
+        "shares": 4225
+      },
+      "464286681": {
+        "ticker": "EUSA",
+        "value": 1384897,
+        "pct": 1.0,
+        "shares": 12128
+      },
+      "46435U515": {
+        "ticker": "IBDT",
+        "value": 1326818,
+        "pct": 0.9,
+        "shares": 52547
+      },
+      "46138J643": {
+        "ticker": "BSCS",
+        "value": 1209072,
+        "pct": 0.8,
+        "shares": 59370
+      },
+      "46436E205": {
+        "ticker": "IBDU",
+        "value": 986291,
+        "pct": 0.7,
+        "shares": 42586
+      },
+      "00287Y109": {
+        "ticker": "ABBV",
+        "value": 985674,
+        "pct": 0.7,
+        "shares": 3917
+      },
+      "46435UAA9": {
+        "ticker": "IBDS",
+        "value": 940728,
+        "pct": 0.7,
+        "shares": 38841
+      },
+      "11135F101": {
+        "ticker": "AVGO",
+        "value": 914157,
+        "pct": 0.6,
+        "shares": 2420
+      },
+      "46434V621": {
+        "ticker": "DGRO",
+        "value": 891745,
+        "pct": 0.6,
+        "shares": 11766
+      },
+      "064058100": {
+        "ticker": "BK",
+        "value": 838015,
+        "pct": 0.6,
+        "shares": 5795
+      },
+      "33939L696": {
+        "ticker": "ESG",
+        "value": 755018,
+        "pct": 0.5,
+        "shares": 4295
+      },
+      "478160104": {
+        "ticker": "JNJ",
+        "value": 733720,
+        "pct": 0.5,
+        "shares": 2889
+      },
+      "464287622": {
+        "ticker": "IWB",
+        "value": 710894,
+        "pct": 0.5,
+        "shares": 1736
+      },
+      "02079K305": {
+        "ticker": "GOOGL",
+        "value": 701162,
+        "pct": 0.5,
+        "shares": 1962
+      },
+      "302130109": {
+        "ticker": "EXPD",
+        "value": 668218,
+        "pct": 0.5,
+        "shares": 4100
+      },
+      "30231G102": {
+        "ticker": "XOM",
+        "value": 661042,
+        "pct": 0.5,
+        "shares": 4835
+      },
+      "46436E726": {
+        "ticker": "IBDV",
+        "value": 651233,
+        "pct": 0.5,
+        "shares": 29873
+      },
+      "46438G513": {
+        "ticker": "LDRI",
+        "value": 572317,
+        "pct": 0.4,
+        "shares": 22378
+      },
+      "33939L837": {
+        "ticker": "IQDF",
+        "value": 557593,
+        "pct": 0.4,
+        "shares": 16134
+      },
+      "78462F103": {
+        "ticker": "SPY",
+        "value": 480173,
+        "pct": 0.3,
+        "shares": 643
+      },
+      "464287507": {
+        "ticker": "IJH",
+        "value": 460732,
+        "pct": 0.3,
+        "shares": 5975
+      },
+      "464287101": {
+        "ticker": "OEF",
+        "value": 444166,
+        "pct": 0.3,
+        "shares": 1214
+      },
+      "92206C409": {
+        "ticker": "VCSH",
+        "value": 374128,
+        "pct": 0.3,
+        "shares": 4734
+      },
+      "46138G698": {
+        "ticker": "RWL",
+        "value": 369226,
+        "pct": 0.3,
+        "shares": 2890
+      },
+      "002824100": {
+        "ticker": "ABT",
+        "value": 346990,
+        "pct": 0.2,
+        "shares": 3824
+      },
+      "74762E102": {
+        "ticker": "PWR",
+        "value": 306017,
+        "pct": 0.2,
+        "shares": 425
+      },
+      "46138J460": {
+        "ticker": "BSCU",
+        "value": 282166,
+        "pct": 0.2,
+        "shares": 16952
+      },
+      "872540109": {
+        "ticker": "TJX",
+        "value": 257550,
+        "pct": 0.2,
+        "shares": 1700
+      },
+      "464287721": {
+        "ticker": "IYW",
+        "value": 210360,
+        "pct": 0.1,
+        "shares": 834
+      },
+      "33939L860": {
+        "ticker": "QDF",
+        "value": 207356,
+        "pct": 0.1,
+        "shares": 2306
+      },
+      "921908844": {
+        "ticker": "VIG",
+        "value": 203493,
+        "pct": 0.1,
+        "shares": 860
+      }
+    }
+  }
+}

@@ -1,0 +1,2864 @@
+{
+  "firmIndex": 15,
+  "name": "Innova Wealth Partners",
+  "shortName": "Innova",
+  "period": "2026-09-30",
+  "previousPeriod": "2026-06-30",
+  "filingDate": "2026-10-21",
+  "totalValue": 256037178,
+  "holdings": [
+    {
+      "ticker": "SHY",
+      "name": "ISHARES TR",
+      "value": 14295785,
+      "pct": 5.6,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/SHY",
+      "cusip": "464287457",
+      "shares": 176056
+    },
+    {
+      "ticker": "JAAA",
+      "name": "JANUS DETROIT STR TR",
+      "value": 12101343,
+      "pct": 4.7,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/JAAA",
+      "cusip": "47103U845",
+      "shares": 239773
+    },
+    {
+      "ticker": "BOXX",
+      "name": "EA SERIES TRUST",
+      "value": 11584727,
+      "pct": 4.5,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/BOXX",
+      "cusip": "02072L565",
+      "shares": 97852
+    },
+    {
+      "ticker": "SPY",
+      "name": "STATE STR SPDR S&P 500 ETF T",
+      "value": 9896351,
+      "pct": 3.9,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/SPY",
+      "cusip": "78462F103",
+      "shares": 12977
+    },
+    {
+      "ticker": "RSST",
+      "name": "TIDAL TRUST II",
+      "value": 8721783,
+      "pct": 3.4,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/RSST",
+      "cusip": "88636J816",
+      "shares": 246031
+    },
+    {
+      "ticker": "DBMF",
+      "name": "IM GLOBAL PARTNER FUNDS",
+      "value": 7470407,
+      "pct": 2.9,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/DBMF",
+      "cusip": "53700T827",
+      "shares": 229647
+    },
+    {
+      "ticker": "RSSY",
+      "name": "TIDAL TRUST II",
+      "value": 6554056,
+      "pct": 2.6,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/RSSY",
+      "cusip": "88636J345",
+      "shares": 250633
+    },
+    {
+      "ticker": "EFA",
+      "name": "ISHARES TR",
+      "value": 6529034,
+      "pct": 2.6,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/EFA",
+      "cusip": "464287465",
+      "shares": 62846
+    },
+    {
+      "ticker": "AGG",
+      "name": "ISHARES TR",
+      "value": 5653709,
+      "pct": 2.2,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/AGG",
+      "cusip": "464287226",
+      "shares": 59802
+    },
+    {
+      "ticker": "RSBT",
+      "name": "TIDAL TRUST II",
+      "value": 5238017,
+      "pct": 2.0,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/RSBT",
+      "cusip": "88636J105",
+      "shares": 269030
+    },
+    {
+      "ticker": "XLK",
+      "name": "SELECT SECTOR SPDR TR",
+      "value": 4558436,
+      "pct": 1.8,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/XLK",
+      "cusip": "81369Y803",
+      "shares": 23287
+    },
+    {
+      "ticker": "VOO",
+      "name": "VANGUARD INDEX FDS",
+      "value": 4470558,
+      "pct": 1.7,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/VOO",
+      "cusip": "922908363",
+      "shares": 6379
+    },
+    {
+      "ticker": "XLE",
+      "name": "SELECT SECTOR SPDR TR",
+      "value": 4322958,
+      "pct": 1.7,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/XLE",
+      "cusip": "81369Y506",
+      "shares": 70292
+    },
+    {
+      "ticker": "PDBC",
+      "name": "INVESCO ACTVELY MNGD ETC FD",
+      "value": 4104531,
+      "pct": 1.6,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/PDBC",
+      "cusip": "46090F100",
+      "shares": 212670
+    },
+    {
+      "ticker": "XLF",
+      "name": "SELECT SECTOR SPDR TR",
+      "value": 4036826,
+      "pct": 1.6,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/XLF",
+      "cusip": "81369Y605",
+      "shares": 75596
+    },
+    {
+      "ticker": "VEA",
+      "name": "VANGUARD TAX-MANAGED FDS",
+      "value": 4020306,
+      "pct": 1.6,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/VEA",
+      "cusip": "921943858",
+      "shares": 56937
+    },
+    {
+      "ticker": "VGK",
+      "name": "VANGUARD INTL EQUITY INDEX F",
+      "value": 3985943,
+      "pct": 1.6,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/VGK",
+      "cusip": "922042874",
+      "shares": 45921
+    },
+    {
+      "ticker": "SSO",
+      "name": "PROSHARES TR",
+      "value": 3982041,
+      "pct": 1.6,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/SSO",
+      "cusip": "74347R107",
+      "shares": 57436
+    },
+    {
+      "ticker": "XLV",
+      "name": "SELECT SECTOR SPDR TR",
+      "value": 3968480,
+      "pct": 1.5,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/XLV",
+      "cusip": "81369Y209",
+      "shares": 23563
+    },
+    {
+      "ticker": "MSFT",
+      "name": "MICROSOFT CORP",
+      "value": 3704740,
+      "pct": 1.4,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/MSFT",
+      "cusip": "594918104",
+      "shares": 7223
+    },
+    {
+      "ticker": "XLI",
+      "name": "SELECT SECTOR SPDR TR",
+      "value": 3640999,
+      "pct": 1.4,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/XLI",
+      "cusip": "81369Y704",
+      "shares": 21805
+    },
+    {
+      "ticker": "QQQ",
+      "name": "INVESCO QQQ TR",
+      "value": 3522802,
+      "pct": 1.4,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/QQQ",
+      "cusip": "46090E103",
+      "shares": 4762
+    },
+    {
+      "ticker": "XLP",
+      "name": "SELECT SECTOR SPDR TR",
+      "value": 3487084,
+      "pct": 1.4,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/XLP",
+      "cusip": "81369Y308",
+      "shares": 43264
+    },
+    {
+      "ticker": "VIG",
+      "name": "VANGUARD SPECIALIZED FUNDS",
+      "value": 3461130,
+      "pct": 1.4,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/VIG",
+      "cusip": "921908844",
+      "shares": 14835
+    },
+    {
+      "ticker": "XLB",
+      "name": "SELECT SECTOR SPDR TR",
+      "value": 3436759,
+      "pct": 1.3,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/XLB",
+      "cusip": "81369Y100",
+      "shares": 70570
+    },
+    {
+      "ticker": "XLC",
+      "name": "SELECT SECTOR SPDR TR",
+      "value": 3381922,
+      "pct": 1.3,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/XLC",
+      "cusip": "81369Y852",
+      "shares": 30476
+    },
+    {
+      "ticker": "VTI",
+      "name": "VANGUARD INDEX FDS",
+      "value": 3093141,
+      "pct": 1.2,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/VTI",
+      "cusip": "922908769",
+      "shares": 8265
+    },
+    {
+      "ticker": "AAPL",
+      "name": "APPLE INC",
+      "value": 3035837,
+      "pct": 1.2,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/AAPL",
+      "cusip": "037833100",
+      "shares": 9116
+    },
+    {
+      "ticker": "RSBY",
+      "name": "TIDAL TRUST II",
+      "value": 2324607,
+      "pct": 0.9,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/RSBY",
+      "cusip": "88636J352",
+      "shares": 130395
+    },
+    {
+      "ticker": "SVIX",
+      "name": "VS TRUST",
+      "value": 2314288,
+      "pct": 0.9,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/SVIX",
+      "cusip": "92891H101",
+      "shares": 80553
+    },
+    {
+      "ticker": "IEF",
+      "name": "ISHARES TR",
+      "value": 2169840,
+      "pct": 0.8,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/IEF",
+      "cusip": "464287440",
+      "shares": 24296
+    },
+    {
+      "ticker": "VXUS",
+      "name": "VANGUARD STAR FDS",
+      "value": 2093575,
+      "pct": 0.8,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/VXUS",
+      "cusip": "921909768",
+      "shares": 24642
+    },
+    {
+      "ticker": "SCHX",
+      "name": "SCHWAB STRATEGIC TR",
+      "value": 2085462,
+      "pct": 0.8,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/SCHX",
+      "cusip": "808524201",
+      "shares": 69515
+    },
+    {
+      "ticker": "RZV",
+      "name": "INVESCO EXCHANGE TRADED FD T",
+      "value": 2078729,
+      "pct": 0.8,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/RZV",
+      "cusip": "46137V167",
+      "shares": 14979
+    },
+    {
+      "ticker": "LLY",
+      "name": "ELI LILLY & CO",
+      "value": 2036886,
+      "pct": 0.8,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/LLY",
+      "cusip": "532457108",
+      "shares": 1760
+    },
+    {
+      "ticker": "VWO",
+      "name": "VANGUARD INTL EQUITY INDEX F",
+      "value": 2022333,
+      "pct": 0.8,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/VWO",
+      "cusip": "922042858",
+      "shares": 34098
+    },
+    {
+      "ticker": "VOOV",
+      "name": "VANGUARD ADMIRAL FDS INC",
+      "value": 2003299,
+      "pct": 0.8,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/VOOV",
+      "cusip": "921932703",
+      "shares": 9092
+    },
+    {
+      "ticker": "GLD",
+      "name": "SPDR GOLD TR",
+      "value": 1924485,
+      "pct": 0.8,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/GLD",
+      "cusip": "78463V107",
+      "shares": 5053
+    },
+    {
+      "ticker": "88636Y839",
+      "name": "TIDAL TRUST II",
+      "value": 1774426,
+      "pct": 0.7,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/88636Y839",
+      "cusip": "88636Y839",
+      "shares": 81695
+    },
+    {
+      "ticker": "FRDM",
+      "name": "EA SERIES TRUST",
+      "value": 1750775,
+      "pct": 0.7,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/FRDM",
+      "cusip": "02072L607",
+      "shares": 25025
+    },
+    {
+      "ticker": "QVAL",
+      "name": "EA SERIES TRUST",
+      "value": 1749416,
+      "pct": 0.7,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/QVAL",
+      "cusip": "02072L102",
+      "shares": 29976
+    },
+    {
+      "ticker": "QLD",
+      "name": "PROSHARES TR",
+      "value": 1738653,
+      "pct": 0.7,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/QLD",
+      "cusip": "74347R206",
+      "shares": 18177
+    },
+    {
+      "ticker": "QMOM",
+      "name": "EA SERIES TRUST",
+      "value": 1631560,
+      "pct": 0.6,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/QMOM",
+      "cusip": "02072L409",
+      "shares": 22629
+    },
+    {
+      "ticker": "ABBV",
+      "name": "ABBVIE INC",
+      "value": 1608602,
+      "pct": 0.6,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/ABBV",
+      "cusip": "00287Y109",
+      "shares": 6149
+    },
+    {
+      "ticker": "RSP",
+      "name": "INVESCO EXCHANGE TRADED FD T",
+      "value": 1569647,
+      "pct": 0.6,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/RSP",
+      "cusip": "46137V357",
+      "shares": 7546
+    },
+    {
+      "ticker": "EFV",
+      "name": "ISHARES TR",
+      "value": 1559738,
+      "pct": 0.6,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/EFV",
+      "cusip": "464288877",
+      "shares": 19709
+    },
+    {
+      "ticker": "AMZN",
+      "name": "AMAZON COM INC",
+      "value": 1529243,
+      "pct": 0.6,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/AMZN",
+      "cusip": "023135106",
+      "shares": 6138
+    },
+    {
+      "ticker": "XOM",
+      "name": "EXXONMOBIL HOLDINGS CORP",
+      "value": 1508545,
+      "pct": 0.6,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/XOM",
+      "cusip": "30233Q108",
+      "shares": 9269
+    },
+    {
+      "ticker": "AGNC",
+      "name": "AGNC INVT CORP",
+      "value": 1507518,
+      "pct": 0.6,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/AGNC",
+      "cusip": "00123Q104",
+      "shares": 166209
+    },
+    {
+      "ticker": "NVDA",
+      "name": "NVIDIA CORPORATION",
+      "value": 1427291,
+      "pct": 0.6,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/NVDA",
+      "cusip": "67066G104",
+      "shares": 6250
+    },
+    {
+      "ticker": "CMI",
+      "name": "CUMMINS INC",
+      "value": 1399825,
+      "pct": 0.5,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/CMI",
+      "cusip": "231021106",
+      "shares": 2710
+    },
+    {
+      "ticker": "RSBA",
+      "name": "TIDAL TRUST II",
+      "value": 1399294,
+      "pct": 0.5,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/RSBA",
+      "cusip": "88636R586",
+      "shares": 70565
+    },
+    {
+      "ticker": "NTSX",
+      "name": "WISDOMTREE TR",
+      "value": 1354975,
+      "pct": 0.5,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/NTSX",
+      "cusip": "97717Y790",
+      "shares": 23182
+    },
+    {
+      "ticker": "ROMO",
+      "name": "STRATEGY SHS",
+      "value": 1275236,
+      "pct": 0.5,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/ROMO",
+      "cusip": "86280R886",
+      "shares": 37335
+    },
+    {
+      "ticker": "SCHR",
+      "name": "SCHWAB STRATEGIC TR",
+      "value": 1197045,
+      "pct": 0.5,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/SCHR",
+      "cusip": "808524854",
+      "shares": 50508
+    },
+    {
+      "ticker": "SPLV",
+      "name": "INVESCO EXCH TRADED FD TR II",
+      "value": 1130229,
+      "pct": 0.4,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/SPLV",
+      "cusip": "46138E354",
+      "shares": 16029
+    },
+    {
+      "ticker": "VXF",
+      "name": "VANGUARD INDEX FDS",
+      "value": 1123138,
+      "pct": 0.4,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/VXF",
+      "cusip": "922908652",
+      "shares": 4849
+    },
+    {
+      "ticker": "IVAL",
+      "name": "EA SERIES TRUST",
+      "value": 1107575,
+      "pct": 0.4,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/IVAL",
+      "cusip": "02072L201",
+      "shares": 30715
+    },
+    {
+      "ticker": "SPDW",
+      "name": "SPDR INDEX SHS FDS",
+      "value": 1048631,
+      "pct": 0.4,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/SPDW",
+      "cusip": "78463X863",
+      "shares": 41333
+    },
+    {
+      "ticker": "IMOM",
+      "name": "EA SERIES TRUST",
+      "value": 1041536,
+      "pct": 0.4,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/IMOM",
+      "cusip": "02072L300",
+      "shares": 25816
+    },
+    {
+      "ticker": "SCHD",
+      "name": "SCHWAB STRATEGIC TR",
+      "value": 961716,
+      "pct": 0.4,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/SCHD",
+      "cusip": "808524797",
+      "shares": 29564
+    },
+    {
+      "ticker": "GOOG",
+      "name": "ALPHABET INC",
+      "value": 944063,
+      "pct": 0.4,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/GOOG",
+      "cusip": "02079K107",
+      "shares": 2771
+    },
+    {
+      "ticker": "IVV",
+      "name": "ISHARES TR",
+      "value": 935869,
+      "pct": 0.4,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/IVV",
+      "cusip": "464287200",
+      "shares": 1222
+    },
+    {
+      "ticker": "RSSX",
+      "name": "TIDAL TRUST II",
+      "value": 897728,
+      "pct": 0.4,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/RSSX",
+      "cusip": "88636V702",
+      "shares": 33348
+    },
+    {
+      "ticker": "USIG",
+      "name": "ISHARES TR",
+      "value": 893215,
+      "pct": 0.3,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/USIG",
+      "cusip": "464288620",
+      "shares": 18337
+    },
+    {
+      "ticker": "EEM",
+      "name": "ISHARES TR",
+      "value": 880053,
+      "pct": 0.3,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/EEM",
+      "cusip": "464287234",
+      "shares": 13176
+    },
+    {
+      "ticker": "META",
+      "name": "META PLATFORMS INC",
+      "value": 867826,
+      "pct": 0.3,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/META",
+      "cusip": "30303M102",
+      "shares": 1197
+    },
+    {
+      "ticker": "JNJ",
+      "name": "JOHNSON & JOHNSON",
+      "value": 828262,
+      "pct": 0.3,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/JNJ",
+      "cusip": "478160104",
+      "shares": 3129
+    },
+    {
+      "ticker": "V",
+      "name": "VISA INC",
+      "value": 798530,
+      "pct": 0.3,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/V",
+      "cusip": "92826C839",
+      "shares": 2222
+    },
+    {
+      "ticker": "XLU",
+      "name": "SELECT SECTOR SPDR TR",
+      "value": 766648,
+      "pct": 0.3,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/XLU",
+      "cusip": "81369Y886",
+      "shares": 19438
+    },
+    {
+      "ticker": "AVGO",
+      "name": "BROADCOM INC",
+      "value": 730690,
+      "pct": 0.3,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/AVGO",
+      "cusip": "11135F101",
+      "shares": 2081
+    },
+    {
+      "ticker": "AMGN",
+      "name": "AMGEN INC",
+      "value": 726265,
+      "pct": 0.3,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/AMGN",
+      "cusip": "031162100",
+      "shares": 1723
+    },
+    {
+      "ticker": "TQQQ",
+      "name": "PROSHARES TR",
+      "value": 699116,
+      "pct": 0.3,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/TQQQ",
+      "cusip": "74347X831",
+      "shares": 8960
+    },
+    {
+      "ticker": "CVX",
+      "name": "CHEVRON CORPORATION",
+      "value": 693058,
+      "pct": 0.3,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/CVX",
+      "cusip": "166764100",
+      "shares": 3394
+    },
+    {
+      "ticker": "DIA",
+      "name": "STATE STR SPDR DOW JONES IND",
+      "value": 682983,
+      "pct": 0.3,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/DIA",
+      "cusip": "78467X109",
+      "shares": 1343
+    },
+    {
+      "ticker": "UDOW",
+      "name": "PROSHARES TR",
+      "value": 662423,
+      "pct": 0.3,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/UDOW",
+      "cusip": "74347X823",
+      "shares": 10521
+    },
+    {
+      "ticker": "BNDX",
+      "name": "VANGUARD CHARLOTTE FDS",
+      "value": 655636,
+      "pct": 0.3,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/BNDX",
+      "cusip": "92203J407",
+      "shares": 13988
+    },
+    {
+      "ticker": "IMCG",
+      "name": "ISHARES TR",
+      "value": 654319,
+      "pct": 0.3,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/IMCG",
+      "cusip": "464288307",
+      "shares": 6969
+    },
+    {
+      "ticker": "TSM",
+      "name": "TAIWAN SEMICONDUCTOR MANUFAC",
+      "value": 640035,
+      "pct": 0.2,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/TSM",
+      "cusip": "874039100",
+      "shares": 1403
+    },
+    {
+      "ticker": "VT",
+      "name": "VANGUARD INTL EQUITY INDEX F",
+      "value": 611866,
+      "pct": 0.2,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/VT",
+      "cusip": "922042742",
+      "shares": 3876
+    },
+    {
+      "ticker": "IWM",
+      "name": "ISHARES TR",
+      "value": 611749,
+      "pct": 0.2,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/IWM",
+      "cusip": "464287655",
+      "shares": 2201
+    },
+    {
+      "ticker": "HALO",
+      "name": "HALOZYME THERAPEUTICS INC",
+      "value": 608922,
+      "pct": 0.2,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/HALO",
+      "cusip": "40637H109",
+      "shares": 5516
+    },
+    {
+      "ticker": "VCLT",
+      "name": "VANGUARD SCOTTSDALE FDS",
+      "value": 565214,
+      "pct": 0.2,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/VCLT",
+      "cusip": "92206C813",
+      "shares": 8251
+    },
+    {
+      "ticker": "JPM",
+      "name": "JPMORGAN CHASE & CO",
+      "value": 564324,
+      "pct": 0.2,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/JPM",
+      "cusip": "46625H100",
+      "shares": 1706
+    },
+    {
+      "ticker": "MA",
+      "name": "MASTERCARD INCORPORATED",
+      "value": 542004,
+      "pct": 0.2,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/MA",
+      "cusip": "57636Q104",
+      "shares": 983
+    },
+    {
+      "ticker": "IBM",
+      "name": "INTERNATIONAL BUSINESS MACHS",
+      "value": 530998,
+      "pct": 0.2,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/IBM",
+      "cusip": "459200101",
+      "shares": 2414
+    },
+    {
+      "ticker": "BMY",
+      "name": "BRISTOL-MYERS SQUIBB CO",
+      "value": 525659,
+      "pct": 0.2,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/BMY",
+      "cusip": "110122108",
+      "shares": 8424
+    },
+    {
+      "ticker": "CEG",
+      "name": "CONSTELLATION ENERGY CORP",
+      "value": 524037,
+      "pct": 0.2,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/CEG",
+      "cusip": "21037T109",
+      "shares": 2063
+    },
+    {
+      "ticker": "PM",
+      "name": "PHILIP MORRIS INTL INC",
+      "value": 516598,
+      "pct": 0.2,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/PM",
+      "cusip": "718172109",
+      "shares": 2707
+    },
+    {
+      "ticker": "WMT",
+      "name": "WALMART INC",
+      "value": 509086,
+      "pct": 0.2,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/WMT",
+      "cusip": "931142103",
+      "shares": 4899
+    },
+    {
+      "ticker": "ALL",
+      "name": "ALLSTATE CORP",
+      "value": 498043,
+      "pct": 0.2,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/ALL",
+      "cusip": "020002101",
+      "shares": 2245
+    },
+    {
+      "ticker": "SLV",
+      "name": "ISHARES SILVER TR",
+      "value": 487865,
+      "pct": 0.2,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/SLV",
+      "cusip": "46428Q109",
+      "shares": 8950
+    },
+    {
+      "ticker": "COST",
+      "name": "COSTCO WHOLESALE CORPORATION",
+      "value": 487219,
+      "pct": 0.2,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/COST",
+      "cusip": "22160K105",
+      "shares": 535
+    },
+    {
+      "ticker": "AVEM",
+      "name": "AMERICAN CENTY ETF TR",
+      "value": 485910,
+      "pct": 0.2,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/AVEM",
+      "cusip": "025072604",
+      "shares": 5168
+    },
+    {
+      "ticker": "NKE",
+      "name": "NIKE INC",
+      "value": 474643,
+      "pct": 0.2,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/NKE",
+      "cusip": "654106103",
+      "shares": 13408
+    },
+    {
+      "ticker": "TTE",
+      "name": "TOTALENERGIES SE",
+      "value": 455801,
+      "pct": 0.2,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/TTE",
+      "cusip": "F92124100",
+      "shares": 5331
+    },
+    {
+      "ticker": "MAIN",
+      "name": "MAIN STR CAP CORP",
+      "value": 453021,
+      "pct": 0.2,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/MAIN",
+      "cusip": "56035L104",
+      "shares": 8229
+    },
+    {
+      "ticker": "PG",
+      "name": "PROCTER & GAMBLE CO",
+      "value": 451804,
+      "pct": 0.2,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/PG",
+      "cusip": "742718109",
+      "shares": 3110
+    },
+    {
+      "ticker": "CAT",
+      "name": "CATERPILLAR INC",
+      "value": 434583,
+      "pct": 0.2,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/CAT",
+      "cusip": "149123101",
+      "shares": 536
+    },
+    {
+      "ticker": "VUG",
+      "name": "VANGUARD INDEX FDS",
+      "value": 430186,
+      "pct": 0.2,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/VUG",
+      "cusip": "922908736",
+      "shares": 4774
+    },
+    {
+      "ticker": "TOST",
+      "name": "TOAST INC",
+      "value": 426153,
+      "pct": 0.2,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/TOST",
+      "cusip": "888787108",
+      "shares": 14700
+    },
+    {
+      "ticker": "RSSB",
+      "name": "TIDAL TRUST II",
+      "value": 421883,
+      "pct": 0.2,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/RSSB",
+      "cusip": "88636J204",
+      "shares": 14212
+    },
+    {
+      "ticker": "VEU",
+      "name": "VANGUARD INTL EQUITY INDEX F",
+      "value": 420447,
+      "pct": 0.2,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/VEU",
+      "cusip": "922042775",
+      "shares": 5067
+    },
+    {
+      "ticker": "ASML",
+      "name": "ASML HLDG NV",
+      "value": 416684,
+      "pct": 0.2,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/ASML",
+      "cusip": "N07059210",
+      "shares": 230
+    },
+    {
+      "ticker": "BIL",
+      "name": "SPDR SERIES TRUST",
+      "value": 400307,
+      "pct": 0.2,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/BIL",
+      "cusip": "78468R663",
+      "shares": 4368
+    },
+    {
+      "ticker": "PEP",
+      "name": "PEPSICO INC",
+      "value": 399295,
+      "pct": 0.2,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/PEP",
+      "cusip": "713448108",
+      "shares": 3151
+    },
+    {
+      "ticker": "FCX",
+      "name": "FREEPORT MCMORAN INC",
+      "value": 399000,
+      "pct": 0.2,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/FCX",
+      "cusip": "35671D857",
+      "shares": 5700
+    },
+    {
+      "ticker": "IJR",
+      "name": "ISHARES TR",
+      "value": 393442,
+      "pct": 0.2,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/IJR",
+      "cusip": "464287804",
+      "shares": 2892
+    },
+    {
+      "ticker": "DBC",
+      "name": "INVESCO DB COMMDY INDX TRCK",
+      "value": 391587,
+      "pct": 0.2,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/DBC",
+      "cusip": "46138B103",
+      "shares": 12116
+    },
+    {
+      "ticker": "VTV",
+      "name": "VANGUARD INDEX FDS",
+      "value": 381956,
+      "pct": 0.1,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/VTV",
+      "cusip": "922908744",
+      "shares": 1768
+    },
+    {
+      "ticker": "VZ",
+      "name": "VERIZON COMMUNICATIONS INC",
+      "value": 373393,
+      "pct": 0.1,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/VZ",
+      "cusip": "92343V104",
+      "shares": 8140
+    },
+    {
+      "ticker": "SHV",
+      "name": "ISHARES TR",
+      "value": 370455,
+      "pct": 0.1,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/SHV",
+      "cusip": "464288679",
+      "shares": 3358
+    },
+    {
+      "ticker": "ED",
+      "name": "CONSOLIDATED EDISON INC",
+      "value": 369507,
+      "pct": 0.1,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/ED",
+      "cusip": "209115104",
+      "shares": 3615
+    },
+    {
+      "ticker": "UTG",
+      "name": "REAVES UTIL INCOME FD",
+      "value": 357963,
+      "pct": 0.1,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/UTG",
+      "cusip": "756158101",
+      "shares": 10421
+    },
+    {
+      "ticker": "GOOGL",
+      "name": "ALPHABET INC",
+      "value": 356159,
+      "pct": 0.1,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/GOOGL",
+      "cusip": "02079K305",
+      "shares": 1035
+    },
+    {
+      "ticker": "WMB",
+      "name": "WILLIAMS COS INC",
+      "value": 355901,
+      "pct": 0.1,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/WMB",
+      "cusip": "969457100",
+      "shares": 5236
+    },
+    {
+      "ticker": "HD",
+      "name": "HOME DEPOT INC",
+      "value": 353585,
+      "pct": 0.1,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/HD",
+      "cusip": "437076102",
+      "shares": 1243
+    },
+    {
+      "ticker": "GEV",
+      "name": "GE VERNOVA INC",
+      "value": 353582,
+      "pct": 0.1,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/GEV",
+      "cusip": "36828A101",
+      "shares": 372
+    },
+    {
+      "ticker": "AEP",
+      "name": "AMERICAN ELEC PWR CO INC",
+      "value": 352723,
+      "pct": 0.1,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/AEP",
+      "cusip": "025537101",
+      "shares": 2973
+    },
+    {
+      "ticker": "CB",
+      "name": "CHUBB LIMITED",
+      "value": 352191,
+      "pct": 0.1,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/CB",
+      "cusip": "H1467J104",
+      "shares": 1083
+    },
+    {
+      "ticker": "SPDW",
+      "name": "SPDR INDEX SHS FDS",
+      "value": 350455,
+      "pct": 0.1,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/SPDW",
+      "cusip": "78463X889",
+      "shares": 6980
+    },
+    {
+      "ticker": "SPGI",
+      "name": "S&P GLOBAL INC",
+      "value": 349442,
+      "pct": 0.1,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/SPGI",
+      "cusip": "78409V104",
+      "shares": 886
+    },
+    {
+      "ticker": "QLTY",
+      "name": "GMO ETF TRUST",
+      "value": 344535,
+      "pct": 0.1,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/QLTY",
+      "cusip": "90139K100",
+      "shares": 8048
+    },
+    {
+      "ticker": "ORCL",
+      "name": "ORACLE CORP",
+      "value": 342071,
+      "pct": 0.1,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/ORCL",
+      "cusip": "68389X105",
+      "shares": 2491
+    },
+    {
+      "ticker": "GS",
+      "name": "GOLDMAN SACHS GROUP INC",
+      "value": 341236,
+      "pct": 0.1,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/GS",
+      "cusip": "38141G104",
+      "shares": 379
+    },
+    {
+      "ticker": "GSK",
+      "name": "GSK PLC",
+      "value": 334300,
+      "pct": 0.1,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/GSK",
+      "cusip": "37733W204",
+      "shares": 6940
+    },
+    {
+      "ticker": "EQX",
+      "name": "EQUINOX GOLD CORP",
+      "value": 330323,
+      "pct": 0.1,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/EQX",
+      "cusip": "29446Y502",
+      "shares": 29732
+    },
+    {
+      "ticker": "GLDM",
+      "name": "WORLD GOLD TR",
+      "value": 329744,
+      "pct": 0.1,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/GLDM",
+      "cusip": "98149E303",
+      "shares": 4012
+    },
+    {
+      "ticker": "MCO",
+      "name": "MOODYS CORP",
+      "value": 327815,
+      "pct": 0.1,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/MCO",
+      "cusip": "615369105",
+      "shares": 722
+    },
+    {
+      "ticker": "BX",
+      "name": "BLACKSTONE INC",
+      "value": 327793,
+      "pct": 0.1,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/BX",
+      "cusip": "09260D107",
+      "shares": 2924
+    },
+    {
+      "ticker": "EWJ",
+      "name": "ISHARES INC",
+      "value": 327432,
+      "pct": 0.1,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/EWJ",
+      "cusip": "46434G822",
+      "shares": 3360
+    },
+    {
+      "ticker": "NOK",
+      "name": "NOKIA CORP",
+      "value": 318903,
+      "pct": 0.1,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/NOK",
+      "cusip": "654902204",
+      "shares": 31450
+    },
+    {
+      "ticker": "KO",
+      "name": "COCA COLA CO",
+      "value": 316188,
+      "pct": 0.1,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/KO",
+      "cusip": "191216100",
+      "shares": 3673
+    },
+    {
+      "ticker": "LRCX",
+      "name": "LAM RESEARCH CORP",
+      "value": 314713,
+      "pct": 0.1,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/LRCX",
+      "cusip": "512807306",
+      "shares": 958
+    },
+    {
+      "ticker": "LMT",
+      "name": "LOCKHEED MARTIN CORP",
+      "value": 310787,
+      "pct": 0.1,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/LMT",
+      "cusip": "539830109",
+      "shares": 610
+    },
+    {
+      "ticker": "SWK",
+      "name": "STANLEY BLACK & DECKER INC",
+      "value": 305193,
+      "pct": 0.1,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/SWK",
+      "cusip": "854502101",
+      "shares": 3445
+    },
+    {
+      "ticker": "CRDO",
+      "name": "CREDO TECHNOLOGY GROUP HOLDI",
+      "value": 294522,
+      "pct": 0.1,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/CRDO",
+      "cusip": "G25457105",
+      "shares": 1512
+    },
+    {
+      "ticker": "SCHG",
+      "name": "SCHWAB STRATEGIC TR",
+      "value": 294461,
+      "pct": 0.1,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/SCHG",
+      "cusip": "808524300",
+      "shares": 8195
+    },
+    {
+      "ticker": "XLRE",
+      "name": "SELECT SECTOR SPDR TR",
+      "value": 294125,
+      "pct": 0.1,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/XLRE",
+      "cusip": "81369Y860",
+      "shares": 7190
+    },
+    {
+      "ticker": "RTX",
+      "name": "RTX CORPORATION",
+      "value": 292584,
+      "pct": 0.1,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/RTX",
+      "cusip": "75513E101",
+      "shares": 1576
+    },
+    {
+      "ticker": "BRKB",
+      "name": "BERKSHIRE HATHAWAY INC DEL",
+      "value": 291301,
+      "pct": 0.1,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/BRKB",
+      "cusip": "084670702",
+      "shares": 585
+    },
+    {
+      "ticker": "AIZ",
+      "name": "ASSURANT INC",
+      "value": 289489,
+      "pct": 0.1,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/AIZ",
+      "cusip": "04621X108",
+      "shares": 1099
+    },
+    {
+      "ticker": "MAGS",
+      "name": "LISTED FDS TR",
+      "value": 283176,
+      "pct": 0.1,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/MAGS",
+      "cusip": "53656G498",
+      "shares": 3950
+    },
+    {
+      "ticker": "TD",
+      "name": "TORONTO DOMINION BK ONT",
+      "value": 276901,
+      "pct": 0.1,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/TD",
+      "cusip": "891160509",
+      "shares": 2356
+    },
+    {
+      "ticker": "TSCO",
+      "name": "TRACTOR SUPPLY CO",
+      "value": 274607,
+      "pct": 0.1,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/TSCO",
+      "cusip": "892356106",
+      "shares": 8776
+    },
+    {
+      "ticker": "XLY",
+      "name": "SELECT SECTOR SPDR TR",
+      "value": 274277,
+      "pct": 0.1,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/XLY",
+      "cusip": "81369Y407",
+      "shares": 2520
+    },
+    {
+      "ticker": "TLT",
+      "name": "ISHARES TR",
+      "value": 269741,
+      "pct": 0.1,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/TLT",
+      "cusip": "464287432",
+      "shares": 3468
+    },
+    {
+      "ticker": "MUB",
+      "name": "ISHARES TR",
+      "value": 265893,
+      "pct": 0.1,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/MUB",
+      "cusip": "464288414",
+      "shares": 2630
+    },
+    {
+      "ticker": "DY",
+      "name": "DYCOM INDS INC",
+      "value": 259393,
+      "pct": 0.1,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/DY",
+      "cusip": "267475101",
+      "shares": 964
+    },
+    {
+      "ticker": "MRK",
+      "name": "MERCK & CO INC",
+      "value": 254634,
+      "pct": 0.1,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/MRK",
+      "cusip": "58933Y105",
+      "shares": 1752
+    },
+    {
+      "ticker": "CZNC",
+      "name": "CITIZENS & NORTHN CORP",
+      "value": 251876,
+      "pct": 0.1,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/CZNC",
+      "cusip": "172922106",
+      "shares": 10067
+    },
+    {
+      "ticker": "GE",
+      "name": "GE AEROSPACE",
+      "value": 246397,
+      "pct": 0.1,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/GE",
+      "cusip": "369604301",
+      "shares": 789
+    },
+    {
+      "ticker": "TIP",
+      "name": "ISHARES TR",
+      "value": 244702,
+      "pct": 0.1,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/TIP",
+      "cusip": "464287176",
+      "shares": 2352
+    },
+    {
+      "ticker": "SHYD",
+      "name": "VANECK ETF TRUST",
+      "value": 244408,
+      "pct": 0.1,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/SHYD",
+      "cusip": "92189F387",
+      "shares": 11150
+    },
+    {
+      "ticker": "DVY",
+      "name": "ISHARES TR",
+      "value": 243464,
+      "pct": 0.1,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/DVY",
+      "cusip": "464287168",
+      "shares": 1601
+    },
+    {
+      "ticker": "LOW",
+      "name": "LOWES COS INC",
+      "value": 241256,
+      "pct": 0.1,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/LOW",
+      "cusip": "548661107",
+      "shares": 1309
+    },
+    {
+      "ticker": "MCD",
+      "name": "MCDONALDS CORP",
+      "value": 240639,
+      "pct": 0.1,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/MCD",
+      "cusip": "580135101",
+      "shares": 1042
+    },
+    {
+      "ticker": "PRU",
+      "name": "PRUDENTIAL FINL INC",
+      "value": 235957,
+      "pct": 0.1,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/PRU",
+      "cusip": "744320102",
+      "shares": 2077
+    },
+    {
+      "ticker": "74347X500",
+      "name": "PROSHARES TR",
+      "value": 235631,
+      "pct": 0.1,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/74347X500",
+      "cusip": "74347X500",
+      "shares": 3302
+    },
+    {
+      "ticker": "TSLA",
+      "name": "TESLA INC",
+      "value": 232401,
+      "pct": 0.1,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/TSLA",
+      "cusip": "88160R101",
+      "shares": 655
+    },
+    {
+      "ticker": "COR",
+      "name": "CENCORA INC",
+      "value": 225118,
+      "pct": 0.1,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/COR",
+      "cusip": "03073E105",
+      "shares": 750
+    },
+    {
+      "ticker": "IWV",
+      "name": "ISHARES TR",
+      "value": 223794,
+      "pct": 0.1,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/IWV",
+      "cusip": "464287689",
+      "shares": 518
+    },
+    {
+      "ticker": "BRC",
+      "name": "BRADY CORP",
+      "value": 222082,
+      "pct": 0.1,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/BRC",
+      "cusip": "104674106",
+      "shares": 2660
+    },
+    {
+      "ticker": "JSMD",
+      "name": "JANUS DETROIT STR TR",
+      "value": 221449,
+      "pct": 0.1,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/JSMD",
+      "cusip": "47103U209",
+      "shares": 2480
+    },
+    {
+      "ticker": "INOD",
+      "name": "INNODATA INC",
+      "value": 212273,
+      "pct": 0.1,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/INOD",
+      "cusip": "457642205",
+      "shares": 3228
+    },
+    {
+      "ticker": "UPRO",
+      "name": "PROSHARES TR",
+      "value": 211490,
+      "pct": 0.1,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/UPRO",
+      "cusip": "74347X864",
+      "shares": 1439
+    },
+    {
+      "ticker": "BAC",
+      "name": "BANK OF AMER CORP",
+      "value": 211203,
+      "pct": 0.1,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/BAC",
+      "cusip": "060505104",
+      "shares": 3880
+    },
+    {
+      "ticker": "WFC",
+      "name": "WELLS FARGO & CO",
+      "value": 210840,
+      "pct": 0.1,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/WFC",
+      "cusip": "949746101",
+      "shares": 2634
+    },
+    {
+      "ticker": "VOT",
+      "name": "VANGUARD INDEX FDS",
+      "value": 208429,
+      "pct": 0.1,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/VOT",
+      "cusip": "922908538",
+      "shares": 714
+    },
+    {
+      "ticker": "CTRE",
+      "name": "CARETRUST REIT INC",
+      "value": 205428,
+      "pct": 0.1,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/CTRE",
+      "cusip": "14174T107",
+      "shares": 5616
+    },
+    {
+      "ticker": "PEG",
+      "name": "PUBLIC SVC ENTERPRISE GROUP",
+      "value": 202020,
+      "pct": 0.1,
+      "firm": "Innova Wealth Partners",
+      "firmIndex": 15,
+      "link": "https://www.perplexity.ai/finance/PEG",
+      "cusip": "744573106",
+      "shares": 3000
+    }
+  ],
+  "previous": {
+    "period": "2026-06-30",
+    "total": 244356627,
+    "holdings": {
+      "464287457": {
+        "ticker": "SHY",
+        "value": 15823218,
+        "pct": 6.5,
+        "shares": 192708
+      },
+      "02072L565": {
+        "ticker": "BOXX",
+        "value": 10640718,
+        "pct": 4.4,
+        "shares": 90876
+      },
+      "47103U845": {
+        "ticker": "JAAA",
+        "value": 10086598,
+        "pct": 4.1,
+        "shares": 199774
+      },
+      "78462F103": {
+        "ticker": "SPY",
+        "value": 9308946,
+        "pct": 3.8,
+        "shares": 12466
+      },
+      "88636J816": {
+        "ticker": "RSST",
+        "value": 7736110,
+        "pct": 3.2,
+        "shares": 236651
+      },
+      "464287564": {
+        "ticker": "ICF",
+        "value": 7561913,
+        "pct": 3.1,
+        "shares": 111813
+      },
+      "464287226": {
+        "ticker": "AGG",
+        "value": 6591420,
+        "pct": 2.7,
+        "shares": 66593
+      },
+      "53700T827": {
+        "ticker": "DBMF",
+        "value": 6318604,
+        "pct": 2.6,
+        "shares": 206423
+      },
+      "88636J345": {
+        "ticker": "RSSY",
+        "value": 6293815,
+        "pct": 2.6,
+        "shares": 246565
+      },
+      "81369Y605": {
+        "ticker": "XLF",
+        "value": 4994415,
+        "pct": 2.0,
+        "shares": 93162
+      },
+      "88636J105": {
+        "ticker": "RSBT",
+        "value": 4666114,
+        "pct": 1.9,
+        "shares": 245069
+      },
+      "81369Y803": {
+        "ticker": "XLK",
+        "value": 4606778,
+        "pct": 1.9,
+        "shares": 24180
+      },
+      "46090E103": {
+        "ticker": "QQQ",
+        "value": 4598229,
+        "pct": 1.9,
+        "shares": 6244
+      },
+      "81369Y886": {
+        "ticker": "XLU",
+        "value": 4413071,
+        "pct": 1.8,
+        "shares": 97333
+      },
+      "922908363": {
+        "ticker": "VOO",
+        "value": 4331617,
+        "pct": 1.8,
+        "shares": 6307
+      },
+      "81369Y704": {
+        "ticker": "XLI",
+        "value": 4248621,
+        "pct": 1.7,
+        "shares": 22937
+      },
+      "46090F100": {
+        "ticker": "PDBC",
+        "value": 4033742,
+        "pct": 1.7,
+        "shares": 254014
+      },
+      "81369Y506": {
+        "ticker": "XLE",
+        "value": 3947985,
+        "pct": 1.6,
+        "shares": 74336
+      },
+      "74347R107": {
+        "ticker": "SSO",
+        "value": 3902160,
+        "pct": 1.6,
+        "shares": 57913
+      },
+      "81369Y209": {
+        "ticker": "XLV",
+        "value": 3889709,
+        "pct": 1.6,
+        "shares": 24516
+      },
+      "921943858": {
+        "ticker": "VEA",
+        "value": 3769211,
+        "pct": 1.5,
+        "shares": 52901
+      },
+      "81369Y100": {
+        "ticker": "XLB",
+        "value": 3737377,
+        "pct": 1.5,
+        "shares": 73527
+      },
+      "81369Y308": {
+        "ticker": "XLP",
+        "value": 3731678,
+        "pct": 1.5,
+        "shares": 44922
+      },
+      "921908844": {
+        "ticker": "VIG",
+        "value": 3505288,
+        "pct": 1.4,
+        "shares": 14814
+      },
+      "922908769": {
+        "ticker": "VTI",
+        "value": 2775317,
+        "pct": 1.1,
+        "shares": 7500
+      },
+      "037833100": {
+        "ticker": "AAPL",
+        "value": 2593912,
+        "pct": 1.1,
+        "shares": 8964
+      },
+      "594918104": {
+        "ticker": "MSFT",
+        "value": 2564181,
+        "pct": 1.0,
+        "shares": 6874
+      },
+      "922042858": {
+        "ticker": "VWO",
+        "value": 2170361,
+        "pct": 0.9,
+        "shares": 36361
+      },
+      "46137V167": {
+        "ticker": "RZV",
+        "value": 2141245,
+        "pct": 0.9,
+        "shares": 14365
+      },
+      "78463V107": {
+        "ticker": "GLD",
+        "value": 2100871,
+        "pct": 0.9,
+        "shares": 5703
+      },
+      "532457108": {
+        "ticker": "LLY",
+        "value": 2091806,
+        "pct": 0.9,
+        "shares": 1744
+      },
+      "92891H101": {
+        "ticker": "SVIX",
+        "value": 2076113,
+        "pct": 0.8,
+        "shares": 87305
+      },
+      "88636J352": {
+        "ticker": "RSBY",
+        "value": 1977231,
+        "pct": 0.8,
+        "shares": 107167
+      },
+      "921932703": {
+        "ticker": "VOOV",
+        "value": 1944746,
+        "pct": 0.8,
+        "shares": 8872
+      },
+      "231021106": {
+        "ticker": "CMI",
+        "value": 1929946,
+        "pct": 0.8,
+        "shares": 2706
+      },
+      "00123Q104": {
+        "ticker": "AGNC",
+        "value": 1757559,
+        "pct": 0.7,
+        "shares": 161244
+      },
+      "74347R206": {
+        "ticker": "QLD",
+        "value": 1751569,
+        "pct": 0.7,
+        "shares": 18102
+      },
+      "02072L409": {
+        "ticker": "QMOM",
+        "value": 1658170,
+        "pct": 0.7,
+        "shares": 21061
+      },
+      "464287234": {
+        "ticker": "EEM",
+        "value": 1587264,
+        "pct": 0.6,
+        "shares": 23202
+      },
+      "00287Y109": {
+        "ticker": "ABBV",
+        "value": 1554111,
+        "pct": 0.6,
+        "shares": 6176
+      },
+      "02072L102": {
+        "ticker": "QVAL",
+        "value": 1548257,
+        "pct": 0.6,
+        "shares": 27922
+      },
+      "464287465": {
+        "ticker": "EFA",
+        "value": 1475786,
+        "pct": 0.6,
+        "shares": 14207
+      },
+      "464288877": {
+        "ticker": "EFV",
+        "value": 1469051,
+        "pct": 0.6,
+        "shares": 19191
+      },
+      "023135106": {
+        "ticker": "AMZN",
+        "value": 1456696,
+        "pct": 0.6,
+        "shares": 6112
+      },
+      "46137V357": {
+        "ticker": "RSP",
+        "value": 1417820,
+        "pct": 0.6,
+        "shares": 6664
+      },
+      "88636R586": {
+        "ticker": "RSBA",
+        "value": 1378181,
+        "pct": 0.6,
+        "shares": 65464
+      },
+      "97717Y790": {
+        "ticker": "NTSX",
+        "value": 1368139,
+        "pct": 0.6,
+        "shares": 23169
+      },
+      "46434G822": {
+        "ticker": "EWJ",
+        "value": 1362735,
+        "pct": 0.6,
+        "shares": 14611
+      },
+      "30231G102": {
+        "ticker": "XOM",
+        "value": 1308804,
+        "pct": 0.5,
+        "shares": 9573
+      },
+      "808524201": {
+        "ticker": "SCHX",
+        "value": 1292955,
+        "pct": 0.5,
+        "shares": 43933
+      },
+      "86280R886": {
+        "ticker": "ROMO",
+        "value": 1269068,
+        "pct": 0.5,
+        "shares": 37596
+      },
+      "88636Y839": {
+        "ticker": "88636Y839",
+        "value": 1225602,
+        "pct": 0.5,
+        "shares": 59611
+      },
+      "921909768": {
+        "ticker": "VXUS",
+        "value": 1161013,
+        "pct": 0.5,
+        "shares": 13581
+      },
+      "67066G104": {
+        "ticker": "NVDA",
+        "value": 1143078,
+        "pct": 0.5,
+        "shares": 5713
+      },
+      "02072L300": {
+        "ticker": "IMOM",
+        "value": 984160,
+        "pct": 0.4,
+        "shares": 22742
+      },
+      "46138E354": {
+        "ticker": "SPLV",
+        "value": 975926,
+        "pct": 0.4,
+        "shares": 13030
+      },
+      "02079K107": {
+        "ticker": "GOOG",
+        "value": 957028,
+        "pct": 0.4,
+        "shares": 2709
+      },
+      "808524854": {
+        "ticker": "SCHR",
+        "value": 931014,
+        "pct": 0.4,
+        "shares": 37754
+      },
+      "464287200": {
+        "ticker": "IVV",
+        "value": 915144,
+        "pct": 0.4,
+        "shares": 1222
+      },
+      "02072L607": {
+        "ticker": "FRDM",
+        "value": 906762,
+        "pct": 0.4,
+        "shares": 12438
+      },
+      "02072L201": {
+        "ticker": "IVAL",
+        "value": 890567,
+        "pct": 0.4,
+        "shares": 26139
+      },
+      "88636V702": {
+        "ticker": "RSSX",
+        "value": 831095,
+        "pct": 0.3,
+        "shares": 36166
+      },
+      "74347X831": {
+        "ticker": "TQQQ",
+        "value": 806096,
+        "pct": 0.3,
+        "shares": 9952
+      },
+      "478160104": {
+        "ticker": "JNJ",
+        "value": 793549,
+        "pct": 0.3,
+        "shares": 3125
+      },
+      "11135F101": {
+        "ticker": "AVGO",
+        "value": 789512,
+        "pct": 0.3,
+        "shares": 2090
+      },
+      "922042874": {
+        "ticker": "VGK",
+        "value": 775433,
+        "pct": 0.3,
+        "shares": 8758
+      },
+      "53656G498": {
+        "ticker": "MAGS",
+        "value": 733020,
+        "pct": 0.3,
+        "shares": 11400
+      },
+      "74347X823": {
+        "ticker": "UDOW",
+        "value": 730319,
+        "pct": 0.3,
+        "shares": 10420
+      },
+      "464288620": {
+        "ticker": "USIG",
+        "value": 703545,
+        "pct": 0.3,
+        "shares": 13717
+      },
+      "459200101": {
+        "ticker": "IBM",
+        "value": 677222,
+        "pct": 0.3,
+        "shares": 2408
+      },
+      "30303M102": {
+        "ticker": "META",
+        "value": 676218,
+        "pct": 0.3,
+        "shares": 1200
+      },
+      "874039100": {
+        "ticker": "TSM",
+        "value": 637556,
+        "pct": 0.3,
+        "shares": 1335
+      },
+      "92826C839": {
+        "ticker": "V",
+        "value": 629670,
+        "pct": 0.3,
+        "shares": 1835
+      },
+      "78467X109": {
+        "ticker": "DIA",
+        "value": 621644,
+        "pct": 0.3,
+        "shares": 1190
+      },
+      "031162100": {
+        "ticker": "AMGN",
+        "value": 608469,
+        "pct": 0.2,
+        "shares": 1680
+      },
+      "464287655": {
+        "ticker": "IWM",
+        "value": 606657,
+        "pct": 0.2,
+        "shares": 2019
+      },
+      "742718109": {
+        "ticker": "PG",
+        "value": 584312,
+        "pct": 0.2,
+        "shares": 3985
+      },
+      "464288307": {
+        "ticker": "IMCG",
+        "value": 583116,
+        "pct": 0.2,
+        "shares": 5932
+      },
+      "92206C813": {
+        "ticker": "VCLT",
+        "value": 578780,
+        "pct": 0.2,
+        "shares": 7691
+      },
+      "149123101": {
+        "ticker": "CAT",
+        "value": 572916,
+        "pct": 0.2,
+        "shares": 538
+      },
+      "808524797": {
+        "ticker": "SCHD",
+        "value": 567534,
+        "pct": 0.2,
+        "shares": 17898
+      },
+      "166764100": {
+        "ticker": "CVX",
+        "value": 563490,
+        "pct": 0.2,
+        "shares": 3399
+      },
+      "46625H100": {
+        "ticker": "JPM",
+        "value": 562090,
+        "pct": 0.2,
+        "shares": 1717
+      },
+      "21037T109": {
+        "ticker": "CEG",
+        "value": 512043,
+        "pct": 0.2,
+        "shares": 2062
+      },
+      "922042742": {
+        "ticker": "VT",
+        "value": 501548,
+        "pct": 0.2,
+        "shares": 3196
+      },
+      "22160K105": {
+        "ticker": "COST",
+        "value": 499667,
+        "pct": 0.2,
+        "shares": 534
+      },
+      "718172109": {
+        "ticker": "PM",
+        "value": 494759,
+        "pct": 0.2,
+        "shares": 2735
+      },
+      "931142103": {
+        "ticker": "WMT",
+        "value": 489331,
+        "pct": 0.2,
+        "shares": 4320
+      },
+      "267475101": {
+        "ticker": "DY",
+        "value": 487389,
+        "pct": 0.2,
+        "shares": 964
+      },
+      "464287440": {
+        "ticker": "IEF",
+        "value": 485674,
+        "pct": 0.2,
+        "shares": 5136
+      },
+      "110122108": {
+        "ticker": "BMY",
+        "value": 474722,
+        "pct": 0.2,
+        "shares": 8239
+      },
+      "88636J204": {
+        "ticker": "RSSB",
+        "value": 437161,
+        "pct": 0.2,
+        "shares": 14212
+      },
+      "81369Y852": {
+        "ticker": "XLC",
+        "value": 434626,
+        "pct": 0.2,
+        "shares": 4057
+      },
+      "464287804": {
+        "ticker": "IJR",
+        "value": 428920,
+        "pct": 0.2,
+        "shares": 2892
+      },
+      "N07059210": {
+        "ticker": "ASML",
+        "value": 427730,
+        "pct": 0.2,
+        "shares": 215
+      },
+      "57636Q104": {
+        "ticker": "MA",
+        "value": 426948,
+        "pct": 0.2,
+        "shares": 831
+      },
+      "46428Q109": {
+        "ticker": "SLV",
+        "value": 425354,
+        "pct": 0.2,
+        "shares": 7955
+      },
+      "922042775": {
+        "ticker": "VEU",
+        "value": 424350,
+        "pct": 0.2,
+        "shares": 5067
+      },
+      "713448108": {
+        "ticker": "PEP",
+        "value": 422990,
+        "pct": 0.2,
+        "shares": 3124
+      },
+      "56035L104": {
+        "ticker": "MAIN",
+        "value": 419272,
+        "pct": 0.2,
+        "shares": 8082
+      },
+      "512807306": {
+        "ticker": "LRCX",
+        "value": 415130,
+        "pct": 0.2,
+        "shares": 958
+      },
+      "40637H109": {
+        "ticker": "HALO",
+        "value": 414127,
+        "pct": 0.2,
+        "shares": 5291
+      },
+      "922908736": {
+        "ticker": "VUG",
+        "value": 410888,
+        "pct": 0.2,
+        "shares": 4770
+      },
+      "756158101": {
+        "ticker": "UTG",
+        "value": 405870,
+        "pct": 0.2,
+        "shares": 9967
+      },
+      "G25457105": {
+        "ticker": "CRDO",
+        "value": 403030,
+        "pct": 0.2,
+        "shares": 1482
+      },
+      "020002101": {
+        "ticker": "ALL",
+        "value": 401878,
+        "pct": 0.2,
+        "shares": 1689
+      },
+      "025537101": {
+        "ticker": "AEP",
+        "value": 400788,
+        "pct": 0.2,
+        "shares": 2930
+      },
+      "209115104": {
+        "ticker": "ED",
+        "value": 397135,
+        "pct": 0.2,
+        "shares": 3590
+      },
+      "922908652": {
+        "ticker": "VXF",
+        "value": 389875,
+        "pct": 0.2,
+        "shares": 1584
+      },
+      "969457100": {
+        "ticker": "WMB",
+        "value": 389194,
+        "pct": 0.2,
+        "shares": 5235
+      },
+      "922908744": {
+        "ticker": "VTV",
+        "value": 387946,
+        "pct": 0.2,
+        "shares": 1780
+      },
+      "38141G104": {
+        "ticker": "GS",
+        "value": 386343,
+        "pct": 0.2,
+        "shares": 382
+      },
+      "F92124100": {
+        "ticker": "TTE",
+        "value": 372237,
+        "pct": 0.2,
+        "shares": 4787
+      },
+      "437076102": {
+        "ticker": "HD",
+        "value": 370865,
+        "pct": 0.2,
+        "shares": 1052
+      },
+      "464288679": {
+        "ticker": "SHV",
+        "value": 370555,
+        "pct": 0.2,
+        "shares": 3358
+      },
+      "H1467J104": {
+        "ticker": "CB",
+        "value": 365448,
+        "pct": 0.1,
+        "shares": 1073
+      },
+      "36828A101": {
+        "ticker": "GEV",
+        "value": 364207,
+        "pct": 0.1,
+        "shares": 310
+      },
+      "37733W204": {
+        "ticker": "GSK",
+        "value": 363795,
+        "pct": 0.1,
+        "shares": 6940
+      },
+      "68389X105": {
+        "ticker": "ORCL",
+        "value": 363443,
+        "pct": 0.1,
+        "shares": 2480
+      },
+      "02079K305": {
+        "ticker": "GOOGL",
+        "value": 352035,
+        "pct": 0.1,
+        "shares": 985
+      },
+      "78463X889": {
+        "ticker": "SPDW",
+        "value": 350380,
+        "pct": 0.1,
+        "shares": 6953
+      },
+      "92343V104": {
+        "ticker": "VZ",
+        "value": 348178,
+        "pct": 0.1,
+        "shares": 8223
+      },
+      "35671D857": {
+        "ticker": "FCX",
+        "value": 346398,
+        "pct": 0.1,
+        "shares": 5508
+      },
+      "81369Y407": {
+        "ticker": "XLY",
+        "value": 344100,
+        "pct": 0.1,
+        "shares": 2934
+      },
+      "09260D107": {
+        "ticker": "BX",
+        "value": 343869,
+        "pct": 0.1,
+        "shares": 2922
+      },
+      "78468R663": {
+        "ticker": "BIL",
+        "value": 343136,
+        "pct": 0.1,
+        "shares": 3744
+      },
+      "78409V104": {
+        "ticker": "SPGI",
+        "value": 342870,
+        "pct": 0.1,
+        "shares": 842
+      },
+      "92203J407": {
+        "ticker": "BNDX",
+        "value": 335136,
+        "pct": 0.1,
+        "shares": 6920
+      },
+      "90139K100": {
+        "ticker": "QLTY",
+        "value": 334958,
+        "pct": 0.1,
+        "shares": 8048
+      },
+      "854502101": {
+        "ticker": "SWK",
+        "value": 328949,
+        "pct": 0.1,
+        "shares": 3495
+      },
+      "46138B103": {
+        "ticker": "DBC",
+        "value": 323011,
+        "pct": 0.1,
+        "shares": 12116
+      },
+      "539830109": {
+        "ticker": "LMT",
+        "value": 315476,
+        "pct": 0.1,
+        "shares": 619
+      },
+      "75513E101": {
+        "ticker": "RTX",
+        "value": 301291,
+        "pct": 0.1,
+        "shares": 1588
+      },
+      "615369105": {
+        "ticker": "MCO",
+        "value": 300462,
+        "pct": 0.1,
+        "shares": 663
+      },
+      "81369Y860": {
+        "ticker": "XLRE",
+        "value": 292924,
+        "pct": 0.1,
+        "shares": 6653
+      },
+      "548661107": {
+        "ticker": "LOW",
+        "value": 287477,
+        "pct": 0.1,
+        "shares": 1304
+      },
+      "891160509": {
+        "ticker": "TD",
+        "value": 286089,
+        "pct": 0.1,
+        "shares": 2356
+      },
+      "191216100": {
+        "ticker": "KO",
+        "value": 283047,
+        "pct": 0.1,
+        "shares": 3483
+      },
+      "464288414": {
+        "ticker": "MUB",
+        "value": 283041,
+        "pct": 0.1,
+        "shares": 2630
+      },
+      "892356106": {
+        "ticker": "TSCO",
+        "value": 272636,
+        "pct": 0.1,
+        "shares": 8625
+      },
+      "04621X108": {
+        "ticker": "AIZ",
+        "value": 262522,
+        "pct": 0.1,
+        "shares": 978
+      },
+      "92189F387": {
+        "ticker": "SHYD",
+        "value": 255335,
+        "pct": 0.1,
+        "shares": 11150
+      },
+      "47103U209": {
+        "ticker": "JSMD",
+        "value": 250848,
+        "pct": 0.1,
+        "shares": 2478
+      },
+      "744573106": {
+        "ticker": "PEG",
+        "value": 243480,
+        "pct": 0.1,
+        "shares": 3000
+      },
+      "457642205": {
+        "ticker": "INOD",
+        "value": 240949,
+        "pct": 0.1,
+        "shares": 3188
+      },
+      "88160R101": {
+        "ticker": "TSLA",
+        "value": 237639,
+        "pct": 0.1,
+        "shares": 565
+      },
+      "464287168": {
+        "ticker": "DVY",
+        "value": 235388,
+        "pct": 0.1,
+        "shares": 1506
+      },
+      "104674106": {
+        "ticker": "BRC",
+        "value": 234941,
+        "pct": 0.1,
+        "shares": 2566
+      },
+      "172922106": {
+        "ticker": "CZNC",
+        "value": 234662,
+        "pct": 0.1,
+        "shares": 10067
+      },
+      "084670702": {
+        "ticker": "BRKB",
+        "value": 232681,
+        "pct": 0.1,
+        "shares": 465
+      },
+      "74347X864": {
+        "ticker": "UPRO",
+        "value": 231968,
+        "pct": 0.1,
+        "shares": 1636
+      },
+      "580135101": {
+        "ticker": "MCD",
+        "value": 231385,
+        "pct": 0.1,
+        "shares": 856
+      },
+      "060505104": {
+        "ticker": "BAC",
+        "value": 230904,
+        "pct": 0.1,
+        "shares": 4052
+      },
+      "464287176": {
+        "ticker": "TIP",
+        "value": 230022,
+        "pct": 0.1,
+        "shares": 2102
+      },
+      "58933Y105": {
+        "ticker": "MRK",
+        "value": 229267,
+        "pct": 0.1,
+        "shares": 1784
+      },
+      "808524300": {
+        "ticker": "SCHG",
+        "value": 229266,
+        "pct": 0.1,
+        "shares": 6775
+      },
+      "744320102": {
+        "ticker": "PRU",
+        "value": 221796,
+        "pct": 0.1,
+        "shares": 2055
+      },
+      "464287689": {
+        "ticker": "IWV",
+        "value": 220557,
+        "pct": 0.1,
+        "shares": 517
+      },
+      "949746101": {
+        "ticker": "WFC",
+        "value": 217426,
+        "pct": 0.1,
+        "shares": 2631
+      },
+      "14174T107": {
+        "ticker": "CTRE",
+        "value": 215952,
+        "pct": 0.1,
+        "shares": 5352
+      },
+      "03073E105": {
+        "ticker": "COR",
+        "value": 212126,
+        "pct": 0.1,
+        "shares": 750
+      }
+    }
+  }
+}

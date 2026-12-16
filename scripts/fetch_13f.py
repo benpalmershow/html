@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """
-Fetch 13F holdings from SEC EDGAR into json/13f-holdings.json.
+Fetch 13F holdings from SEC EDGAR into a split JSON layout.
 
 For every firm in the registry the script pulls the two most recent 13F-HR
 filings (current period + prior period) and writes:
 
-  * firms[]     - cik, period, previousPeriod, filingDate, lastUpdated
-  * holdings[]  - current period positions (ticker, name, value, pct, cusip, ...)
-  * previous[]  - prior period snapshot per firm, used for quarter-over-quarter deltas
+  * json/13f-holdings.json            - compact summary (firm registry, counts,
+                                        top-card holdings, prior deltas for those)
+  * json/13f-holdings/<firmIndex>.json - full holdings + prior snapshot per firm,
+                                        loaded lazily by the dashboard
 
 Tickers are resolved from a persistent CUSIP -> ticker map (json/13f-ticker-map.json).
 The map is seeded from the holdings already in the repo (issuer + value fingerprint)
@@ -33,6 +34,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 HOLDINGS_PATH = ROOT / "json" / "13f-holdings.json"
+HOLDINGS_DIR = ROOT / "json" / "13f-holdings"
 TICKER_MAP_PATH = ROOT / "json" / "13f-ticker-map.json"
 
 USER_AGENT = (
@@ -399,6 +401,113 @@ def compact_snapshot(prior_holdings, period, total, keep_cusips):
     }
 
 
+def holding_key(holding):
+    return holding.get("cusip") or holding.get("ticker")
+
+
+def load_existing_data():
+    """Load the split layout, falling back to the legacy combined file."""
+    with open(HOLDINGS_PATH) as handle:
+        summary = json.load(handle)
+
+    firms = summary.get("firms", [])
+    legacy_holdings = defaultdict(list)
+    for holding in summary.get("holdings", []):
+        legacy_holdings[holding.get("firmIndex")].append(holding)
+    legacy_previous = summary.get("previous", {}) or {}
+
+    holdings_by_firm = {}
+    previous_by_firm = {}
+    existing_firm_files = {}
+    for firm in firms:
+        firm_index = firm.get("firmIndex")
+        name = firm.get("name")
+        firm_path = HOLDINGS_DIR / f"{firm_index}.json"
+        if firm_path.exists():
+            with open(firm_path) as handle:
+                payload = json.load(handle)
+            existing_firm_files[firm_index] = payload
+            holdings_by_firm[firm_index] = payload.get("holdings", [])
+            if payload.get("previous"):
+                previous_by_firm[name] = payload["previous"]
+        else:
+            holdings_by_firm[firm_index] = legacy_holdings.get(firm_index, [])
+            if name in legacy_previous:
+                previous_by_firm[name] = legacy_previous[name]
+    return firms, holdings_by_firm, previous_by_firm, existing_firm_files, summary
+
+
+def build_split_outputs(firms, holdings_by_firm, previous_by_firm, last_updated):
+    """Build the compact summary plus one file payload per firm."""
+    summary_firms = []
+    summary_holdings = []
+    summary_previous = {}
+    firm_files = {}
+
+    for firm in firms:
+        firm_index = firm.get("firmIndex")
+        name = firm.get("name")
+        rows = holdings_by_firm.get(firm_index, [])
+        total = sum(holding.get("value", 0) for holding in rows)
+
+        meta = dict(firm)
+        meta["holdingCount"] = len(rows)
+        meta["totalValue"] = total
+        meta["holdingsFile"] = f"json/13f-holdings/{firm_index}.json"
+        summary_firms.append(meta)
+
+        top_pct = sorted(
+            rows,
+            key=lambda h: (-h.get("pct", 0), -h.get("value", 0), h.get("name", "")),
+        )[:13]
+        top_value = sorted(
+            rows,
+            key=lambda h: (-h.get("value", 0), h.get("name", "")),
+        )[:5]
+        keep_keys = {holding_key(h) for h in top_pct + top_value}
+        summary_holdings.extend(
+            holding
+            for holding in sorted(
+                rows,
+                key=lambda h: (-h.get("value", 0), h.get("name", "")),
+            )
+            if holding_key(holding) in keep_keys
+        )
+
+        prev = previous_by_firm.get(name)
+        if prev:
+            prev_holdings = prev.get("holdings", {}) or {}
+            summary_previous[name] = {
+                "period": prev.get("period"),
+                "total": prev.get("total"),
+                "holdings": {
+                    cusip: position
+                    for cusip, position in prev_holdings.items()
+                    if cusip in keep_keys
+                },
+            }
+
+        firm_files[firm_index] = {
+            "firmIndex": firm_index,
+            "name": name,
+            "shortName": firm.get("shortName"),
+            "period": firm.get("period"),
+            "previousPeriod": firm.get("previousPeriod"),
+            "filingDate": firm.get("filingDate"),
+            "totalValue": total,
+            "holdings": rows,
+            "previous": prev,
+        }
+
+    summary = {
+        "firms": summary_firms,
+        "holdings": summary_holdings,
+        "previous": summary_previous,
+        "lastUpdated": last_updated,
+    }
+    return summary, firm_files
+
+
 # --------------------------------------------------------------------------
 # Main
 # --------------------------------------------------------------------------
@@ -410,23 +519,16 @@ def main():
     parser.add_argument("--limit", type=int, default=0, help="refresh at most N firms")
     args = parser.parse_args()
 
-    with open(HOLDINGS_PATH) as handle:
-        data = json.load(handle)
-
-    firms = data.get("firms", [])
-    holdings = data.get("holdings", [])
-    previous = data.get("previous", {})
+    firms, holdings_by_firm, previous_by_firm, existing_firm_files, old_summary = load_existing_data()
+    by_firm = {firm_index: list(rows) for firm_index, rows in holdings_by_firm.items()}
 
     ticker_map = load_ticker_map()
     company_index = load_company_tickers()
-    print(f"Loaded {len(firms)} firms, {len(holdings)} holdings, {len(ticker_map)} cached tickers")
-
-    by_firm = defaultdict(list)
-    for holding in holdings:
-        by_firm[holding.get("firmIndex")].append(holding)
+    total_holdings = sum(len(rows) for rows in holdings_by_firm.values())
+    print(f"Loaded {len(firms)} firms, {total_holdings} holdings, {len(ticker_map)} cached tickers")
 
     updated_firms = []
-    new_holdings = []
+    new_holdings_by_firm = {}
     new_previous = {}
     learned_tickers = {}
     skipped = []
@@ -552,7 +654,7 @@ def main():
                 "lastUpdated": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
             }
         )
-        new_holdings.extend(current_holdings)
+        new_holdings_by_firm[firm_index] = current_holdings
         if prior_holdings:
             keep_cusips = {
                 holding.get("cusip") or holding["ticker"]
@@ -582,43 +684,57 @@ def main():
         print("\nDry run: no files written")
         return
 
-    # Rebuild the holdings array: refreshed firms first, untouched firms keep their rows.
-    refreshed_indices = {entry["name"] for entry in updated_firms}
-    kept = [holding for holding in holdings if holding.get("firm") not in refreshed_indices]
-    merged = kept + new_holdings
-    merged.sort(key=lambda h: (h.get("firmIndex", 0), -h.get("value", 0)))
-    data["holdings"] = merged
-
-    changed = False
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    any_changed = False
     for entry in updated_firms:
-        for firm in firms:
-            if firm.get("name") != entry["name"]:
-                continue
-            for key in ("cik", "period", "previousPeriod", "filingDate"):
-                if firm.get(key) != entry[key]:
-                    changed = True
-                    firm[key] = entry[key]
-            desc = build_description(firm["name"], entry["cik"], entry["period"])
-            if firm.get("description") != desc:
-                changed = True
-                firm["description"] = desc
-            if changed:
-                firm["lastUpdated"] = entry["lastUpdated"]
+        firm = next((f for f in firms if f.get("name") == entry["name"]), None)
+        if firm is None:
+            continue
+        firm_index = firm.get("firmIndex")
+        firm_changed = False
+        for key in ("cik", "period", "previousPeriod", "filingDate"):
+            if firm.get(key) != entry[key]:
+                firm_changed = True
+                firm[key] = entry[key]
+        desc = build_description(firm["name"], entry["cik"], entry["period"])
+        if firm.get("description") != desc:
+            firm_changed = True
+            firm["description"] = desc
+        if firm_index in new_holdings_by_firm:
+            if new_holdings_by_firm[firm_index] != holdings_by_firm.get(firm_index, []):
+                firm_changed = True
+            holdings_by_firm[firm_index] = new_holdings_by_firm[firm_index]
+        if entry["name"] in new_previous:
+            if previous_by_firm.get(entry["name"]) != new_previous[entry["name"]]:
+                firm_changed = True
+            previous_by_firm[entry["name"]] = new_previous[entry["name"]]
+        if firm_changed:
+            firm["lastUpdated"] = entry["lastUpdated"]
+            any_changed = True
 
-    if new_previous:
-        previous.update(new_previous)
-        data["previous"] = previous
-        changed = True
+    last_updated = today if any_changed else old_summary.get("lastUpdated")
+    summary, firm_files = build_split_outputs(
+        firms, holdings_by_firm, previous_by_firm, last_updated
+    )
+    summary_changed = summary != old_summary
+    if summary_changed and not any_changed:
+        # Migration to the split layout or generated metadata changed.
+        summary["lastUpdated"] = today
+        summary_changed = True
 
-    if merged != holdings:
-        changed = True
+    written_firms = []
+    for firm_index, payload in firm_files.items():
+        if existing_firm_files.get(firm_index) != payload:
+            atomic_write_json(HOLDINGS_DIR / f"{firm_index}.json", payload)
+            written_firms.append(firm_index)
 
-    if changed:
-        data["lastUpdated"] = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-        atomic_write_json(HOLDINGS_PATH, data)
-        print(f"Saved {HOLDINGS_PATH} ({len(merged)} holdings, {len(previous)} prior snapshots)")
+    if summary_changed:
+        atomic_write_json(HOLDINGS_PATH, summary)
+        print(f"Saved {HOLDINGS_PATH} ({len(summary['firms'])} firms, {len(summary['holdings'])} summary holdings)")
     else:
-        print("No 13F data changes; skipping holdings write")
+        print("No 13F data changes; skipping summary write")
+    if written_firms:
+        print(f"Saved {len(written_firms)} per-firm files in {HOLDINGS_DIR}")
 
     if learned_tickers:
         ticker_map.update(learned_tickers)

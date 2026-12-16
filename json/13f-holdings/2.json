@@ -1,0 +1,4629 @@
+{
+  "firmIndex": 2,
+  "name": "AIA Group Ltd",
+  "shortName": "AIA",
+  "period": "2026-09-30",
+  "previousPeriod": "2026-06-30",
+  "filingDate": "2026-10-30",
+  "totalValue": 8114283667,
+  "holdings": [
+    {
+      "ticker": "464287200",
+      "name": "ISHARES TR",
+      "value": 1753888402,
+      "pct": 21.6,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/464287200",
+      "cusip": "464287200",
+      "shares": 2290120
+    },
+    {
+      "ticker": "QLTY",
+      "name": "GMO ETF TRUST",
+      "value": 648550566,
+      "pct": 8.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/QLTY",
+      "cusip": "90139K100",
+      "shares": 15149511
+    },
+    {
+      "ticker": "QQQ",
+      "name": "INVESCO QQQ TR",
+      "value": 483714890,
+      "pct": 6.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/QQQ",
+      "cusip": "46090E103",
+      "shares": 653872
+    },
+    {
+      "ticker": "MSFT",
+      "name": "MICROSOFT CORP",
+      "value": 316213621,
+      "pct": 3.9,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/MSFT",
+      "cusip": "594918104",
+      "shares": 616521
+    },
+    {
+      "ticker": "IWM",
+      "name": "ISHARES TR",
+      "value": 268362819,
+      "pct": 3.3,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/IWM",
+      "cusip": "464287655",
+      "shares": 965716
+    },
+    {
+      "ticker": "IYH",
+      "name": "ISHARES TR",
+      "value": 261448754,
+      "pct": 3.2,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/IYH",
+      "cusip": "464287762",
+      "shares": 3653560
+    },
+    {
+      "ticker": "SPY",
+      "name": "STATE STR SPDR S&P 500 ETF T",
+      "value": 254350070,
+      "pct": 3.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/SPY",
+      "cusip": "78462F103",
+      "shares": 333517
+    },
+    {
+      "ticker": "IEF",
+      "name": "ISHARES TR",
+      "value": 253894844,
+      "pct": 3.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/IEF",
+      "cusip": "464287440",
+      "shares": 2842849
+    },
+    {
+      "ticker": "NVDA",
+      "name": "NVIDIA CORPORATION",
+      "value": 147890895,
+      "pct": 1.8,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/NVDA",
+      "cusip": "67066G104",
+      "shares": 647565
+    },
+    {
+      "ticker": "META",
+      "name": "META PLATFORMS INC",
+      "value": 144989588,
+      "pct": 1.8,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/META",
+      "cusip": "30303M102",
+      "shares": 199936
+    },
+    {
+      "ticker": "AAPL",
+      "name": "APPLE INC",
+      "value": 134038884,
+      "pct": 1.7,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/AAPL",
+      "cusip": "037833100",
+      "shares": 402495
+    },
+    {
+      "ticker": "SHY",
+      "name": "ISHARES TR",
+      "value": 123450309,
+      "pct": 1.5,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/SHY",
+      "cusip": "464287457",
+      "shares": 1520324
+    },
+    {
+      "ticker": "GOOGL",
+      "name": "ALPHABET INC",
+      "value": 122268484,
+      "pct": 1.5,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/GOOGL",
+      "cusip": "02079K305",
+      "shares": 355349
+    },
+    {
+      "ticker": "IYM",
+      "name": "ISHARES TR",
+      "value": 109763350,
+      "pct": 1.4,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/IYM",
+      "cusip": "464287838",
+      "shares": 616198
+    },
+    {
+      "ticker": "SPLG",
+      "name": "SPDR SERIES TRUST",
+      "value": 105005287,
+      "pct": 1.3,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/SPLG",
+      "cusip": "78464A854",
+      "shares": 1169845
+    },
+    {
+      "ticker": "AMZN",
+      "name": "AMAZON COM INC",
+      "value": 94875822,
+      "pct": 1.2,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/AMZN",
+      "cusip": "023135106",
+      "shares": 380798
+    },
+    {
+      "ticker": "V",
+      "name": "VISA INC",
+      "value": 94017257,
+      "pct": 1.2,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/V",
+      "cusip": "92826C839",
+      "shares": 261646
+    },
+    {
+      "ticker": "AVGO",
+      "name": "BROADCOM INC",
+      "value": 83763732,
+      "pct": 1.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/AVGO",
+      "cusip": "11135F101",
+      "shares": 238514
+    },
+    {
+      "ticker": "TXN",
+      "name": "TEXAS INSTRS INC",
+      "value": 74977572,
+      "pct": 0.9,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/TXN",
+      "cusip": "882508104",
+      "shares": 267691
+    },
+    {
+      "ticker": "AMD",
+      "name": "ADVANCED MICRO DEVICES INC",
+      "value": 68109687,
+      "pct": 0.8,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/AMD",
+      "cusip": "007903107",
+      "shares": 111334
+    },
+    {
+      "ticker": "TMO",
+      "name": "THERMO FISHER SCIENTIFIC INC",
+      "value": 64636713,
+      "pct": 0.8,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/TMO",
+      "cusip": "883556102",
+      "shares": 95751
+    },
+    {
+      "ticker": "TLT",
+      "name": "ISHARES TR",
+      "value": 64593023,
+      "pct": 0.8,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/TLT",
+      "cusip": "464287432",
+      "shares": 830458
+    },
+    {
+      "ticker": "MU",
+      "name": "MICRON TECHNOLOGY INC",
+      "value": 60319309,
+      "pct": 0.7,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/MU",
+      "cusip": "595112103",
+      "shares": 56632
+    },
+    {
+      "ticker": "LLY",
+      "name": "ELI LILLY & CO",
+      "value": 58408242,
+      "pct": 0.7,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/LLY",
+      "cusip": "532457108",
+      "shares": 50479
+    },
+    {
+      "ticker": "MRK",
+      "name": "MERCK & CO INC",
+      "value": 57310119,
+      "pct": 0.7,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/MRK",
+      "cusip": "58933Y105",
+      "shares": 394399
+    },
+    {
+      "ticker": "JNJ",
+      "name": "JOHNSON & JOHNSON",
+      "value": 54250256,
+      "pct": 0.7,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/JNJ",
+      "cusip": "478160104",
+      "shares": 204919
+    },
+    {
+      "ticker": "SE",
+      "name": "SEA LTD",
+      "value": 52653943,
+      "pct": 0.6,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/SE",
+      "cusip": "81141R100",
+      "shares": 540817
+    },
+    {
+      "ticker": "APH",
+      "name": "AMPHENOL CORP",
+      "value": 50940551,
+      "pct": 0.6,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/APH",
+      "cusip": "032095101",
+      "shares": 604277
+    },
+    {
+      "ticker": "TSM",
+      "name": "TAIWAN SEMICONDUCTOR MANUFAC",
+      "value": 47969747,
+      "pct": 0.6,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/TSM",
+      "cusip": "874039100",
+      "shares": 105153
+    },
+    {
+      "ticker": "MA",
+      "name": "MASTERCARD INCORPORATED",
+      "value": 44809695,
+      "pct": 0.6,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/MA",
+      "cusip": "57636Q104",
+      "shares": 81255
+    },
+    {
+      "ticker": "JPM",
+      "name": "JPMORGAN CHASE & CO",
+      "value": 40938890,
+      "pct": 0.5,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/JPM",
+      "cusip": "46625H100",
+      "shares": 123746
+    },
+    {
+      "ticker": "CDNS",
+      "name": "CADENCE DESIGN SYSTEM INC",
+      "value": 39366637,
+      "pct": 0.5,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/CDNS",
+      "cusip": "127387108",
+      "shares": 119226
+    },
+    {
+      "ticker": "ADP",
+      "name": "AUTOMATIC DATA PROCESSING IN",
+      "value": 39266410,
+      "pct": 0.5,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/ADP",
+      "cusip": "053015103",
+      "shares": 152160
+    },
+    {
+      "ticker": "LRCX",
+      "name": "LAM RESEARCH CORP",
+      "value": 38118329,
+      "pct": 0.5,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/LRCX",
+      "cusip": "512807306",
+      "shares": 116034
+    },
+    {
+      "ticker": "UNH",
+      "name": "UNITEDHEALTH GROUP INC",
+      "value": 35653379,
+      "pct": 0.4,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/UNH",
+      "cusip": "91324P102",
+      "shares": 97127
+    },
+    {
+      "ticker": "KO",
+      "name": "COCA COLA CO",
+      "value": 35610263,
+      "pct": 0.4,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/KO",
+      "cusip": "191216100",
+      "shares": 413688
+    },
+    {
+      "ticker": "ANET",
+      "name": "ARISTA NETWORKS INC",
+      "value": 35182795,
+      "pct": 0.4,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/ANET",
+      "cusip": "040413205",
+      "shares": 172812
+    },
+    {
+      "ticker": "TSLA",
+      "name": "TESLA INC",
+      "value": 34543592,
+      "pct": 0.4,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/TSLA",
+      "cusip": "88160R101",
+      "shares": 97358
+    },
+    {
+      "ticker": "MTD",
+      "name": "METTLER TOLEDO INTERNATIONAL",
+      "value": 34410375,
+      "pct": 0.4,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/MTD",
+      "cusip": "592688105",
+      "shares": 22774
+    },
+    {
+      "ticker": "DE",
+      "name": "DEERE & CO",
+      "value": 29483731,
+      "pct": 0.4,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/DE",
+      "cusip": "244199105",
+      "shares": 43904
+    },
+    {
+      "ticker": "USB",
+      "name": "US BANCORP",
+      "value": 28125655,
+      "pct": 0.3,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/USB",
+      "cusip": "902973304",
+      "shares": 486940
+    },
+    {
+      "ticker": "DHR",
+      "name": "DANAHER CORP DEL",
+      "value": 27634153,
+      "pct": 0.3,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/DHR",
+      "cusip": "235851102",
+      "shares": 124731
+    },
+    {
+      "ticker": "KLAC",
+      "name": "KLA CORP",
+      "value": 27595655,
+      "pct": 0.3,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/KLAC",
+      "cusip": "482480100",
+      "shares": 141567
+    },
+    {
+      "ticker": "NFLX",
+      "name": "NETFLIX INC.",
+      "value": 27470949,
+      "pct": 0.3,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/NFLX",
+      "cusip": "64110L106",
+      "shares": 394811
+    },
+    {
+      "ticker": "EW",
+      "name": "EDWARDS LIFESCIENCES CORP",
+      "value": 26918547,
+      "pct": 0.3,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/EW",
+      "cusip": "28176E108",
+      "shares": 311846
+    },
+    {
+      "ticker": "FERG",
+      "name": "FERGUSON ENTERPRISES INC",
+      "value": 25495110,
+      "pct": 0.3,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/FERG",
+      "cusip": "31488V107",
+      "shares": 114523
+    },
+    {
+      "ticker": "ELV",
+      "name": "ELEVANCE HEALTH INC FORMERLY",
+      "value": 25369727,
+      "pct": 0.3,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/ELV",
+      "cusip": "036752103",
+      "shares": 65248
+    },
+    {
+      "ticker": "GS",
+      "name": "GOLDMAN SACHS GROUP INC",
+      "value": 24036911,
+      "pct": 0.3,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/GS",
+      "cusip": "38141G104",
+      "shares": 26697
+    },
+    {
+      "ticker": "MTB",
+      "name": "M & T BK CORP",
+      "value": 23685325,
+      "pct": 0.3,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/MTB",
+      "cusip": "55261F104",
+      "shares": 108848
+    },
+    {
+      "ticker": "INTC",
+      "name": "INTEL CORP",
+      "value": 23350590,
+      "pct": 0.3,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/INTC",
+      "cusip": "458140100",
+      "shares": 194216
+    },
+    {
+      "ticker": "WFC",
+      "name": "WELLS FARGO & CO",
+      "value": 23077614,
+      "pct": 0.3,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/WFC",
+      "cusip": "949746101",
+      "shares": 288290
+    },
+    {
+      "ticker": "BAC",
+      "name": "BANK OF AMER CORP",
+      "value": 22892224,
+      "pct": 0.3,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/BAC",
+      "cusip": "060505104",
+      "shares": 420581
+    },
+    {
+      "ticker": "CI",
+      "name": "THE CIGNA GROUP",
+      "value": 22786422,
+      "pct": 0.3,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/CI",
+      "cusip": "125523100",
+      "shares": 83826
+    },
+    {
+      "ticker": "WY",
+      "name": "WEYERHAEUSER CO",
+      "value": 22147682,
+      "pct": 0.3,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/WY",
+      "cusip": "962166104",
+      "shares": 1162608
+    },
+    {
+      "ticker": "ABT",
+      "name": "ABBOTT LABORATORIES",
+      "value": 21615505,
+      "pct": 0.3,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/ABT",
+      "cusip": "002824100",
+      "shares": 218714
+    },
+    {
+      "ticker": "NTRS",
+      "name": "NORTHERN TR CORP",
+      "value": 21372893,
+      "pct": 0.3,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/NTRS",
+      "cusip": "665859104",
+      "shares": 126198
+    },
+    {
+      "ticker": "PLD",
+      "name": "PROLOGIS INC.",
+      "value": 20001203,
+      "pct": 0.2,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/PLD",
+      "cusip": "74340W103",
+      "shares": 154045
+    },
+    {
+      "ticker": "COST",
+      "name": "COSTCO WHOLESALE CORPORATION",
+      "value": 19931894,
+      "pct": 0.2,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/COST",
+      "cusip": "22160K105",
+      "shares": 21895
+    },
+    {
+      "ticker": "MAR",
+      "name": "MARRIOTT INTL INC NEW",
+      "value": 19557226,
+      "pct": 0.2,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/MAR",
+      "cusip": "571903202",
+      "shares": 54987
+    },
+    {
+      "ticker": "FLJH",
+      "name": "FRANKLIN TEMPLETON ETF TR",
+      "value": 19323268,
+      "pct": 0.2,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/FLJH",
+      "cusip": "35473P637",
+      "shares": 418615
+    },
+    {
+      "ticker": "UBER",
+      "name": "UBER TECHNOLOGIES INC",
+      "value": 19301254,
+      "pct": 0.2,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/UBER",
+      "cusip": "90353T100",
+      "shares": 281729
+    },
+    {
+      "ticker": "ICE",
+      "name": "INTERCONTINENTAL EXCHANGE IN",
+      "value": 18770384,
+      "pct": 0.2,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/ICE",
+      "cusip": "45866F104",
+      "shares": 123465
+    },
+    {
+      "ticker": "ISRG",
+      "name": "INTUITIVE SURGICAL INC",
+      "value": 17475738,
+      "pct": 0.2,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/ISRG",
+      "cusip": "46120E602",
+      "shares": 42977
+    },
+    {
+      "ticker": "WELL",
+      "name": "WELLTOWER INC",
+      "value": 16847352,
+      "pct": 0.2,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/WELL",
+      "cusip": "95040Q104",
+      "shares": 73173
+    },
+    {
+      "ticker": "GE",
+      "name": "GE AEROSPACE",
+      "value": 16801202,
+      "pct": 0.2,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/GE",
+      "cusip": "369604301",
+      "shares": 53800
+    },
+    {
+      "ticker": "C",
+      "name": "CITIGROUP INC",
+      "value": 16585223,
+      "pct": 0.2,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/C",
+      "cusip": "172967424",
+      "shares": 128091
+    },
+    {
+      "ticker": "PG",
+      "name": "PROCTER & GAMBLE CO",
+      "value": 16526327,
+      "pct": 0.2,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/PG",
+      "cusip": "742718109",
+      "shares": 113755
+    },
+    {
+      "ticker": "COP",
+      "name": "CONOCOPHILLIPS",
+      "value": 16282015,
+      "pct": 0.2,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/COP",
+      "cusip": "20825C104",
+      "shares": 130100
+    },
+    {
+      "ticker": "CVX",
+      "name": "CHEVRON CORPORATION",
+      "value": 15922662,
+      "pct": 0.2,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/CVX",
+      "cusip": "166764100",
+      "shares": 77972
+    },
+    {
+      "ticker": "ABNB",
+      "name": "AIRBNB INC",
+      "value": 15700325,
+      "pct": 0.2,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/ABNB",
+      "cusip": "009066101",
+      "shares": 97730
+    },
+    {
+      "ticker": "GOOG",
+      "name": "ALPHABET INC",
+      "value": 15271626,
+      "pct": 0.2,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/GOOG",
+      "cusip": "02079K107",
+      "shares": 44819
+    },
+    {
+      "ticker": "TJX",
+      "name": "TJX COS INC NEW",
+      "value": 15267781,
+      "pct": 0.2,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/TJX",
+      "cusip": "872540109",
+      "shares": 115394
+    },
+    {
+      "ticker": "ABBV",
+      "name": "ABBVIE INC",
+      "value": 14708683,
+      "pct": 0.2,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/ABBV",
+      "cusip": "00287Y109",
+      "shares": 56228
+    },
+    {
+      "ticker": "STT",
+      "name": "STATE STR CORP",
+      "value": 14642514,
+      "pct": 0.2,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/STT",
+      "cusip": "857477103",
+      "shares": 83868
+    },
+    {
+      "ticker": "SRE",
+      "name": "SEMPRA",
+      "value": 14043792,
+      "pct": 0.2,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/SRE",
+      "cusip": "816851109",
+      "shares": 180141
+    },
+    {
+      "ticker": "INDA",
+      "name": "ISHARES TR",
+      "value": 13856258,
+      "pct": 0.2,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/INDA",
+      "cusip": "46429B598",
+      "shares": 296835
+    },
+    {
+      "ticker": "BLK",
+      "name": "BLACKROCK INC",
+      "value": 13790577,
+      "pct": 0.2,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/BLK",
+      "cusip": "09290D101",
+      "shares": 13031
+    },
+    {
+      "ticker": "GM",
+      "name": "GENERAL MTRS CO",
+      "value": 13730640,
+      "pct": 0.2,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/GM",
+      "cusip": "37045V100",
+      "shares": 178320
+    },
+    {
+      "ticker": "PFE",
+      "name": "PFIZER INC",
+      "value": 13594486,
+      "pct": 0.2,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/PFE",
+      "cusip": "717081103",
+      "shares": 476665
+    },
+    {
+      "ticker": "MS",
+      "name": "MORGAN STANLEY",
+      "value": 13302710,
+      "pct": 0.2,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/MS",
+      "cusip": "617446448",
+      "shares": 70729
+    },
+    {
+      "ticker": "DIS",
+      "name": "DISNEY WALT CO",
+      "value": 13300271,
+      "pct": 0.2,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/DIS",
+      "cusip": "254687106",
+      "shares": 126790
+    },
+    {
+      "ticker": "ROST",
+      "name": "ROSS STORES INC",
+      "value": 13067366,
+      "pct": 0.2,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/ROST",
+      "cusip": "778296103",
+      "shares": 55987
+    },
+    {
+      "ticker": "SYK",
+      "name": "STRYKER CORPORATION",
+      "value": 12831246,
+      "pct": 0.2,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/SYK",
+      "cusip": "863667101",
+      "shares": 46593
+    },
+    {
+      "ticker": "STZ",
+      "name": "CONSTELLATION BRANDS INC",
+      "value": 12749776,
+      "pct": 0.2,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/STZ",
+      "cusip": "21036P108",
+      "shares": 112770
+    },
+    {
+      "ticker": "SHOP",
+      "name": "SHOPIFY INC",
+      "value": 12591412,
+      "pct": 0.2,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/SHOP",
+      "cusip": "82509L107",
+      "shares": 84905
+    },
+    {
+      "ticker": "VRTX",
+      "name": "VERTEX PHARMACEUTICALS INC",
+      "value": 12589265,
+      "pct": 0.2,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/VRTX",
+      "cusip": "92532F100",
+      "shares": 24080
+    },
+    {
+      "ticker": "CVS",
+      "name": "CVS HEALTH CORP",
+      "value": 12291031,
+      "pct": 0.2,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/CVS",
+      "cusip": "126650100",
+      "shares": 143436
+    },
+    {
+      "ticker": "SCHW",
+      "name": "CHARLES SCHWAB CORP (THE)",
+      "value": 11822630,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/SCHW",
+      "cusip": "808513105",
+      "shares": 120960
+    },
+    {
+      "ticker": "NET",
+      "name": "CLOUDFLARE INC",
+      "value": 11669303,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/NET",
+      "cusip": "18915M107",
+      "shares": 33602
+    },
+    {
+      "ticker": "NEM",
+      "name": "NEWMONT CORP",
+      "value": 11666987,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/NEM",
+      "cusip": "651639106",
+      "shares": 101153
+    },
+    {
+      "ticker": "SNPS",
+      "name": "SYNOPSYS INC",
+      "value": 11587237,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/SNPS",
+      "cusip": "871607107",
+      "shares": 26641
+    },
+    {
+      "ticker": "RTX",
+      "name": "RTX CORPORATION",
+      "value": 11333004,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/RTX",
+      "cusip": "75513E101",
+      "shares": 61045
+    },
+    {
+      "ticker": "CRM",
+      "name": "SALESFORCE INC",
+      "value": 10891490,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/CRM",
+      "cusip": "79466L302",
+      "shares": 47443
+    },
+    {
+      "ticker": "ADI",
+      "name": "ANALOG DEVICES INC",
+      "value": 10850019,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/ADI",
+      "cusip": "032654105",
+      "shares": 27350
+    },
+    {
+      "ticker": "PSX",
+      "name": "PHILLIPS 66",
+      "value": 10807272,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/PSX",
+      "cusip": "718546104",
+      "shares": 42330
+    },
+    {
+      "ticker": "VZ",
+      "name": "VERIZON COMMUNICATIONS INC",
+      "value": 10520697,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/VZ",
+      "cusip": "92343V104",
+      "shares": 229359
+    },
+    {
+      "ticker": "DGX",
+      "name": "QUEST DIAGNOSTICS INC",
+      "value": 10468805,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/DGX",
+      "cusip": "74834L100",
+      "shares": 44917
+    },
+    {
+      "ticker": "PH",
+      "name": "PARKER-HANNIFIN CORP",
+      "value": 10467582,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/PH",
+      "cusip": "701094104",
+      "shares": 10956
+    },
+    {
+      "ticker": "XOM",
+      "name": "EXXONMOBIL HOLDINGS CORP",
+      "value": 10361967,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/XOM",
+      "cusip": "30233Q108",
+      "shares": 63668
+    },
+    {
+      "ticker": "VLO",
+      "name": "VALERO ENERGY CORP",
+      "value": 10213136,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/VLO",
+      "cusip": "91913Y100",
+      "shares": 26349
+    },
+    {
+      "ticker": "A",
+      "name": "AGILENT TECHNOLOGIES INC",
+      "value": 10101674,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/A",
+      "cusip": "00846U101",
+      "shares": 58625
+    },
+    {
+      "ticker": "TRGP",
+      "name": "TARGA RES CORP",
+      "value": 9866315,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/TRGP",
+      "cusip": "87612G101",
+      "shares": 36500
+    },
+    {
+      "ticker": "MET",
+      "name": "METLIFE INC",
+      "value": 9863072,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/MET",
+      "cusip": "59156R108",
+      "shares": 104748
+    },
+    {
+      "ticker": "DDOG",
+      "name": "DATADOG INC",
+      "value": 9557365,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/DDOG",
+      "cusip": "23804L103",
+      "shares": 34900
+    },
+    {
+      "ticker": "BA",
+      "name": "BOEING CO",
+      "value": 9470317,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/BA",
+      "cusip": "097023105",
+      "shares": 50902
+    },
+    {
+      "ticker": "WMT",
+      "name": "WALMART INC",
+      "value": 9255635,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/WMT",
+      "cusip": "931142103",
+      "shares": 89065
+    },
+    {
+      "ticker": "SNDK",
+      "name": "SANDISK CORP",
+      "value": 9207498,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/SNDK",
+      "cusip": "80004C200",
+      "shares": 5292
+    },
+    {
+      "ticker": "HTHT",
+      "name": "H WORLD GROUP LTD",
+      "value": 9007217,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/HTHT",
+      "cusip": "44332N106",
+      "shares": 210449
+    },
+    {
+      "ticker": "PGR",
+      "name": "PROGRESSIVE CORP",
+      "value": 8933817,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/PGR",
+      "cusip": "743315103",
+      "shares": 43094
+    },
+    {
+      "ticker": "AMT",
+      "name": "AMERICAN TOWER CORP",
+      "value": 8857102,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/AMT",
+      "cusip": "03027X100",
+      "shares": 54109
+    },
+    {
+      "ticker": "CSCO",
+      "name": "CISCO SYS INC",
+      "value": 8778626,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/CSCO",
+      "cusip": "17275R102",
+      "shares": 81563
+    },
+    {
+      "ticker": "MNST",
+      "name": "MONSTER BEVERAGE CORP NEW",
+      "value": 8708985,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/MNST",
+      "cusip": "61174X109",
+      "shares": 209250
+    },
+    {
+      "ticker": "ATAT",
+      "name": "ATOUR LIFESTYLE HLDGS LTD",
+      "value": 8679465,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/ATAT",
+      "cusip": "04965M106",
+      "shares": 266078
+    },
+    {
+      "ticker": "AWK",
+      "name": "AMERICAN WTR WKS CO INC NEW",
+      "value": 8551752,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/AWK",
+      "cusip": "030420103",
+      "shares": 66052
+    },
+    {
+      "ticker": "EQIX",
+      "name": "EQUINIX INC",
+      "value": 8497272,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/EQIX",
+      "cusip": "29444U700",
+      "shares": 8400
+    },
+    {
+      "ticker": "TW",
+      "name": "TRADEWEB MKTS INC",
+      "value": 8123872,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/TW",
+      "cusip": "892672106",
+      "shares": 80562
+    },
+    {
+      "ticker": "CHRW",
+      "name": "C H ROBINSON WORLDWIDE IN",
+      "value": 8034228,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/CHRW",
+      "cusip": "12541W209",
+      "shares": 54300
+    },
+    {
+      "ticker": "FCX",
+      "name": "FREEPORT MCMORAN INC",
+      "value": 7862680,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/FCX",
+      "cusip": "35671D857",
+      "shares": 112324
+    },
+    {
+      "ticker": "FFIV",
+      "name": "F5 INC",
+      "value": 7612578,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/FFIV",
+      "cusip": "315616102",
+      "shares": 17100
+    },
+    {
+      "ticker": "BMY",
+      "name": "BRISTOL-MYERS SQUIBB CO",
+      "value": 7410686,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/BMY",
+      "cusip": "110122108",
+      "shares": 118761
+    },
+    {
+      "ticker": "MMM",
+      "name": "3M CO",
+      "value": 7232613,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/MMM",
+      "cusip": "88579Y101",
+      "shares": 44061
+    },
+    {
+      "ticker": "BK",
+      "name": "BANK OF NY MELLON CORP",
+      "value": 7159185,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/BK",
+      "cusip": "064058100",
+      "shares": 49500
+    },
+    {
+      "ticker": "AXP",
+      "name": "AMERICAN EXPRESS CO",
+      "value": 7129016,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/AXP",
+      "cusip": "025816109",
+      "shares": 23443
+    },
+    {
+      "ticker": "ONC",
+      "name": "BEONE MEDICINES LTD",
+      "value": 6962009,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/ONC",
+      "cusip": "07725L102",
+      "shares": 19025
+    },
+    {
+      "ticker": "HLT",
+      "name": "HILTON WORLDWIDE HLDGS INC",
+      "value": 6634711,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/HLT",
+      "cusip": "43300A203",
+      "shares": 20856
+    },
+    {
+      "ticker": "SBUX",
+      "name": "STARBUCKS CORP",
+      "value": 6620892,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/SBUX",
+      "cusip": "855244109",
+      "shares": 70465
+    },
+    {
+      "ticker": "AMGN",
+      "name": "AMGEN INC",
+      "value": 6578506,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/AMGN",
+      "cusip": "031162100",
+      "shares": 15607
+    },
+    {
+      "ticker": "INTU",
+      "name": "INTUIT",
+      "value": 6524953,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/INTU",
+      "cusip": "461202103",
+      "shares": 23666
+    },
+    {
+      "ticker": "CMI",
+      "name": "CUMMINS INC",
+      "value": 6371891,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/CMI",
+      "cusip": "231021106",
+      "shares": 12335
+    },
+    {
+      "ticker": "AME",
+      "name": "AMETEK INC",
+      "value": 6037428,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/AME",
+      "cusip": "031100100",
+      "shares": 24371
+    },
+    {
+      "ticker": "CFG",
+      "name": "CITIZENS FINL GROUP INC",
+      "value": 5861393,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/CFG",
+      "cusip": "174610105",
+      "shares": 91929
+    },
+    {
+      "ticker": "TGT",
+      "name": "TARGET CORP",
+      "value": 5828085,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/TGT",
+      "cusip": "87612E106",
+      "shares": 37195
+    },
+    {
+      "ticker": "PNC",
+      "name": "PNC FINL SVCS GROUP INC",
+      "value": 5768314,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/PNC",
+      "cusip": "693475105",
+      "shares": 25953
+    },
+    {
+      "ticker": "ROK",
+      "name": "ROCKWELL AUTOMATION INC",
+      "value": 5722848,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/ROK",
+      "cusip": "773903109",
+      "shares": 13146
+    },
+    {
+      "ticker": "UTHR",
+      "name": "UNITED THERAPEUTICS CORP DEL",
+      "value": 5649203,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/UTHR",
+      "cusip": "91307C102",
+      "shares": 10425
+    },
+    {
+      "ticker": "BX",
+      "name": "BLACKSTONE INC",
+      "value": 5624564,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/BX",
+      "cusip": "09260D107",
+      "shares": 50179
+    },
+    {
+      "ticker": "QSR",
+      "name": "RESTAURANT BRANDS INTL INC",
+      "value": 5580775,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/QSR",
+      "cusip": "76131D103",
+      "shares": 78514
+    },
+    {
+      "ticker": "SSNC",
+      "name": "SS&C TECH HLDGS",
+      "value": 5421027,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/SSNC",
+      "cusip": "78467J100",
+      "shares": 70339
+    },
+    {
+      "ticker": "GLW",
+      "name": "CORNING INC",
+      "value": 5308103,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/GLW",
+      "cusip": "219350105",
+      "shares": 34522
+    },
+    {
+      "ticker": "MELI",
+      "name": "MERCADOLIBRE INC",
+      "value": 5296216,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/MELI",
+      "cusip": "58733R102",
+      "shares": 3064
+    },
+    {
+      "ticker": "BKNG",
+      "name": "BOOKING HOLDINGS INC",
+      "value": 5225012,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/BKNG",
+      "cusip": "09857L108",
+      "shares": 32073
+    },
+    {
+      "ticker": "MDB",
+      "name": "MONGODB INC",
+      "value": 5159428,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/MDB",
+      "cusip": "60937P106",
+      "shares": 14800
+    },
+    {
+      "ticker": "HD",
+      "name": "HOME DEPOT INC",
+      "value": 5087535,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/HD",
+      "cusip": "437076102",
+      "shares": 17883
+    },
+    {
+      "ticker": "DHI",
+      "name": "D R HORTON INC",
+      "value": 5082697,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/DHI",
+      "cusip": "23331A109",
+      "shares": 37195
+    },
+    {
+      "ticker": "FHN",
+      "name": "FIRST HORIZON CORPORATION",
+      "value": 5035096,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/FHN",
+      "cusip": "320517105",
+      "shares": 218727
+    },
+    {
+      "ticker": "ADBE",
+      "name": "ADOBE INC",
+      "value": 5022664,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/ADBE",
+      "cusip": "00724F101",
+      "shares": 20933
+    },
+    {
+      "ticker": "MLM",
+      "name": "MARTIN MARIETTA MATLS INC",
+      "value": 4895501,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/MLM",
+      "cusip": "573284106",
+      "shares": 10203
+    },
+    {
+      "ticker": "BDX",
+      "name": "BECTON DICKINSON & CO",
+      "value": 4868800,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/BDX",
+      "cusip": "075887109",
+      "shares": 27200
+    },
+    {
+      "ticker": "GILD",
+      "name": "GILEAD SCIENCES INC",
+      "value": 4863800,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/GILD",
+      "cusip": "375558103",
+      "shares": 32632
+    },
+    {
+      "ticker": "WCC",
+      "name": "WESCO INTL INC",
+      "value": 4854465,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/WCC",
+      "cusip": "95082P105",
+      "shares": 13500
+    },
+    {
+      "ticker": "PEG",
+      "name": "PUBLIC SVC ENTERPRISE GROUP",
+      "value": 4830298,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/PEG",
+      "cusip": "744573106",
+      "shares": 71730
+    },
+    {
+      "ticker": "NOC",
+      "name": "NORTHROP GRUMMAN CORP",
+      "value": 4786452,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/NOC",
+      "cusip": "666807102",
+      "shares": 9900
+    },
+    {
+      "ticker": "IBN",
+      "name": "ICICI BK LTD",
+      "value": 4773258,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/IBN",
+      "cusip": "45104G104",
+      "shares": 173258
+    },
+    {
+      "ticker": "VRSN",
+      "name": "VERISIGN INC",
+      "value": 4745946,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/VRSN",
+      "cusip": "92343E102",
+      "shares": 16829
+    },
+    {
+      "ticker": "DT",
+      "name": "DYNATRACE INC",
+      "value": 4636522,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/DT",
+      "cusip": "268150109",
+      "shares": 80300
+    },
+    {
+      "ticker": "COR",
+      "name": "CENCORA INC",
+      "value": 4593825,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/COR",
+      "cusip": "03073E105",
+      "shares": 15300
+    },
+    {
+      "ticker": "VRT",
+      "name": "VERTIV HOLDINGS CO",
+      "value": 4589716,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/VRT",
+      "cusip": "92537N108",
+      "shares": 19020
+    },
+    {
+      "ticker": "ITW",
+      "name": "ILLINOIS TOOL WKS INC",
+      "value": 4569550,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/ITW",
+      "cusip": "452308109",
+      "shares": 17761
+    },
+    {
+      "ticker": "GEV",
+      "name": "GE VERNOVA INC",
+      "value": 4542391,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/GEV",
+      "cusip": "36828A101",
+      "shares": 4779
+    },
+    {
+      "ticker": "AMAT",
+      "name": "APPLIED MATLS INC",
+      "value": 4515997,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/AMAT",
+      "cusip": "038222105",
+      "shares": 8831
+    },
+    {
+      "ticker": "CME",
+      "name": "CME GROUP INC",
+      "value": 4403622,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/CME",
+      "cusip": "12572Q105",
+      "shares": 16809
+    },
+    {
+      "ticker": "RYAAY",
+      "name": "RYANAIR HOLDINGS PLC",
+      "value": 4329562,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/RYAAY",
+      "cusip": "783513203",
+      "shares": 78705
+    },
+    {
+      "ticker": "HPE",
+      "name": "HEWLETT PACKARD ENTERPRISE C",
+      "value": 4318453,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/HPE",
+      "cusip": "42824C109",
+      "shares": 67592
+    },
+    {
+      "ticker": "REGN",
+      "name": "REGENERON PHARMACEUTICALS",
+      "value": 4156836,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/REGN",
+      "cusip": "75886F107",
+      "shares": 5482
+    },
+    {
+      "ticker": "DAL",
+      "name": "DELTA AIR LINES INC",
+      "value": 4156308,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/DAL",
+      "cusip": "247361702",
+      "shares": 49800
+    },
+    {
+      "ticker": "KT",
+      "name": "KT CORP",
+      "value": 4099131,
+      "pct": 0.1,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/KT",
+      "cusip": "48268K101",
+      "shares": 216313
+    },
+    {
+      "ticker": "HDB",
+      "name": "HDFC BANK LTD",
+      "value": 4041775,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/HDB",
+      "cusip": "40415F101",
+      "shares": 180921
+    },
+    {
+      "ticker": "CL",
+      "name": "COLGATE PALMOLIVE CO",
+      "value": 4041523,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/CL",
+      "cusip": "194162103",
+      "shares": 47369
+    },
+    {
+      "ticker": "CMCSA",
+      "name": "COMCAST CORP NEW",
+      "value": 3948765,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/CMCSA",
+      "cusip": "20030N101",
+      "shares": 181469
+    },
+    {
+      "ticker": "HCM",
+      "name": "HUTCHMED CHINA LTD",
+      "value": 3901207,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/HCM",
+      "cusip": "44842L103",
+      "shares": 266658
+    },
+    {
+      "ticker": "SHW",
+      "name": "SHERWIN WILLIAMS CO",
+      "value": 3746699,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/SHW",
+      "cusip": "824348106",
+      "shares": 11590
+    },
+    {
+      "ticker": "KEYS",
+      "name": "KEYSIGHT TECHNOLOGIES INC",
+      "value": 3625110,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/KEYS",
+      "cusip": "49338L103",
+      "shares": 9958
+    },
+    {
+      "ticker": "HAS",
+      "name": "HASBRO INC",
+      "value": 3547270,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/HAS",
+      "cusip": "418056107",
+      "shares": 40457
+    },
+    {
+      "ticker": "AIG",
+      "name": "AMERICAN INTL GROUP INC",
+      "value": 3502801,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/AIG",
+      "cusip": "026874784",
+      "shares": 47068
+    },
+    {
+      "ticker": "CASY",
+      "name": "CASEYS GEN STORES INC",
+      "value": 3468222,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/CASY",
+      "cusip": "147528103",
+      "shares": 5700
+    },
+    {
+      "ticker": "EDU",
+      "name": "NEW ORIENTAL ED & TECHNOLOGY",
+      "value": 3413079,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/EDU",
+      "cusip": "647581206",
+      "shares": 61508
+    },
+    {
+      "ticker": "T",
+      "name": "AT&T INC",
+      "value": 3314032,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/T",
+      "cusip": "00206R102",
+      "shares": 135821
+    },
+    {
+      "ticker": "SPGI",
+      "name": "S&P GLOBAL INC",
+      "value": 3210591,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/SPGI",
+      "cusip": "78409V104",
+      "shares": 8139
+    },
+    {
+      "ticker": "78392B206",
+      "name": "SK HYNIX INC",
+      "value": 3194450,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/78392B206",
+      "cusip": "78392B206",
+      "shares": 17347
+    },
+    {
+      "ticker": "TDG",
+      "name": "TRANSDIGM GROUP INC",
+      "value": 3152531,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/TDG",
+      "cusip": "893641100",
+      "shares": 2912
+    },
+    {
+      "ticker": "WDC",
+      "name": "WESTERN DIGITAL CORP",
+      "value": 3146227,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/WDC",
+      "cusip": "958102105",
+      "shares": 6923
+    },
+    {
+      "ticker": "CAH",
+      "name": "CARDINAL HEALTH INC",
+      "value": 3143035,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/CAH",
+      "cusip": "14149Y108",
+      "shares": 14126
+    },
+    {
+      "ticker": "CARR",
+      "name": "CARRIER GLOBAL CORPORATION",
+      "value": 3091635,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/CARR",
+      "cusip": "14448C104",
+      "shares": 56355
+    },
+    {
+      "ticker": "BWA",
+      "name": "BORGWARNER INC",
+      "value": 3047337,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/BWA",
+      "cusip": "099724106",
+      "shares": 50696
+    },
+    {
+      "ticker": "WPM",
+      "name": "WHEATON PRECIOUS METALS CORP",
+      "value": 2988375,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/WPM",
+      "cusip": "962879102",
+      "shares": 22348
+    },
+    {
+      "ticker": "FDX",
+      "name": "FEDEX CORP",
+      "value": 2987173,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/FDX",
+      "cusip": "31428X106",
+      "shares": 10478
+    },
+    {
+      "ticker": "FLTW",
+      "name": "FRANKLIN TEMPLETON ETF TR",
+      "value": 2969961,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/FLTW",
+      "cusip": "35473P686",
+      "shares": 27185
+    },
+    {
+      "ticker": "YMM",
+      "name": "FULL TRUCK ALLIANCE CO LTD",
+      "value": 2950207,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/YMM",
+      "cusip": "35969L108",
+      "shares": 356736
+    },
+    {
+      "ticker": "EOG",
+      "name": "EOG RES INC",
+      "value": 2937870,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/EOG",
+      "cusip": "26875P101",
+      "shares": 21326
+    },
+    {
+      "ticker": "CTVA",
+      "name": "CORTEVA INC",
+      "value": 2920184,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/CTVA",
+      "cusip": "22052L104",
+      "shares": 37607
+    },
+    {
+      "ticker": "YUM",
+      "name": "YUM BRANDS INC",
+      "value": 2623045,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/YUM",
+      "cusip": "988498101",
+      "shares": 19239
+    },
+    {
+      "ticker": "J",
+      "name": "JACOBS SOLUTIONS INC",
+      "value": 2591232,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/J",
+      "cusip": "46982L108",
+      "shares": 19156
+    },
+    {
+      "ticker": "TCOM",
+      "name": "TRIP COM GROUP LTD",
+      "value": 2491843,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/TCOM",
+      "cusip": "89677Q107",
+      "shares": 63730
+    },
+    {
+      "ticker": "MDLZ",
+      "name": "MONDELEZ INTL INC",
+      "value": 2336159,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/MDLZ",
+      "cusip": "609207105",
+      "shares": 40404
+    },
+    {
+      "ticker": "TSN",
+      "name": "TYSON FOODS INC",
+      "value": 2290525,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/TSN",
+      "cusip": "902494103",
+      "shares": 45330
+    },
+    {
+      "ticker": "QCOM",
+      "name": "QUALCOMM INC",
+      "value": 2287985,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/QCOM",
+      "cusip": "747525103",
+      "shares": 12432
+    },
+    {
+      "ticker": "KKR",
+      "name": "KKR & CO INC",
+      "value": 2264788,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/KKR",
+      "cusip": "48251W104",
+      "shares": 24806
+    },
+    {
+      "ticker": "QFIN",
+      "name": "QFIN HOLDINGS INC",
+      "value": 2258222,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/QFIN",
+      "cusip": "88557W101",
+      "shares": 337048
+    },
+    {
+      "ticker": "JOYY",
+      "name": "JOYY INC",
+      "value": 2256710,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/JOYY",
+      "cusip": "46591M109",
+      "shares": 28121
+    },
+    {
+      "ticker": "UMC",
+      "name": "UNITED MICROELECTRONICS CORP",
+      "value": 2223668,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/UMC",
+      "cusip": "910873405",
+      "shares": 90799
+    },
+    {
+      "ticker": "DOC",
+      "name": "HEALTHPEAK PROPERTIES INC",
+      "value": 2195282,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/DOC",
+      "cusip": "42250P103",
+      "shares": 109929
+    },
+    {
+      "ticker": "HAL",
+      "name": "HALLIBURTON CO",
+      "value": 2180812,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/HAL",
+      "cusip": "406216101",
+      "shares": 68579
+    },
+    {
+      "ticker": "ILMN",
+      "name": "ILLUMINA INC",
+      "value": 2160704,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/ILMN",
+      "cusip": "452327109",
+      "shares": 7895
+    },
+    {
+      "ticker": "ARM",
+      "name": "ARM HOLDINGS PLC",
+      "value": 2120311,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/ARM",
+      "cusip": "042068205",
+      "shares": 7320
+    },
+    {
+      "ticker": "WYNN",
+      "name": "WYNN RESORTS LTD",
+      "value": 2036426,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/WYNN",
+      "cusip": "983134107",
+      "shares": 25638
+    },
+    {
+      "ticker": "SNOW",
+      "name": "SNOWFLAKE INC",
+      "value": 1983710,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/SNOW",
+      "cusip": "833445109",
+      "shares": 5842
+    },
+    {
+      "ticker": "XYZ",
+      "name": "BLOCK INC",
+      "value": 1860677,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/XYZ",
+      "cusip": "852234103",
+      "shares": 25305
+    },
+    {
+      "ticker": "DIA",
+      "name": "STATE STR SPDR DOW JONES IND",
+      "value": 1859259,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/DIA",
+      "cusip": "78467X109",
+      "shares": 3656
+    },
+    {
+      "ticker": "LHX",
+      "name": "L3HARRIS TECHNOLOGIES INC",
+      "value": 1829126,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/LHX",
+      "cusip": "502431109",
+      "shares": 7725
+    },
+    {
+      "ticker": "TRMB",
+      "name": "TRIMBLE INC",
+      "value": 1826949,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/TRMB",
+      "cusip": "896239100",
+      "shares": 31990
+    },
+    {
+      "ticker": "IR",
+      "name": "INGERSOLL RAND INC",
+      "value": 1816686,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/IR",
+      "cusip": "45687V106",
+      "shares": 24187
+    },
+    {
+      "ticker": "AFG",
+      "name": "AMERICAN FINANCIAL GROUP INC",
+      "value": 1802223,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/AFG",
+      "cusip": "025932104",
+      "shares": 13178
+    },
+    {
+      "ticker": "MCD",
+      "name": "MCDONALDS CORP",
+      "value": 1792787,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/MCD",
+      "cusip": "580135101",
+      "shares": 7763
+    },
+    {
+      "ticker": "HEI",
+      "name": "HEICO CORP NEW",
+      "value": 1787246,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/HEI",
+      "cusip": "422806109",
+      "shares": 5895
+    },
+    {
+      "ticker": "MPC",
+      "name": "MARATHON PETE CORP",
+      "value": 1739848,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/MPC",
+      "cusip": "56585A102",
+      "shares": 4400
+    },
+    {
+      "ticker": "TPR",
+      "name": "TAPESTRY INC",
+      "value": 1735839,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/TPR",
+      "cusip": "876030107",
+      "shares": 15089
+    },
+    {
+      "ticker": "ULS",
+      "name": "UL SOLUTIONS INC",
+      "value": 1661236,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/ULS",
+      "cusip": "903731107",
+      "shares": 25316
+    },
+    {
+      "ticker": "DELL",
+      "name": "DELL TECHNOLOGIES INC",
+      "value": 1557365,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/DELL",
+      "cusip": "24703L202",
+      "shares": 2895
+    },
+    {
+      "ticker": "CNC",
+      "name": "CENTENE CORP DEL",
+      "value": 1509764,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/CNC",
+      "cusip": "15135B101",
+      "shares": 24304
+    },
+    {
+      "ticker": "COF",
+      "name": "CAPITAL ONE FINL CORP",
+      "value": 1491080,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/COF",
+      "cusip": "14040H105",
+      "shares": 7723
+    },
+    {
+      "ticker": "NOW",
+      "name": "SERVICENOW INC",
+      "value": 1476522,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/NOW",
+      "cusip": "81762P102",
+      "shares": 11018
+    },
+    {
+      "ticker": "TER",
+      "name": "TERADYNE INC",
+      "value": 1455304,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/TER",
+      "cusip": "880770102",
+      "shares": 3630
+    },
+    {
+      "ticker": "PWR",
+      "name": "QUANTA SVCS INC",
+      "value": 1451430,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/PWR",
+      "cusip": "74762E102",
+      "shares": 2259
+    },
+    {
+      "ticker": "ECL",
+      "name": "ECOLAB INC",
+      "value": 1428365,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/ECL",
+      "cusip": "278865100",
+      "shares": 5202
+    },
+    {
+      "ticker": "RS",
+      "name": "RELIANCE INC",
+      "value": 1400105,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/RS",
+      "cusip": "759509102",
+      "shares": 3639
+    },
+    {
+      "ticker": "CBRE",
+      "name": "CBRE GROUP INC",
+      "value": 1384521,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/CBRE",
+      "cusip": "12504L109",
+      "shares": 10777
+    },
+    {
+      "ticker": "WB",
+      "name": "WEIBO CORP",
+      "value": 1339158,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/WB",
+      "cusip": "948596101",
+      "shares": 207300
+    },
+    {
+      "ticker": "FTNT",
+      "name": "FORTINET INC",
+      "value": 1313171,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/FTNT",
+      "cusip": "34959E109",
+      "shares": 7346
+    },
+    {
+      "ticker": "HBM",
+      "name": "HUDBAY MINERALS INC",
+      "value": 1288697,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/HBM",
+      "cusip": "443628102",
+      "shares": 48302
+    },
+    {
+      "ticker": "EPAM",
+      "name": "EPAM SYS INC",
+      "value": 1239638,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/EPAM",
+      "cusip": "29414B104",
+      "shares": 11440
+    },
+    {
+      "ticker": "MCK",
+      "name": "MCKESSON CORP",
+      "value": 1237171,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/MCK",
+      "cusip": "58155Q103",
+      "shares": 1449
+    },
+    {
+      "ticker": "AJG",
+      "name": "GALLAGHER ARTHUR J & CO",
+      "value": 1233619,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/AJG",
+      "cusip": "363576109",
+      "shares": 5408
+    },
+    {
+      "ticker": "CLH",
+      "name": "CLEAN HARBORS INC",
+      "value": 1231923,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/CLH",
+      "cusip": "184496107",
+      "shares": 3971
+    },
+    {
+      "ticker": "TTEK",
+      "name": "TETRA TECH INC NEW",
+      "value": 1225443,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/TTEK",
+      "cusip": "88162G103",
+      "shares": 37191
+    },
+    {
+      "ticker": "BZUN",
+      "name": "BAOZUN INC",
+      "value": 1220995,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/BZUN",
+      "cusip": "06684L103",
+      "shares": 399018
+    },
+    {
+      "ticker": "BN",
+      "name": "BROOKFIELD CORP",
+      "value": 1199096,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/BN",
+      "cusip": "11271J107",
+      "shares": 32888
+    },
+    {
+      "ticker": "ALGN",
+      "name": "ALIGN TECHNOLOGY INC",
+      "value": 1171085,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/ALGN",
+      "cusip": "016255101",
+      "shares": 8057
+    },
+    {
+      "ticker": "LITE",
+      "name": "LUMENTUM HLDGS INC",
+      "value": 1151914,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/LITE",
+      "cusip": "55024U109",
+      "shares": 1186
+    },
+    {
+      "ticker": "ALNY",
+      "name": "ALNYLAM PHARMACEUTICALS INC",
+      "value": 1151782,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/ALNY",
+      "cusip": "02043Q107",
+      "shares": 4668
+    },
+    {
+      "ticker": "VLTO",
+      "name": "VERALTO CORP",
+      "value": 1148252,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/VLTO",
+      "cusip": "92338C103",
+      "shares": 12174
+    },
+    {
+      "ticker": "BAM",
+      "name": "BROOKFIELD ASSET MANAGMT LTD",
+      "value": 1109775,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/BAM",
+      "cusip": "113004105",
+      "shares": 24894
+    },
+    {
+      "ticker": "SXT",
+      "name": "SENSIENT TECHNOLOGIES CORP",
+      "value": 1081185,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/SXT",
+      "cusip": "81725T100",
+      "shares": 8271
+    },
+    {
+      "ticker": "AIT",
+      "name": "APPLIED INDL TECHNOLOGIES IN",
+      "value": 1065654,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/AIT",
+      "cusip": "03820C105",
+      "shares": 3207
+    },
+    {
+      "ticker": "CLS",
+      "name": "CELESTICA INC",
+      "value": 1065134,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/CLS",
+      "cusip": "15101Q207",
+      "shares": 2947
+    },
+    {
+      "ticker": "FIS",
+      "name": "FIDELITY NATL INFORMATION SV",
+      "value": 1059347,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/FIS",
+      "cusip": "31620M106",
+      "shares": 32199
+    },
+    {
+      "ticker": "RGA",
+      "name": "REINSURANCE GROUP AMER INC",
+      "value": 1041103,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/RGA",
+      "cusip": "759351604",
+      "shares": 4228
+    },
+    {
+      "ticker": "IEUR",
+      "name": "ISHARES TR",
+      "value": 1008585,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/IEUR",
+      "cusip": "46434V738",
+      "shares": 13685
+    },
+    {
+      "ticker": "XYL",
+      "name": "XYLEM INC",
+      "value": 995991,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/XYL",
+      "cusip": "98419M100",
+      "shares": 9835
+    },
+    {
+      "ticker": "CTSH",
+      "name": "COGNIZANT TECHNOLOGY SOLUTIO",
+      "value": 971827,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/CTSH",
+      "cusip": "192446102",
+      "shares": 16919
+    },
+    {
+      "ticker": "HCA",
+      "name": "HCA HEALTHCARE INC",
+      "value": 952057,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/HCA",
+      "cusip": "40412C101",
+      "shares": 2231
+    },
+    {
+      "ticker": "PTC",
+      "name": "PTC INC",
+      "value": 949831,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/PTC",
+      "cusip": "69370C100",
+      "shares": 6770
+    },
+    {
+      "ticker": "WAT",
+      "name": "WATERS CORP",
+      "value": 901628,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/WAT",
+      "cusip": "941848103",
+      "shares": 2052
+    },
+    {
+      "ticker": "MPWR",
+      "name": "MONOLITHIC PWR SYS INC",
+      "value": 875693,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/MPWR",
+      "cusip": "609839105",
+      "shares": 650
+    },
+    {
+      "ticker": "THC",
+      "name": "TENET HEALTHCARE CORP",
+      "value": 871971,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/THC",
+      "cusip": "88033G407",
+      "shares": 3412
+    },
+    {
+      "ticker": "STLD",
+      "name": "STEEL DYNAMICS INC",
+      "value": 863393,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/STLD",
+      "cusip": "858119100",
+      "shares": 3896
+    },
+    {
+      "ticker": "SPCX",
+      "name": "SPACE EXPLORATION TECHN CORP",
+      "value": 859902,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/SPCX",
+      "cusip": "84615Q103",
+      "shares": 5700
+    },
+    {
+      "ticker": "NXT",
+      "name": "NEXTPOWER INC",
+      "value": 846086,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/NXT",
+      "cusip": "65290E101",
+      "shares": 10857
+    },
+    {
+      "ticker": "TME",
+      "name": "TENCENT MUSIC ENTMT GROUP",
+      "value": 824308,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/TME",
+      "cusip": "88034P109",
+      "shares": 103948
+    },
+    {
+      "ticker": "LSCC",
+      "name": "LATTICE SEMICONDUCTOR CORP",
+      "value": 819671,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/LSCC",
+      "cusip": "518415104",
+      "shares": 6525
+    },
+    {
+      "ticker": "CPRT",
+      "name": "COPART INC",
+      "value": 811089,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/CPRT",
+      "cusip": "217204106",
+      "shares": 29732
+    },
+    {
+      "ticker": "ROP",
+      "name": "ROPER TECHNOLOGIES INC",
+      "value": 803294,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/ROP",
+      "cusip": "776696106",
+      "shares": 2299
+    },
+    {
+      "ticker": "MRVL",
+      "name": "MARVELL TECHNOLOGY INC",
+      "value": 799764,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/MRVL",
+      "cusip": "573874104",
+      "shares": 3027
+    },
+    {
+      "ticker": "EME",
+      "name": "EMCOR GROUP INC",
+      "value": 787688,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/EME",
+      "cusip": "29084Q100",
+      "shares": 1044
+    },
+    {
+      "ticker": "CCK",
+      "name": "CROWN HLDGS INC",
+      "value": 787202,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/CCK",
+      "cusip": "228368106",
+      "shares": 7468
+    },
+    {
+      "ticker": "CHD",
+      "name": "CHURCH & DWIGHT CO INC",
+      "value": 771473,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/CHD",
+      "cusip": "171340102",
+      "shares": 8188
+    },
+    {
+      "ticker": "ALLY",
+      "name": "ALLY FINL INC",
+      "value": 737615,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/ALLY",
+      "cusip": "02005N100",
+      "shares": 19607
+    },
+    {
+      "ticker": "ONTO",
+      "name": "ONTO INNOVATION INC",
+      "value": 721838,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/ONTO",
+      "cusip": "683344105",
+      "shares": 2345
+    },
+    {
+      "ticker": "VIAV",
+      "name": "VIAVI SOLUTIONS INC",
+      "value": 718928,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/VIAV",
+      "cusip": "925550105",
+      "shares": 17150
+    },
+    {
+      "ticker": "RSG",
+      "name": "REPUBLIC SVCS INC",
+      "value": 714817,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/RSG",
+      "cusip": "760759100",
+      "shares": 3406
+    },
+    {
+      "ticker": "SQM",
+      "name": "SOCIEDAD QUIMICA Y MINERA DE",
+      "value": 701893,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/SQM",
+      "cusip": "833635105",
+      "shares": 10820
+    },
+    {
+      "ticker": "ALB",
+      "name": "ALBEMARLE CORP",
+      "value": 677838,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/ALB",
+      "cusip": "012653101",
+      "shares": 6408
+    },
+    {
+      "ticker": "DG",
+      "name": "DOLLAR GEN CORP",
+      "value": 672638,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/DG",
+      "cusip": "256677105",
+      "shares": 5625
+    },
+    {
+      "ticker": "SFM",
+      "name": "SPROUTS FMRS MKT INC",
+      "value": 666818,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/SFM",
+      "cusip": "85208M102",
+      "shares": 10050
+    },
+    {
+      "ticker": "FSLR",
+      "name": "FIRST SOLAR INC",
+      "value": 666133,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/FSLR",
+      "cusip": "336433107",
+      "shares": 3803
+    },
+    {
+      "ticker": "ON",
+      "name": "ON SEMICONDUCTOR CORP",
+      "value": 652857,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/ON",
+      "cusip": "682189105",
+      "shares": 8493
+    },
+    {
+      "ticker": "HASI",
+      "name": "HA SUSTAINABLE INFRA CAP INC",
+      "value": 645942,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/HASI",
+      "cusip": "41068X100",
+      "shares": 18033
+    },
+    {
+      "ticker": "EQH",
+      "name": "EQUITABLE HLDGS INC",
+      "value": 631954,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/EQH",
+      "cusip": "29452E101",
+      "shares": 12326
+    },
+    {
+      "ticker": "PCOR",
+      "name": "PROCORE TECHNOLOGIES INC",
+      "value": 575644,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/PCOR",
+      "cusip": "74275K108",
+      "shares": 11130
+    },
+    {
+      "ticker": "JBL",
+      "name": "JABIL INC",
+      "value": 574007,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/JBL",
+      "cusip": "466313103",
+      "shares": 2001
+    },
+    {
+      "ticker": "ACM",
+      "name": "AECOM",
+      "value": 568750,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/ACM",
+      "cusip": "00766T100",
+      "shares": 9648
+    },
+    {
+      "ticker": "AFL",
+      "name": "AFLAC INC",
+      "value": 556106,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/AFL",
+      "cusip": "001055102",
+      "shares": 4975
+    },
+    {
+      "ticker": "ADSK",
+      "name": "AUTODESK INC",
+      "value": 555940,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/ADSK",
+      "cusip": "052769106",
+      "shares": 2660
+    },
+    {
+      "ticker": "COIN",
+      "name": "COINBASE GLOBAL INC",
+      "value": 553265,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/COIN",
+      "cusip": "19260Q107",
+      "shares": 2968
+    },
+    {
+      "ticker": "CAG",
+      "name": "CONAGRA BRANDS INC",
+      "value": 535557,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/CAG",
+      "cusip": "205887102",
+      "shares": 39848
+    },
+    {
+      "ticker": "LUV",
+      "name": "SOUTHWEST AIRLS CO",
+      "value": 530577,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/LUV",
+      "cusip": "844741108",
+      "shares": 12742
+    },
+    {
+      "ticker": "DD",
+      "name": "DUPONT DE NEMOURS INC",
+      "value": 528652,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/DD",
+      "cusip": "26614N201",
+      "shares": 4070
+    },
+    {
+      "ticker": "ITRI",
+      "name": "ITRON INC",
+      "value": 522012,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/ITRI",
+      "cusip": "465741106",
+      "shares": 6046
+    },
+    {
+      "ticker": "EXPD",
+      "name": "EXPEDITORS INTL WASH INC",
+      "value": 518100,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/EXPD",
+      "cusip": "302130109",
+      "shares": 2806
+    },
+    {
+      "ticker": "CAT",
+      "name": "CATERPILLAR INC",
+      "value": 495393,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/CAT",
+      "cusip": "149123101",
+      "shares": 611
+    },
+    {
+      "ticker": "DAR",
+      "name": "DARLING INGREDIENTS INC",
+      "value": 456478,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/DAR",
+      "cusip": "237266101",
+      "shares": 7519
+    },
+    {
+      "ticker": "CIEN",
+      "name": "CIENA CORP",
+      "value": 435905,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/CIEN",
+      "cusip": "171779309",
+      "shares": 1239
+    },
+    {
+      "ticker": "CMC",
+      "name": "COMMERCIAL METALS CO",
+      "value": 422901,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/CMC",
+      "cusip": "201723103",
+      "shares": 6810
+    },
+    {
+      "ticker": "TWLO",
+      "name": "TWILIO INC",
+      "value": 407689,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/TWLO",
+      "cusip": "90138F102",
+      "shares": 1394
+    },
+    {
+      "ticker": "RRX",
+      "name": "REGAL REXNORD CORPORATION",
+      "value": 398167,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/RRX",
+      "cusip": "758750103",
+      "shares": 2567
+    },
+    {
+      "ticker": "IFF",
+      "name": "INTERNATIONAL FLAVORS&FRAGRA",
+      "value": 387431,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/IFF",
+      "cusip": "459506101",
+      "shares": 4641
+    },
+    {
+      "ticker": "COHR",
+      "name": "COHERENT CORP",
+      "value": 370987,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/COHR",
+      "cusip": "19247G107",
+      "shares": 1289
+    },
+    {
+      "ticker": "MMC",
+      "name": "MARSH & MCLENNAN COS INC",
+      "value": 370655,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/MMC",
+      "cusip": "571748102",
+      "shares": 2171
+    },
+    {
+      "ticker": "ORA",
+      "name": "ORMAT TECHNOLOGIES INC",
+      "value": 368796,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/ORA",
+      "cusip": "686688102",
+      "shares": 4031
+    },
+    {
+      "ticker": "OSIS",
+      "name": "OSI SYSTEMS INC",
+      "value": 352782,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/OSIS",
+      "cusip": "671044105",
+      "shares": 1815
+    },
+    {
+      "ticker": "GFL",
+      "name": "GFL ENVIRONMENTAL INC",
+      "value": 348235,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/GFL",
+      "cusip": "36168Q104",
+      "shares": 8325
+    },
+    {
+      "ticker": "PM",
+      "name": "PHILIP MORRIS INTL INC",
+      "value": 329546,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/PM",
+      "cusip": "718172109",
+      "shares": 1727
+    },
+    {
+      "ticker": "WM",
+      "name": "WASTE MGMT INC DEL",
+      "value": 320970,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/WM",
+      "cusip": "94106L109",
+      "shares": 1574
+    },
+    {
+      "ticker": "HSAI",
+      "name": "HESAI GROUP",
+      "value": 320962,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/HSAI",
+      "cusip": "428050108",
+      "shares": 20123
+    },
+    {
+      "ticker": "SPG",
+      "name": "SIMON PPTY GROUP INC NEW",
+      "value": 293110,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/SPG",
+      "cusip": "828806109",
+      "shares": 1460
+    },
+    {
+      "ticker": "BSX",
+      "name": "BOSTON SCIENTIFIC CORP",
+      "value": 287130,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/BSX",
+      "cusip": "101137107",
+      "shares": 6578
+    },
+    {
+      "ticker": "DOW",
+      "name": "DOW HLDGS INC",
+      "value": 281900,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/DOW",
+      "cusip": "260557103",
+      "shares": 10236
+    },
+    {
+      "ticker": "KR",
+      "name": "KROGER CO",
+      "value": 271528,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/KR",
+      "cusip": "501044101",
+      "shares": 4632
+    },
+    {
+      "ticker": "FOXA",
+      "name": "FOX CORP",
+      "value": 270523,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/FOXA",
+      "cusip": "35137L105",
+      "shares": 4318
+    },
+    {
+      "ticker": "PANW",
+      "name": "PALO ALTO NETWORKS INC",
+      "value": 265403,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/PANW",
+      "cusip": "697435105",
+      "shares": 668
+    },
+    {
+      "ticker": "MO",
+      "name": "ALTRIA GROUP INC",
+      "value": 242895,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/MO",
+      "cusip": "02209S103",
+      "shares": 3607
+    },
+    {
+      "ticker": "D",
+      "name": "DOMINION ENERGY INC",
+      "value": 231307,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/D",
+      "cusip": "25746U109",
+      "shares": 3822
+    },
+    {
+      "ticker": "EFA",
+      "name": "ISHARES TR",
+      "value": 225753,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/EFA",
+      "cusip": "464287465",
+      "shares": 2173
+    },
+    {
+      "ticker": "MTCH",
+      "name": "MATCH GROUP INC NEW",
+      "value": 221307,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/MTCH",
+      "cusip": "57667L107",
+      "shares": 5512
+    },
+    {
+      "ticker": "UNP",
+      "name": "UNION PAC CORP",
+      "value": 210901,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/UNP",
+      "cusip": "907818108",
+      "shares": 775
+    },
+    {
+      "ticker": "BBJP",
+      "name": "J P MORGAN EXCHANGE TRADED F",
+      "value": 210380,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/BBJP",
+      "cusip": "46641Q217",
+      "shares": 2680
+    },
+    {
+      "ticker": "BIIB",
+      "name": "BIOGEN INC",
+      "value": 206906,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/BIIB",
+      "cusip": "09062X103",
+      "shares": 916
+    },
+    {
+      "ticker": "KIM",
+      "name": "KIMCO REALTY CORP",
+      "value": 206509,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/KIM",
+      "cusip": "49446R109",
+      "shares": 9298
+    },
+    {
+      "ticker": "OKE",
+      "name": "ONEOK INC NEW",
+      "value": 205074,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/OKE",
+      "cusip": "30609A109",
+      "shares": 2405
+    },
+    {
+      "ticker": "XPEV",
+      "name": "XPENG INC",
+      "value": 177204,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/XPEV",
+      "cusip": "98422D105",
+      "shares": 18536
+    },
+    {
+      "ticker": "FOX",
+      "name": "FOX CORP",
+      "value": 161468,
+      "pct": 0.0,
+      "firm": "AIA Group Ltd",
+      "firmIndex": 2,
+      "link": "https://www.perplexity.ai/finance/FOX",
+      "cusip": "35137L204",
+      "shares": 2868
+    }
+  ],
+  "previous": {
+    "period": "2026-06-30",
+    "total": 7951279088,
+    "holdings": {
+      "464287200": {
+        "ticker": "464287200",
+        "value": 1993974294,
+        "pct": 25.1,
+        "shares": 2662573
+      },
+      "90139K100": {
+        "ticker": "QLTY",
+        "value": 630522648,
+        "pct": 7.9,
+        "shares": 15149511
+      },
+      "46090E103": {
+        "ticker": "QQQ",
+        "value": 540636896,
+        "pct": 6.8,
+        "shares": 734162
+      },
+      "78462F103": {
+        "ticker": "SPY",
+        "value": 487425740,
+        "pct": 6.1,
+        "shares": 652712
+      },
+      "594918104": {
+        "ticker": "MSFT",
+        "value": 243761110,
+        "pct": 3.1,
+        "shares": 653480
+      },
+      "67066G104": {
+        "ticker": "NVDA",
+        "value": 140750909,
+        "pct": 1.8,
+        "shares": 703438
+      },
+      "02079K305": {
+        "ticker": "GOOGL",
+        "value": 137527412,
+        "pct": 1.7,
+        "shares": 384832
+      },
+      "30303M102": {
+        "ticker": "META",
+        "value": 132127556,
+        "pct": 1.7,
+        "shares": 234564
+      },
+      "464287440": {
+        "ticker": "IEF",
+        "value": 127719338,
+        "pct": 1.6,
+        "shares": 1350527
+      },
+      "037833100": {
+        "ticker": "AAPL",
+        "value": 126423988,
+        "pct": 1.6,
+        "shares": 436909
+      },
+      "464287457": {
+        "ticker": "SHY",
+        "value": 117022269,
+        "pct": 1.5,
+        "shares": 1425189
+      },
+      "11135F101": {
+        "ticker": "AVGO",
+        "value": 103049445,
+        "pct": 1.3,
+        "shares": 272798
+      },
+      "023135106": {
+        "ticker": "AMZN",
+        "value": 98159614,
+        "pct": 1.2,
+        "shares": 411847
+      },
+      "92826C839": {
+        "ticker": "V",
+        "value": 83426451,
+        "pct": 1.0,
+        "shares": 243162
+      },
+      "478160104": {
+        "ticker": "JNJ",
+        "value": 79737437,
+        "pct": 1.0,
+        "shares": 313964
+      },
+      "595112103": {
+        "ticker": "MU",
+        "value": 79591759,
+        "pct": 1.0,
+        "shares": 68953
+      },
+      "464287432": {
+        "ticker": "TLT",
+        "value": 74979980,
+        "pct": 0.9,
+        "shares": 867623
+      },
+      "882508104": {
+        "ticker": "TXN",
+        "value": 68212723,
+        "pct": 0.9,
+        "shares": 228848
+      },
+      "532457108": {
+        "ticker": "LLY",
+        "value": 68146814,
+        "pct": 0.9,
+        "shares": 56816
+      },
+      "512807306": {
+        "ticker": "LRCX",
+        "value": 62454553,
+        "pct": 0.8,
+        "shares": 144127
+      },
+      "874039100": {
+        "ticker": "TSM",
+        "value": 59430721,
+        "pct": 0.7,
+        "shares": 124444
+      },
+      "58933Y105": {
+        "ticker": "MRK",
+        "value": 57789663,
+        "pct": 0.7,
+        "shares": 449725
+      },
+      "482480100": {
+        "ticker": "KLAC",
+        "value": 56114138,
+        "pct": 0.7,
+        "shares": 185987
+      },
+      "81141R100": {
+        "ticker": "SE",
+        "value": 51826493,
+        "pct": 0.7,
+        "shares": 540817
+      },
+      "883556102": {
+        "ticker": "TMO",
+        "value": 51280104,
+        "pct": 0.6,
+        "shares": 102282
+      },
+      "88160R101": {
+        "ticker": "TSLA",
+        "value": 49344371,
+        "pct": 0.6,
+        "shares": 117319
+      },
+      "46625H100": {
+        "ticker": "JPM",
+        "value": 46781349,
+        "pct": 0.6,
+        "shares": 142918
+      },
+      "032095101": {
+        "ticker": "APH",
+        "value": 46698528,
+        "pct": 0.6,
+        "shares": 264851
+      },
+      "57636Q104": {
+        "ticker": "MA",
+        "value": 45868075,
+        "pct": 0.6,
+        "shares": 89307
+      },
+      "91324P102": {
+        "ticker": "UNH",
+        "value": 44331511,
+        "pct": 0.6,
+        "shares": 106661
+      },
+      "007903107": {
+        "ticker": "AMD",
+        "value": 41793570,
+        "pct": 0.5,
+        "shares": 71945
+      },
+      "464287655": {
+        "ticker": "IWM",
+        "value": 41448279,
+        "pct": 0.5,
+        "shares": 137954
+      },
+      "002824100": {
+        "ticker": "ABT",
+        "value": 36158166,
+        "pct": 0.5,
+        "shares": 398481
+      },
+      "127387108": {
+        "ticker": "CDNS",
+        "value": 36094900,
+        "pct": 0.5,
+        "shares": 96171
+      },
+      "191216100": {
+        "ticker": "KO",
+        "value": 33628795,
+        "pct": 0.4,
+        "shares": 413791
+      },
+      "64110L106": {
+        "ticker": "NFLX",
+        "value": 32946673,
+        "pct": 0.4,
+        "shares": 461438
+      },
+      "902973304": {
+        "ticker": "USB",
+        "value": 31429321,
+        "pct": 0.4,
+        "shares": 520353
+      },
+      "060505104": {
+        "ticker": "BAC",
+        "value": 31257291,
+        "pct": 0.4,
+        "shares": 548566
+      },
+      "742718109": {
+        "ticker": "PG",
+        "value": 31217017,
+        "pct": 0.4,
+        "shares": 212882
+      },
+      "040413205": {
+        "ticker": "ANET",
+        "value": 30575682,
+        "pct": 0.4,
+        "shares": 179984
+      },
+      "244199105": {
+        "ticker": "DE",
+        "value": 29195673,
+        "pct": 0.4,
+        "shares": 46026
+      },
+      "872540109": {
+        "ticker": "TJX",
+        "value": 28053104,
+        "pct": 0.4,
+        "shares": 185169
+      },
+      "235851102": {
+        "ticker": "DHR",
+        "value": 27428929,
+        "pct": 0.3,
+        "shares": 143999
+      },
+      "458140100": {
+        "ticker": "INTC",
+        "value": 27346675,
+        "pct": 0.3,
+        "shares": 195851
+      },
+      "125523100": {
+        "ticker": "CI",
+        "value": 27118642,
+        "pct": 0.3,
+        "shares": 98370
+      },
+      "949746101": {
+        "ticker": "WFC",
+        "value": 25735005,
+        "pct": 0.3,
+        "shares": 311411
+      },
+      "036752103": {
+        "ticker": "ELV",
+        "value": 25525727,
+        "pct": 0.3,
+        "shares": 66004
+      },
+      "38141G104": {
+        "ticker": "GS",
+        "value": 23379840,
+        "pct": 0.3,
+        "shares": 23117
+      },
+      "816851109": {
+        "ticker": "SRE",
+        "value": 23101107,
+        "pct": 0.3,
+        "shares": 249176
+      },
+      "02079K107": {
+        "ticker": "GOOG",
+        "value": 22942424,
+        "pct": 0.3,
+        "shares": 64932
+      },
+      "369604301": {
+        "ticker": "GE",
+        "value": 22063151,
+        "pct": 0.3,
+        "shares": 59035
+      },
+      "90353T100": {
+        "ticker": "UBER",
+        "value": 21465435,
+        "pct": 0.3,
+        "shares": 297470
+      },
+      "592688105": {
+        "ticker": "MTD",
+        "value": 21381685,
+        "pct": 0.3,
+        "shares": 16737
+      },
+      "437076102": {
+        "ticker": "HD",
+        "value": 21350189,
+        "pct": 0.3,
+        "shares": 60537
+      },
+      "46120E602": {
+        "ticker": "ISRG",
+        "value": 20650329,
+        "pct": 0.3,
+        "shares": 51927
+      },
+      "79466L302": {
+        "ticker": "CRM",
+        "value": 20649041,
+        "pct": 0.3,
+        "shares": 131808
+      },
+      "053015103": {
+        "ticker": "ADP",
+        "value": 20160651,
+        "pct": 0.3,
+        "shares": 90023
+      },
+      "55261F104": {
+        "ticker": "MTB",
+        "value": 19830993,
+        "pct": 0.2,
+        "shares": 83320
+      },
+      "28176E108": {
+        "ticker": "EW",
+        "value": 19250340,
+        "pct": 0.2,
+        "shares": 212805
+      },
+      "95040Q104": {
+        "ticker": "WELL",
+        "value": 18852809,
+        "pct": 0.2,
+        "shares": 83063
+      },
+      "166764100": {
+        "ticker": "CVX",
+        "value": 18046954,
+        "pct": 0.2,
+        "shares": 108874
+      },
+      "75513E101": {
+        "ticker": "RTX",
+        "value": 17327661,
+        "pct": 0.2,
+        "shares": 91328
+      },
+      "962166104": {
+        "ticker": "WY",
+        "value": 17116885,
+        "pct": 0.2,
+        "shares": 714991
+      },
+      "21036P108": {
+        "ticker": "STZ",
+        "value": 17056189,
+        "pct": 0.2,
+        "shares": 122627
+      },
+      "665859104": {
+        "ticker": "NTRS",
+        "value": 16917413,
+        "pct": 0.2,
+        "shares": 97316
+      },
+      "22160K105": {
+        "ticker": "COST",
+        "value": 16666334,
+        "pct": 0.2,
+        "shares": 17816
+      },
+      "172967424": {
+        "ticker": "C",
+        "value": 16239139,
+        "pct": 0.2,
+        "shares": 116027
+      },
+      "617446448": {
+        "ticker": "MS",
+        "value": 16055108,
+        "pct": 0.2,
+        "shares": 76804
+      },
+      "571903202": {
+        "ticker": "MAR",
+        "value": 15699304,
+        "pct": 0.2,
+        "shares": 42363
+      },
+      "92532F100": {
+        "ticker": "VRTX",
+        "value": 15697165,
+        "pct": 0.2,
+        "shares": 31601
+      },
+      "717081103": {
+        "ticker": "PFE",
+        "value": 15377247,
+        "pct": 0.2,
+        "shares": 638590
+      },
+      "31488V107": {
+        "ticker": "FERG",
+        "value": 15353590,
+        "pct": 0.2,
+        "shares": 64693
+      },
+      "37045V100": {
+        "ticker": "GM",
+        "value": 15152618,
+        "pct": 0.2,
+        "shares": 196583
+      },
+      "126650100": {
+        "ticker": "CVS",
+        "value": 14816316,
+        "pct": 0.2,
+        "shares": 143222
+      },
+      "46429B598": {
+        "ticker": "INDA",
+        "value": 14660681,
+        "pct": 0.2,
+        "shares": 296835
+      },
+      "74340W103": {
+        "ticker": "PLD",
+        "value": 14555032,
+        "pct": 0.2,
+        "shares": 107441
+      },
+      "82509L107": {
+        "ticker": "SHOP",
+        "value": 14484076,
+        "pct": 0.2,
+        "shares": 126853
+      },
+      "808513105": {
+        "ticker": "SCHW",
+        "value": 14433888,
+        "pct": 0.2,
+        "shares": 156431
+      },
+      "00287Y109": {
+        "ticker": "ABBV",
+        "value": 14420985,
+        "pct": 0.2,
+        "shares": 57308
+      },
+      "931142103": {
+        "ticker": "WMT",
+        "value": 14358423,
+        "pct": 0.2,
+        "shares": 126774
+      },
+      "032654105": {
+        "ticker": "ADI",
+        "value": 14335057,
+        "pct": 0.2,
+        "shares": 36093
+      },
+      "91913Y100": {
+        "ticker": "VLO",
+        "value": 14308053,
+        "pct": 0.2,
+        "shares": 54938
+      },
+      "20825C104": {
+        "ticker": "COP",
+        "value": 13913591,
+        "pct": 0.2,
+        "shares": 133836
+      },
+      "651639106": {
+        "ticker": "NEM",
+        "value": 13645180,
+        "pct": 0.2,
+        "shares": 146094
+      },
+      "92343V104": {
+        "ticker": "VZ",
+        "value": 12593229,
+        "pct": 0.2,
+        "shares": 297431
+      },
+      "857477103": {
+        "ticker": "STT",
+        "value": 12514784,
+        "pct": 0.2,
+        "shares": 73790
+      },
+      "88579Y101": {
+        "ticker": "MMM",
+        "value": 12267435,
+        "pct": 0.2,
+        "shares": 75767
+      },
+      "701094104": {
+        "ticker": "PH",
+        "value": 12133579,
+        "pct": 0.2,
+        "shares": 12405
+      },
+      "871607107": {
+        "ticker": "SNPS",
+        "value": 12052811,
+        "pct": 0.2,
+        "shares": 27020
+      },
+      "18915M107": {
+        "ticker": "NET",
+        "value": 11948325,
+        "pct": 0.2,
+        "shares": 48713
+      },
+      "59156R108": {
+        "ticker": "MET",
+        "value": 11313288,
+        "pct": 0.1,
+        "shares": 133711
+      },
+      "09290D101": {
+        "ticker": "BLK",
+        "value": 11273329,
+        "pct": 0.1,
+        "shares": 11724
+      },
+      "74834L100": {
+        "ticker": "DGX",
+        "value": 10884480,
+        "pct": 0.1,
+        "shares": 51354
+      },
+      "43300A203": {
+        "ticker": "HLT",
+        "value": 10727723,
+        "pct": 0.1,
+        "shares": 32463
+      },
+      "009066101": {
+        "ticker": "ABNB",
+        "value": 10445585,
+        "pct": 0.1,
+        "shares": 72995
+      },
+      "744573106": {
+        "ticker": "PEG",
+        "value": 10402764,
+        "pct": 0.1,
+        "shares": 128176
+      },
+      "61174X109": {
+        "ticker": "MNST",
+        "value": 9951976,
+        "pct": 0.1,
+        "shares": 103537
+      },
+      "20030N101": {
+        "ticker": "CMCSA",
+        "value": 9770458,
+        "pct": 0.1,
+        "shares": 397982
+      },
+      "26875P101": {
+        "ticker": "EOG",
+        "value": 9325641,
+        "pct": 0.1,
+        "shares": 71885
+      },
+      "17275R102": {
+        "ticker": "CSCO",
+        "value": 9152836,
+        "pct": 0.1,
+        "shares": 77923
+      },
+      "87612G101": {
+        "ticker": "TRGP",
+        "value": 9063132,
+        "pct": 0.1,
+        "shares": 33800
+      },
+      "855244109": {
+        "ticker": "SBUX",
+        "value": 8932734,
+        "pct": 0.1,
+        "shares": 87413
+      },
+      "219350105": {
+        "ticker": "GLW",
+        "value": 8786026,
+        "pct": 0.1,
+        "shares": 34397
+      },
+      "03027X100": {
+        "ticker": "AMT",
+        "value": 8637150,
+        "pct": 0.1,
+        "shares": 52804
+      },
+      "110122108": {
+        "ticker": "BMY",
+        "value": 8618166,
+        "pct": 0.1,
+        "shares": 149569
+      },
+      "783513203": {
+        "ticker": "RYAAY",
+        "value": 8443530,
+        "pct": 0.1,
+        "shares": 130402
+      },
+      "743315103": {
+        "ticker": "PGR",
+        "value": 8436757,
+        "pct": 0.1,
+        "shares": 38621
+      },
+      "07725L102": {
+        "ticker": "ONC",
+        "value": 8344492,
+        "pct": 0.1,
+        "shares": 29282
+      },
+      "76131D103": {
+        "ticker": "QSR",
+        "value": 8329514,
+        "pct": 0.1,
+        "shares": 114874
+      },
+      "031100100": {
+        "ticker": "AME",
+        "value": 8320317,
+        "pct": 0.1,
+        "shares": 34390
+      },
+      "09857L108": {
+        "ticker": "BKNG",
+        "value": 8275148,
+        "pct": 0.1,
+        "shares": 46427
+      },
+      "773903109": {
+        "ticker": "ROK",
+        "value": 8217833,
+        "pct": 0.1,
+        "shares": 16599
+      },
+      "23804L103": {
+        "ticker": "DDOG",
+        "value": 8149268,
+        "pct": 0.1,
+        "shares": 31300
+      },
+      "097023105": {
+        "ticker": "BA",
+        "value": 8102689,
+        "pct": 0.1,
+        "shares": 37431
+      },
+      "892672106": {
+        "ticker": "TW",
+        "value": 8028809,
+        "pct": 0.1,
+        "shares": 80562
+      },
+      "80004C200": {
+        "ticker": "SNDK",
+        "value": 7958055,
+        "pct": 0.1,
+        "shares": 3500
+      },
+      "44332N106": {
+        "ticker": "HTHT",
+        "value": 7730883,
+        "pct": 0.1,
+        "shares": 185304
+      },
+      "031162100": {
+        "ticker": "AMGN",
+        "value": 7615022,
+        "pct": 0.1,
+        "shares": 21029
+      },
+      "666807102": {
+        "ticker": "NOC",
+        "value": 7523018,
+        "pct": 0.1,
+        "shares": 14771
+      },
+      "00846U101": {
+        "ticker": "A",
+        "value": 7475938,
+        "pct": 0.1,
+        "shares": 56282
+      },
+      "49338L103": {
+        "ticker": "KEYS",
+        "value": 7305961,
+        "pct": 0.1,
+        "shares": 20870
+      },
+      "14149Y108": {
+        "ticker": "CAH",
+        "value": 7261021,
+        "pct": 0.1,
+        "shares": 30565
+      },
+      "231021106": {
+        "ticker": "CMI",
+        "value": 7203421,
+        "pct": 0.1,
+        "shares": 10100
+      },
+      "04965M106": {
+        "ticker": "ATAT",
+        "value": 7169851,
+        "pct": 0.1,
+        "shares": 225467
+      },
+      "315616102": {
+        "ticker": "FFIV",
+        "value": 6780148,
+        "pct": 0.1,
+        "shares": 16300
+      },
+      "025816109": {
+        "ticker": "AXP",
+        "value": 6606023,
+        "pct": 0.1,
+        "shares": 19530
+      },
+      "58733R102": {
+        "ticker": "MELI",
+        "value": 6599452,
+        "pct": 0.1,
+        "shares": 3888
+      },
+      "45104G104": {
+        "ticker": "IBN",
+        "value": 6445531,
+        "pct": 0.1,
+        "shares": 222030
+      },
+      "064058100": {
+        "ticker": "BK",
+        "value": 6420684,
+        "pct": 0.1,
+        "shares": 44400
+      },
+      "00206R102": {
+        "ticker": "T",
+        "value": 6209710,
+        "pct": 0.1,
+        "shares": 299986
+      },
+      "824348106": {
+        "ticker": "SHW",
+        "value": 6012860,
+        "pct": 0.1,
+        "shares": 17463
+      },
+      "35473P637": {
+        "ticker": "FLJH",
+        "value": 5908857,
+        "pct": 0.1,
+        "shares": 129495
+      },
+      "92537N108": {
+        "ticker": "VRT",
+        "value": 5899528,
+        "pct": 0.1,
+        "shares": 17620
+      },
+      "12541W209": {
+        "ticker": "CHRW",
+        "value": 5838540,
+        "pct": 0.1,
+        "shares": 31000
+      },
+      "42824C109": {
+        "ticker": "HPE",
+        "value": 5515961,
+        "pct": 0.1,
+        "shares": 122278
+      },
+      "78409V104": {
+        "ticker": "SPGI",
+        "value": 5513079,
+        "pct": 0.1,
+        "shares": 13537
+      },
+      "893641100": {
+        "ticker": "TDG",
+        "value": 5503989,
+        "pct": 0.1,
+        "shares": 4132
+      },
+      "452308109": {
+        "ticker": "ITW",
+        "value": 5451323,
+        "pct": 0.1,
+        "shares": 20155
+      },
+      "75886F107": {
+        "ticker": "REGN",
+        "value": 5447245,
+        "pct": 0.1,
+        "shares": 8736
+      },
+      "14448C104": {
+        "ticker": "CARR",
+        "value": 5077360,
+        "pct": 0.1,
+        "shares": 69221
+      },
+      "375558103": {
+        "ticker": "GILD",
+        "value": 5023784,
+        "pct": 0.1,
+        "shares": 39764
+      },
+      "35671D857": {
+        "ticker": "FCX",
+        "value": 4902904,
+        "pct": 0.1,
+        "shares": 77960
+      },
+      "00724F101": {
+        "ticker": "ADBE",
+        "value": 4633862,
+        "pct": 0.1,
+        "shares": 22602
+      },
+      "988498101": {
+        "ticker": "YUM",
+        "value": 4626029,
+        "pct": 0.1,
+        "shares": 28938
+      },
+      "89677Q107": {
+        "ticker": "TCOM",
+        "value": 4545266,
+        "pct": 0.1,
+        "shares": 114088
+      },
+      "78467J100": {
+        "ticker": "SSNC",
+        "value": 4472130,
+        "pct": 0.1,
+        "shares": 72073
+      },
+      "863667101": {
+        "ticker": "SYK",
+        "value": 4439244,
+        "pct": 0.1,
+        "shares": 14100
+      },
+      "026874784": {
+        "ticker": "AIG",
+        "value": 4386687,
+        "pct": 0.1,
+        "shares": 58858
+      },
+      "36828A101": {
+        "ticker": "GEV",
+        "value": 4351681,
+        "pct": 0.1,
+        "shares": 3704
+      },
+      "174610105": {
+        "ticker": "CFG",
+        "value": 4225922,
+        "pct": 0.1,
+        "shares": 60310
+      },
+      "418056107": {
+        "ticker": "HAS",
+        "value": 4161297,
+        "pct": 0.1,
+        "shares": 50385
+      },
+      "95082P105": {
+        "ticker": "WCC",
+        "value": 4145160,
+        "pct": 0.1,
+        "shares": 12000
+      },
+      "22052L104": {
+        "ticker": "CTVA",
+        "value": 3916489,
+        "pct": 0.0,
+        "shares": 46245
+      },
+      "609207105": {
+        "ticker": "MDLZ",
+        "value": 3831033,
+        "pct": 0.0,
+        "shares": 66235
+      },
+      "31428X106": {
+        "ticker": "FDX",
+        "value": 3809853,
+        "pct": 0.0,
+        "shares": 12167
+      },
+      "647581206": {
+        "ticker": "EDU",
+        "value": 3794140,
+        "pct": 0.0,
+        "shares": 82643
+      },
+      "48251W104": {
+        "ticker": "KKR",
+        "value": 3716448,
+        "pct": 0.0,
+        "shares": 40493
+      },
+      "099724106": {
+        "ticker": "BWA",
+        "value": 3641110,
+        "pct": 0.0,
+        "shares": 54836
+      },
+      "35473P686": {
+        "ticker": "FLTW",
+        "value": 3545808,
+        "pct": 0.0,
+        "shares": 33600
+      },
+      "48268K101": {
+        "ticker": "KT",
+        "value": 3455292,
+        "pct": 0.0,
+        "shares": 199959
+      },
+      "60937P106": {
+        "ticker": "MDB",
+        "value": 3258230,
+        "pct": 0.0,
+        "shares": 9700
+      },
+      "35969L108": {
+        "ticker": "YMM",
+        "value": 3185444,
+        "pct": 0.0,
+        "shares": 392296
+      },
+      "44842L103": {
+        "ticker": "HCM",
+        "value": 3133624,
+        "pct": 0.0,
+        "shares": 291229
+      },
+      "962879102": {
+        "ticker": "WPM",
+        "value": 3014556,
+        "pct": 0.0,
+        "shares": 26839
+      },
+      "46982L108": {
+        "ticker": "J",
+        "value": 2918664,
+        "pct": 0.0,
+        "shares": 23164
+      },
+      "45866F104": {
+        "ticker": "ICE",
+        "value": 2890007,
+        "pct": 0.0,
+        "shares": 23475
+      },
+      "910873405": {
+        "ticker": "UMC",
+        "value": 2783202,
+        "pct": 0.0,
+        "shares": 102286
+      },
+      "902494103": {
+        "ticker": "TSN",
+        "value": 2631210,
+        "pct": 0.0,
+        "shares": 45960
+      },
+      "88557W101": {
+        "ticker": "QFIN",
+        "value": 2533205,
+        "pct": 0.0,
+        "shares": 160228
+      },
+      "254687106": {
+        "ticker": "DIS",
+        "value": 2093630,
+        "pct": 0.0,
+        "shares": 21752
+      },
+      "23331A109": {
+        "ticker": "DHI",
+        "value": 1878006,
+        "pct": 0.0,
+        "shares": 11530
+      },
+      "194162103": {
+        "ticker": "CL",
+        "value": 1806004,
+        "pct": 0.0,
+        "shares": 19699
+      },
+      "718546104": {
+        "ticker": "PSX",
+        "value": 1733101,
+        "pct": 0.0,
+        "shares": 10252
+      },
+      "320517105": {
+        "ticker": "FHN",
+        "value": 1531375,
+        "pct": 0.0,
+        "shares": 59726
+      },
+      "461202103": {
+        "ticker": "INTU",
+        "value": 1480392,
+        "pct": 0.0,
+        "shares": 5672
+      },
+      "747525103": {
+        "ticker": "QCOM",
+        "value": 1311824,
+        "pct": 0.0,
+        "shares": 7099
+      },
+      "038222105": {
+        "ticker": "AMAT",
+        "value": 1271034,
+        "pct": 0.0,
+        "shares": 1758
+      },
+      "91307C102": {
+        "ticker": "UTHR",
+        "value": 588969,
+        "pct": 0.0,
+        "shares": 1087
+      },
+      "46591M109": {
+        "ticker": "JOYY",
+        "value": 488326,
+        "pct": 0.0,
+        "shares": 7400
+      },
+      "030420103": {
+        "ticker": "AWK",
+        "value": 362108,
+        "pct": 0.0,
+        "shares": 2752
+      },
+      "03073E105": {
+        "ticker": "COR",
+        "value": 299676,
+        "pct": 0.0,
+        "shares": 1059
+      },
+      "693475105": {
+        "ticker": "PNC",
+        "value": 231939,
+        "pct": 0.0,
+        "shares": 942
+      }
+    }
+  }
+}

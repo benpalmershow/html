@@ -1,0 +1,102 @@
+{
+  "firmIndex": 10,
+  "name": "XXEC, Inc.",
+  "shortName": "XXEC",
+  "period": null,
+  "previousPeriod": null,
+  "filingDate": "2025-11-26",
+  "totalValue": 83465077,
+  "holdings": [
+    {
+      "ticker": "MA",
+      "name": "MASTERCARD INC CLASS A",
+      "value": 11353448,
+      "pct": 9.6,
+      "firm": "XXEC, Inc.",
+      "firmIndex": 10,
+      "link": "https://www.perplexity.ai/finance/MA"
+    },
+    {
+      "ticker": "MSFT",
+      "name": "MICROSOFT CORP",
+      "value": 10031138,
+      "pct": 8.5,
+      "firm": "XXEC, Inc.",
+      "firmIndex": 10,
+      "link": "https://www.perplexity.ai/finance/MSFT"
+    },
+    {
+      "ticker": "INTU",
+      "name": "INTUIT",
+      "value": 9160555,
+      "pct": 7.7,
+      "firm": "XXEC, Inc.",
+      "firmIndex": 10,
+      "link": "https://www.perplexity.ai/finance/INTU"
+    },
+    {
+      "ticker": "TER",
+      "name": "TERADYNE INC",
+      "value": 8697334,
+      "pct": 7.3,
+      "firm": "XXEC, Inc.",
+      "firmIndex": 10,
+      "link": "https://www.perplexity.ai/finance/TER"
+    },
+    {
+      "ticker": "GNTX",
+      "name": "GENTEX CORP",
+      "value": 8500414,
+      "pct": 7.2,
+      "firm": "XXEC, Inc.",
+      "firmIndex": 10,
+      "link": "https://www.perplexity.ai/finance/GNTX"
+    },
+    {
+      "ticker": "V",
+      "name": "VISA INC CLASS A",
+      "value": 8247399,
+      "pct": 7,
+      "firm": "XXEC, Inc.",
+      "firmIndex": 10,
+      "link": "https://www.perplexity.ai/finance/V"
+    },
+    {
+      "ticker": "NDSN",
+      "name": "NORDSON CORP",
+      "value": 8139789,
+      "pct": 6.9,
+      "firm": "XXEC, Inc.",
+      "firmIndex": 10,
+      "link": "https://www.perplexity.ai/finance/NDSN"
+    },
+    {
+      "ticker": "OLED",
+      "name": "UNIVERSAL DISPLAY CORP",
+      "value": 7475367,
+      "pct": 6.3,
+      "firm": "XXEC, Inc.",
+      "firmIndex": 10,
+      "link": "https://www.perplexity.ai/finance/OLED"
+    },
+    {
+      "ticker": "MCO",
+      "name": "MOODYS CORP",
+      "value": 6361961,
+      "pct": 5.4,
+      "firm": "XXEC, Inc.",
+      "firmIndex": 10,
+      "link": "https://www.perplexity.ai/finance/MCO"
+    },
+    {
+      "ticker": "NVO",
+      "name": "NOVO-NORDISK A S F",
+      "value": 5497672,
+      "pct": 4.6,
+      "firm": "XXEC, Inc.",
+      "firmIndex": 10,
+      "link": "https://www.perplexity.ai/finance/NVO"
+    }
+  ],
+  "previous": null
+}

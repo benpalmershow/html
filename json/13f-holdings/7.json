@@ -1,0 +1,102 @@
+{
+  "firmIndex": 7,
+  "name": "Lantern Wealth Advisors, LLC",
+  "shortName": "Lantern",
+  "period": null,
+  "previousPeriod": null,
+  "filingDate": "2025-11-26",
+  "totalValue": 88778683,
+  "holdings": [
+    {
+      "ticker": "IVV",
+      "name": "ISHARES TR",
+      "value": 18735024,
+      "pct": 9.9,
+      "firm": "Lantern Wealth Advisors, LLC",
+      "firmIndex": 7,
+      "link": "https://www.perplexity.ai/finance/IVV"
+    },
+    {
+      "ticker": "SCHB",
+      "name": "AMERICAN CENTY ETF TR",
+      "value": 15360599,
+      "pct": 8.1,
+      "firm": "Lantern Wealth Advisors, LLC",
+      "firmIndex": 7,
+      "link": "https://www.perplexity.ai/finance/SCHB"
+    },
+    {
+      "ticker": "AAPL",
+      "name": "APPLE INC",
+      "value": 10003188,
+      "pct": 5.3,
+      "firm": "Lantern Wealth Advisors, LLC",
+      "firmIndex": 7,
+      "link": "https://www.perplexity.ai/finance/AAPL"
+    },
+    {
+      "ticker": "AMZN",
+      "name": "AMAZON COM INC",
+      "value": 9621777,
+      "pct": 5.1,
+      "firm": "Lantern Wealth Advisors, LLC",
+      "firmIndex": 7,
+      "link": "https://www.perplexity.ai/finance/AMZN"
+    },
+    {
+      "ticker": "VTV",
+      "name": "INVESCO EXCHANGE TRADED FD T",
+      "value": 7931686,
+      "pct": 4.2,
+      "firm": "Lantern Wealth Advisors, LLC",
+      "firmIndex": 7,
+      "link": "https://www.perplexity.ai/finance/VTV"
+    },
+    {
+      "ticker": "SCHW",
+      "name": "SCHWAB CHARLES CORP",
+      "value": 5728577,
+      "pct": 3,
+      "firm": "Lantern Wealth Advisors, LLC",
+      "firmIndex": 7,
+      "link": "https://www.perplexity.ai/finance/SCHW"
+    },
+    {
+      "ticker": "BX",
+      "name": "BLACKSTONE INC",
+      "value": 5713224,
+      "pct": 3,
+      "firm": "Lantern Wealth Advisors, LLC",
+      "firmIndex": 7,
+      "link": "https://www.perplexity.ai/finance/BX"
+    },
+    {
+      "ticker": "GOOGL",
+      "name": "ALPHABET INC",
+      "value": 5593867,
+      "pct": 3,
+      "firm": "Lantern Wealth Advisors, LLC",
+      "firmIndex": 7,
+      "link": "https://www.perplexity.ai/finance/GOOGL"
+    },
+    {
+      "ticker": "VTI",
+      "name": "VANGUARD INDEX FDS",
+      "value": 5350695,
+      "pct": 2.8,
+      "firm": "Lantern Wealth Advisors, LLC",
+      "firmIndex": 7,
+      "link": "https://www.perplexity.ai/finance/VTI"
+    },
+    {
+      "ticker": "BND",
+      "name": "VANGUARD BD INDEX FDS",
+      "value": 4740046,
+      "pct": 2.5,
+      "firm": "Lantern Wealth Advisors, LLC",
+      "firmIndex": 7,
+      "link": "https://www.perplexity.ai/finance/BND"
+    }
+  ],
+  "previous": null
+}

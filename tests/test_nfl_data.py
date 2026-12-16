@@ -1,4 +1,5 @@
 import importlib
+import importlib.util
 import json
 import sys
 import unittest
@@ -9,9 +10,15 @@ ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 
-apply_nfl = importlib.import_module("apply_nfl_yml")
-fetch_nfl = importlib.import_module("fetch_nfl_odds")
-discover_nfl = importlib.import_module("discover_nfl_games")
+def _load(name, filename):
+    spec = importlib.util.spec_from_file_location(name, SCRIPTS / filename)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+apply_nfl = _load("apply_nfl_yml", "apply-nfl-yml.py")
+fetch_nfl = _load("fetch_nfl_odds", "fetch-nfl-odds.py")
+discover_nfl = _load("discover_nfl_games", "discover-nfl-games.py")
 
 
 class NflOddsTests(unittest.TestCase):

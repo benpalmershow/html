@@ -54,6 +54,8 @@
       } catch (e) {}
     })();
   </script>
+  <link rel="preload" href="fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/space-mono-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/theme.css?v=20261208">
   <link rel="stylesheet" href="css/body.css?v=20261128">
   <link rel="stylesheet" href="css/nav.css?v=20261128-icons">
@@ -182,8 +184,8 @@
     </button>
   </dialog>
 
-  <script src="js/markdown.js?v=20261206i"></script>
-  <script src="js/chart-renderer.js?v=20261206l"></script>
+  <script src="js/markdown.js?v=20261206i" defer></script>
+  <script src="js/chart-renderer.js?v=20261206l" defer></script>
   <script>
     (function () {
       'use strict';

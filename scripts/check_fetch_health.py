@@ -95,6 +95,13 @@ EXPECTED_DATA = {
     "southern-border-encounters": 3,
 }
 
+# Intentionally manual-only indicators (not automated, excluded from EXPECTED_DATA to avoid false positives):
+#   - Shipping Container Rate (China-US 40ft)
+#   - Waymo Trips per Week
+#   - TPS Applications Approved
+#   - Leading Economic Indicator
+#   - Lagging Economic Index
+
 FINANCIALS_PATH = ROOT / "json" / "financials-data.json"
 PRED_MARKETS_PATH = ROOT / "json" / "financials-prediction-markets.json"
 

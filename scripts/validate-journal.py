@@ -20,7 +20,7 @@ TYPES = {"note", "essay", "data", "curation", "dispatch", "verse"}
 DATE_RE = re.compile(r"^\d{2}/\d{2}/\d{2}$")
 TIME_RE = re.compile(r"^(\d{1,2}:\d{2} (AM|PM)|\d{1,2}:\d{2})$")
 TAG_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
-EMOJI_RE = re.compile(r"^[\U0001F300-\U0001FAFF\U00002600-\U000027BF]")
+EMOJI_RE = re.compile(r"^[\U0001F1E0-\U0001F1FF\U0001F300-\U0001FAFF\U00002600-\U000027BF]")
 
 def load_journal():
     with open(JOURNAL_PATH) as f:

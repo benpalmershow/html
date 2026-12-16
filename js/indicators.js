@@ -1043,7 +1043,7 @@ function buildIndicatorCardHTML({ indicator, DATA_ATTRS, url, explanation, chang
     const whyHtml = isEarningsCard
         ? ec.whyHtml(indicator, explanation)
         : (explanation
-            ? `<div class="indicator-explanation-header">Why this matters</div><div class="indicator-explanation-body">${explanation}${sourceLinks ? ` <span class="quick-action-sep">·</span> ${sourceLinks}` : ''}</div>`
+            ? `<div class="indicator-explanation-header">Why this matters</div><div class="indicator-explanation-body">${HtmlUtils.sanitizeHtml(explanation)}${sourceLinks ? ` <span class="quick-action-sep">·</span> ${sourceLinks}` : ''}</div>`
             : '');
 
     // For earnings cards, combine Source with Quick Links

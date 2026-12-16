@@ -619,7 +619,7 @@
             
             if (item.tag === 'coachella') {
                 renderCoachellaHeader(overlayContent, item);
-                description.innerHTML = item.description;
+                description.innerHTML = HtmlUtils.sanitizeHtml(item.description);
             } else {
                 description.textContent = item.description;
             }

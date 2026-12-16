@@ -342,7 +342,7 @@ SOURCE_REGISTRY = {
         "source": "ism",
         "api_id": None,
         "implemented": False,
-        "note": "ISM Services PMI may require subscription.",
+        "note": "Now covered by scripts/fetch_ism_services_pmi.py — ISM Services PMI via Helious keyless API at https://api.helious.io/v1/series/ism-services. No API key required.",
     },
     "composite-pmi-flash": {
         "agency": "S&P Global",

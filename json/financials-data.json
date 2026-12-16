@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-16T20:20:26Z",
+  "lastUpdated": "2026-12-16T23:36:28Z",
   "indices": [
     {
       "id": "consumer-sentiment",
@@ -3693,7 +3693,9 @@
         "june": "54",
         "july": "54.1",
         "august": "55.4",
-        "september": "54.9"
+        "september": "54.9",
+        "november": "55.8",
+        "october": "54.5"
       },
       "2025": {
         "march": "50.8",
@@ -3711,14 +3713,14 @@
       "color": "#2ecc71",
       "agency": "ISM",
       "name": "Services PMI",
-      "lastUpdated": "2026-10-05T15:00:00Z",
+      "lastUpdated": "2026-12-16T23:36:28Z",
       "releaseDay": 5,
       "url": "https://tradingeconomics.com/united-states/services-pmi",
       "change": "",
       "explanation": "The ISM Services PMI (Purchasing Managers' Index) is a monthly economic indicator based on a survey of purchasing managers in the services sector. A reading above 50 indicates expansion in the services sector, while below 50 indicates contraction. The index is calculated from several components including business activity, new orders, employment, and supplier deliveries. The services sector accounts for a large portion of the U.S. economy and is closely watched as a gauge of overall economic health and consumer spending trends. The report provides insights into service industry conditions, pricing pressures, and future business expectations.",
       "releaseTimeISO": "2026-10-05T15:00:00Z",
       "releaseTimeZone": "America/New_York",
-      "newMonth": false
+      "newMonth": true
     },
     {
       "id": "industrial-production-index",

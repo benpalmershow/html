@@ -79,7 +79,24 @@
       }
 
       /* ── Relative "days ago" for entry dates ── */
-      function timeAgo(dateStr) {
+      function parseEntryTime(timeStr) {
+        const s = String(timeStr || '').trim();
+        const m = /^(\d{1,2}):(\d{2})\s*(AM|PM)$/i.exec(s);
+        if (m) {
+          let hours = Number(m[1]) % 12;
+          if (/pm/i.test(m[3])) hours += 12;
+          return hours * 60 + Number(m[2]);
+        }
+        const m24 = /^(\d{1,2}):(\d{2})(?::\d{2})?$/.exec(s);
+        if (m24) {
+          const hours = Number(m24[1]);
+          if (hours > 23) return null;
+          return hours * 60 + Number(m24[2]);
+        }
+        return null;
+      }
+
+      function timeAgo(dateStr, timeStr) {
         const m = /^(\d{2})\/(\d{2})\/(\d{2})$/.exec(String(dateStr || ''));
         if (!m) return null;
         const entryDate = new Date(2000 + Number(m[3]), Number(m[1]) - 1, Number(m[2]));
@@ -87,7 +104,18 @@
         const entryDay = new Date(entryDate.getFullYear(), entryDate.getMonth(), entryDate.getDate());
         const nowDay = new Date(now.getFullYear(), now.getMonth(), now.getDate());
         const diffDays = Math.floor((nowDay - entryDay) / (1000 * 60 * 60 * 24));
-        if (diffDays <= 0) return 'Today';
+        if (diffDays < 0) return 'Today';
+        if (diffDays === 0) {
+          const mins = parseEntryTime(timeStr);
+          if (mins === null) return 'Today';
+          const nowMins = now.getHours() * 60 + now.getMinutes();
+          const elapsed = nowMins - mins;
+          if (elapsed < 0) return 'Today';
+          if (elapsed < 1) return 'just now';
+          if (elapsed < 60) return elapsed + ' minute' + (elapsed === 1 ? '' : 's') + ' ago';
+          const hours = Math.floor(elapsed / 60);
+          return hours + ' hour' + (hours === 1 ? '' : 's') + ' ago';
+        }
         return diffDays + ' days ago';
       }
 
@@ -303,7 +331,7 @@ footer.classList.add('has-source');
         }
         const metaEl = document.createElement('span');
         metaEl.className = 'entry-meta';
-        const ago = timeAgo(dayDate);
+        const ago = timeAgo(dayDate, entry.time);
         if (ago) {
           const agoEl = document.createElement('span');
           agoEl.className = 'entry-time-ago';

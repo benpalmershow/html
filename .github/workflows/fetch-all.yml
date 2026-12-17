@@ -103,6 +103,11 @@ jobs:
           run fetch-sp500-pe python3 scripts/fetch_sp500_pe.py
           run fetch-sce python3 scripts/fetch_sce.py
           run fetch-consumer-confidence python3 scripts/fetch_consumer_confidence.py
+          run fetch-tps python3 scripts/fetch_tps.py
+          run fetch-household-debt python3 scripts/fetch_household_debt.py
+          run fetch-wasde python3 scripts/fetch_wasde.py
+          run fetch-shipping python3 scripts/fetch_shipping.py
+          run fetch-port-teu python3 scripts/fetch_port_teu.py
           run fetch-nfl-odds-all python3 scripts/fetch-nfl-odds.py --run-all
 
           echo "failed=$FAILED" >> "$GITHUB_OUTPUT"

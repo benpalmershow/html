@@ -265,21 +265,21 @@ SOURCE_REGISTRY = {
         "source": "freightos",
         "api_id": None,
         "implemented": False,
-        "note": "Freightos FBX container rate may require a partner API key; no public endpoint identified.",
+        "note": "Now covered by scripts/fetch_shipping.py — Forwarder News public CSV download of the Freightos Baltic Index global composite (USD/FEU), weekly.",
     },
     "port-teu-volume": {
         "agency": "Port of LA/Long Beach",
         "source": "port_of_la",
         "api_id": None,
         "implemented": False,
-        "note": "Port of LA/Long Beach TEU volume is published in monthly statistics reports; no clean public API identified.",
+        "note": "Now covered by scripts/fetch_port_teu.py — FetchSeries public XLSX mirror of the Port of Los Angeles monthly TEU statistics.",
     },
     "realtime-unemployment-forecast": {
         "agency": "Chicago Fed",
         "source": "chicago_fed",
         "api_id": None,
         "implemented": False,
-        "note": "Chicago Fed real-time unemployment forecast needs source URL + parse logic.",
+        "note": "Chicago Fed real-time unemployment forecast is rendered client-side on its latest-release page with no public data endpoint/API identified; not automatable without a static data source.",
     },
     "copper-futures": {
         "agency": "CME",
@@ -293,7 +293,7 @@ SOURCE_REGISTRY = {
         "source": "uscis",
         "api_id": None,
         "implemented": False,
-        "note": "USCIS TPS applications data needs source URL + parse logic.",
+        "note": "Now covered by scripts/fetch_tps.py — USCIS Form I-821 quarterly XLSX from the Immigration and Citizenship Data page.",
     },
     "strait-of-hormuz-daily-transits": {
         "agency": "Windward",

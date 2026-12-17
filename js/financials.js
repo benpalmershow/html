@@ -297,19 +297,6 @@ function renderDashboard(filterCategory = 'all', sortByLatest = false, forceLate
     const financialData = DashboardState.getData();
     const indicatorContainer = document.getElementById('indicator-categories');
 
-    // Use the static first-paint snapshot when available to avoid CLS/LCP cost.
-    if (indicatorContainer && indicatorContainer.dataset.staticSnapshot === 'true' && filterCategory === 'all' && sortByLatest) {
-        delete indicatorContainer.dataset.staticSnapshot;
-        setupChartIconHandlers(SELECTORS, DATA_ATTRS);
-        setupCategoryFilterHandlers(SELECTORS);
-        setupExpandHandlers(SELECTORS);
-        if (typeof updateAllCountdowns === 'function') updateAllCountdowns();
-        if (typeof renderSparklines === 'function') renderSparklines();
-        makeCardsFocusable(document.getElementById('categories'));
-        setupLatestMore();
-        return;
-    }
-
     if (filterCategory === '13F Holdings') {
         indicatorContainer.innerHTML = '';
         ensureLoad13F();
@@ -684,32 +671,16 @@ async function fetchFinancialData() {
         const initialFilter = urlParams.get('filter') || 'all';
         const wantsEarnings = initialFilter === 'Earnings';
         const wantsPredictions = initialFilter === 'Sports' || initialFilter === 'Prediction Markets';
-        const isDefaultView = !wantsEarnings && !wantsPredictions && initialFilter !== '13F Holdings' && initialFilter !== 'Elections';
 
-        let data = null;
-        let renderedFromSnapshot = false;
-
-        if (isDefaultView) {
-            const latest = await (window.__latestFinancialsPromise || Services.dataService.fetchJSON('json/financials-latest.json').catch(() => null));
-            if (latest && Array.isArray(latest.indices) && latest.indices.length) {
-                data = latest;
-                DashboardState.setData(data);
-                initializeDashboard();
-                renderedFromSnapshot = true;
-            }
+        const data = await Services.dataService.fetchJSON('json/financials-data.json');
+        if (wantsPredictions) {
+            await mergePredictionMarkets(data);
         }
-
-        if (!renderedFromSnapshot) {
-            data = await Services.dataService.fetchJSON('json/financials-data.json');
-            if (wantsPredictions) {
-                await mergePredictionMarkets(data);
-            }
-            if (wantsEarnings) {
-                await mergeEarningsData(data);
-            }
-            DashboardState.setData(data);
-            initializeDashboard();
+        if (wantsEarnings) {
+            await mergeEarningsData(data);
         }
+        DashboardState.setData(data);
+        initializeDashboard();
 
         const loadPredLater = async () => {
             const added = await mergePredictionMarkets(data);
@@ -752,32 +723,8 @@ async function fetchFinancialData() {
             else setTimeout(fn, timeout);
         };
 
-        if (renderedFromSnapshot) {
-            // Finish loading full data in background, then enable filters/search and lazy extras.
-            (async () => {
-                const full = await Services.dataService.fetchJSON('json/financials-data.json').catch(() => null);
-                if (!full) return;
-                data = full;
-                DashboardState.setData(data);
-                const all = (data.indices || []).filter(ind => !(ind.category === 'Prediction Markets' && ind.game_time_iso) && ind.category !== 'Earnings');
-                all.sort((a, b) => {
-                    const da = a.lastUpdated ? new Date(a.lastUpdated).getTime() : 0;
-                    const db = b.lastUpdated ? new Date(b.lastUpdated).getTime() : 0;
-                    return db - da;
-                });
-                window.__latestRestIndicators = all.slice(12);
-                const btn = document.getElementById('loadMoreIndicators');
-                if (btn) btn.textContent = `Show ${window.__latestRestIndicators.length} more`;
-                if (typeof setupLatestMore === 'function') setupLatestMore();
-                if (typeof setupFilters === 'function') setupFilters(data);
-                // Prediction markets/earnings stay lazy.
-                schedule(loadPredLater, 2000);
-                schedule(loadEarningsLater, 3000);
-            })().catch(err => console.error('Background full financials load failed:', err));
-        } else {
-            if (!wantsPredictions) schedule(loadPredLater, 2000);
-            if (!wantsEarnings) schedule(loadEarningsLater, 3000);
-        }
+        if (!wantsPredictions) schedule(loadPredLater, 2000);
+        if (!wantsEarnings) schedule(loadEarningsLater, 3000);
     } catch (error) {
         console.error('Could not load financial data:', error);
         document.getElementById('categories').innerHTML =

@@ -43,6 +43,11 @@ EXPECTED = {
     "fetch-earnings": 240,
     "fetch-13f": 2400,
     "fetch-fec": 300,
+    "fetch-tps": 26,
+    "fetch-household-debt": 26,
+    "fetch-wasde": 26,
+    "fetch-shipping": 26,
+    "fetch-port-teu": 26,
     "update-nfl-odds": 72,
     "fetch-world-cup": 6,
 }
@@ -87,6 +92,9 @@ EXPECTED_DATA = {
     "sce-inflation-1yr": 2,
     "days-on-market": 2,
     "us-petroleum-exports": 2,
+    "wasde-agricultural-supply": 2,
+    "shipping-container-rate": 2,
+    "port-teu-volume": 2,
     # USDA NASS and CBP publishes irregularly / with longer lags.
     "beef-price": 3,
     "soybeans-price": 3,
@@ -96,9 +104,7 @@ EXPECTED_DATA = {
 }
 
 # Intentionally manual-only indicators (not automated, excluded from EXPECTED_DATA to avoid false positives):
-#   - Shipping Container Rate (China-US 40ft)
 #   - Waymo Trips per Week
-#   - TPS Applications Approved
 #   - Leading Economic Indicator
 #   - Lagging Economic Index
 

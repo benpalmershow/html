@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-16T23:36:28Z",
+  "lastUpdated": "2026-12-17T01:32:35Z",
   "indices": [
     {
       "id": "consumer-sentiment",
@@ -264,7 +264,8 @@
       "2026": {
         "january": "$2,000",
         "february": "$2,138",
-        "march": "$2,377"
+        "march": "$2,377",
+        "december": "$3,483"
       },
       "2025": {
         "march": "$5,200",
@@ -282,12 +283,12 @@
       "color": "#1abc9c",
       "agency": "Freightos",
       "name": "Shipping Container Rate (China-US 40ft)",
-      "lastUpdated": "2026-03-20T14:00:00Z",
+      "lastUpdated": "2026-12-17T01:32:34Z",
       "releaseDay": 0,
       "url": "https://www.freightos.com/freight-resources/freightos-baltic-index/",
       "change": "",
       "explanation": "The Freightos Baltic Index (FBX) tracks the cost to ship a 40-foot container from China to the U.S. West Coast, a key indicator of global trade costs and supply chain conditions. Freightos provides real-time data from major freight forwarders and carriers. These rates are highly sensitive to demand for shipping capacity, fuel costs, port congestion, and geopolitical factors. Sharp increases can indicate supply chain disruptions or strong trade volumes, while falling rates may suggest weakening demand or improving supply chain efficiency. The FBX is updated daily and is widely used by shippers, carriers, and economists to monitor global trade health and predict supply chain costs.",
-      "releaseTimeISO": "2026-03-15T15:00:00Z",
+      "releaseTimeISO": "2026-12-17T01:32:34Z",
       "releaseTimeZone": "America/New_York"
     },
     {
@@ -437,7 +438,8 @@
         "may": "840,164.50",
         "june": "1,002,734.00",
         "july": "960,464.25",
-        "august": "955,906.50"
+        "august": "955,906.50",
+        "october": "1,026,871.65"
       },
       "2025": {
         "march": "778,405.70",
@@ -455,12 +457,12 @@
       "color": "#1abc9c",
       "agency": "Port of LA/Long Beach",
       "name": "20ft Equivalents (TEUs)",
-      "lastUpdated": "2026-09-16T14:00:00Z",
+      "lastUpdated": "2026-12-17T01:32:35Z",
       "releaseDay": 15,
       "url": "https://www.portoflosangeles.org/business/statistics/container-statistics",
       "change": "",
       "explanation": "A standard measure of cargo capacity, where 1 TEU represents a container 20 feet long. The Port of LA/Long Beach is the busiest port complex in the Western Hemisphere, handling about 40% of U.S. imports. TEU volume is a key indicator of trade flows, consumer demand, and supply chain health. Monthly fluctuations can reflect seasonal patterns, economic conditions, and supply chain disruptions. The data is reported with a one-month lag and is closely watched by economists and businesses for insights into trade trends and potential inventory buildups.",
-      "releaseTimeISO": "2026-09-15T15:00:00Z",
+      "releaseTimeISO": "2026-12-17T01:32:35Z",
       "releaseTimeZone": "America/New_York"
     },
     {
@@ -1007,19 +1009,20 @@
       "id": "wasde-agricultural-supply",
       "2026": {
         "october": "Corn: 1,849mb / Soy: 315mb / Wheat: 740mb",
-        "november": "Corn: 1,758mb / Soy: 300mb / Wheat: 743mb"
+        "november": "Corn: 1,758mb / Soy: 300mb / Wheat: 743mb",
+        "december": "Corn: 1,858mb / Soy: 300mb / Wheat: 748mb"
       },
       "category": "Commodities",
       "color": "#f39c12",
       "agency": "USDA",
       "name": "WASDE Supply & Demand Estimates",
-      "lastUpdated": "2026-11-10T15:00:00Z",
+      "lastUpdated": "2026-12-17T01:27:35Z",
       "releaseDay": 10,
       "url": "https://www.usda.gov/oce/commodity-markets/wasde",
       "change": "",
       "explanation": "USDA's World Agricultural Supply and Demand Estimates (WASDE), released monthly by the World Agricultural Outlook Board, forecasts supply and use for U.S. and world wheat, corn, soybeans, and other commodities. The November report lowered U.S. corn ending stocks to 1,758 million bushels and soybeans to 300 million, while raising wheat to 743 million.",
       "newMonth": false,
-      "releaseTimeISO": "2026-11-10T15:00:00Z",
+      "releaseTimeISO": "2026-12-17T01:27:35Z",
       "releaseTimeZone": "America/New_York"
     },
     {
@@ -1212,14 +1215,14 @@
         "march": "42,492 (Q2 FY2025)"
       },
       "2026": {
-        "september": "9,318 (Q4 FY2025)",
+        "september": "8,741 (Q4 FY2026)",
         "june": "8,071 (Q2 FY2026)"
       },
       "category": "Government",
       "color": "#3498db",
       "agency": "USCIS",
       "name": "TPS Applications Approved",
-      "lastUpdated": "2026-08-22T13:00:00Z",
+      "lastUpdated": "2026-12-17T01:27:30Z",
       "releaseDay": 0,
       "url": "https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data",
       "fiscalYear": "2025",
@@ -1240,7 +1243,7 @@
       "change": "Q3→Q4: -26,625 (-74.1%)",
       "change_label": "QoQ",
       "explanation": "Form I-821 applications for Temporary Protected Status (TPS) approved by USCIS during Fiscal Year 2025, broken down by quarter and by country of designation. TPS is a temporary immigration status granted to eligible nationals of designated countries who are already in the United States, allowing them to live and work legally while conditions in their home country prevent safe return. The program covers countries experiencing armed conflict, environmental disasters, or other extraordinary conditions. Venezuela and Haiti represented the largest cohorts of approved applications in FY2025, reflecting ongoing designations for those countries. Quarterly approvals show significant variance, with Q1 (Oct-Dec) typically seeing the highest volume and Q4 (Jul-Sep) the lowest, often reflecting processing backlogs and staffing patterns. This data is published quarterly by USCIS in the RADP (Refugee, Asylum, and Temporary Protected Status) data report.",
-      "releaseTimeISO": "2026-08-15T15:00:00Z",
+      "releaseTimeISO": "2026-12-17T01:27:30Z",
       "releaseTimeZone": "America/New_York"
     },
     {

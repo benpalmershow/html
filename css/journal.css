@@ -84,42 +84,6 @@ main {
   margin-block-end: 6px;
 }
 
-.day-header {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 0 0 2px;
-  color: var(--text-muted);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  line-height: 1.2;
-  text-transform: uppercase;
-  text-wrap: balance;
-  white-space: nowrap;
-}
-
-.day-date {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-}
-
-.day-header::before {
-  content: "";
-  flex: 0 0 5px;
-  inline-size: 5px;
-  block-size: 5px;
-  border-radius: 50%;
-  background: var(--journal-accent);
-}
-
-.day-header::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: var(--border-color);
-}
-
 /* Defer rendering for off-screen day sections.
    `contain-intrinsic-size` is required alongside `content-visibility: auto`
    so the browser keeps a stable placeholder height and does not shift layout
@@ -1032,6 +996,69 @@ html {
 }
 
 .result-count[hidden] {
+  display: none;
+}
+
+/* ── Tag picker ─────────────────────────────────────────── */
+.tag-picker {
+  position: relative;
+  display: flex;
+  width: fit-content;
+  margin: 0.4rem 0 0;
+}
+
+.tag-filter-input {
+  width: 9.5rem;
+  padding: 0.28rem 1.3rem 0.28rem 0.55rem;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 0.72rem;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+}
+
+.tag-filter-input::placeholder {
+  color: var(--text-muted);
+}
+
+.tag-filter-input:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 1px;
+  border-color: transparent;
+}
+
+.tag-filter-clear {
+  position: absolute;
+  top: 50%;
+  right: 0.2rem;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.05rem;
+  height: 1.05rem;
+  padding: 0;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  line-height: 1;
+  background: none;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.tag-filter-clear:hover {
+  color: var(--text-primary);
+  background: var(--bg-tertiary);
+}
+
+.tag-filter-clear:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 1px;
+}
+
+.tag-filter-clear[hidden] {
   display: none;
 }
 

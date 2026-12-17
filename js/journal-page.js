@@ -9,10 +9,8 @@
         if (statusEl) statusEl.textContent = message;
       }
       const mdCache = {};
-      const monthLabels = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
       let allDays = [];
       let renderIndex = 0;
-      let journalTags = {};
       let activeDays = [];
       let filteredMode = false;
       let newEntryKeys = new Set();
@@ -55,11 +53,11 @@
       function renderWithTransition(fn) {
         if (document.startViewTransition) {
           const transition = document.startViewTransition(fn);
-          if (transition && typeof transition.finished === 'object') {
-            transition.finished.then(
-              () => {},
-              (e) => { if (e && e.name !== 'AbortError') throw e; }
-            );
+          if (transition) {
+            const swallowAbort = (e) => { if (e && e.name !== 'AbortError') console.error(e); };
+            transition.finished.catch(swallowAbort);
+            transition.ready.catch(swallowAbort);
+            transition.updateCallbackDone.catch(swallowAbort);
           }
         } else {
           fn();
@@ -252,9 +250,6 @@ footer.classList.add('has-source');
       }
 
       function getEntryTags(entry) {
-        if (entry.file && Array.isArray(journalTags[entry.file])) {
-          return journalTags[entry.file].slice();
-        }
         return Array.isArray(entry.tags) ? entry.tags.slice() : [];
       }
 
@@ -521,26 +516,6 @@ footer.classList.add('has-source');
         }
         section.dataset.date = day.date;
         section.id = day.date;
-        const header = document.createElement('div');
-        header.className = 'day-header';
-        const dateParts = /^(\d{2})\/(\d{2})\/(\d{2})$/.exec(day.date);
-        if (dateParts) {
-          const [, month, dayOfMonth, shortYear] = dateParts;
-          const previousDateParts = index > 0
-            ? /^(\d{2})\/(\d{2})\/(\d{2})$/.exec(activeDays[index - 1]?.date || '')
-            : null;
-          const year = 2000 + Number(shortYear);
-          const dateLabel = document.createElement('time');
-          dateLabel.className = 'day-date';
-          dateLabel.dateTime = `${year}-${month}-${dayOfMonth}`;
-          const monthLabel = monthLabels[Number(month) - 1] || month;
-          const yearLabel = !previousDateParts || previousDateParts[3] !== shortYear ? `, ${year}` : '';
-          dateLabel.textContent = `${monthLabel} ${Number(dayOfMonth)}${yearLabel}`;
-          header.appendChild(dateLabel);
-        } else {
-          header.textContent = day.date;
-        }
-        section.appendChild(header);
         (day.entries || []).forEach(entry => section.appendChild(buildEntry(entry, day.date)));
         return section;
       }
@@ -647,9 +622,8 @@ footer.classList.add('has-source');
       }
 
       window.journalApp = {
-        isReady: function () { return allDays.length > 0 || journalTags !== null; },
+        isReady: function () { return allDays.length > 0; },
         getDays: function () { return allDays; },
-        getTagsMap: function () { return journalTags; },
         getEntryTags: getEntryTags,
         getTotalEntries: function () {
           return allDays.reduce((sum, day) => sum + ((day.entries || []).length), 0);
@@ -743,7 +717,6 @@ footer.classList.add('has-source');
       fetch('json/journal.json').then(response => response.ok ? response.json() : Promise.reject(response.status))
         .then((data) => {
           allDays = Array.isArray(data) ? data : [];
-          journalTags = {};
           computeNewEntries();
           const loadingEl = document.getElementById('feed-loading');
           if (loadingEl) loadingEl.style.display = 'none';

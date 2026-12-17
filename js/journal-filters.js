@@ -181,6 +181,7 @@
     let currentTag = null;
     let currentTagKey = '';
     let appReady = false;
+    let syncTagPickerUI = function() {};
 
     function normalizeTag(tag) {
         return String(tag || '').trim().toLowerCase();
@@ -250,6 +251,7 @@
             chip.setAttribute('aria-pressed', active ? 'true' : 'false');
             chip.title = active ? 'Clear tag filter' : 'Filter by tag #' + chip.dataset.tag;
         });
+        syncTagPickerUI();
     }
 
     function matchesCategory(entryTags, categoryId) {
@@ -360,6 +362,79 @@
                     }
                     filterJournalEntries();
                 });
+            }
+
+            const tagInput = document.getElementById('tagFilterInput');
+            const tagOptions = document.getElementById('journalTagOptions');
+            const clearTagBtn = document.getElementById('clearTagFilter');
+            if (tagInput && tagOptions) {
+                let tagPickerDirty = false;
+                const knownTags = new Set();
+                const tagCounts = new Map();
+                (app.getDays ? app.getDays() : []).forEach(function(day) {
+                    (day.entries || []).forEach(function(entry) {
+                        entryTagKeys(entry).forEach(function(key) {
+                            if (!key) return;
+                            knownTags.add(key);
+                            tagCounts.set(key, (tagCounts.get(key) || 0) + 1);
+                        });
+                    });
+                });
+                Array.from(tagCounts.entries())
+                    .sort(function(a, b) { return b[1] - a[1] || a[0].localeCompare(b[0]); })
+                    .forEach(function(pair) {
+                        const opt = document.createElement('option');
+                        opt.value = pair[0];
+                        opt.label = pair[1] + (pair[1] === 1 ? ' entry' : ' entries');
+                        tagOptions.appendChild(opt);
+                    });
+
+                syncTagPickerUI = function() {
+                    if (tagPickerDirty) return;
+                    tagInput.value = currentTag ? '#' + currentTag : '';
+                    if (clearTagBtn) clearTagBtn.hidden = !currentTag;
+                };
+
+                function applyTagInput() {
+                    tagPickerDirty = false;
+                    const raw = tagInput.value.trim().replace(/^#/, '');
+                    const key = canonicalTag(raw);
+                    if (!key) {
+                        currentTag = null;
+                        currentTagKey = '';
+                    } else if (knownTags.has(key)) {
+                        currentTag = key;
+                        currentTagKey = key;
+                    } else {
+                        syncTagPickerUI();
+                        return;
+                    }
+                    filterJournalEntries();
+                    tagInput.value = currentTag ? '#' + currentTag : '';
+                }
+
+                tagInput.addEventListener('input', function() {
+                    tagPickerDirty = true;
+                });
+                tagInput.addEventListener('change', applyTagInput);
+                tagInput.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        applyTagInput();
+                    } else if (e.key === 'Escape' && tagInput.value) {
+                        tagInput.value = '';
+                        applyTagInput();
+                    }
+                });
+                if (clearTagBtn) {
+                    clearTagBtn.addEventListener('click', function() {
+                        currentTag = null;
+                        currentTagKey = '';
+                        filterJournalEntries();
+                        tagInput.focus();
+                    });
+                }
+                syncTagPickerUI();
             }
 
             readURL();

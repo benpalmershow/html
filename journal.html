@@ -62,7 +62,7 @@
   <link rel="stylesheet" href="css/body.css?v=20261128">
   <link rel="stylesheet" href="css/nav.css?v=20261128-icons">
   <script src="js/nav-scroll.js?v=20261204a" defer></script>
-  <link rel="stylesheet" href="css/journal.css?v=20261217c">
+  <link rel="stylesheet" href="css/journal.css?v=20261217h">
   <link rel="stylesheet" href="css/article.css?v=20261128">
   <link rel="stylesheet" href="css/components/cards.css?v=20260614">
   <link rel="stylesheet" href="css/components/tables.css?v=20260614">
@@ -129,6 +129,13 @@
   <h1 class="sr-only">Journal</h1>
   <div class="content">
     <p id="journal-status" class="sr-only" role="status" aria-live="polite"></p>
+      <div class="tag-picker">
+        <input id="tagFilterInput" class="tag-filter-input" type="text" list="journalTagOptions"
+               placeholder="#tag" aria-label="Filter journal by tag"
+               autocomplete="off" spellcheck="false">
+        <button id="clearTagFilter" class="tag-filter-clear" type="button" aria-label="Clear tag filter" title="Clear tag filter" hidden>×</button>
+        <datalist id="journalTagOptions"></datalist>
+      </div>
       <div id="feed" aria-busy="true">
         <div id="feed-loading" class="feed-loading" aria-hidden="true">
           <div class="skeleton-day">
@@ -161,7 +168,7 @@
 
   <script src="js/markdown.js?v=20261206i" defer></script>
   <script src="js/chart-renderer.js?v=20261206l" defer></script>
-  <script src="js/journal-page.js?v=20261217d" defer></script>
+  <script src="js/journal-page.js?v=20261217f" defer></script>
    <!-- Inline Footer (available without JavaScript) -->
    <footer id="social-footer">
        <div class="footer-container">
@@ -210,7 +217,7 @@
       }
     })();
   </script>
-   <script src="js/journal-filters.js" defer></script>
+   <script src="js/journal-filters.js?v=20261217e" defer></script>
   <script>
     (function() {
       function loadSpeedInsights() {

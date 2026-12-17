@@ -190,8 +190,22 @@
     let currentTagKey = '';
     let currentSearch = '';
     let searchInputEl = null;
+    let searchIndexData = null;
+    let searchIndexPromise = null;
     let appReady = false;
     let syncTagPickerUI = function() {};
+
+    // Full-text index (json/journal-search.json) is fetched lazily on the
+    // first non-empty search so it never touches the critical path.
+    function ensureSearchIndex() {
+        if (!searchIndexPromise) {
+            searchIndexPromise = fetch('json/journal-search.json')
+                .then(function(r) { return r.ok ? r.json() : {}; })
+                .then(function(data) { searchIndexData = data || {}; })
+                .catch(function() { searchIndexData = {}; });
+        }
+        return searchIndexPromise;
+    }
 
     function resetAllFilters() {
         currentCategory = 'all';
@@ -227,12 +241,16 @@
     }
 
     function entrySearchText(entry) {
-        return [
+        const parts = [
             entry.title,
             entry.preview,
             entry.content,
             getEntryTags(entry).join(' ')
-        ].filter(Boolean).join(' ').toLowerCase();
+        ];
+        if (entry.file && searchIndexData && searchIndexData[entry.file]) {
+            parts.push(searchIndexData[entry.file]);
+        }
+        return parts.filter(Boolean).join(' ').toLowerCase();
     }
 
     function matchesSearch(entry) {
@@ -270,6 +288,13 @@
         } else {
             url.searchParams.delete('search');
         }
+        // Prefer clean /tag/<tag> URLs when the tag is the only active filter
+        if (currentTag && currentCategory === 'all' && !currentSearch) {
+            url.pathname = '/tag/' + encodeURIComponent(currentTag);
+            url.searchParams.delete('tag');
+        } else {
+            url.pathname = '/';
+        }
         window.history.replaceState({}, '', url);
     }
 
@@ -277,7 +302,8 @@
         const params = new URLSearchParams(window.location.search);
         const cat = params.get('media') || params.get('category') || params.get('filter');
         currentCategory = cat && (cat === 'all' || MEDIA_IDS.has(cat)) ? cat : 'all';
-        const tagParam = params.get('tag');
+        const pathTag = window.location.pathname.match(/^\/tag\/([^/]+)\/?$/);
+        const tagParam = params.get('tag') || (pathTag ? decodeURIComponent(pathTag[1]) : null);
         currentTag = tagParam ? (canonicalTag(tagParam) || tagParam) : null;
         currentTagKey = tagParam ? canonicalTag(tagParam) : '';
         currentSearch = (params.get('search') || '').trim().toLowerCase();
@@ -350,6 +376,48 @@
         }
     }
 
+    // Highlight matched terms via the CSS Custom Highlight API — no DOM
+    // mutation, so it can't disturb the rendered entries.
+    function highlightSearchTerms() {
+        if (typeof Highlight === 'undefined' || !CSS.highlights) return;
+        const feed = document.getElementById('feed');
+        if (!feed) return;
+        if (!currentSearch) {
+            CSS.highlights.delete('journal-search');
+            return;
+        }
+        const terms = currentSearch.split(/\s+/).filter(Boolean);
+        if (!terms.length) {
+            CSS.highlights.delete('journal-search');
+            return;
+        }
+        const ranges = [];
+        const walker = document.createTreeWalker(feed, NodeFilter.SHOW_TEXT, {
+            acceptNode: function(node) {
+                const el = node.parentElement;
+                if (!el || el.closest('script,style')) return NodeFilter.FILTER_REJECT;
+                return NodeFilter.FILTER_ACCEPT;
+            }
+        });
+        let node;
+        while ((node = walker.nextNode())) {
+            const text = node.nodeValue.toLowerCase();
+            for (const term of terms) {
+                let i = text.indexOf(term);
+                while (i !== -1) {
+                    try {
+                        const range = document.createRange();
+                        range.setStart(node, i);
+                        range.setEnd(node, i + term.length);
+                        ranges.push(range);
+                    } catch (e) {}
+                    i = text.indexOf(term, i + term.length);
+                }
+            }
+        }
+        CSS.highlights.set('journal-search', new Highlight(...ranges));
+    }
+
     function filterJournalEntries() {
         const app = getApp();
         if (!app || !appReady) return;
@@ -365,6 +433,7 @@
             announceResult(totalEntries, totalEntries);
             updateActiveTagUI();
             syncURL();
+            highlightSearchTerms();
             return;
         }
 
@@ -393,6 +462,7 @@
         updateActiveTagUI();
         announceResult(matchingEntries, totalEntries);
         syncURL();
+        highlightSearchTerms();
     }
 
     function initJournalFilters() {
@@ -532,6 +602,12 @@
                 let searchTimer = null;
                 function applySearch() {
                     currentSearch = searchInputEl.value.trim().toLowerCase();
+                    if (currentSearch) {
+                        const before = searchIndexData;
+                        ensureSearchIndex().then(function() {
+                            if (searchIndexData !== before) filterJournalEntries();
+                        });
+                    }
                     filterJournalEntries();
                     window.scrollTo(0, 0);
                 }

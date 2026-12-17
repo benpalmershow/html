@@ -1261,3 +1261,8 @@ html {
     color: var(--text-muted);
   }
 }
+/* Search-term highlighting (CSS Custom Highlight API, set by journal-filters.js) */
+::highlight(journal-search) {
+  background-color: color-mix(in srgb, var(--journal-accent, #e8a13c) 35%, transparent);
+  color: inherit;
+}

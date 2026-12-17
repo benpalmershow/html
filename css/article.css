@@ -130,6 +130,24 @@
 .article-permalink a:hover,
 .article-permalink a:focus-visible { color: var(--logo-orange); }
 
+.copy-link-btn {
+  margin-left: 0.5rem;
+  padding: 0.1rem 0.55rem;
+  font: inherit;
+  color: var(--text-muted);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  cursor: pointer;
+  vertical-align: baseline;
+}
+
+.copy-link-btn:hover,
+.copy-link-btn:focus-visible {
+  color: var(--logo-orange);
+  border-color: var(--logo-orange);
+}
+
 /* ============================================================
    Tables — readable, responsive, keyboard-scrollable
    ============================================================ */
@@ -258,4 +276,153 @@
 
 @media (prefers-reduced-motion: reduce) {
   .article-page, .article-body { animation: none; transition: none; }
+}
+
+/* ============================================================
+   Reading progress bar
+   ============================================================ */
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 200;
+  background: transparent;
+  pointer-events: none;
+}
+
+.reading-progress span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--logo-teal, var(--accent-primary));
+  transition: width 0.1s linear;
+}
+
+@media print {
+  .reading-progress { display: none; }
+}
+
+/* ============================================================
+   Prev/next article pager
+   ============================================================ */
+.article-pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.article-pager-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--bg-secondary);
+  text-decoration: none;
+  min-width: 0;
+}
+
+.article-pager-older {
+  text-align: right;
+  grid-column: 2;
+}
+
+.article-pager-dir {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.article-pager-title {
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.article-pager-date {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.article-pager-link:hover .article-pager-title,
+.article-pager-link:focus-visible .article-pager-title {
+  color: var(--logo-orange);
+}
+
+.article-pager-link:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   Related entries
+   ============================================================ */
+.article-related {
+  margin-top: 2rem;
+}
+
+.article-related-title {
+  margin: 0 0 0.6rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.article-related-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.article-related-list li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 6px;
+}
+
+.article-related-list li:hover {
+  background: var(--bg-secondary);
+}
+
+.article-related-list a {
+  color: var(--text-primary);
+  text-decoration: none;
+  font-size: 0.9rem;
+  min-width: 0;
+}
+
+.article-related-list a:hover,
+.article-related-list a:focus-visible {
+  color: var(--logo-orange);
+}
+
+.article-related-list time {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+  .article-pager { grid-template-columns: 1fr; }
+  .article-pager-older { grid-column: 1; }
 }

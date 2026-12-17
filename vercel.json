@@ -23,6 +23,12 @@
       "permanent": true
     }
   ],
+  "rewrites": [
+    {
+      "source": "/tag/:tag",
+      "destination": "/?tag=:tag"
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)(webp|jpg|png|gif|svg)",

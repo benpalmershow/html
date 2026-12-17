@@ -9,6 +9,10 @@
       const bodyEl = document.getElementById('article-body');
       const tagsEl = document.getElementById('article-tags');
       const permalinkEl = document.getElementById('article-permalink');
+      const pagerEl = document.getElementById('article-pager');
+      const relatedEl = document.getElementById('article-related');
+      const relatedListEl = document.getElementById('article-related-list');
+      const progressBarEl = document.getElementById('readingProgressBar');
       const { escapeHtml, escapeAttr, parseMarkdown, normalizeContent, rewriteLinks, withEmbedClientParams } = window.MarkdownUtils;
 
       let index = [];
@@ -107,7 +111,7 @@
           return;
         }
         tagsEl.innerHTML = record.tags.map(tag =>
-          '<a class="article-tag" href="/?tag=' + encodeURIComponent(tag) + '">#' + escapeHtml(tag) + '</a>'
+          '<a class="article-tag" href="/tag/' + encodeURIComponent(tag) + '">#' + escapeHtml(tag) + '</a>'
         ).join('');
       }
 
@@ -172,7 +176,88 @@
         if (window.lucide) window.lucide.createIcons();
 
         const canonical = SITE_URL + '/article.html?slug=' + encodeURIComponent(record.id);
-        permalinkEl.innerHTML = '<a href="/article.html?slug=' + escapeAttr(record.id) + '">' + escapeHtml(canonical) + '</a>';
+        permalinkEl.innerHTML = '<a href="/article.html?slug=' + escapeAttr(record.id) + '">' + escapeHtml(canonical) + '</a>'
+          + ' <button type="button" class="copy-link-btn" data-url="' + escapeAttr(canonical) + '">Copy link</button>';
+        const copyBtn = permalinkEl.querySelector('.copy-link-btn');
+        if (copyBtn) {
+          copyBtn.addEventListener('click', function () {
+            const done = function () {
+              copyBtn.textContent = 'Copied';
+              setTimeout(function () { copyBtn.textContent = 'Copy link'; }, 1600);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(copyBtn.dataset.url).then(done).catch(done);
+            } else {
+              const ta = document.createElement('textarea');
+              ta.value = copyBtn.dataset.url;
+              document.body.appendChild(ta);
+              ta.select();
+              try { document.execCommand('copy'); } catch (e) {}
+              document.body.removeChild(ta);
+              done();
+            }
+          });
+        }
+
+        renderPager(record);
+        renderRelated(record);
+        initReadingProgress();
+      }
+
+      function renderPager(record) {
+        if (!pagerEl) return;
+        const pos = index.findIndex(entry => entry.id === record.id);
+        const newer = pos > 0 ? index[pos - 1] : null;
+        const older = pos !== -1 && pos < index.length - 1 ? index[pos + 1] : null;
+        if (!newer && !older) {
+          pagerEl.innerHTML = '';
+          return;
+        }
+        const link = function (entry, dirClass, dirLabel) {
+          return '<a class="article-pager-link ' + dirClass + '" href="' + articleUrl(entry.id) + '">'
+            + '<span class="article-pager-dir">' + dirLabel + '</span>'
+            + '<span class="article-pager-title">' + escapeHtml(entry.title) + '</span>'
+            + '<span class="article-pager-date">' + escapeHtml(formatDate(entry.date)) + '</span>'
+            + '</a>';
+        };
+        pagerEl.innerHTML = (newer ? link(newer, 'article-pager-newer', '&larr; Newer') : '<span></span>')
+          + (older ? link(older, 'article-pager-older', 'Older &rarr;') : '<span></span>');
+      }
+
+      function renderRelated(record) {
+        if (!relatedEl || !relatedListEl) return;
+        const tags = new Set((record.tags || []).map(tag => String(tag).toLowerCase()));
+        const related = tags.size
+          ? index.filter(entry => entry.id !== record.id
+              && (entry.tags || []).some(tag => tags.has(String(tag).toLowerCase()))).slice(0, 5)
+          : [];
+        if (!related.length) {
+          relatedEl.hidden = true;
+          relatedListEl.innerHTML = '';
+          return;
+        }
+        relatedListEl.innerHTML = related.map(entry =>
+          '<li><a href="' + articleUrl(entry.id) + '">' + escapeHtml(entry.title) + '</a>'
+          + '<time datetime="' + escapeAttr(entry.date) + '">' + escapeHtml(formatDate(entry.date)) + '</time></li>'
+        ).join('');
+        relatedEl.hidden = false;
+      }
+
+      function initReadingProgress() {
+        if (!progressBarEl) return;
+        let ticking = false;
+        function update() {
+          ticking = false;
+          const doc = document.documentElement;
+          const max = doc.scrollHeight - window.innerHeight;
+          const pct = max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0;
+          progressBarEl.style.width = pct + '%';
+        }
+        window.addEventListener('scroll', function () {
+          if (!ticking) { ticking = true; requestAnimationFrame(update); }
+        }, { passive: true });
+        window.addEventListener('resize', update);
+        update();
       }
 
       function renderError(message) {

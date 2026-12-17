@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-17T01:34:18Z",
+  "generated": "2026-12-17T01:40:00Z",
   "note": "Fetch-health registry. Each scheduled fetch workflow records its last run via scripts/update_fetch_status.py so fetches remain observable (timely) and only commit when data changed (relevant). Update this file when adding/removing workflows.",
   "workflows": {
     "fetch-13f": {
@@ -187,6 +187,36 @@
       "status": "ok",
       "changes": 0,
       "notes": "fetch-ism-manufacturing-pmi"
+    },
+    "fetch-tps": {
+      "lastRun": "2026-12-17T01:39:58Z",
+      "status": "ok",
+      "changes": 0,
+      "notes": "initial"
+    },
+    "fetch-household-debt": {
+      "lastRun": "2026-12-17T01:39:59Z",
+      "status": "ok",
+      "changes": 0,
+      "notes": "initial"
+    },
+    "fetch-wasde": {
+      "lastRun": "2026-12-17T01:39:59Z",
+      "status": "ok",
+      "changes": 0,
+      "notes": "initial"
+    },
+    "fetch-shipping": {
+      "lastRun": "2026-12-17T01:39:59Z",
+      "status": "ok",
+      "changes": 0,
+      "notes": "initial"
+    },
+    "fetch-port-teu": {
+      "lastRun": "2026-12-17T01:40:00Z",
+      "status": "ok",
+      "changes": 0,
+      "notes": "initial"
     }
   }
 }

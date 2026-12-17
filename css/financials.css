@@ -1397,6 +1397,10 @@ html[data-initial-filter="Elections"] #categories #latest-13f-filings { display:
     line-height: 1.35;
 }
 
+.category[data-category="Elections"] .indicator.expanded .indicator-explanation {
+    display: block;
+}
+
 .category[data-category="Elections"] .indicator-explanation-header {
     margin: 0 0 0.15rem;
     font-size: 0.62rem;

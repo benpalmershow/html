@@ -173,7 +173,7 @@ function createFECCardHTML(race) {
         </div>
         ${updatedHtml ? `<div class="indicator-agency">${updatedHtml}</div>` : ''}
         <div class="indicator-content">
-            ${candidateRows ? `<div class="data-rows-container fec-data-visible">${candidateRows}</div>` : ''}
+            ${candidateRows ? `<div class="data-rows-container">${candidateRows}</div>` : ''}
         </div>
         <div class="indicator-explanation">
             <div class="indicator-explanation-header">${isCalled ? 'Result' : 'Race details'}</div>

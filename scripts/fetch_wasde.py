@@ -296,4 +296,5 @@ def main(dry_run=False, backfill=False):
 
 if __name__ == "__main__":
     dry_run = "--dry-run" in sys.argv
-    main(dry_run=dry_run)
+    backfill = "--backfill" in sys.argv
+    main(dry_run=dry_run, backfill=backfill)

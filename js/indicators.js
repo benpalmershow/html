@@ -543,14 +543,14 @@ latestDataHtml = `
         return { latestDataHtml, historyDataHtml, hasHistory: true };
     }
 
-    function renderMonthValueHtml(valueHtml) {
+    function renderMonthValueHtml(valueHtml, indicatorName) {
         const text = String(valueHtml ?? '');
         const match = text.match(/^([+-]?)(\$?)([\d,]+(?:\.\d+)?)([KMBT])?(\s*\([^)]*\))?$/i);
         if (!match) return text;
         const mult = { K: 1e3, M: 1e6, B: 1e9, T: 1e12 }[(match[4] || '').toUpperCase()] || 1;
         const num = parseFloat(match[3].replace(/,/g, '')) * mult;
         const abs = Math.abs(num);
-        if (!Number.isFinite(num) || abs < 1_000_000) return text;
+        if (!Number.isFinite(num) || abs < 1_000_000 || indicatorName === '20ft Equivalents (TEUs)') return text;
         const [div, suffix] = abs >= 1e12 ? [1e12, 'T'] : abs >= 1e9 ? [1e9, 'B'] : [1e6, 'M'];
         const compact = (num / div).toFixed(1).replace(/\.0$/, '');
         const compactText = `${match[1]}${match[2]}${compact}${suffix}${match[5] || ''}`;
@@ -660,6 +660,7 @@ latestDataHtml = `
         const isCommodityTable = commodityRows.length === availableData.length && availableData.length > 0;
 
         if (isCommodityTable) {
+            const MAX_VISIBLE_ROWS = 6;
             const colNames = [];
             const seen = new Set();
             commodityRows.forEach(({ entries }) => entries.forEach(([name]) => {
@@ -667,7 +668,11 @@ latestDataHtml = `
             }));
 
             const tableHead = `<tr><th scope="col">Month</th>${colNames.map(n => `<th scope="col">${n}</th>`).join('')}</tr>`;
-            const tableBody = commodityRows.map(({ item, entries }) => {
+
+            const visibleRows = commodityRows.slice(0, MAX_VISIBLE_ROWS);
+            const historyRows = commodityRows.slice(MAX_VISIBLE_ROWS);
+
+            const visibleBody = visibleRows.map(({ item, entries }) => {
                 const valueMap = new Map(entries);
                 const cells = colNames.map(name => `<td>${valueMap.get(name) || '\u2014'}</td>`).join('');
                 return `<tr><th scope="row">${item.label}</th>${cells}</tr>`;
@@ -677,11 +682,25 @@ latestDataHtml = `
                 <div class="commodity-table-wrap">
                     <table class="commodity-table">
                         <thead>${tableHead}</thead>
-                        <tbody>${tableBody}</tbody>
+                        <tbody>${visibleBody}</tbody>
                     </table>
                 </div>`;
-            hasHistory = false;
-            historyDataHtml = '';
+
+            if (historyRows.length > 0) {
+                const historyBody = historyRows.map(({ item, entries }) => {
+                    const valueMap = new Map(entries);
+                    const cells = colNames.map(name => `<td>${valueMap.get(name) || '\u2014'}</td>`).join('');
+                    return `<tr><th scope="row">${item.label}</th>${cells}</tr>`;
+                }).join('');
+                historyDataHtml = `
+                    <table class="commodity-table">
+                        <tbody>${historyBody}</tbody>
+                    </table>`;
+                hasHistory = true;
+            } else {
+                historyDataHtml = '';
+                hasHistory = false;
+            }
             return { latestDataHtml, historyDataHtml, hasHistory };
         }
 
@@ -689,13 +708,13 @@ latestDataHtml = `
             const latest = availableData[0];
             const extraHtml = buildExtraHtml(indicator, latest, MONTHS);
             const latestTooltip = buildLabelTooltip(indicator, latest, MONTHS);
-            latestDataHtml = `<div class="latest-data-row"><span class="month-label" title="${latestTooltip}">${latest.label}:</span><span class="month-value">${renderMonthValueHtml(renderValue(latest.value))}${extraHtml}</span></div>`;
+            latestDataHtml = `<div class="latest-data-row"><span class="month-label" title="${latestTooltip}">${latest.label}:</span><span class="month-value">${renderMonthValueHtml(renderValue(latest.value), indicator.name)}${extraHtml}</span></div>`;
             hasHistory = availableData.length > 1;
             for (let i = 1; i < availableData.length; i++) {
                 const item = availableData[i];
                 const historyExtraHtml = buildExtraHtml(indicator, item, MONTHS);
                 const historyTooltip = buildLabelTooltip(indicator, item, MONTHS);
-                historyDataHtml += `<div class="data-row"><span class="month-label" title="${historyTooltip}">${item.label}:</span><span class="month-value">${renderMonthValueHtml(renderValue(item.value))}${historyExtraHtml}</span></div>`;
+                historyDataHtml += `<div class="data-row"><span class="month-label" title="${historyTooltip}">${item.label}:</span><span class="month-value">${renderMonthValueHtml(renderValue(item.value), indicator.name)}${historyExtraHtml}</span></div>`;
             }
         } else {
             latestDataHtml = `<div class="latest-data-row"><span class="month-label">Status:</span><span class="month-value">No Data</span></div>`;

@@ -44,7 +44,7 @@
   <link rel="stylesheet" href="css/body.css?v=20261128">
   <link rel="stylesheet" href="css/nav.css?v=20261128-icons">
   <script src="js/nav-scroll.js?v=20261204a" defer></script>
-  <link rel="stylesheet" href="css/one-pager.css?v=20261128-nav-icons">
+  <link rel="stylesheet" href="css/one-pager.css?v=20261217">
   <link rel="stylesheet" href="css/components/cards.css?v=20260614">
   <link rel="stylesheet" href="css/components/tables.css?v=20260614">
   <link rel="stylesheet" href="css/components/alerts.css?v=20260614">
@@ -66,7 +66,6 @@
       <ul class="nav-list">
         <li><a href="financials.html" class="nav-link" aria-current="page" aria-label="Numbers"><img class="nav-link-icon" src="/images/nav-icons/numbers.svg" alt="" width="20" height="20"><span>Numbers</span></a></li>
         <li><a href="media.html" class="nav-link" aria-label="Media"><img class="nav-link-icon" src="/images/nav-icons/media.svg" alt="" width="20" height="20"><span>Media</span></a></li>
-        <li><a href="journal.html" class="nav-link" aria-label="Docs"><img class="nav-link-icon" src="/images/nav-icons/docs.svg" alt="" width="20" height="20"><span>Docs</span></a></li>
       </ul>
       <button class="dark-mode-toggle" id="darkModeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
         <span class="dark-mode-toggle-icon" aria-hidden="true">
@@ -91,13 +90,14 @@
         toggle.setAttribute('aria-pressed', isDark ? 'true' : 'false');
       }
       if (toggle) {
-        toggle.addEventListener('click', () => {
+        toggle.addEventListener('click', (event) => {
           document.documentElement.classList.toggle('dark-mode');
           var isDark = document.documentElement.classList.contains('dark-mode');
           try { localStorage.setItem('darkMode', isDark ? '1' : '0'); } catch (e) {}
           var meta = document.querySelector('meta[name="color-scheme"]');
           if (meta) meta.content = isDark ? 'dark' : 'light';
           updateToggle();
+          if (event.detail > 0) toggle.blur();
         });
       }
       updateToggle();
@@ -136,7 +136,7 @@
       <article class="section-card">
         <h2>
           <svg class="section-link-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8m-8 4h8"/></svg>
-          <a href="journal.html" target="_blank" rel="noopener noreferrer" aria-label="Open Docs" title="Open Docs">Latest Docs</a>
+          <a href="index.html" target="_blank" rel="noopener noreferrer" aria-label="Open Docs" title="Open Docs">Latest Docs</a>
         </h2>
         <ul id="latest-journal" class="compact-list"></ul>
       </article>
@@ -166,10 +166,11 @@
       </article>
     </section>
 
-    <footer class="one-pager-footer" aria-label="Site links and QR code">
-      <div class="footer-socials-wrap">
-        <p class="footer-title">Follow Howdy, Stranger</p>
-        <div class="footer-social-list">
+  </main>
+
+  <footer class="one-pager-footer" aria-label="Site links and QR code">
+    <div class="footer-socials-wrap">
+      <div class="footer-social-list">
           <a href="https://x.com/DocRiter" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" class="header-social-item">
             <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/x.svg" alt="X" width="14" height="14" loading="lazy" decoding="async">
             <span class="header-social-handle">@DocRiter</span>
@@ -202,13 +203,13 @@
       </a>
     </footer>
 
-  </main>
-
     <script src="js/services.js?v=20261208" defer></script>
     <script src="js/html-utils.js?v=20261019" defer></script>
     <script src="js/utils.js?v=20261012" defer></script>
     <script src="js/one-pager.js?v=20261012" defer></script>
     <script src="js/search.js?v=20261114" defer></script>
+    <script src="js/footer-reveal.js" defer></script>
+    <script src="js/register-sw.js" defer></script>
 
    <!-- Load Lucide icons on-demand after page load -->
   <script>

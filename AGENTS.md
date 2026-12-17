@@ -42,7 +42,8 @@ This file is the main guidance for any prompt working with code in this reposito
 
 ## Big-picture architecture
 - This is a static site (HTML/CSS/JS + JSON data files) with Vercel routing/caching config in `vercel.json`; there is no build pipeline.
-- Entry pages (`index.html`, `financials.html`, `journal.html`, `article.html`, `media.html`, `one-pager.html`) load shared scripts and inject reusable fragments from `components/` (footer, meta/fonts, analytics, unified scripts).
+- Entry pages (`index.html`, `financials.html`, `article.html`, `media.html`, `one-pager.html`) load shared scripts and inject reusable fragments from `components/` (footer, meta/fonts, analytics, unified scripts).
+- `index.html` IS the journal feed (formerly `journal.html`, which now 301-redirects to `/` via `vercel.json`). It also renders a "Howdy" splash overlay once per 24h (`localStorage` key `hs-splash-seen` stores a timestamp): the overlay fades once `#feed` reports `aria-busy="false"` (min ~1.8s, max ~5s), and any pointer/key interaction dismisses it immediately. Its canonical is `https://howdystranger.net/`.
 
 ### Shared client runtime
 - `js/services.js` is the shared foundation:
@@ -50,7 +51,7 @@ This file is the main guidance for any prompt working with code in this reposito
   - `Services.Registry` (pluggable render/chart strategies)
   - `Services.events` (event bus)
 - `js/html-utils.js` centralizes sanitization, markdown frontmatter parsing, numeric parsing, and component/script injection helpers.
-- `js/markdown.js` is the shared Markdown renderer (UMD: `window.MarkdownUtils` in the browser, `require()` in Node). `journal.html`, `article.html`, and `scripts/build-article-index.js` all use it so the journal feed, the article page, and the feed render identical markup. Change it in one place, never in a copy.
+- `js/markdown.js` is the shared Markdown renderer (UMD: `window.MarkdownUtils` in the browser, `require()` in Node). `index.html`, `article.html`, and `scripts/build-article-index.js` all use it so the journal feed, the article page, and the feed render identical markup. Change it in one place, never in a copy.
 - Navigation is hardcoded inline in each HTML page's `<nav>` element; there is no `pages-config.js` or `nav.js`.
 - `js/search.js` provides search and filtering utilities (powers the updates search on `one-pager.html` and indicator search helpers).
 
@@ -63,13 +64,13 @@ This file is the main guidance for any prompt working with code in this reposito
   - The 13F section is appended by `js/13f-holdings.js`. (`json/world-cup.json` only feeds the one-pager latest-matches card via `js/one-pager.js`.)
   - Deep links use `financials.html?indicator=<exact indicator name>`; `scrollToIndicatorByName()` in `js/financials.js` resolves the card.
 - `json/journal.json`: primary publishing feed.
-  - `journal.html` renders entries inline, loads markdown from `entry.file`, and links each file-backed entry to its standalone page via `.entry-permalink`.
-  - Entry ids are the source file basename; `data-slug` holds the title slug so `journal.html#<title-slug>` anchors resolve.
+  - `index.html` renders entries inline, loads markdown from `entry.file`, and links each file-backed entry to its standalone page via `.entry-permalink`.
+  - Entry ids are the source file basename; `data-slug` holds the title slug so `/#<title-slug>` anchors resolve.
 - `json/article-index.json`: generated manifest of every publishable article (slug, source file, title, date, category, tags).
   - `article.html?slug=<slug>` is the single article page; it reads this manifest, fetches the markdown, and renders it in the browser.
 - `json/media.json`: media catalog.
   - `js/media.js` handles typed filtering (`?type=` / `?filter=`), sorting, rendering, and IndexedDB caching.
-- `index.html` summary cards are aggregated by `js/one-pager.js`, which pulls latest items from journal/media/financials and links into full pages via query params.
+- `one-pager.html` summary cards are aggregated by `js/one-pager.js`, which pulls latest items from journal/media/financials and links into full pages via query params.
 
 ### Content and automation flows
 - Journal entries live as `.md` files in `article/posts/`; `json/journal.json` is the generated feed index.

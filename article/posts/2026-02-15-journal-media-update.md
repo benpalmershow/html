@@ -45,7 +45,7 @@ Existing home sales fell to 3.91M (seasonally adjusted annual rate) in January, 
 
 ### **Wagner Opera, Lasers, Cease Fire, Agitprop, Drywall**
 
-[Read full journal](journal.html#journal-feed)
+[Read full journal](index.html#journal-feed)
 
 <b>Götterdämmerung</b> - Wagner's final Ring Cycle opera. Ragnarök where gods clash, the world burns, and renewal emerges from ash. The orchestral masterpiece of inevitable collapse and transformation.
 

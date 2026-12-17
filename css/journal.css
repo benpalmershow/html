@@ -1,5 +1,5 @@
 /* ============================================================
-   journal.css — Journal-specific styles for journal.html
+   journal.css — Journal-specific styles for index.html (the journal feed)
    Loaded after theme.css, body.css and nav.css.
    ============================================================ */
 
@@ -1066,6 +1066,10 @@ html {
     padding: 0.2rem 0.5rem;
     font-size: 0.62rem;
   }
+}
+
+.journal-search-input {
+  width: 10rem;
 }
 
 .tag-filter-input {

@@ -56,7 +56,7 @@
         if (legacyNews) {
           const id = new URLSearchParams(search.replace(/^\?/, '')).get('article');
           const slug = id ? resolveLegacyId(id) : null;
-          return slug ? articleUrl(slug, hash) : '/journal.html' + hash;
+          return slug ? articleUrl(slug, hash) : '/' + hash;
         }
 
         const legacyArticle = candidate.match(/^(?:\.\.\/)*articles\/([^/]+)\.html$/i);
@@ -72,7 +72,7 @@
         }
 
         // A bare file name maps to an article only when it is an exact slug;
-        // otherwise it is an ordinary site page such as journal.html.
+        // otherwise it is an ordinary site page such as index.html.
         const bareArticle = candidate.match(/^(?:\.\.\/)*([^/]+)\.html$/i);
         if (bareArticle && slugs.indexOf(bareArticle[1]) !== -1) {
           return articleUrl(bareArticle[1], hash);
@@ -107,7 +107,7 @@
           return;
         }
         tagsEl.innerHTML = record.tags.map(tag =>
-          '<a class="article-tag" href="/journal.html?tag=' + encodeURIComponent(tag) + '">#' + escapeHtml(tag) + '</a>'
+          '<a class="article-tag" href="/?tag=' + encodeURIComponent(tag) + '">#' + escapeHtml(tag) + '</a>'
         ).join('');
       }
 
@@ -177,7 +177,7 @@
 
       function renderError(message) {
         titleEl.textContent = 'Article not found';
-        bodyEl.innerHTML = '<p>' + escapeHtml(message) + '</p><p><a href="/journal.html">Browse the journal</a>.</p>';
+        bodyEl.innerHTML = '<p>' + escapeHtml(message) + '</p><p><a href="/">Browse the journal</a>.</p>';
         permalinkEl.innerHTML = '';
       }
 

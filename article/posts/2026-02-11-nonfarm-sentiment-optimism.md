@@ -62,5 +62,5 @@ Companies engineer addictive engagement because profit motive demands engagement
 
 How to advise without being sycophantic? How to engage without addiction? Until those questions shift corporate incentives, expect more addictive design, more lawsuits, and the same cycle repeating.
 
-[Read full entry](journal.html#infinite-scroll-is-nicotine)
+[Read full entry](index.html#infinite-scroll-is-nicotine)
 

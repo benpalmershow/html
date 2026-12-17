@@ -3,9 +3,9 @@ category: economic
 tags: ["macro-data", "indicators"]
 ---
 ## Soybean Surplus
- [<img src="images/read.webp" alt="Read" width="30" height="30">](../../journal.html#local-wheat)
+ [<img src="images/read.webp" alt="Read" width="30" height="30">](../../index.html#local-wheat)
 
 🌾 Local Wheat
  > "...Save $245/mo. on GLP-1s, $190/person (42 million) on SNAP, and $23B on subsidies propping up an oversupplied commodity?"
 
- [Commodities](../../financials.html?filter=Commodities) | [Tweets](../../journal.html#local-wheat)
+ [Commodities](../../financials.html?filter=Commodities) | [Tweets](../../index.html#local-wheat)

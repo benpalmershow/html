@@ -131,8 +131,7 @@ function pageLabelFromPath(path) {
   const clean = String(path || '').split('?')[0].split('#')[0].toLowerCase();
   if (clean.endsWith('media.html')) return 'Media';
   if (clean.endsWith('financials.html')) return 'Financials';
-  if (clean.endsWith('journal.html')) return 'Docs';
-  if (clean.endsWith('index.html')) return 'Home';
+  if (clean.endsWith('index.html') || clean === '/' || clean.endsWith('/index')) return 'Docs';
   return 'Page';
 }
 
@@ -206,7 +205,7 @@ async function loadLatestJournal(limit = LIMITS.journal) {
         time: entry.time,
         title: cleanText(entry.title),
         content: clip(entry.content, 135),
-        sourcePath: `journal.html#${createEntryId(entry.title)}`
+        sourcePath: `index.html#${createEntryId(entry.title)}`
       }))
     )
     .slice(0, limit);

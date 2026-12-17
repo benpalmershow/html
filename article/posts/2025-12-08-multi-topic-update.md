@@ -7,7 +7,7 @@ tags: ["macro-data", "indicators"]
 
 While individual officers enjoy qualified immunity in civil suits, your municipality does not. A public liability fund can pay $30 million to settle when an officer kills on your behalf.
 
-[Read more on Qualified Immunity](../../journal.html#qualified-immunity)
+[Read more on Qualified Immunity](../../index.html#qualified-immunity)
 
 ---
 

@@ -16,7 +16,7 @@ Then open `http://localhost:8000`. Visually verify charts render after any conte
 
 **Howdy, Stranger** is a static HTML/CSS/JS site for independent economic commentary. There is no framework, no bundler, and no database - JSON files are the runtime data source, deployed to Vercel with no build step.
 
-**Entry points** (`index.html`, `financials.html`, `article.html`, `journal.html`, `media.html`, `one-pager.html`) compose reusable HTML fragments from `components/` (header, footer, analytics, fonts, etc.) and pull runtime data from `json/`.
+**Entry points** (`index.html` - the journal feed plus a first-visit "Howdy" splash overlay, `financials.html`, `article.html`, `media.html`, `one-pager.html`) compose reusable HTML fragments from `components/` (header, footer, analytics, fonts, etc.) and pull runtime data from `json/`. `journal.html` no longer exists; it 301-redirects to `/` via `vercel.json`.
 
 **Content pipeline:**
 - Long-form articles live in `article/` (and `_/` for drafts/archive)

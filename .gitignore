@@ -2,3 +2,7 @@
 .DS_Store
 logs/
 .vercel
+
+# Generated lint/report artifacts
+hint-report/
+lighthouse-report/

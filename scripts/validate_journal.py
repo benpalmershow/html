@@ -218,7 +218,7 @@ def validate_entries(journal_data):
                     pass
             low = title.lower()
             if 'update' in low or 'follow' in low:
-                if 'journal.html#' not in ref_content and 'article.html?slug=' not in ref_content:
+                if not any(ref in ref_content for ref in ('journal.html#', 'index.html#', '/#', 'article.html?slug=')):
                     warnings.append(f"{loc}: Update entry missing previous-entry reference - '{title}'")
 
     return errors, warnings

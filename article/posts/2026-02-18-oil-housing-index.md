@@ -33,4 +33,4 @@ $700B CapEx will force utility innovation.
 **🚁 Irregular Warfare**  
 Eric wants in on irregular warfare operations. Trump invests in drones. [$JFB](https://finance.yahoo.com/quote/JFB)
 
-[Read full journal entries](journal.html)
+[Read full journal entries](index.html)

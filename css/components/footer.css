@@ -81,3 +81,78 @@ html.dark-mode #social-footer .social-links svg {
     filter: brightness(0) invert(1);
   }
 }
+/* ========================================
+   PERSISTENT FOOTER BAR + SCROLL REVEAL
+   Fixed slim bar on every page with #social-footer;
+   hides on scroll down, reveals on scroll up
+   (behavior wired by js/footer-reveal.js).
+   ======================================== */
+
+#social-footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+  margin-top: 0;
+  padding: 0.45rem 1rem calc(0.45rem + env(safe-area-inset-bottom));
+  background: color-mix(in srgb, var(--bg-primary) 82%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transform: translateY(0);
+  transition: transform 0.25s ease;
+}
+
+#social-footer.is-hidden {
+  transform: translateY(110%);
+}
+
+#social-footer .footer-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+#social-footer .social-links {
+  margin-bottom: 0;
+}
+
+#social-footer .divider {
+  display: none;
+}
+
+#social-footer .social-links a {
+  width: 36px;
+  height: 36px;
+}
+
+#social-footer .social-links a img,
+#social-footer .social-links a svg {
+  width: 20px;
+  height: 20px;
+}
+
+#social-footer .footer-info {
+  font-size: 0.78rem;
+}
+
+body:has(#social-footer) {
+  padding-bottom: calc(4rem + env(safe-area-inset-bottom));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #social-footer {
+    transition: none;
+  }
+}
+
+@media print {
+  #social-footer {
+    position: static;
+  }
+  body:has(#social-footer) {
+    padding-bottom: 0;
+  }
+}

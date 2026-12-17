@@ -1578,3 +1578,13 @@
 #categories .indicator .month-value {
     font-size: var(--type-data-value);
 }
+
+/* Filter bar: full-bleed width, flush edges (matches journal filter bar) */
+.filter-bar {
+    width: 100vw;
+    max-width: none;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+    padding-left: var(--content-padding);
+    padding-right: var(--content-padding);
+}

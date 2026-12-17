@@ -34,8 +34,6 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.webp">
   <link rel="manifest" href="/site.webmanifest">
 
-  <link rel="preload" href="/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/space-mono-400.woff2" as="font" type="font/woff2" crossorigin>
   <link href="/css/fonts.css?v=20261013" rel="stylesheet">
   <link rel="stylesheet" href="/css/theme.css?v=20261128">
   <link rel="stylesheet" href="/css/body.css?v=20261128">
@@ -43,7 +41,7 @@
   <script src="/js/nav-scroll.js?v=20261204a" defer></script>
   <link rel="stylesheet" href="/css/journal.css?v=20261217k">
   <link rel="stylesheet" href="/css/article.css?v=20261128">
-  <link rel="stylesheet" href="/css/components/footer.css?v=20260628">
+  <link rel="stylesheet" href="/css/components/footer.css?v=20261217">
   <link rel="stylesheet" href="/css/components/tables.css?v=20260614">
   <link rel="stylesheet" href="/css/components/utilities.css?v=20260614">
   <link rel="stylesheet" href="/css/components/entry-beautifier.css?v=20261206r">
@@ -79,7 +77,6 @@
     <ul class="header-nav">
       <li><a href="/financials.html" class="header-nav-link"><img class="header-nav-icon" src="/images/nav-icons/numbers.svg" alt="" width="18" height="18">Numbers</a></li>
       <li><a href="/media.html" class="header-nav-link"><img class="header-nav-icon" src="/images/nav-icons/media.svg" alt="" width="18" height="18">Media</a></li>
-      <li><a href="/journal.html" class="header-nav-link" aria-current="page"><img class="header-nav-icon" src="/images/nav-icons/docs.svg" alt="" width="18" height="18">Docs</a></li>
     </ul>
     </nav>
     <button class="dark-mode-toggle" id="darkModeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
@@ -94,7 +91,7 @@
 
   <main id="main-content" class="article-page" tabindex="-1">
     <article class="article" id="article">
-      <p class="article-back"><a href="/journal.html">&larr; All entries</a></p>
+      <p class="article-back"><a href="/">&larr; All entries</a></p>
       <h1 class="article-title" id="article-title">Loading&hellip;</h1>
       <p class="article-meta" id="article-meta"></p>
       <div class="accordion-inner article-body" id="article-body">
@@ -128,14 +125,11 @@
             </a>
         </div>
         <div class="divider"></div>
-        <div class="footer-info">
-            <p class="footer-text">&copy; 2026 Howdy Stranger. All rights reserved.</p>
-        </div>
     </div>
 </footer>
 
   <noscript>
-    <p class="article-noscript">This article is rendered with JavaScript. <a href="/journal.html">Browse the journal</a>.</p>
+    <p class="article-noscript">This article is rendered with JavaScript. <a href="/">Browse the journal</a>.</p>
   </noscript>
 
   <script src="/js/markdown.js?v=20261206i" defer></script>
@@ -144,6 +138,8 @@
   <script src="/js/component-loaders.js?v=20260816" defer></script>
   <script src="/js/analytics.js" defer></script>
   <script src="/js/lucide-loader.js?v=20260816" defer></script>
+  <script src="/js/footer-reveal.js" defer></script>
+  <script src="/js/register-sw.js" defer></script>
   <script>
     (function() {
       function loadSpeedInsights() {

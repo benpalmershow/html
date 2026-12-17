@@ -15,6 +15,6 @@ Employment Trends Index rose to 105.37 in February, up from 105.18 in January.
 
 {{chart:Employment Trends Index}}
 
-[View all latest indicators](financials.html?filter=Latest%20Updates) | [ New entries in Journal](journal.html)
+[View all latest indicators](financials.html?filter=Latest%20Updates) | [ New entries in Journal](index.html)
 
 

@@ -3,6 +3,16 @@
   "outputDirectory": ".",
   "redirects": [
     {
+      "source": "/journal.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/journal",
+      "destination": "/",
+      "permanent": true
+    },
+    {
       "source": "/(.*)/$",
       "destination": "/$1",
       "permanent": true

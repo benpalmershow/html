@@ -771,3 +771,98 @@
 .section-card {
   contain: layout style paint;
 }
+
+/* ----------------------------------------------------
+   Persistent footer bar (matches #social-footer treatment)
+   Fixed slim bar, hides on scroll down / reveals on scroll up
+   (behavior wired by js/footer-reveal.js).
+   ---------------------------------------------------- */
+.one-pager-footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+  margin-top: 0;
+  border-radius: 0;
+  padding: 0.45rem 1rem calc(0.45rem + env(safe-area-inset-bottom));
+  background: color-mix(in srgb, var(--bg-primary) 82%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  transform: translateY(0);
+  transition: transform 0.25s ease;
+}
+
+.one-pager-footer.is-hidden {
+  transform: translateY(110%);
+}
+
+.footer-socials-wrap {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.footer-social-list {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-left: var(--content-padding, 0);
+}
+
+.footer-social-list::-webkit-scrollbar {
+  display: none;
+}
+
+.footer-qr-link {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+}
+
+.footer-qr-image {
+  width: 100%;
+  height: 100%;
+}
+
+.footer-qr-logo-badge {
+  width: 16px;
+  height: 16px;
+}
+
+.footer-qr-logo {
+  width: 10px;
+  height: 10px;
+}
+
+body:has(.one-pager-footer) {
+  padding-bottom: calc(4rem + env(safe-area-inset-bottom));
+}
+
+@media (max-width: 800px) {
+  .one-pager-footer { grid-template-columns: 1fr; }
+  .header-social-handle { display: none; }
+}
+
+@media print {
+  .one-pager-footer {
+    position: static;
+    transform: none;
+  }
+  body:has(.one-pager-footer) {
+    padding-bottom: 0;
+  }
+}
+
+.footer-qr-wrap {
+  position: relative;
+  display: inline-flex;
+  width: 100%;
+  height: 100%;
+}

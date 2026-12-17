@@ -7,5 +7,5 @@ tags: ["dispatch", "hormuz", "tariffs", "personal"]
 
 Treasuries, tariffs, philanthropy, Hormuz, torture outsourcing, and media fixation on Trump. Institutions monetize suffering and symbolism while ordinary people absorb the risk.
 
-[Read the full journal thread](journal.html)
+[Read the full journal thread](index.html)
 

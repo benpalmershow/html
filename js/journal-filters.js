@@ -157,7 +157,7 @@
     };
 
     // Media-type categories, matched against entry tags. Kept for ?media=
-    // deep links (e.g. journal.html?media=book) since no pill UI exists.
+    // deep links (e.g. index.html?media=book) since no pill UI exists.
     const MEDIA_FILTERS = [
         { id: 'movie', name: 'Movies', tags: ['movie', 'film'] },
         { id: 'book', name: 'Books', tags: ['book', 'books'] },
@@ -188,8 +188,18 @@
     let currentCategory = 'all';
     let currentTag = null;
     let currentTagKey = '';
+    let currentSearch = '';
+    let searchInputEl = null;
     let appReady = false;
     let syncTagPickerUI = function() {};
+
+    function resetAllFilters() {
+        currentCategory = 'all';
+        currentTag = null;
+        currentTagKey = '';
+        currentSearch = '';
+        if (searchInputEl) searchInputEl.value = '';
+    }
 
     function normalizeTag(tag) {
         return String(tag || '').trim().toLowerCase();
@@ -216,12 +226,28 @@
         return getEntryTags(entry).map(canonicalTag).filter(Boolean);
     }
 
+    function entrySearchText(entry) {
+        return [
+            entry.title,
+            entry.preview,
+            entry.content,
+            getEntryTags(entry).join(' ')
+        ].filter(Boolean).join(' ').toLowerCase();
+    }
+
+    function matchesSearch(entry) {
+        if (!currentSearch) return true;
+        const text = entrySearchText(entry);
+        return currentSearch.split(/\s+/).every(term => text.indexOf(term) !== -1);
+    }
+
     function describeFilters() {
         const parts = [];
         if (currentCategory && currentCategory !== 'all') {
             parts.push(MEDIA_NAMES[currentCategory] || currentCategory);
         }
         if (currentTag) parts.push('#' + currentTag);
+        if (currentSearch) parts.push('"' + currentSearch + '"');
         return parts.join(' + ');
     }
 
@@ -239,7 +265,11 @@
         } else {
             url.searchParams.delete('tag');
         }
-        url.searchParams.delete('search');
+        if (currentSearch) {
+            url.searchParams.set('search', currentSearch);
+        } else {
+            url.searchParams.delete('search');
+        }
         window.history.replaceState({}, '', url);
     }
 
@@ -250,6 +280,7 @@
         const tagParam = params.get('tag');
         currentTag = tagParam ? (canonicalTag(tagParam) || tagParam) : null;
         currentTagKey = tagParam ? canonicalTag(tagParam) : '';
+        currentSearch = (params.get('search') || '').trim().toLowerCase();
     }
 
     function toggleTagFilter(tagKey) {
@@ -310,9 +341,7 @@
             btn.className = 'empty-clear-btn';
             btn.textContent = 'Clear filters';
             btn.addEventListener('click', function clearFilters() {
-                currentCategory = 'all';
-                currentTag = null;
-                currentTagKey = '';
+                resetAllFilters();
                 filterJournalEntries();
             });
             emptyEl.parentNode.insertBefore(btn, emptyEl.nextSibling);
@@ -326,7 +355,7 @@
         if (!app || !appReady) return;
 
         const days = app.getDays ? app.getDays() : [];
-        const hasFilters = currentCategory !== 'all' || !!currentTagKey;
+        const hasFilters = currentCategory !== 'all' || !!currentTagKey || !!currentSearch;
         const totalEntries = app.getTotalEntries ? app.getTotalEntries() : 0;
 
         if (!hasFilters) {
@@ -347,6 +376,7 @@
                 const tagKeys = entryTagKeys(entry);
                 if (!matchesCategory(tagKeys, currentCategory)) return false;
                 if (currentTagKey && !tagKeys.includes(currentTagKey)) return false;
+                if (!matchesSearch(entry)) return false;
                 matchingEntries += 1;
                 return true;
             });
@@ -437,9 +467,7 @@
                         const pill = e.target.closest('.tag-pill');
                         if (!pill) return;
                         if (!pill.dataset.tag) {
-                            currentCategory = 'all';
-                            currentTag = null;
-                            currentTagKey = '';
+                            resetAllFilters();
                             filterJournalEntries();
                             window.scrollTo(0, 0);
                             return;
@@ -499,7 +527,42 @@
                 syncTagPickerUI();
             }
 
+            searchInputEl = document.getElementById('journalSearchInput');
+            if (searchInputEl) {
+                let searchTimer = null;
+                function applySearch() {
+                    currentSearch = searchInputEl.value.trim().toLowerCase();
+                    filterJournalEntries();
+                    window.scrollTo(0, 0);
+                }
+                searchInputEl.addEventListener('input', function() {
+                    clearTimeout(searchTimer);
+                    searchTimer = setTimeout(applySearch, 200);
+                });
+                searchInputEl.addEventListener('keydown', function(e) {
+                    if (e.isComposing) return;
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        clearTimeout(searchTimer);
+                        applySearch();
+                    } else if (e.key === 'Escape' && searchInputEl.value) {
+                        searchInputEl.value = '';
+                        clearTimeout(searchTimer);
+                        applySearch();
+                    }
+                });
+
+                document.addEventListener('keydown', function(e) {
+                    if (e.key !== '/' || e.isComposing) return;
+                    const active = document.activeElement;
+                    if (active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA' || active.isContentEditable)) return;
+                    e.preventDefault();
+                    searchInputEl.focus();
+                });
+            }
+
             readURL();
+            if (searchInputEl) searchInputEl.value = currentSearch;
             if (document.readyState === 'loading') {
                 document.addEventListener('DOMContentLoaded', filterJournalEntries, { once: true });
             } else {

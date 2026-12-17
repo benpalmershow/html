@@ -4,7 +4,7 @@
  * (json/journal.json tags, json/article-index.json, RSS/sitemaps)
  * whenever a frontmatter field such as `tags` changes.
  *
- * journal.html reads tags embedded in json/journal.json, so editing
+ * index.html reads tags embedded in json/journal.json, so editing
  * frontmatter without regenerating leaves stale tags in the preview.
  * Run this alongside the local static server:
  *   npm run watch:content

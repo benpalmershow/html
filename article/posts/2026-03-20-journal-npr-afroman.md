@@ -7,7 +7,7 @@ tags: ["media-critique", "npr"]
 
 NPR's accusatory capital allocation lexicon, Letitia James' political hurricanes, Truth Social's practical utility, and Afroman's viral security footage. Today's journal entries examine the intersections of state action, individual choice, and creative resistance.
 
-[**Tweets**](journal.html)
+[**Tweets**](index.html)
 
 3/20 Financials update
 

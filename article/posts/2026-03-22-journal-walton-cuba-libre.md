@@ -7,4 +7,4 @@ tags: ["dispatch", "personal"]
 
 Two new journal entries on elite claims of public service in the U.S. and the familiar split between regime privilege and rural poverty in Cuba.
 
-[Read the full journal thread](journal.html)
+[Read the full journal thread](index.html)

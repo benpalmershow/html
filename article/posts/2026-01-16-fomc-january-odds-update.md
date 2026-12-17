@@ -30,4 +30,4 @@ Both indicators underscore a labor market that continues to hold ground without 
 
 ---
 
-[Shirley - Citizen Journalist](journal.html)
+[Shirley - Citizen Journalist](index.html)

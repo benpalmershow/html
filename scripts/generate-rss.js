@@ -5,7 +5,7 @@
  *
  * Reads the same article sources as scripts/build-article-index.js and points
  * every item at a real, indexable page (article.html?slug=<slug>). The previous
- * build emitted news.html?article=... and journal.html#<title-slug> links,
+ * build emitted news.html?article=... and /#<title-slug> links,
  * neither of which resolved to a document.
  *
  * Run: node scripts/generate-rss.js
@@ -24,7 +24,6 @@ const ROOT = path.join(__dirname, '..');
 const STATIC_PAGES = [
   { loc: '/', priority: '1.0', changefreq: 'daily' },
   { loc: '/financials.html', priority: '0.8', changefreq: 'weekly' },
-  { loc: '/journal.html', priority: '0.7', changefreq: 'daily' },
   { loc: '/media.html', priority: '0.7', changefreq: 'weekly' },
   { loc: '/one-pager.html', priority: '0.5', changefreq: 'weekly' }
 ];
@@ -74,7 +73,7 @@ function buildRecords() {
     record.hasPage = exported.has(record.slug);
     record.pageUrl = record.hasPage
       ? SITE_URL + record.url
-      : SITE_URL + '/journal.html#' + record.journalSlug;
+      : SITE_URL + '/#' + record.journalSlug;
   });
 
   return records;
@@ -158,7 +157,7 @@ function generateRSS() {
 <rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Howdy, Stranger - News</title>
-    <link>${SITE_URL}/journal.html</link>
+    <link>${SITE_URL}/</link>
     <description>Independent analysis on markets, policy, and current events</description>
     <language>en-us</language>
     <atom:link href="${SITE_URL}/news-feed.xml" rel="self" type="application/rss+xml" />
@@ -169,7 +168,7 @@ function generateRSS() {
     <image>
       <url>${SITE_URL}/images/logo-1200x630.webp</url>
       <title>Howdy, Stranger - News</title>
-      <link>${SITE_URL}/journal.html</link>
+      <link>${SITE_URL}/</link>
     </image>
 ${items}
   </channel>

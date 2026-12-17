@@ -30,4 +30,4 @@ Some have lived in abject poverty where "irremediable illnesses and persistent i
 
 ---
 
-- [Read the journal entry](journal.html)
+- [Read the journal entry](index.html)

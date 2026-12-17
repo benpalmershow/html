@@ -101,11 +101,11 @@
   <!-- Non-critical CSS - deferred loading -->
   <link rel="preload" href="css/components/tables.css?v=20260816" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <link rel="preload" href="css/components/alerts.css?v=20260816" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <link rel="preload" href="css/components/footer.css?v=20260816" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="css/components/footer.css?v=20261217" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <noscript>
     <link rel="stylesheet" href="css/components/tables.css?v=20260816">
     <link rel="stylesheet" href="css/components/alerts.css?v=20260816">
-    <link rel="stylesheet" href="css/components/footer.css?v=20260816">
+    <link rel="stylesheet" href="css/components/footer.css?v=20261217">
   </noscript>
 
 
@@ -127,7 +127,6 @@
       <ul class="header-nav">
         <li><a href="financials.html" class="header-nav-link" aria-current="page"><img class="header-nav-icon" src="/images/nav-icons/numbers.svg" alt="" width="18" height="18">Numbers</a></li>
         <li><a href="media.html"      class="header-nav-link"><img class="header-nav-icon" src="/images/nav-icons/media.svg" alt="" width="18" height="18">Media</a></li>
-        <li><a href="journal.html"    class="header-nav-link"><img class="header-nav-icon" src="/images/nav-icons/docs.svg" alt="" width="18" height="18">Docs</a></li>
       </ul>
       </nav>
       <button class="dark-mode-toggle" id="darkModeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
@@ -213,9 +212,6 @@
                </a>
            </div>
            <div class="divider"></div>
-           <div class="footer-info">
-               <p class="footer-text">&copy; 2026 Howdy Stranger. All rights reserved.</p>
-           </div>
        </div>
    </footer>
 
@@ -241,21 +237,6 @@
     window.addEventListener('unhandledrejection', function(event) {
       console.error('Unhandled promise rejection:', event.reason);
     });
-    if ('serviceWorker' in navigator) {
-      const isLocalPreview = window.location.hostname === 'localhost'
-        || window.location.hostname === '127.0.0.1'
-        || window.location.protocol === 'file:';
-      window.addEventListener('load', () => {
-        if (isLocalPreview) {
-          navigator.serviceWorker.getRegistrations().then(regs => Promise.all(regs.map(r => r.unregister()))).catch(() => {});
-          if (window.caches) caches.keys().then(keys => Promise.all(keys.map(k => caches.delete(k)))).catch(() => {});
-          return;
-        }
-        navigator.serviceWorker.register('/sw.js').catch(error => {
-          console.error('Service worker registration failed:', error);
-        });
-      });
-    }
   </script>
 
   <!-- Critical Financials Module Scripts (loaded in dependency order) -->
@@ -268,6 +249,8 @@
   <script src="js/indicators.js?v=20261217" defer></script>
   <script src="js/filters.js?v=20261217" defer></script>
   <script src="js/financials.js?v=20261217" defer></script>
+  <script src="js/footer-reveal.js" defer></script>
+  <script src="js/register-sw.js" defer></script>
 
   <!-- Non-critical scripts loaded after idle to reduce TBT -->
   <script>

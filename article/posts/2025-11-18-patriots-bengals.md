@@ -25,4 +25,4 @@ August: $2,169.5B (up from $2,165B in July). Total spending growth continues thr
 
 ### **Institutional Scroll**
 
-[If social media replaced infinite scroll with a 'load more' button, engagement would plummet.](journal.html?filter=Institutional%20Scroll) Young people would redirect that 4 hours/day toward developing actual social skills, critical thinking, and productive skills. But the adults in power lack imagination. They are too busy scrolling, themselves.
+[If social media replaced infinite scroll with a 'load more' button, engagement would plummet.](index.html?filter=Institutional%20Scroll) Young people would redirect that 4 hours/day toward developing actual social skills, critical thinking, and productive skills. But the adults in power lack imagination. They are too busy scrolling, themselves.

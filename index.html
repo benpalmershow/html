@@ -6,21 +6,21 @@
        (scrollbars, form controls, canvas background) before CSS loads. -->
   <meta name="color-scheme" content="light dark">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Short-form analysis, observations, and links from Howdy, Stranger.">
+  <meta name="description" content="Independent commentary, analysis, and economic insight from Howdy, Stranger.">
   <meta name="author" content="Howdy, Stranger">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#1a1f1e">
   <meta name="keywords" content="journal, short-form analysis, observations, links, economic commentary, independent commentary, Howdy Stranger">
-  <title>Journal - Howdy, Stranger</title>
+  <title>Howdy, Stranger</title>
 
   <!-- Open Graph Meta Tags -->
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://howdystranger.net/journal.html">
-  <meta property="og:title" content="Journal - Howdy, Stranger">
-  <meta property="og:description" content="Short-form analysis, observations, and links from Howdy, Stranger.">
+  <meta property="og:url" content="https://howdystranger.net/">
+  <meta property="og:title" content="Howdy, Stranger">
+  <meta property="og:description" content="Independent commentary, analysis, and economic insight from Howdy, Stranger.">
   <meta property="og:site_name" content="Howdy, Stranger">
   <meta property="og:image" content="https://howdystranger.net/images/logo-1200x630.webp?v=1">
-  <meta property="og:image:alt" content="Howdy, Stranger - Journal">
+  <meta property="og:image:alt" content="Howdy, Stranger">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
 
@@ -28,14 +28,13 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@DocRiter">
   <meta name="twitter:creator" content="@DocRiter">
-  <meta name="twitter:title" content="Journal - Howdy, Stranger">
-  <meta name="twitter:description" content="Short-form analysis, observations, and links from Howdy, Stranger.">
+  <meta name="twitter:title" content="Howdy, Stranger">
+  <meta name="twitter:description" content="Independent commentary, analysis, and economic insight from Howdy, Stranger.">
   <meta name="twitter:image" content="https://howdystranger.net/images/logo-1200x630.webp?v=1">
-  <meta name="twitter:image:alt" content="Howdy, Stranger - Journal">
+  <meta name="twitter:image:alt" content="Howdy, Stranger">
 
   <!-- Canonical URL -->
-  <link rel="canonical" href="https://howdystranger.net/journal.html">
-  <link rel="alternate" href="https://howdystranger.net/journal.html">
+  <link rel="canonical" href="https://howdystranger.net/">
   <link rel="alternate" type="application/rss+xml" title="Howdy, Stranger - Journal Feed" href="https://howdystranger.net/news-feed.xml">
 
   <script>
@@ -54,8 +53,86 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="preload" href="fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/space-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Typography System Fonts (self-hosted) -->
+  <link href="css/fonts.css?v=20261013" rel="stylesheet">
+  <link rel="preload" href="fonts/crimson-pro.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="json/journal.json" as="fetch" crossorigin="anonymous">
+  <style>
+    /* Splash overlay: "Howdy" wordmark shown once per 24h over the journal */
+    .splash-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-primary);
+      opacity: 1;
+      pointer-events: auto;
+      transition: opacity 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .splash-overlay.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .hero-wordmark {
+      font-family: 'Crimson Pro', Georgia, 'Times New Roman', serif;
+      font-size-adjust: from-font;
+      font-size: clamp(4rem, 12vw, 7.5rem);
+      line-height: 0.9;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      gap: 0.08em;
+    }
+    .hero-letter {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(0.35em);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .splash-overlay .hero-letter {
+        animation: splash-letter 0.55s cubic-bezier(0.2, 0, 0, 1) forwards;
+      }
+      .splash-overlay .hero-letter:nth-child(1) { animation-delay: 0s; }
+      .splash-overlay .hero-letter:nth-child(2) { animation-delay: 0.09s; }
+      .splash-overlay .hero-letter:nth-child(3) { animation-delay: 0.18s; }
+      .splash-overlay .hero-letter:nth-child(4) { animation-delay: 0.27s; }
+      .splash-overlay .hero-letter:nth-child(5) { animation-delay: 0.36s; }
+      @keyframes splash-letter {
+        to { opacity: 1; transform: translateY(0); }
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-letter { opacity: 1; transform: none; }
+      .splash-overlay { transition: none; }
+    }
+
+    /* Filter bar: full-bleed width plus direction-aware edge shadows
+       (scroll shadows only show where more pills exist that way) and
+       gentle scroll snapping. Doubled class beats .filter-bar regardless
+       of stylesheet order. */
+    .filter-bar.journal-filter-bar {
+      width: 100vw;
+      max-width: none;
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      background:
+        linear-gradient(to right, var(--bg-primary), var(--bg-primary)) left top / 44px 100% no-repeat local,
+        linear-gradient(to left, var(--bg-primary), var(--bg-primary)) right top / 44px 100% no-repeat local,
+        radial-gradient(farthest-side at 0 50%, rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0)) left center / 16px 100% no-repeat scroll,
+        radial-gradient(farthest-side at 100% 50%, rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0)) right center / 16px 100% no-repeat scroll,
+        var(--bg-primary);
+      scroll-snap-type: x proximity;
+      scroll-padding-inline: 12px;
+    }
+    .journal-filter-bar .tag-pill {
+      scroll-snap-align: start;
+    }
+
+  </style>
   <link rel="preload" href="css/theme.css?v=20261208" as="style">
   <link rel="stylesheet" href="css/theme.css?v=20261208">
   <link rel="preload" href="css/body.css?v=20261128" as="style">
@@ -63,7 +140,7 @@
   <link rel="stylesheet" href="css/nav.css?v=20261128-icons">
   <script src="js/nav-scroll.js?v=20261204a" defer></script>
   <link rel="stylesheet" href="css/filter-bar.css?v=20261217">
-  <link rel="stylesheet" href="css/journal.css?v=20261217k">
+  <link rel="stylesheet" href="css/journal.css?v=20261217l">
   <link rel="stylesheet" href="css/article.css?v=20261128">
   <link rel="stylesheet" href="css/components/cards.css?v=20260614">
   <link rel="stylesheet" href="css/components/tables.css?v=20260614">
@@ -71,37 +148,24 @@
   <link rel="stylesheet" href="css/components/utilities.css?v=20260614">
   <link rel="stylesheet" href="css/components/entry-beautifier.css?v=20261206r">
 
-  <link rel="stylesheet" href="css/components/footer.css?v=20260816">
+  <link rel="stylesheet" href="css/components/footer.css?v=20261217">
   <!-- Force a style resolution so the @view-transition opt-in is set before first paint (avoids aborted-transition console errors) -->
   <script>getComputedStyle(document.documentElement).color</script>
 
   <!-- Structured Data (JSON-LD) -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Journal - Howdy, Stranger",
-    "description": "Short-form analysis, observations, and links from Howdy, Stranger.",
-    "url": "https://howdystranger.net/journal.html",
-    "author": {
-      "@type": "Organization",
-      "name": "Howdy, Stranger"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Howdy, Stranger",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://howdystranger.net/images/logo-120x120.webp"
-      }
-    },
-    "dateModified": "2026-10-12"
-  }
+  [{"@context":"https://schema.org","@type":"WebPage","name":"Howdy, Stranger","description":"Independent commentary, analysis, and economic insight from Howdy, Stranger.","url":"https://howdystranger.net/","author":{"@type":"Organization","name":"Howdy, Stranger"},"publisher":{"@type":"Organization","name":"Howdy, Stranger","logo":{"@type":"ImageObject","url":"https://howdystranger.net/images/logo-120x120.webp"}},"dateModified":"2026-12-17"},{"@context":"https://schema.org","@type":"Organization","name":"Howdy, Stranger","url":"https://howdystranger.net","logo":{"@type":"ImageObject","url":"https://howdystranger.net/images/logo.webp","width":360,"height":360},"description":"Independent commentary, news, and economic insight","founder":{"@type":"Person","name":"Ben Palmer"},"sameAs":["https://twitter.com/DocRiter","https://www.youtube.com/@BenPalmerShow","https://benpalmershow.substack.com","https://open.spotify.com/show/5re4DaXRuEkKHEYr3Mc6tJ","https://podcasts.apple.com/us/podcast/the-ben-palmer-show/id1529618289?uo=4","https://www.buymeacoffee.com/howdystranger"]},{"@context":"https://schema.org","@type":"WebSite","name":"Howdy, Stranger","url":"https://howdystranger.net","description":"Independent commentary, news, and economic insight","publisher":{"@type":"Organization","name":"Howdy, Stranger","url":"https://howdystranger.net"},"inLanguage":"en-US","copyrightYear":2026,"copyrightHolder":{"@type":"Organization","name":"Howdy, Stranger"}},{"@context":"https://schema.org","@type":"Person","name":"Ben Palmer","url":"https://howdystranger.net","description":"Independent commentator and economic analyst","jobTitle":"Independent Commentator","worksFor":{"@type":"Organization","name":"Howdy, Stranger","url":"https://howdystranger.net"},"sameAs":["https://twitter.com/DocRiter","https://www.youtube.com/@BenPalmerShow","https://benpalmershow.substack.com"],"knowsAbout":["Economic Analysis","Financial Markets","Independent Commentary","Market Research"]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://howdystranger.net/"}]}]
   </script>
   <script src="js/analytics.js" defer></script>
 </head>
 <body>
   <a href="#main-content" class="skip-to-content">Skip to content</a>
+  <div class="splash-overlay" id="splashOverlay" aria-hidden="true">
+    <p class="hero-wordmark">
+      <span class="hero-letter" aria-hidden="true">H</span><span class="hero-letter" aria-hidden="true">o</span><span class="hero-letter" aria-hidden="true">w</span><span class="hero-letter" aria-hidden="true">d</span><span class="hero-letter" aria-hidden="true">y</span>
+    </p>
+  </div>
+  <noscript><style>.splash-overlay{display:none}</style></noscript>
   <script src="js/dark-mode-toggle.js" defer></script>
 
   <header class="page-header" role="banner">
@@ -112,7 +176,6 @@
       <ul class="header-nav">
         <li><a href="financials.html" class="header-nav-link"><img class="header-nav-icon" src="/images/nav-icons/numbers.svg" alt="" width="18" height="18">Numbers</a></li>
         <li><a href="media.html"      class="header-nav-link"><img class="header-nav-icon" src="/images/nav-icons/media.svg" alt="" width="18" height="18">Media</a></li>
-        <li><a href="journal.html"    class="header-nav-link" aria-current="page"><img class="header-nav-icon" src="/images/nav-icons/docs.svg" alt="" width="18" height="18">Docs</a></li>
       </ul>
       </nav>
       <button class="dark-mode-toggle" id="darkModeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
@@ -138,6 +201,9 @@
                  autocomplete="off" spellcheck="false">
           <button id="clearTagFilter" class="tag-filter-clear" type="button" aria-label="Clear tag filter" title="Clear tag filter" hidden>×</button>
           <datalist id="journalTagOptions"></datalist>
+        </div>
+        <div class="tag-picker journal-search-picker">
+          <input id="journalSearchInput" class="tag-filter-input journal-search-input" type="search" placeholder="Search" aria-label="Search journal entries" autocomplete="off" spellcheck="false">
         </div>
       </div>
       <div id="feed" aria-busy="true">
@@ -197,9 +263,6 @@
                </a>
            </div>
            <div class="divider"></div>
-           <div class="footer-info">
-               <p class="footer-text">&copy; 2026 Howdy Stranger. All rights reserved.</p>
-           </div>
        </div>
    </footer>
   <script>
@@ -221,7 +284,61 @@
       }
     })();
   </script>
-   <script src="js/journal-filters.js?v=20261217g" defer></script>
+   <script src="js/journal-filters.js?v=20261217h" defer></script>
+  <script src="js/footer-reveal.js" defer></script>
+  <script src="js/register-sw.js" defer></script>
+  <script>
+    // Splash overlay: show the "Howdy" wordmark once per 24h over the
+    // journal, then fade it once the feed has rendered (or after a cap).
+    // Any interaction dismisses it immediately.
+    (function () {
+      var overlay = document.getElementById('splashOverlay');
+      if (!overlay) return;
+
+      var STORAGE_KEY = 'hs-splash-seen';
+      var SPLASH_INTERVAL_MS = 24 * 60 * 60 * 1000;
+      var MIN_MS = 1800;
+      var MAX_MS = 5000;
+      var FADE_MS = 900;
+      var POLL_MS = 150;
+      var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      var lastSeen = 0;
+      try { lastSeen = parseInt(localStorage.getItem(STORAGE_KEY), 10) || 0; } catch (e) {}
+      if (Date.now() - lastSeen < SPLASH_INTERVAL_MS) { overlay.remove(); return; }
+      try { localStorage.setItem(STORAGE_KEY, String(Date.now())); } catch (e) {}
+
+      var start = Date.now();
+      var done = false;
+
+      function feedReady() {
+        var feed = document.getElementById('feed');
+        return feed && feed.getAttribute('aria-busy') === 'false';
+      }
+
+      function dismiss() {
+        if (done) return;
+        done = true;
+        if (reduced) { overlay.remove(); return; }
+        overlay.classList.add('is-hidden');
+        setTimeout(function () { overlay.remove(); }, FADE_MS);
+      }
+
+      ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function (evt) {
+        window.addEventListener(evt, dismiss, { once: true, passive: true });
+      });
+
+      (function poll() {
+        if (done) return;
+        var elapsed = Date.now() - start;
+        if ((feedReady() && elapsed >= MIN_MS) || elapsed >= MAX_MS) {
+          dismiss();
+        } else {
+          setTimeout(poll, POLL_MS);
+        }
+      })();
+    })();
+  </script>
   <script>
     (function() {
       function loadSpeedInsights() {

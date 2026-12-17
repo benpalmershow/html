@@ -62,7 +62,7 @@ if (self.location.hostname === 'localhost' || self.location.hostname === '127.0.
       return;
     }
 
-    if (event.request.url.match(/\.(js|html)$/i)) {
+    if (event.request.url.match(/\.(js|html|json|md)$/i)) {
       event.respondWith(
         fetch(event.request, { cache: 'no-store' })
           .then(response => {

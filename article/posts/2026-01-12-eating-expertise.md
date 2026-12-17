@@ -15,5 +15,5 @@ When wages can't match expenses, leverage becomes survival strategy. Buy more pr
 - <a href='https://finance.yahoo.com/quote/U' target='_blank' rel="noopener">U</a> $45.15 (-0.64%)
 - <a href='https://finance.yahoo.com/quote/IOT' target='_blank' rel="noopener">IOT</a> $34.28 (+1.06%)
 
-[Read full thoughts](journal.html#eating-expertise)
+[Read full thoughts](index.html#eating-expertise)
 

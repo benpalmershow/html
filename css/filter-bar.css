@@ -6,7 +6,12 @@
     position: sticky;
     top: var(--filter-bar-sticky-top, 0px);
     z-index: 100;
-    background: var(--bg-primary);
+    background:
+        linear-gradient(to right, var(--bg-primary), var(--bg-primary)) left top / 44px 100% no-repeat local,
+        linear-gradient(to left, var(--bg-primary), var(--bg-primary)) right top / 44px 100% no-repeat local,
+        radial-gradient(farthest-side at 0 50%, rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0)) left center / 16px 100% no-repeat scroll,
+        radial-gradient(farthest-side at 100% 50%, rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0)) right center / 16px 100% no-repeat scroll,
+        var(--bg-primary);
     padding: 0.75rem var(--content-padding);
     margin: 0 auto 0.85rem;
     display: flex;

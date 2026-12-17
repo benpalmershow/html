@@ -30,4 +30,4 @@ Housing market amelioration has concentrated on incurring more debt or restricti
 **💰 Why Not First Time Homebuyers?**  
 If Leon Black can borrow at 1.43%, why not first time homebuyers? You can facilitate billionaire hoarding or you can incentivize homeownership. The latter would preserve the system, the former will be its downfall.
 
-[Read full journal entries](journal.html)
+[Read full journal entries](index.html)

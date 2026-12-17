@@ -7,4 +7,4 @@ tags: ["dispatch", "hormuz", "personal"]
 
 Today's journal batch moves from Saudi finance and African political history to WNBA labor economics, LNG chokepoints, campus food, and the social uses of gossip.
 
-[Read the full journal thread](journal.html)
+[Read the full journal thread](index.html)

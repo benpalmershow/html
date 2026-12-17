@@ -330,7 +330,7 @@ function buildRecord(relativePath, journalEntry) {
   const title = frontmatterTitle || journalTitle || bodyTitle || slug.replace(/[-_]+/g, ' ');
 
   // Matches the slug the journal feed assigns to the same entry, so links that
-  // fall back to /journal.html#<slug> land on the right card.
+  // fall back to /#<slug> land on the right card.
   const journalSlug = journalEntry && journalEntry.title ? slugify(journalEntry.title) : slugify(title);
 
   const dates = [meta.date, journalEntry ? journalEntry.date : '', ''].map(parseDate).filter(Boolean);
@@ -417,7 +417,7 @@ function main() {
   console.log(`Indexed ${records.length} articles in ${path.relative(ROOT, INDEX_FILE)}`);
   console.log(`Embedded tags for ${Object.keys(synced.tagsByFile || {}).length} journal sources in ${path.relative(ROOT, JOURNAL_FILE)}`);
   if (skipped.length) {
-    console.log(`Skipped ${skipped.length} short articles (ARTICLE_MIN_WORDS=${MIN_WORDS}); their feed links use journal.html anchors.`);
+    console.log(`Skipped ${skipped.length} short articles (ARTICLE_MIN_WORDS=${MIN_WORDS}); their feed links use journal anchors.`);
   }
 }
 

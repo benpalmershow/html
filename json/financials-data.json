@@ -586,7 +586,7 @@
       "color": "#f39c12",
       "agency": "EIA",
       "name": "3:2:1 Crack Spread",
-      "lastUpdated": "2026-12-16T22:00:00Z",
+      "lastUpdated": "2026-12-17T01:00:00Z",
       "releaseDay": 0,
       "url": "https://www.eia.gov/todayinenergy/prices.php",
       "change": "",
@@ -603,7 +603,7 @@
         "june": "12,020",
         "july": "11,207",
         "august": "11,888",
-        "december": "11,948",
+        "december": "12,268",
         "november": "11,324",
         "october": "11,806",
         "september": "11,619",
@@ -614,7 +614,7 @@
       "color": "#f39c12",
       "agency": "EIA",
       "name": "U.S. Petroleum Exports",
-      "lastUpdated": "2026-12-10T22:00:48Z",
+      "lastUpdated": "2026-12-17T01:25:45Z",
       "releaseDay": 0,
       "url": "https://www.eia.gov/dnav/pet/pet_move_wkly_dc_NUS-Z00_mbblpd_w.htm",
       "source_url": "https://www.eia.gov/dnav/pet/pet_move_wkly_dc_NUS-Z00_mbblpd_w.htm",
@@ -679,7 +679,7 @@
         "january": "6,620"
       },
       "2021": {
-        "december": "7,955"
+        "december": "7,550"
       },
       "newMonth": true
     },

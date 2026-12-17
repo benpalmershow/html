@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-17T15:30:36Z",
+  "lastUpdated": "2026-12-17T21:30:11Z",
   "indices": [
     {
       "id": "consumer-sentiment",
@@ -57,7 +57,7 @@
         "september": "5.29",
         "october": "4.94",
         "november": "4.9",
-        "december": "4.8"
+        "december": "4.9"
       },
       "2025": {
         "march": "4.28",
@@ -75,7 +75,7 @@
       "color": "#2ecc71",
       "agency": "FRED",
       "name": "10-yr Treasury Yield",
-      "lastUpdated": "2026-12-16T22:19:36Z",
+      "lastUpdated": "2026-12-17T21:30:11Z",
       "releaseDay": 0,
       "url": "https://fred.stlouisfed.org/series/DGS10",
       "change": "",
@@ -586,7 +586,7 @@
       "color": "#f39c12",
       "agency": "EIA",
       "name": "3:2:1 Crack Spread",
-      "lastUpdated": "2026-12-17T19:00:00Z",
+      "lastUpdated": "2026-12-17T21:00:00Z",
       "releaseDay": 0,
       "url": "https://www.eia.gov/todayinenergy/prices.php",
       "change": "",

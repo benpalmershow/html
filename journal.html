@@ -128,33 +128,7 @@
 
 <main id="main-content" tabindex="-1">
   <h1 class="sr-only">Journal</h1>
-  <div class="filter-bar" id="journal-filters" role="group" aria-label="Filter journal entries">
-      <div class="filters" id="filter-buttons">
-        <div class="skeleton-filter-btn skeleton-filter-xs"></div>
-        <div class="skeleton-filter-btn skeleton-filter-sm"></div>
-        <div class="skeleton-filter-btn skeleton-filter-sm"></div>
-        <div class="skeleton-filter-btn skeleton-filter-md"></div>
-        <div class="skeleton-filter-btn skeleton-filter-sm"></div>
-        <div class="skeleton-filter-btn skeleton-filter-sm"></div>
-        <div class="skeleton-filter-btn skeleton-filter-xs"></div>
-      </div>
-      <div class="search-bar" id="searchBar" role="search">
-        <input type="search" id="searchInput" class="search-input" placeholder="Search..." aria-label="Search journal entries" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search">
-        <button type="button" id="clearSearchBtn" class="clear-search-btn" aria-label="Clear search">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-        </button>
-      </div>
-      <div class="active-filter-bar" id="activeFilterBar" hidden>
-        <div class="active-tag-chip" id="activeTagChip">
-          <span id="activeTagText">#tag</span>
-          <button type="button" id="clearActiveTagBtn" aria-label="Clear active tag filter">
-            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <div class="content">
+  <div class="content">
       <button id="toggle-all-entries" class="toggle-all-entries" type="button" aria-expanded="false">Expand all</button>
       <p id="journal-status" class="sr-only" role="status" aria-live="polite"></p>
       <div id="feed" aria-busy="true">

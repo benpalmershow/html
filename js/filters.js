@@ -31,13 +31,6 @@ function getCategoryIcon(category) {
    Filter Click Handler (SRP: filter state management)
    ========================================= */
 
-function updateActiveElements(selector, predicate) {
-    document.querySelectorAll(selector).forEach(el => {
-        el.classList.remove('active');
-        if (predicate(el)) el.classList.add('active');
-    });
-}
-
 function handleFilterClick(element, category, isLatest = false) {
     if (typeof setActiveFilter === 'function') {
         setActiveFilter(isLatest ? 'latest' : category);
@@ -56,9 +49,31 @@ function syncFilterToURL(category, isLatest, preserveIndicator = false) {
     // Keep ?indicator= while it is still pointing at the visible card so the
     // deep link stays shareable; a user-initiated filter change drops it.
     if (!preserveIndicator) {
-        url.searchParams.delete('indicator');
+        // Keep ?indicator= while its card stays visible under the new filter
+        // so shared deep links survive filter changes; drop it otherwise.
+        const indicatorName = url.searchParams.get('indicator');
+        const data = (typeof DashboardState !== 'undefined' && DashboardState.getData)
+            ? DashboardState.getData() : null;
+        const ind = indicatorName && data && Array.isArray(data.indices)
+            ? data.indices.find(i => i.name === indicatorName) : null;
+        if (!indicatorVisibleInFilter(ind, isLatest ? 'latest' : category)) {
+            url.searchParams.delete('indicator');
+        }
     }
     history.replaceState(null, '', url);
+}
+
+/** Whether an indicator card renders under the given active filter. */
+function indicatorVisibleInFilter(indicator, filter) {
+    if (!indicator) return false;
+    const isSportsGame = indicator.category === 'Prediction Markets' && indicator.game_time_iso;
+    if (filter === 'latest' || filter === 'all') {
+        if (isSportsGame) return false;
+        if (filter === 'latest' && indicator.category === 'Earnings') return false;
+        return true;
+    }
+    if (filter === 'Sports') return isSportsGame;
+    return indicator.category === filter;
 }
 
 /* =========================================
@@ -100,6 +115,13 @@ const createFilterBtn = (id, icon, text, isLatest = false) => {
       frag.appendChild(createFilterBtn('13F Holdings', getCategoryIcon('13F Holdings'), '13F Holdings'));
       frag.appendChild(createFilterBtn('Elections', getCategoryIcon('Elections'), 'Elections'));
       buttonsContainer.appendChild(frag);
+
+      // setupFilters() re-runs when deferred data (earnings, prediction
+      // markets) merges in; the container persists, so only bind the
+      // delegated listener once or every filter click would re-render
+      // multiple times.
+      if (buttonsContainer.dataset.filterBound === 'true') return;
+      buttonsContainer.dataset.filterBound = 'true';
 
       // Use event delegation on the buttons container
       buttonsContainer.addEventListener('click', function (e) {
@@ -287,14 +309,6 @@ async function hideChartModal(modal) {
     if (modal._trapFocusHandler) {
         modal.removeEventListener('keydown', modal._trapFocusHandler);
     }
-}
-
-function toggleCollapse(sectionId) {
-    const content = document.getElementById(sectionId + '-content');
-    const toggle = document.getElementById(sectionId + '-toggle');
-    content?.classList.toggle('collapsed');
-    toggle?.classList.toggle('collapsed');
-    if (toggle) toggle.textContent = content?.classList.contains('collapsed') ? '▲' : '▼';
 }
 
 function setupStickyObserver() {

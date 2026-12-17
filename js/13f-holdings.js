@@ -309,6 +309,7 @@ function createFirmCardHTML(firmIdx, firmName, totalValue, firmHoldings, descrip
                     <div class="firm-show-more" style="display: ${holdingCount > 13 ? 'flex' : 'none'};">
                         <button class="firm-show-more-btn" data-firm="${firmIdx}" aria-expanded="false">Show more (${Math.max(0, holdingCount - 13)})</button>
                     </div>
+                    <div class="firm-status-live sr-only" aria-live="polite"></div>
                 </div>
             </div>
         </div>
@@ -321,8 +322,8 @@ function createFirmCardHTML(firmIdx, firmName, totalValue, firmHoldings, descrip
     `;
 }
 
-function initializeFirmCards() {
-    const container = document.getElementById('firmCardsContainer');
+function initializeFirmCards(container) {
+    if (!container) container = document.getElementById('firmCardsContainer');
     if (!container) return;
     if (!Array.isArray(firmData) || !Array.isArray(allHoldings)) return;
 

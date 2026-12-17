@@ -543,6 +543,11 @@ latestDataHtml = `
         return { latestDataHtml, historyDataHtml, hasHistory: true };
     }
 
+    function truncateFixed(value, decimals) {
+        const factor = Math.pow(10, decimals);
+        return (Math.trunc(value * factor) / factor).toFixed(decimals);
+    }
+
     function renderMonthValueHtml(valueHtml, indicatorName) {
         const text = String(valueHtml ?? '');
         const match = text.match(/^([+-]?)(\$?)([\d,]+(?:\.\d+)?)([KMBT])?(\s*\([^)]*\))?$/i);
@@ -550,9 +555,15 @@ latestDataHtml = `
         const mult = { K: 1e3, M: 1e6, B: 1e9, T: 1e12 }[(match[4] || '').toUpperCase()] || 1;
         const num = parseFloat(match[3].replace(/,/g, '')) * mult;
         const abs = Math.abs(num);
-        if (!Number.isFinite(num) || abs < 1_000_000 || indicatorName === '20ft Equivalents (TEUs)') return text;
+        const fullPrecisionNames = new Set([
+            '20ft Equivalents (TEUs)',
+            'Building Permits',
+            'Monthly Retail Sales',
+            'Private Employment',
+        ]);
+        if (!Number.isFinite(num) || abs < 1_000_000 || fullPrecisionNames.has(indicatorName)) return text;
         const [div, suffix] = abs >= 1e12 ? [1e12, 'T'] : abs >= 1e9 ? [1e9, 'B'] : [1e6, 'M'];
-        const compact = (num / div).toFixed(1).replace(/\.0$/, '');
+        const compact = truncateFixed(num / div, 1).replace(/\.0$/, '');
         const compactText = `${match[1]}${match[2]}${compact}${suffix}${match[5] || ''}`;
         if (abs >= 1e12) return `<span class="mv-compact mv-compact-forced">${compactText}</span>`;
         return `<span class="mv-full" title="${text}">${text}</span><span class="mv-compact">${compactText}</span>`;

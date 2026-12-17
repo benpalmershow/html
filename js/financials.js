@@ -45,11 +45,14 @@ const DATA_ATTRS = {
 
 const DashboardState = (function () {
     let financialData = null;
+    let fecData = null;
     let has13FLoaded = false;
 
     return {
         getData: () => financialData,
         setData: (data) => { financialData = data; window.financialData = data; },
+        getFECData: () => fecData,
+        setFECData: (data) => { fecData = data; },
         is13FLoaded: () => has13FLoaded,
         mark13FLoaded: () => { has13FLoaded = true; }
     };
@@ -108,25 +111,50 @@ function setupSportsWeekFilter() {
 function scrollToIndicatorByName(indicatorName) {
     if (!indicatorName) return;
 
-    const cards = Array.from(document.querySelectorAll(SELECTORS.INDICATOR));
-    const target = cards.find(card => card.getAttribute(DATA_ATTRS.INDICATOR_NAME) === indicatorName);
-    if (!target) return;
+    const normalized = indicatorName.trim().toLowerCase();
+    const findTarget = () => Array.from(document.querySelectorAll(SELECTORS.INDICATOR))
+        .find(card => (card.getAttribute(DATA_ATTRS.INDICATOR_NAME) || '').trim().toLowerCase() === normalized) || null;
 
-    const scrollToTarget = () => {
+    const scrollToTarget = (target) => {
         const rect = target.getBoundingClientRect();
         if (Math.abs(rect.top) > 8) {
             target.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
     };
 
-    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    target.classList.add('indicator-deep-link');
-    setTimeout(() => target.classList.remove('indicator-deep-link'), 1800);
+    const activate = (target) => {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        target.classList.add('indicator-deep-link');
+        setTimeout(() => target.classList.remove('indicator-deep-link'), 1800);
 
-    // Skipped categories are laid out from an intrinsic-size estimate, so the
-    // page can shift after the first scroll. Re-align once layout settles.
-    requestAnimationFrame(scrollToTarget);
-    setTimeout(scrollToTarget, 350);
+        // Skipped categories are laid out from an intrinsic-size estimate, so the
+        // page can shift after the first scroll. Re-align once layout settles.
+        requestAnimationFrame(() => scrollToTarget(target));
+        setTimeout(() => scrollToTarget(target), 350);
+    };
+
+    const target = findTarget();
+    if (target) {
+        activate(target);
+        return;
+    }
+
+    // Contained sections (13F Holdings, Elections) lazy-load their cards, and
+    // the Latest view hides cards past the first 12 behind "Show more", so
+    // the deep-link target may not exist yet. Expand it / poll until it appears.
+    let attempts = 0;
+    const poll = setInterval(() => {
+        attempts += 1;
+        const el = findTarget();
+        if (!el && (window.__latestRestIndicators || [])
+            .some(ind => (ind.name || '').trim().toLowerCase() === normalized)) {
+            document.getElementById('loadMoreIndicators')?.click();
+        }
+        if (el || attempts >= 30) {
+            clearInterval(poll);
+            if (el) activate(el);
+        }
+    }, 200);
 }
 
 let currentSort = null; // { key, value } — badge-driven sort state
@@ -293,33 +321,49 @@ function setupLatestMore() {
     };
     btn.addEventListener('click', appendRest, { once: true });
 }
+
+/* Populate the standard Elections / 13F Holdings category grids with their
+   cards now that they are normal dashboard categories. */
+function populateSpecialCategoryGrids(indicatorContainer) {
+    if (!indicatorContainer) return;
+
+    const fecGrid = indicatorContainer.querySelector('.category[data-category="Elections"] .indicators-grid');
+    if (fecGrid) {
+        const data = DashboardState.getFECData();
+        if (data && data.races && typeof initializeFECCards === 'function') {
+            const titleEl = fecGrid.closest('.category')?.querySelector('.category-name');
+            initializeFECCards(data, fecGrid, titleEl);
+        }
+    }
+
+    const firmGrid = indicatorContainer.querySelector('.category[data-category="13F Holdings"] .indicators-grid');
+    if (firmGrid && typeof initializeFirmCards === 'function') {
+        initializeFirmCards(firmGrid);
+    }
+}
+
 function renderDashboard(filterCategory = 'all', sortByLatest = false, forceLatestSort = true) {
+    try {
+        _renderDashboardImpl(filterCategory, sortByLatest, forceLatestSort);
+    } catch (err) {
+        console.error('renderDashboard failed:', err);
+    }
+}
+
+function _renderDashboardImpl(filterCategory = 'all', sortByLatest = false, forceLatestSort = true) {
     const financialData = DashboardState.getData();
     const indicatorContainer = document.getElementById('indicator-categories');
 
-    if (filterCategory === '13F Holdings') {
-        indicatorContainer.innerHTML = '';
-        ensureLoad13F();
-
-        setupChartIconHandlers(SELECTORS, DATA_ATTRS);
-        setupCategoryFilterHandlers(SELECTORS);
-        setupExpandHandlers(SELECTORS);
-        if (typeof updateAllCountdowns === 'function') updateAllCountdowns();
-        if (typeof renderSparklines === 'function') renderSparklines();
-        makeCardsFocusable(document.getElementById('categories'));
-        return;
-    }
-
-    if (filterCategory === 'Elections') {
-        indicatorContainer.innerHTML = '';
-        ensureLoadFEC();
-
-        makeCardsFocusable(document.getElementById('categories'));
-        setupExpandHandlers(SELECTORS);
-        return;
-    }
-
     let categories = [...new Set(financialData.indices.map(item => item.category))];
+
+    // Elections and 13F Holdings are standard dashboard categories; include
+    // them whenever their data is loaded so they render alongside the rest.
+    if (DashboardState.getFECData()?.races?.length && !categories.includes('Elections')) {
+        categories.push('Elections');
+    }
+    if (DashboardState.is13FLoaded() && !categories.includes('13F Holdings')) {
+        categories.push('13F Holdings');
+    }
     let html = '';
 
     if (filterCategory === 'Sports') {
@@ -384,6 +428,7 @@ function renderDashboard(filterCategory = 'all', sortByLatest = false, forceLate
         html += renderCategoryView(financialData, visibleCategories, filterCategory, forceLatestSort);
         indicatorContainer.innerHTML = html;
         setupLatestMore();
+        populateSpecialCategoryGrids(indicatorContainer);
 
         if (deferredCategories.length) {
             scheduleDeferredCategoryRender(financialData, deferredCategories, filterCategory, indicatorContainer, forceLatestSort);
@@ -417,6 +462,7 @@ function scheduleDeferredCategoryRender(financialData, categories, filterCategor
 
         const html = renderCategoryView(financialData, nextBatch, filterCategory, forceLatestSort);
         indicatorContainer.insertAdjacentHTML('beforeend', html);
+        populateSpecialCategoryGrids(indicatorContainer);
 
 
         setupChartIconHandlers(SELECTORS, DATA_ATTRS);
@@ -500,11 +546,11 @@ function renderLatestUpdatesView(financialData) {
 function compareEarningsCards(a, b) {
     const rank = (indicator) => {
         const updated = indicator.lastUpdated ? new Date(indicator.lastUpdated).getTime() : 0;
-        return { pin: 0, t: Number.isNaN(updated) ? 0 : -updated };
+        return Number.isNaN(updated) ? 0 : -updated;
     };
     const left = rank(a);
     const right = rank(b);
-    if (left.t !== right.t) return left.t - right.t;
+    if (left !== right) return left - right;
     return String(a.ticker || a.name || '').localeCompare(String(b.ticker || b.name || ''));
 }
 
@@ -680,6 +726,24 @@ async function fetchFinancialData() {
             await mergeEarningsData(data);
         }
         DashboardState.setData(data);
+
+        // Load Elections (FEC) and 13F Holdings data so they render as standard
+        // dashboard categories alongside the rest of the indicators.
+        try {
+            await loadScriptOnce('js/fec-data.js?v=20261019');
+            const fec = await Services.dataService.fetchJSON('json/fec-data.json').catch(() => null);
+            if (fec) DashboardState.setFECData(fec);
+        } catch (e) {
+            console.error('Could not load FEC data:', e);
+        }
+        try {
+            await loadScriptOnce('js/13f-holdings.js?v=20261217');
+            if (typeof load13FData === 'function') await load13FData();
+            DashboardState.mark13FLoaded();
+        } catch (e) {
+            console.error('Could not load 13F data:', e);
+        }
+
         initializeDashboard();
 
         const loadPredLater = async () => {
@@ -1074,13 +1138,9 @@ function initializeDashboard() {
     setupCategorySortHandlers();
     setupSportsWeekFilter();
 
-    if (typeof setupIndicatorSearch === 'function') setupIndicatorSearch();
     if (typeof setupStickyObserver === 'function') setupStickyObserver();
     if (typeof setupModalHandlers === 'function') setupModalHandlers();
     setupKeyboardNavigation();
-
-    setupLazySectionLoad('fec-campaign', ensureLoadFEC);
-    setupLazySectionLoad('latest-13f-filings', ensureLoad13F);
 }
 
 /** Single source of truth for which filter is active.
@@ -1096,6 +1156,7 @@ function setActiveFilter(category, preserveIndicator = false) {
             ? btn.dataset.isLatest === 'true'
             : btn.dataset.category === category;
         btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
     });
 
     if (typeof syncCategoryTitleActive === 'function') syncCategoryTitleActive(category);
@@ -1154,7 +1215,7 @@ async function ensureLoad13F() {
     }
     DashboardState.mark13FLoaded();
     try {
-        await loadScriptOnce('js/13f-holdings.js?v=20260816');
+        await loadScriptOnce('js/13f-holdings.js?v=20261217');
     } catch (err) {
         console.error(err);
         return;
@@ -1195,7 +1256,8 @@ function setupKeyboardNavigation() {
         const focused = document.activeElement;
         if (!focused || !focused.classList.contains('indicator')) return;
 
-        const cards = Array.from(document.querySelectorAll('.indicator[tabindex="0"]:not([style*="display: none"])'));
+        const cards = Array.from(document.querySelectorAll('.indicator[tabindex="0"]'))
+            .filter(el => (typeof el.checkVisibility === 'function' ? el.checkVisibility() : el.offsetParent !== null));
         const idx = cards.indexOf(focused);
         if (idx === -1) return;
 

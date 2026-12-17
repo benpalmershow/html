@@ -190,7 +190,8 @@ function createFECCardHTML(race) {
    Init
    ========================================= */
 
-function initializeFECCards(data, container) {
+function initializeFECCards(data, container, titleEl) {
+    if (!container) return;
     container.innerHTML = '';
 
     if (!data.races || data.races.length === 0) {
@@ -214,18 +215,15 @@ function initializeFECCards(data, container) {
         container.appendChild(card);
     });
 
-    // Show data date inside the section header, never touching the main #lastUpdated element
-    if (data.lastUpdated) {
-        const titleEl = document.querySelector('#fec-campaign .category-name');
-        if (titleEl) {
-            const d = new Date(data.lastUpdated);
-            const formatted = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-            titleEl.innerHTML = `Elections <span class="fec-data-date">as of ${formatted}</span>`;
-        }
-    }
-
-
+    // Show data date inside the category title
+    if (data.lastUpdated && titleEl) {
+        const d = new Date(data.lastUpdated);
+        const formatted = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        titleEl.innerHTML = `Elections <span class="fec-data-date">as of ${formatted}</span>`;
 }
+}
+
+
 
 document.addEventListener('DOMContentLoaded', function () {
     // Loaded lazily via ensureLoadFEC() in financials.js;

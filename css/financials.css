@@ -100,6 +100,47 @@
     font-weight: 700;
 }
 
+/* "Show more" control for the Latest Updates view. */
+.latest-more-wrap {
+    display: flex;
+    justify-content: center;
+    margin: 1rem 0 0;
+}
+
+.load-more {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    min-width: 42px;
+    padding: 0.62rem 1.1rem;
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--logo-teal);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    appearance: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+@media (hover: hover) {
+    .load-more:hover {
+        background: color-mix(in srgb, var(--logo-teal) 12%, var(--bg-secondary));
+        border-color: var(--logo-teal);
+    }
+}
+
+.load-more:focus-visible {
+    outline: 3px solid var(--accent-primary);
+    outline-offset: 3px;
+}
+
 .indicators-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
@@ -1059,32 +1100,21 @@
 
 /* =========================================
    Filter-driven section visibility
-   All show/hide is handled via data-filter on #categories.
-   No JS style.display needed for section toggling.
+   Elections and 13F Holdings now render as
+   standard categories inside #indicator-categories.
    ========================================= */
 
-#latest-13f-filings-anchor { display: block; pointer-events: none; }
-#fec-campaign-anchor { display: block; pointer-events: none; }
-#categories #latest-13f-filings,
-#categories #fec-campaign { display: block; }
-#fec-campaign { min-height: 289px; }
+#latest-13f-filings-anchor,
+#fec-campaign-anchor {
+    display: none;
+}
 
-html[data-initial-filter="Elections"] #categories #indicator-categories,
-html[data-initial-filter="Elections"] #categories #latest-13f-filings { display: none; }
-
-/* When a specific data category is active: hide 13F and FEC */
-#categories[data-filter]:not([data-filter="all"]):not([data-filter="latest"]):not([data-filter="13F Holdings"]):not([data-filter="Elections"]) #latest-13f-filings,
- #categories[data-filter]:not([data-filter="all"]):not([data-filter="latest"]):not([data-filter="13F Holdings"]):not([data-filter="Elections"]) #fec-campaign { display: none; }
-
-/* When 13F filter is active: show only 13F, hide everything else */
-#categories[data-filter="13F Holdings"] #indicator-categories,
-#categories[data-filter="13F Holdings"] #fec-campaign { display: none; }
-#categories[data-filter="13F Holdings"] #latest-13f-filings { display: block; }
-
-/* When FEC filter is active: show only FEC, hide everything else */
-#categories[data-filter="Elections"] #indicator-categories,
- #categories[data-filter="Elections"] #latest-13f-filings { display: none; }
- #categories[data-filter="Elections"] #fec-campaign { display: block; }
+/* When a specific data category is active: hide 13F and Elections category
+   blocks inside #indicator-categories (they render via renderDashboard). */
+#categories[data-filter]:not([data-filter="all"]):not([data-filter="latest"]):not([data-filter="13F Holdings"]):not([data-filter="Elections"]) .category[data-category="13F Holdings"],
+#categories[data-filter]:not([data-filter="all"]):not([data-filter="latest"]):not([data-filter="13F Holdings"]):not([data-filter="Elections"]) .category[data-category="Elections"] {
+    display: none;
+}
 
 /* ========================================
    POLL TABLE STYLES

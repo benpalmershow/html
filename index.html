@@ -1,37 +1,26 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <!-- Common Meta Tags -->
   <meta charset="UTF-8">
   <!-- Declare color-scheme early to avoid a flash of un-themed native UI
        (scrollbars, form controls, canvas background) before CSS loads. -->
   <meta name="color-scheme" content="light dark">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="author" content="Doc Riter">
-  <meta name="robots" content="index,follow">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Short-form analysis, observations, and links from Howdy, Stranger.">
+  <meta name="author" content="Howdy, Stranger">
+  <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#1a1f1e">
-
-  <!-- Favicon and App Icons -->
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
-  <link rel="icon" type="image/webp" sizes="32x32" href="images/favicon-32x32.webp">
-  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.webp">
-  <link rel="manifest" href="site.webmanifest">
-
-
-  <!-- Page-specific Meta Tags -->
-  <meta name="description" content="Human-curated content, independent commentary, news, and economic insight. Unbiased market analysis and policy coverage.">
-  <meta name="keywords"
-    content="economic analysis, independent commentary, financial news, market insights, Ben Palmer Show, economic commentary, financial analysis, market trends, investment insights, policy analysis">
+  <meta name="keywords" content="journal, short-form analysis, observations, links, economic commentary, independent commentary, Howdy Stranger">
+  <title>Journal - Howdy, Stranger</title>
 
   <!-- Open Graph Meta Tags -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Howdy, Stranger - Independent Commentary & Economic Insight">
-  <meta property="og:description" content="Human-curated content, independent commentary, news, and economic insight. Unbiased market analysis and policy coverage.">
-  <meta property="og:url" content="https://howdystranger.net/">
+  <meta property="og:url" content="https://howdystranger.net/journal.html">
+  <meta property="og:title" content="Journal - Howdy, Stranger">
+  <meta property="og:description" content="Short-form analysis, observations, and links from Howdy, Stranger.">
   <meta property="og:site_name" content="Howdy, Stranger">
   <meta property="og:image" content="https://howdystranger.net/images/logo-1200x630.webp?v=1">
-  <meta property="og:image:alt" content="Howdy, Stranger - Independent Economic Commentary">
+  <meta property="og:image:alt" content="Howdy, Stranger - Journal">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
 
@@ -39,25 +28,16 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@DocRiter">
   <meta name="twitter:creator" content="@DocRiter">
-  <meta name="twitter:title" content="Howdy, Stranger - Independent Commentary & Economic Insight">
-  <meta name="twitter:description" content="Human-curated content, independent commentary, news, and economic insight. Unbiased market analysis and policy coverage.">
+  <meta name="twitter:title" content="Journal - Howdy, Stranger">
+  <meta name="twitter:description" content="Short-form analysis, observations, and links from Howdy, Stranger.">
   <meta name="twitter:image" content="https://howdystranger.net/images/logo-1200x630.webp?v=1">
-  <meta name="twitter:image:alt" content="Howdy, Stranger - Independent Economic Commentary">
+  <meta name="twitter:image:alt" content="Howdy, Stranger - Journal">
 
   <!-- Canonical URL -->
-  <link rel="canonical" href="https://howdystranger.net/">
-  <!-- Alternate forms (for redirect handling) -->
-  <link rel="alternate" href="https://howdystranger.net/index.html">
-  <!-- RSS Feed -->
-  <link rel="alternate" type="application/rss+xml" title="Howdy, Stranger - News Feed" href="https://howdystranger.net/news-feed.xml">
-  <!-- XML Sitemap -->
-  <link rel="sitemap" type="application/xml" title="Sitemap" href="https://howdystranger.net/sitemap.xml">
+  <link rel="canonical" href="https://howdystranger.net/journal.html">
+  <link rel="alternate" href="https://howdystranger.net/journal.html">
+  <link rel="alternate" type="application/rss+xml" title="Howdy, Stranger - Journal Feed" href="https://howdystranger.net/news-feed.xml">
 
-  <!-- Typography System Fonts (self-hosted) -->
-  <link href="css/fonts.css?v=20261013" rel="stylesheet">
-
-
-  <!-- Apply theme before first paint to avoid flash -->
   <script>
     (function () {
       try {
@@ -74,96 +54,175 @@
       } catch (e) {}
     })();
   </script>
-
-  <!-- Stylesheets - load above-the-fold styles synchronously to prevent FOUC -->
+  <link rel="preload" href="fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/space-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="css/theme.css?v=20261208" as="style">
   <link rel="stylesheet" href="css/theme.css?v=20261208">
+  <link rel="preload" href="css/body.css?v=20261128" as="style">
   <link rel="stylesheet" href="css/body.css?v=20261128">
   <link rel="stylesheet" href="css/nav.css?v=20261128-icons">
-  <link rel="stylesheet" href="css/components.css?v=20261128">
   <script src="js/nav-scroll.js?v=20261204a" defer></script>
+  <link rel="stylesheet" href="css/filter-bar.css?v=20261217">
+  <link rel="stylesheet" href="css/journal.css?v=20261217k">
+  <link rel="stylesheet" href="css/article.css?v=20261128">
+  <link rel="stylesheet" href="css/components/cards.css?v=20260614">
+  <link rel="stylesheet" href="css/components/tables.css?v=20260614">
+  <link rel="stylesheet" href="css/components/alerts.css?v=20260614">
+  <link rel="stylesheet" href="css/components/utilities.css?v=20260614">
+  <link rel="stylesheet" href="css/components/entry-beautifier.css?v=20261206r">
+
   <link rel="stylesheet" href="css/components/footer.css?v=20260816">
   <!-- Force a style resolution so the @view-transition opt-in is set before first paint (avoids aborted-transition console errors) -->
   <script>getComputedStyle(document.documentElement).color</script>
 
-  <title>Howdy, Stranger - Independent Commentary & Economic Insight</title>
-
-  <!-- Analytics -->
-  <script src="js/analytics.js" defer></script>
-
-  <!-- Structured Data -->
+  <!-- Structured Data (JSON-LD) -->
   <script type="application/ld+json">
-  [{"@context":"https://schema.org","@type":"Organization","name":"Howdy, Stranger","url":"https://howdystranger.net","logo":{"@type":"ImageObject","url":"https://howdystranger.net/images/logo.webp","width":360,"height":360},"description":"Independent commentary, news, and economic insight","founder":{"@type":"Person","name":"Ben Palmer"},"sameAs":["https://twitter.com/DocRiter","https://www.youtube.com/@BenPalmerShow","https://benpalmershow.substack.com","https://open.spotify.com/show/5re4DaXRuEkKHEYr3Mc6tJ","https://podcasts.apple.com/us/podcast/the-ben-palmer-show/id1529618289?uo=4","https://www.buymeacoffee.com/howdystranger"]},{"@context":"https://schema.org","@type":"WebSite","name":"Howdy, Stranger","url":"https://howdystranger.net","description":"Independent commentary, news, and economic insight","publisher":{"@type":"Organization","name":"Howdy, Stranger","url":"https://howdystranger.net"},"inLanguage":"en-US","copyrightYear":2026,"copyrightHolder":{"@type":"Organization","name":"Howdy, Stranger"}},{"@context":"https://schema.org","@type":"Person","name":"Ben Palmer","url":"https://howdystranger.net","description":"Independent commentator and economic analyst","jobTitle":"Independent Commentator","worksFor":{"@type":"Organization","name":"Howdy, Stranger","url":"https://howdystranger.net"},"sameAs":["https://twitter.com/DocRiter","https://www.youtube.com/@BenPalmerShow","https://benpalmershow.substack.com"],"knowsAbout":["Economic Analysis","Financial Markets","Independent Commentary","Market Research"]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://howdystranger.net/"}]}]
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Journal - Howdy, Stranger",
+    "description": "Short-form analysis, observations, and links from Howdy, Stranger.",
+    "url": "https://howdystranger.net/journal.html",
+    "author": {
+      "@type": "Organization",
+      "name": "Howdy, Stranger"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Howdy, Stranger",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://howdystranger.net/images/logo-120x120.webp"
+      }
+    },
+    "dateModified": "2026-10-12"
+  }
   </script>
-  </head>
-
-  <body>
+  <script src="js/analytics.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-to-content">Skip to content</a>
+  <script src="js/dark-mode-toggle.js" defer></script>
 
   <header class="page-header" role="banner">
-    <a href="index.html" class="header-home" aria-label="Howdy, Stranger home" aria-current="page">
-      <img src="images/logo-79x79.webp" alt="" width="44" height="44" loading="eager" decoding="async" fetchpriority="high">
-    </a>
-    <nav class="site-navigation" aria-label="Primary">
-    <ul class="header-nav">
-      <li><a href="financials.html" class="header-nav-link"><img class="header-nav-icon" src="/images/nav-icons/numbers.svg" alt="" width="18" height="18">Numbers</a></li>
-      <li><a href="media.html"      class="header-nav-link"><img class="header-nav-icon" src="/images/nav-icons/media.svg" alt="" width="18" height="18">Media</a></li>
-      <li><a href="journal.html"    class="header-nav-link"><img class="header-nav-icon" src="/images/nav-icons/docs.svg" alt="" width="18" height="18">Docs</a></li>
-    </ul>
-    </nav>
-    <button class="dark-mode-toggle" id="darkModeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
-      <span class="dark-mode-toggle-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path class="sun-icon" d="M12 4V2M12 22v-2M4 12H2M22 12h-2M5.64 5.64 4.22 4.22M19.78 19.78l-1.42-1.42M18.36 5.64l1.42-1.42M4.22 19.78l1.42-1.42M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"></path>
-          <path class="moon-icon" d="M21 14.2A8.8 8.8 0 0 1 9.8 3a7.2 7.2 0 1 0 11.2 11.2Z"></path>
-        </svg>
-      </span>
+      <a href="index.html" class="header-home" aria-label="Howdy, Stranger home">
+        <img src="images/logo-79x79.webp" alt="" width="44" height="44" loading="eager" decoding="async" fetchpriority="high">
+      </a>
+      <nav class="site-navigation" aria-label="Primary">
+      <ul class="header-nav">
+        <li><a href="financials.html" class="header-nav-link"><img class="header-nav-icon" src="/images/nav-icons/numbers.svg" alt="" width="18" height="18">Numbers</a></li>
+        <li><a href="media.html"      class="header-nav-link"><img class="header-nav-icon" src="/images/nav-icons/media.svg" alt="" width="18" height="18">Media</a></li>
+        <li><a href="journal.html"    class="header-nav-link" aria-current="page"><img class="header-nav-icon" src="/images/nav-icons/docs.svg" alt="" width="18" height="18">Docs</a></li>
+      </ul>
+      </nav>
+      <button class="dark-mode-toggle" id="darkModeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <span class="dark-mode-toggle-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path class="sun-icon" d="M12 4V2M12 22v-2M4 12H2M22 12h-2M5.64 5.64 4.22 4.22M19.78 19.78l-1.42-1.42M18.36 5.64l1.42-1.42M4.22 19.78l1.42-1.42M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"></path>
+            <path class="moon-icon" d="M21 14.2A8.8 8.8 0 0 1 9.8 3a7.2 7.2 0 1 0 11.2 11.2Z"></path>
+          </svg>
+        </span>
 
+      </button>
+    </header>
+
+<main id="main-content" tabindex="-1">
+  <h1 class="sr-only">Journal</h1>
+  <div class="content">
+    <p id="journal-status" class="sr-only" role="status" aria-live="polite"></p>
+      <div class="filter-bar journal-filter-bar" role="toolbar" aria-label="Filter journal">
+        <div class="filters" id="journalFilterButtons"></div>
+        <div class="tag-picker">
+          <input id="tagFilterInput" class="tag-filter-input" type="text" list="journalTagOptions"
+                 placeholder="#tag" aria-label="Filter journal by tag"
+                 autocomplete="off" spellcheck="false">
+          <button id="clearTagFilter" class="tag-filter-clear" type="button" aria-label="Clear tag filter" title="Clear tag filter" hidden>×</button>
+          <datalist id="journalTagOptions"></datalist>
+        </div>
+      </div>
+      <div id="feed" aria-busy="true">
+        <div id="feed-loading" class="feed-loading" aria-hidden="true">
+          <div class="skeleton-day">
+            <span class="skeleton-day-date"></span>
+            <span class="skeleton-day-line"></span>
+            <span class="skeleton-day-line skeleton-day-line-short"></span>
+          </div>
+          <div class="skeleton-day">
+            <span class="skeleton-day-date"></span>
+            <span class="skeleton-day-line"></span>
+            <span class="skeleton-day-line skeleton-day-line-short"></span>
+          </div>
+          <div class="skeleton-day">
+            <span class="skeleton-day-date"></span>
+            <span class="skeleton-day-line"></span>
+          </div>
+        </div>
+      </div>
+      <p id="resultCount" class="result-count" hidden></p>
+      <button id="load-more" class="load-more" type="button" title="this is how you curtail engagement farming">Dopamine</button>
+      <p id="empty">No entries found.</p>
+    </div>
+  </main>
+
+  <dialog id="imageLightbox" class="image-lightbox" aria-label="Image preview">
+    <button type="button" class="image-lightbox-close" aria-label="Close image preview">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
     </button>
-  </header>
-<script src="js/dark-mode-toggle.js" defer></script>
+  </dialog>
 
-<div class="hero-wrap">
-    <main class="hero-main" aria-label="Welcome">
-      <div class="hero-content">
-        <h1 class="hero-wordmark" aria-label="Howdy">
-          <span class="hero-letter" aria-hidden="true">H</span>
-          <span class="hero-letter" aria-hidden="true">o</span>
-          <span class="hero-letter" aria-hidden="true">w</span>
-          <span class="hero-letter" aria-hidden="true">d</span>
-          <span class="hero-letter" aria-hidden="true">y</span>
-        </h1>
-      </div>
-    </main>
-  </div>
-  <!-- Inline Footer (available without JavaScript) -->
-  <footer id="social-footer">
-      <div class="footer-container">
-          <div class="social-links">
-              <a href="https://x.com/DocRiter" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" title="X (Twitter)">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
-              </a>
-              <a href="https://www.youtube.com/@Doc_Riter" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-              </a>
-              <a href="https://benpalmershow.substack.com" target="_blank" rel="noopener noreferrer" aria-label="Substack" title="Substack">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg>
-              </a>
-              <a href="https://open.spotify.com/show/5re4DaXRuEkKHEYr3Mc6tJ" target="_blank" rel="noopener noreferrer" aria-label="Spotify" title="Spotify">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
-              </a>
-              <a href="https://podcasts.apple.com/us/podcast/the-ben-palmer-show/id1529618289" target="_blank" rel="noopener noreferrer" aria-label="Apple Podcasts" title="Apple Podcasts">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M5.34 0A5.328 5.328 0 000 5.34v13.32A5.328 5.328 0 005.34 24h13.32A5.328 5.328 0 0024 18.66V5.34A5.328 5.328 0 0018.66 0zm6.525 2.568c2.336 0 4.448.902 6.056 2.587 1.224 1.272 1.912 2.619 2.264 4.392.12.59.12 2.2.007 2.864a8.506 8.506 0 01-3.24 5.296c-.608.46-2.096 1.261-2.336 1.261-.088 0-.096-.091-.056-.46.072-.592.144-.715.48-.856.536-.224 1.448-.874 2.008-1.435a7.644 7.644 0 002.008-3.536c.208-.824.184-2.656-.048-3.504-.728-2.696-2.928-4.792-5.624-5.352-.784-.16-2.208-.16-3 0-2.728.56-4.984 2.76-5.672 5.528-.184.752-.184 2.584 0 3.336.456 1.832 1.64 3.512 3.192 4.512.304.2.672.408.824.472.336.144.408.264.472.856.04.36.03.464-.056.464-.056 0-.464-.176-.896-.384l-.04-.03c-2.472-1.216-4.056-3.274-4.632-6.012-.144-.706-.168-2.392-.03-3.04.36-1.74 1.048-3.1 2.192-4.304 1.648-1.737 3.768-2.656 6.128-2.656zm.134 2.81c.409.004.803.04 1.106.106 2.784.62 4.76 3.408 4.376 6.174-.152 1.114-.536 2.03-1.216 2.88-.336.43-1.152 1.15-1.296 1.15-.023 0-.048-.272-.048-.603v-.605l.416-.496c1.568-1.878 1.456-4.502-.256-6.224-.664-.67-1.432-1.064-2.424-1.246-.64-.118-.776-.118-1.448-.008-1.02.167-1.81.562-2.512 1.256-1.72 1.704-1.832 4.342-.264 6.222l.413.496v.608c0 .336-.027.608-.06.608-.03 0-.264-.16-.512-.36l-.034-.011c-.832-.664-1.568-1.842-1.872-2.997-.184-.698-.184-2.024.008-2.72.504-1.878 1.888-3.335 3.808-4.019.41-.145 1.133-.22 1.814-.211zm-.13 2.99c.31 0 .62.06.844.178.488.253.888.745 1.04 1.259.464 1.578-1.208 2.96-2.72 2.254h-.015c-.712-.331-1.096-.956-1.104-1.77 0-.733.408-1.371 1.112-1.745.224-.117.534-.176.844-.176zm-.011 4.728c.988-.004 1.706.349 1.97.97.198.464.124 1.932-.218 4.302-.232 1.656-.36 2.074-.68 2.356-.44.39-1.064.498-1.656.288h-.003c-.716-.257-.87-.605-1.164-2.644-.341-2.37-.416-3.838-.218-4.302.262-.616.974-.966 1.97-.97z"/></svg>
-              </a>
-              <a href="https://buymeacoffee.com/howdystranger" target="_blank" rel="noopener noreferrer" aria-label="Buy Me A Coffee" title="Buy Me A Coffee" id="bmc-link">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M20.216 6.415l-.132-.666c-.119-.598-.388-1.163-1.001-1.379-.197-.069-.42-.098-.57-.241-.152-.143-.196-.366-.231-.572-.065-.378-.125-.756-.192-1.133-.057-.325-.102-.69-.25-.987-.195-.4-.597-.634-.996-.788a5.723 5.723 0 00-.626-.194c-1-.263-2.05-.36-3.077-.416a25.834 25.834 0 00-3.7.062c-.915.083-1.88.184-2.75.5-.318.116-.646.256-.888.501-.297.302-.393.77-.177 1.146.154.267.415.456.692.58.36.162.737.284 1.123.366 1.075.238 2.189.331 3.287.37 1.218.05 2.437.01 3.65-.118.299-.033.598-.073.896-.119.352-.054.578-.513.474-.834-.124-.383-.457-.531-.834-.473-.466.074-.96.108-1.382.146-1.177.08-2.358.082-3.536.006a22.228 22.228 0 01-1.157-.107c-.086-.01-.18-.025-.258-.036-.243-.036-.484-.08-.724-.13-.111-.027-.111-.185 0-.212h.005c.277-.06.557-.108.838-.147h.002c.131-.009.263-.032.394-.048a25.076 25.076 0 013.426-.12c.674.019 1.347.067 2.017.144l.228.031c.267.04.533.088.798.145.392.085.895.113 1.07.542.055.137.08.288.111.431l.319 1.484a.237.237 0 01-.199.284h-.003c-.037.006-.075.01-.112.015a36.704 36.704 0 01-4.743.295 37.059 37.059 0 01-4.699-.304c-.14-.017-.293-.042-.417-.06-.326-.048-.649-.108-.973-.161-.393-.065-.768-.032-1.123.161-.29.16-.527.404-.675.701-.154.316-.199.66-.267 1-.069.34-.176.707-.135 1.056.087.753.613 1.365 1.37 1.502a39.69 39.69 0 0011.343.376.483.483 0 01.535.53l-.071.697-1.018 9.907c-.041.41-.047.832-.125 1.237-.122.637-.553 1.028-1.182 1.171-.577.131-1.165.2-1.756.205-.656.004-1.31-.025-1.966-.022-.699.004-1.556-.06-2.095-.58-.475-.458-.54-1.174-.605-1.793l-.731-7.013-.322-3.094c-.037-.351-.286-.695-.678-.678-.336.015-.718.3-.678.679l.228 2.185.949 9.112c.147 1.344 1.174 2.068 2.446 2.272.742.12 1.503.144 2.257.156.966.016 1.942.053 2.892-.122 1.408-.258 2.465-1.198 2.616-2.657.34-3.332.683-6.663 1.024-9.995l.215-2.087a.484.484 0 01.39-.426c.402-.078.787-.212 1.074-.518.455-.488.546-1.124.385-1.766zm-1.478.772c-.145.137-.363.201-.578.233-2.416.359-4.866.54-7.308.46-1.748-.06-3.477-.254-5.207-.498-.17-.024-.353-.055-.47-.18-.22-.236-.111-.71-.054-.995.052-.26.152-.609.463-.646.484-.057 1.046.148 1.526.22.577.088 1.156.159 1.737.212 2.48.226 5.002.19 7.472-.14.45-.06.899-.13 1.345-.21.399-.072.84-.206 1.08.206.166.281.188.657.162.974a.544.544 0 01-.169.364zm-6.159 3.9c-.862.37-1.84.788-3.109.788a5.884 5.884 0 01-1.569-.217l.877 9.004c.065.78.717 1.38 1.5 1.38 0 0 1.243.065 1.658.065.447 0 1.786-.065 1.786-.065.783 0 1.434-.6 1.499-1.38l.94-9.95a3.996 3.996 0 00-1.322-.238c-.826 0-1.491.284-2.26.613z"/></svg>
-              </a>
-          </div>
-          <div class="divider"></div>
-          <div class="footer-info">
-              <p class="footer-text">&copy; 2026 Howdy Stranger. All rights reserved.</p>
-          </div>
-      </div>
-  </footer>
-    <script>
+  <script src="js/markdown.js?v=20261206i" defer></script>
+  <script src="js/chart-renderer.js?v=20261206l" defer></script>
+  <script src="js/journal-page.js?v=20261217f" defer></script>
+   <!-- Inline Footer (available without JavaScript) -->
+   <footer id="social-footer">
+       <div class="footer-container">
+           <div class="social-links">
+               <a href="https://x.com/DocRiter" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" title="X (Twitter)">
+                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
+               </a>
+               <a href="https://www.youtube.com/@Doc_Riter" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
+                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+               </a>
+               <a href="https://benpalmershow.substack.com" target="_blank" rel="noopener noreferrer" aria-label="Substack" title="Substack">
+                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg>
+               </a>
+               <a href="https://open.spotify.com/show/5re4DaXRuEkKHEYr3Mc6tJ" target="_blank" rel="noopener noreferrer" aria-label="Spotify" title="Spotify">
+                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+               </a>
+               <a href="https://podcasts.apple.com/us/podcast/the-ben-palmer-show/id1529618289" target="_blank" rel="noopener noreferrer" aria-label="Apple Podcasts" title="Apple Podcasts">
+                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M5.34 0A5.328 5.328 0 000 5.34v13.32A5.328 5.328 0 005.34 24h13.32A5.328 5.328 0 0024 18.66V5.34A5.328 5.328 0 0018.66 0zm6.525 2.568c2.336 0 4.448.902 6.056 2.587 1.224 1.272 1.912 2.619 2.264 4.392.12.59.12 2.2.007 2.864a8.506 8.506 0 01-3.24 5.296c-.608.46-2.096 1.261-2.336 1.261-.088 0-.096-.091-.056-.46.072-.592.144-.715.48-.856.536-.224 1.448-.874 2.008-1.435a7.644 7.644 0 002.008-3.536c.208-.824.184-2.656-.048-3.504-.728-2.696-2.928-4.792-5.624-5.352-.784-.16-2.208-.16-3 0-2.728.56-4.984 2.76-5.672 5.528-.184.752-.184 2.584 0 3.336.456 1.832 1.64 3.512 3.192 4.512.304.2.672.408.824.472.336.144.408.264.472.856.04.36.03.464-.056.464-.056 0-.464-.176-.896-.384l-.04-.03c-2.472-1.216-4.056-3.274-4.632-6.012-.144-.706-.168-2.392-.03-3.04.36-1.74 1.048-3.1 2.192-4.304 1.648-1.737 3.768-2.656 6.128-2.656zm.134 2.81c.409.004.803.04 1.106.106 2.784.62 4.76 3.408 4.376 6.174-.152 1.114-.536 2.03-1.216 2.88-.336.43-1.152 1.15-1.296 1.15-.023 0-.048-.272-.048-.603v-.605l.416-.496c1.568-1.878 1.456-4.502-.256-6.224-.664-.67-1.432-1.064-2.424-1.246-.64-.118-.776-.118-1.448-.008-1.02.167-1.81.562-2.512 1.256-1.72 1.704-1.832 4.342-.264 6.222l.413.496v.608c0 .336-.027.608-.06.608-.03 0-.264-.16-.512-.36l-.034-.011c-.832-.664-1.568-1.842-1.872-2.997-.184-.698-.184-2.024.008-2.72.504-1.878 1.888-3.335 3.808-4.019.41-.145 1.133-.22 1.814-.211zm-.13 2.99c.31 0 .62.06.844.178.488.253.888.745 1.04 1.259.464 1.578-1.208 2.96-2.72 2.254h-.015c-.712-.331-1.096-.956-1.104-1.77 0-.733.408-1.371 1.112-1.745.224-.117.534-.176.844-.176zm-.011 4.728c.988-.004 1.706.349 1.97.97.198.464.124 1.932-.218 4.302-.232 1.656-.36 2.074-.68 2.356-.44.39-1.064.498-1.656.288h-.003c-.716-.257-.87-.605-1.164-2.644-.341-2.37-.416-3.838-.218-4.302.262-.616.974-.966 1.97-.97z"/></svg>
+               </a>
+               <a href="https://buymeacoffee.com/howdystranger" target="_blank" rel="noopener noreferrer" aria-label="Buy Me A Coffee" title="Buy Me A Coffee" id="bmc-link">
+                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M20.216 6.415l-.132-.666c-.119-.598-.388-1.163-1.001-1.379-.197-.069-.42-.098-.57-.241-.152-.143-.196-.366-.231-.572-.065-.378-.125-.756-.192-1.133-.057-.325-.102-.69-.25-.987-.195-.4-.597-.634-.996-.788a5.723 5.723 0 00-.626-.194c-1-.263-2.05-.36-3.077-.416a25.834 25.834 0 00-3.7.062c-.915.083-1.88.184-2.75.5-.318.116-.646.256-.888.501-.297.302-.393.77-.177 1.146.154.267.415.456.692.58.36.162.737.284 1.123.366 1.075.238 2.189.331 3.287.37 1.218.05 2.437.01 3.65-.118.299-.033.598-.073.896-.119.352-.054.578-.513.474-.834-.124-.383-.457-.531-.834-.473-.466.074-.96.108-1.382.146-1.177.08-2.358.082-3.536.006a22.228 22.228 0 01-1.157-.107c-.086-.01-.18-.025-.258-.036-.243-.036-.484-.08-.724-.13-.111-.027-.111-.185 0-.212h.005c.277-.06.557-.108.838-.147h.002c.131-.009.263-.032.394-.048a25.076 25.076 0 013.426-.12c.674.019 1.347.067 2.017.144l.228.031c.267.04.533.088.798.145.392.085.895.113 1.07.542.055.137.08.288.111.431l.319 1.484a.237.237 0 01-.199.284h-.003c-.037.006-.075.01-.112.015a36.704 36.704 0 01-4.743.295 37.059 37.059 0 01-4.699-.304c-.14-.017-.293-.042-.417-.06-.326-.048-.649-.108-.973-.161-.393-.065-.768-.032-1.123.161-.29.16-.527.404-.675.701-.154.316-.199.66-.267 1-.069.34-.176.707-.135 1.056.087.753.613 1.365 1.37 1.502a39.69 39.69 0 0011.343.376.483.483 0 01.535.53l-.071.697-1.018 9.907c-.041.41-.047.832-.125 1.237-.122.637-.553 1.028-1.182 1.171-.577.131-1.165.2-1.756.205-.656.004-1.31-.025-1.966-.022-.699.004-1.556-.06-2.095-.58-.475-.458-.54-1.174-.605-1.793l-.731-7.013-.322-3.094c-.037-.351-.286-.695-.678-.678-.336.015-.718.3-.678.679l.228 2.185.949 9.112c.147 1.344 1.174 2.068 2.446 2.272.742.12 1.503.144 2.257.156.966.016 1.942.053 2.892-.122 1.408-.258 2.465-1.198 2.616-2.657.34-3.332.683-6.663 1.024-9.995l.215-2.087a.484.484 0 01.39-.426c.402-.078.787-.212 1.074-.518.455-.488.546-1.124.385-1.766zm-1.478.772c-.145.137-.363.201-.578.233-2.416.359-4.866.54-7.308.46-1.748-.06-3.477-.254-5.207-.498-.17-.024-.353-.055-.47-.18-.22-.236-.111-.71-.054-.995.052-.26.152-.609.463-.646.484-.057 1.046.148 1.526.22.577.088 1.156.159 1.737.212 2.48.226 5.002.19 7.472-.14.45-.06.899-.13 1.345-.21.399-.072.84-.206 1.08.206.166.281.188.657.162.974a.544.544 0 01-.169.364zm-6.159 3.9c-.862.37-1.84.788-3.109.788a5.884 5.884 0 01-1.569-.217l.877 9.004c.065.78.717 1.38 1.5 1.38 0 0 1.243.065 1.658.065.447 0 1.786-.065 1.786-.065.783 0 1.434-.6 1.499-1.38l.94-9.95a3.996 3.996 0 00-1.322-.238c-.826 0-1.491.284-2.26.613z"/></svg>
+               </a>
+           </div>
+           <div class="divider"></div>
+           <div class="footer-info">
+               <p class="footer-text">&copy; 2026 Howdy Stranger. All rights reserved.</p>
+           </div>
+       </div>
+   </footer>
+  <script>
+    (function() {
+      function loadBackToTop() {
+        var s = document.createElement('script');
+        s.src = 'js/back-to-top.js';
+        s.dataset.threshold = '300';
+        s.dataset.duration = '400';
+        s.dataset.label = 'Back to top';
+        s.dataset.position = 'right';
+        s.defer = true;
+        document.head.appendChild(s);
+      }
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(loadBackToTop, { timeout: 2500 });
+      } else {
+        window.addEventListener('load', function() { setTimeout(loadBackToTop, 1500); });
+      }
+    })();
+  </script>
+   <script src="js/journal-filters.js?v=20261217g" defer></script>
+  <script>
     (function() {
       function loadSpeedInsights() {
         if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') return;
@@ -179,6 +238,5 @@
       }
     })();
   </script>
-</body>
-
+  </body>
 </html>

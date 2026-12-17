@@ -6,8 +6,6 @@ tags: ["economy", "markets", "nfl", "earnings", "indicators"]
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/eMmAPZXeXTI" title="YouTube video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
-<p>Another heavy week of prints on the <a href="financials.html?filter=latest">Numbers dashboard</a>: Thursday's housing and jobs data, Friday's consumer sentiment, a fresh set of NFL Week 15 odds, and the latest round of earnings cards.</p>
-
 ### 🏠 Housing and jobs
 
 <p>[Building Permits](financials.html?indicator=Building%20Permits) and [Housing Starts](financials.html?indicator=Housing%20Starts) both printed 1.191 million units for November, missing expectations and extending the housing slowdown. Permits are down 8.2% month over month and 18% year over year; starts fell 7.1% over the same stretch, with single-family starts off 15% year over year. [Pending Home Sales Index](financials.html?indicator=Pending%20Home%20Sales%20Index) slipped to 62.7, down 0.6% in November and 18.8% year over year. [Housing Market Index](financials.html?indicator=Housing%20Market%20Index) hit 24, the lowest reading in over 14 years.</p>

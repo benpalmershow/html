@@ -13,8 +13,10 @@ from the latest projection column.
 Stored value format: ``Corn: 1,858mb / Soy: 300mb / Wheat: 748mb``
 
 Usage:
-    python3 scripts/fetch_wasde.py            # fetch and update
-    python3 scripts/fetch_wasde.py --dry-run  # preview changes
+    python3 scripts/fetch_wasde.py            # fetch latest report month
+    python3 scripts/fetch_wasde.py --dry-run  # preview latest-month change
+    python3 scripts/fetch_wasde.py --backfill # backfill all history from USDA CSV
+    python3 scripts/fetch_wasde.py --backfill --dry-run  # preview backfill
 """
 from __future__ import annotations
 
@@ -128,6 +130,92 @@ def parse_wasde(text):
     return result
 
 
+def backfill_from_csv(dry_run=False):
+    """Populate every historical report month from the full USDA WASDE CSV.
+
+    Downloads the gzipped CSV mirror (official ESMIS data, July 2010 - present),
+    filters to the current-marketing-year ``proj`` U.S. ending stocks
+    (million bushels) for corn, soybeans, and wheat, and writes one value per
+    report month.
+    """
+    import calendar
+
+    print(f"Downloading WASDE full-history CSV: {WASDE_CSV_URL}")
+    try:
+        resp = http_get(WASDE_CSV_URL, timeout=120)
+        resp.raise_for_status()
+        compressed = resp.content
+    except Exception as e:
+        print(f"  Error downloading WASDE CSV: {e}")
+        return 0
+
+    try:
+        text = gzip.decompress(compressed).decode("utf-8")
+    except Exception as e:
+        print(f"  Error decompressing WASDE CSV: {e}")
+        return 0
+
+    reader = csv.DictReader(io.StringIO(text))
+    # report_month -> {crop: value_mb}
+    by_month = {}
+    for r in reader:
+        if (
+            r.get("commodity_label") not in ("Corn", "Soybeans", "Wheat")
+            or r.get("region") != "United States"
+            or r.get("attribute_label") != "Ending stocks"
+            or r.get("unit_label") != "Million bushels"
+            or r.get("proj_est_flag") != "proj"
+            or r.get("period") != "annual"
+            or not r.get("market_year")
+        ):
+            continue
+        month = r.get("report_month")
+        value = r.get("value")
+        if not month or value is None:
+            continue
+        try:
+            value = int(float(value))
+        except (TypeError, ValueError):
+            continue
+        by_month.setdefault(month, {})[r["commodity_label"]] = value
+
+    written = 0
+    data = load_json(FINANCIALS_PATH)
+    indicator = find_indicator(data, INDICATOR_ID, AGENCY)
+    if indicator is None:
+        print(f"  Indicator '{INDICATOR_ID}' (agency={AGENCY}) not found in JSON")
+        return 0
+
+    months_sorted = sorted(by_month.keys())
+    now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    for month in months_sorted:
+        stocks = by_month[month]
+        if not all(c in stocks for c in ("Corn", "Soybeans", "Wheat")):
+            continue
+        year, month_num = month.split("-")
+        year = int(year)
+        month_num = int(month_num)
+        month_name = calendar.month_name[month_num].lower()
+        value = format_value(stocks)
+
+        if dry_run:
+            print(f"  {year} {month_name} = {value}")
+            continue
+
+        changed = set_monthly_value(indicator, year, month_name, value)
+        if changed:
+            written += 1
+
+    if not dry_run:
+        indicator["lastUpdated"] = now
+        indicator["releaseTimeISO"] = now
+        data["lastUpdated"] = now
+        atomic_write_json(FINANCIALS_PATH, data)
+
+    return written
+
+
 def format_value(stocks):
     """Build the stored value string, e.g. 'Corn: 1,858mb / Soy: 300mb / Wheat: 748mb'."""
     parts = []
@@ -138,7 +226,13 @@ def format_value(stocks):
     return " / ".join(parts)
 
 
-def main(dry_run=False):
+def main(dry_run=False, backfill=False):
+    if backfill:
+        written = backfill_from_csv(dry_run=dry_run)
+        if not dry_run:
+            print(f"\nBackfilled {written} history buckets")
+        return
+
     url = latest_wasde_url()
     if not url:
         print("  Could not locate a recent WASDE .txt report; skipping")

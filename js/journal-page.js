@@ -369,6 +369,7 @@ footer.classList.add('has-source');
         const tags = getEntryTags(entry);
         const div = document.createElement('div');
         div.className = 'entry';
+        let previewEl = null;
         if (hasFile && entry.file.startsWith('article/')) {
           div.id = entry.file.split('/').pop().replace(/\.md$/, '');
         }
@@ -494,6 +495,7 @@ footer.classList.add('has-source');
             const nextState = String(!open);
             toggleTrigger.setAttribute('aria-expanded', nextState);
             headEl.setAttribute('data-expanded', nextState);
+            if (previewEl) previewEl.hidden = nextState === 'true';
             if (panelId) {
               if (nextState === 'true') expandedIds.add(panelId);
               else expandedIds.delete(panelId);
@@ -554,6 +556,13 @@ footer.classList.add('has-source');
         }
 
         div.appendChild(headEl);
+
+        if (entry.preview) {
+          previewEl = document.createElement('p');
+          previewEl.className = 'entry-preview';
+          previewEl.textContent = entry.preview;
+          div.appendChild(previewEl);
+        }
 
         if (videoEmbedUrl(entry.link)) {
           const videoEl = document.createElement('div');

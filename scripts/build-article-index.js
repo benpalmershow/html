@@ -269,6 +269,53 @@ function syncJournalTags() {
   return { updated, files: cache.size, tagsByFile };
 }
 
+/** Extract a one-line preview (frontmatter summary or first paragraph) from each
+ *  journal entry's markdown and embed it as `entry.preview` in journal.json so
+ *  the feed can show a preview without fetching markdown at runtime. */
+function syncJournalPreviews() {
+  if (!fs.existsSync(JOURNAL_FILE)) return { updated: 0, files: 0 };
+
+  const journal = JSON.parse(fs.readFileSync(JOURNAL_FILE, 'utf8'));
+  const cache = new Map();
+  let updated = 0;
+
+  journal.forEach(day => {
+    (day.entries || []).forEach(entry => {
+      if (!entry.file || entry.preview) return;
+
+      let raw;
+      if (cache.has(entry.file)) {
+        raw = cache.get(entry.file);
+      } else {
+        try {
+          raw = fs.readFileSync(path.join(ROOT, entry.file), 'utf8');
+        } catch (error) {
+          console.warn(`Could not read ${entry.file}: ${error.message}`);
+          return;
+        }
+        cache.set(entry.file, raw);
+      }
+
+      try {
+        const { meta, body } = parseFrontmatter(raw);
+        const preview = buildSummary(meta, body);
+        if (preview) {
+          entry.preview = preview;
+          updated++;
+        }
+      } catch (error) {
+        console.warn(`Could not build preview for ${entry.file}: ${error.message}`);
+      }
+    });
+  });
+
+  if (updated) {
+    fs.writeFileSync(JOURNAL_FILE, JSON.stringify(journal, null, 2) + '\n', 'utf8');
+  }
+
+  return { updated, files: cache.size };
+}
+
 function buildRecord(relativePath, journalEntry) {
   const absolute = path.join(ROOT, relativePath);
   const raw = fs.readFileSync(absolute, 'utf8');
@@ -340,6 +387,10 @@ function main() {
   const synced = syncJournalTags();
   if (synced.updated) {
     console.log(`Embedded tags into ${synced.updated} journal entries.`);
+  }
+  const previewed = syncJournalPreviews();
+  if (previewed.updated) {
+    console.log(`Embedded previews into ${previewed.updated} journal entries.`);
   }
 
   const journalLookup = buildJournalLookup();

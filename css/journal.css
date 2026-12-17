@@ -401,6 +401,16 @@ main {
   border-radius: var(--radius-md);
 }
 
+/* ── Entry Preview ────────────────────────────────────────── */
+/* One-line teaser under each title so the feed is scannable without expanding. */
+.entry-preview {
+  margin: 0.35rem 0 0.5rem;
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
 /* ── Entry Content ───────────────────────────────────────── */
 .entry-content,
 .accordion-inner {

@@ -180,6 +180,7 @@
         const totalEntries = app.getTotalEntries ? app.getTotalEntries() : 0;
 
         if (!hasFilters) {
+            syncEmptyCta(0, false);
             app.renderDefault();
             app.setEmptyMessage('No entries found.');
             if (app.highlight) app.highlight('');
@@ -217,6 +218,7 @@
             totalEntries,
             scrollToFilters: !!opts.scrollToFilters
         });
+        syncEmptyCta(matchingEntries, true);
         if (app.highlight) app.highlight(currentSearchQuery);
         updateActiveTagUI();
         syncURL();
@@ -275,6 +277,37 @@
             searchToggleBtn.setAttribute('aria-pressed', open ? 'true' : 'false');
             searchToggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
             searchToggleBtn.setAttribute('aria-controls', 'searchBar');
+        }
+    }
+
+    function syncEmptyCta(matchingEntries, hasFilters) {
+        const emptyEl = document.getElementById('empty');
+        if (!emptyEl) return;
+        const existing = emptyEl.parentNode.querySelector('.empty-clear-btn');
+        const shouldShow = hasFilters && matchingEntries === 0;
+        if (shouldShow && !existing) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'empty-clear-btn';
+            btn.textContent = 'Clear filters';
+            btn.addEventListener('click', function clearFilters() {
+                currentCategory = 'all';
+                currentTag = null;
+                currentTagKey = '';
+                currentSearchQuery = '';
+                const searchBar = document.getElementById('searchBar');
+                const searchInput = document.getElementById('searchInput');
+                const clearSearchBtn = document.getElementById('clearSearchBtn');
+                if (searchBar) searchBar.hidden = true;
+                if (searchInput) searchInput.value = '';
+                if (clearSearchBtn) clearSearchBtn.classList.remove('is-visible');
+                updateFilterButtonStates();
+                updateSearchUI();
+                filterJournalEntries();
+            });
+            emptyEl.parentNode.insertBefore(btn, emptyEl.nextSibling);
+        } else if (!shouldShow && existing) {
+            existing.remove();
         }
     }
 

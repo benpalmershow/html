@@ -361,6 +361,20 @@ main {
   white-space: nowrap;
 }
 
+.entry-time-ago {
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.entry-date {
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
 /* ── Entry Head Clickable Area ───────────────────────────── */
 /* Entire .entry-head is clickable for accordion entries — no separate chevron. */
 .entry-head.has-toggle {
@@ -692,6 +706,35 @@ main {
   font-size: 0.9rem;
   text-align: center;
   text-wrap: balance;
+}
+
+.empty-clear-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: var(--target-size);
+  min-inline-size: var(--target-size);
+  margin: 0.75rem auto 0;
+  padding: 0.5rem 1rem;
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.empty-clear-btn:hover {
+  background: var(--bg-tertiary);
+  border-color: var(--text-muted);
+}
+
+.empty-clear-btn:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
 }
 
 #empty::before {

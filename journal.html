@@ -56,7 +56,9 @@
   </script>
   <link rel="preload" href="fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/space-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="css/theme.css?v=20261208" as="style">
   <link rel="stylesheet" href="css/theme.css?v=20261208">
+  <link rel="preload" href="css/body.css?v=20261128" as="style">
   <link rel="stylesheet" href="css/body.css?v=20261128">
   <link rel="stylesheet" href="css/nav.css?v=20261128-icons">
   <script src="js/nav-scroll.js?v=20261204a" defer></script>
@@ -99,6 +101,7 @@
   <script src="js/analytics.js" defer></script>
 </head>
 <body>
+  <a href="#main-content" class="skip-to-content">Skip to content</a>
   <script src="js/dark-mode-toggle.js" defer></script>
 
   <header class="page-header" role="banner">
@@ -135,12 +138,12 @@
         <div class="skeleton-filter-btn skeleton-filter-sm"></div>
         <div class="skeleton-filter-btn skeleton-filter-xs"></div>
       </div>
-      <search class="search-bar" id="searchBar" hidden>
+      <div class="search-bar" id="searchBar" role="search">
         <input type="search" id="searchInput" class="search-input" placeholder="Search..." aria-label="Search journal entries" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search">
         <button type="button" id="clearSearchBtn" class="clear-search-btn" aria-label="Clear search">
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
         </button>
-      </search>
+      </div>
       <div class="active-filter-bar" id="activeFilterBar" hidden>
         <div class="active-tag-chip" id="activeTagChip">
           <span id="activeTagText">#tag</span>
@@ -186,7 +189,7 @@
 
   <script src="js/markdown.js?v=20261206i" defer></script>
   <script src="js/chart-renderer.js?v=20261206l" defer></script>
-  <script src="js/journal-page.js?v=20261216" defer></script>
+  <script src="js/journal-page.js?v=20261217a" defer></script>
    <!-- Inline Footer (available without JavaScript) -->
    <footer id="social-footer">
        <div class="footer-container">

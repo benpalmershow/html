@@ -22,6 +22,57 @@
       const resultCountEl = document.getElementById('resultCount');
       const imageLightbox = document.getElementById('imageLightbox');
 
+      /* ── Persistence: expanded entries + scroll position ── */
+      let expandedIds = new Set();
+      let scrollPos = 0;
+      let scrollTicking = false;
+
+      function saveExpanded() {
+        try { localStorage.setItem('journal-expanded', JSON.stringify([...expandedIds])); } catch (e) {}
+      }
+      function restoreExpandedEntries() {
+        if (expandedIds.size === 0) return;
+        expandedIds.forEach(function (panelId) {
+          const accordion = document.getElementById(panelId);
+          if (!accordion || !accordion.hidden) return;
+          const head = accordion.previousElementSibling;
+          if (head && head.classList.contains('entry-head') && head.getAttribute('data-expanded') === 'false') {
+            head.click();
+          }
+        });
+      }
+      function saveScroll() {
+        try { localStorage.setItem('journal-scroll', String(window.scrollY)); } catch (e) {}
+      }
+      function restoreScroll() {
+        if (scrollPos && !window.location.hash) window.scrollTo(0, scrollPos);
+      }
+      window.addEventListener('scroll', function () {
+        if (!scrollTicking) {
+          requestAnimationFrame(function () { saveScroll(); scrollTicking = false; });
+          scrollTicking = true;
+        }
+      });
+
+      /* ── View-transition helper ── */
+      function renderWithTransition(fn) {
+        if (document.startViewTransition) {
+          const transition = document.startViewTransition(fn);
+          if (transition && typeof transition.finished === 'object') {
+            transition.finished.then(
+              () => {},
+              (e) => { if (e && e.name !== 'AbortError') throw e; }
+            );
+          }
+        } else {
+          fn();
+        }
+      }
+
+      /* Restore persisted scroll + expanded state from localStorage. */
+      try { scrollPos = Number(localStorage.getItem('journal-scroll') || 0); } catch (e) {}
+      try { expandedIds = new Set(JSON.parse(localStorage.getItem('journal-expanded') || '[]')); } catch (e) {}
+
       function entryKey(entry) {
         return entry.file || ((entry.title || '') + '|' + (entry.time || ''));
       }
@@ -30,6 +81,19 @@
         const m = /^(\d{2})\/(\d{2})\/(\d{2})$/.exec(String(date || ''));
         if (!m) return 0;
         return new Date(2000 + Number(m[3]), Number(m[1]) - 1, Number(m[2])).getTime();
+      }
+
+      /* ── Relative "days ago" for entry dates ── */
+      function timeAgo(dateStr) {
+        const m = /^(\d{2})\/(\d{2})\/(\d{2})$/.exec(String(dateStr || ''));
+        if (!m) return null;
+        const entryDate = new Date(2000 + Number(m[3]), Number(m[1]) - 1, Number(m[2]));
+        const now = new Date();
+        const entryDay = new Date(entryDate.getFullYear(), entryDate.getMonth(), entryDate.getDate());
+        const nowDay = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const diffDays = Math.floor((nowDay - entryDay) / (1000 * 60 * 60 * 24));
+        if (diffDays <= 0) return 'Today';
+        return diffDays + ' days ago';
       }
 
       function computeNewEntries() {
@@ -297,7 +361,7 @@ footer.classList.add('has-source');
         return (m && videoEmbedUrl(m[1])) ? videoEmbedUrl(m[1]) : null;
       }
 
-      function buildEntry(entry) {
+      function buildEntry(entry, dayDate) {
         const hasFile = !!entry.file;
         const hasContent = !!entry.content;
         const hasLink = !!entry.link;
@@ -340,6 +404,14 @@ footer.classList.add('has-source');
         }
         const metaEl = document.createElement('span');
         metaEl.className = 'entry-meta';
+        const ago = timeAgo(dayDate);
+        if (ago) {
+          const agoEl = document.createElement('span');
+          agoEl.className = 'entry-time-ago';
+          agoEl.textContent = ago;
+          agoEl.setAttribute('aria-label', ago);
+          metaEl.appendChild(agoEl);
+        }
         if (newEntryKeys.has(entryKey(entry))) {
           const dot = document.createElement('span');
           dot.className = 'entry-new-dot';
@@ -422,6 +494,11 @@ footer.classList.add('has-source');
             const nextState = String(!open);
             toggleTrigger.setAttribute('aria-expanded', nextState);
             headEl.setAttribute('data-expanded', nextState);
+            if (panelId) {
+              if (nextState === 'true') expandedIds.add(panelId);
+              else expandedIds.delete(panelId);
+              saveExpanded();
+            }
             if (!open) {
               accordionEl.removeAttribute('hidden');
               loadContent();
@@ -552,7 +629,7 @@ footer.classList.add('has-source');
           header.textContent = day.date;
         }
         section.appendChild(header);
-        (day.entries || []).forEach(entry => section.appendChild(buildEntry(entry)));
+        (day.entries || []).forEach(entry => section.appendChild(buildEntry(entry, day.date)));
         return section;
       }
 
@@ -592,11 +669,15 @@ footer.classList.add('has-source');
       window.addEventListener('hashchange', scrollToHash);
 
       function renderDefault(keepHash) {
-        filteredMode = false;
-        activeDays = allDays;
-        renderIndex = 0;
-        feed.innerHTML = '';
-        renderMore(keepHash !== false);
+        renderWithTransition(function () {
+          filteredMode = false;
+          activeDays = allDays;
+          renderIndex = 0;
+          feed.innerHTML = '';
+          renderMore(keepHash !== false);
+        });
+        restoreExpandedEntries();
+        restoreScroll();
       }
 
       function renderMore(keepHash) {
@@ -618,32 +699,35 @@ footer.classList.add('has-source');
       }
 
       function renderFilteredDays(days, meta) {
-        filteredMode = true;
-        activeDays = Array.isArray(days) ? days : [];
-        renderIndex = activeDays.length;
-        feed.innerHTML = '';
-        const fragment = document.createDocumentFragment();
-        activeDays.forEach((day, idx) => fragment.appendChild(buildDay(day, idx)));
-        feed.appendChild(fragment);
-        loadMore.classList.remove('is-visible');
-        loadMore.style.display = 'none';
-        const matching = meta && typeof meta.matchingEntries === 'number' ? meta.matchingEntries : 0;
-        const total = meta && typeof meta.totalEntries === 'number' ? meta.totalEntries : 0;
-        if (activeDays.length === 0) {
-          setEmptyMessage(total ? `No entries match those filters (${total} total entries). Try clearing them.` : 'No entries match those filters. Try clearing them.');
-          emptyEl.style.display = 'block';
-        } else {
-          emptyEl.style.display = 'none';
+        renderWithTransition(function () {
+          filteredMode = true;
+          activeDays = Array.isArray(days) ? days : [];
+          renderIndex = activeDays.length;
+          feed.innerHTML = '';
+          const fragment = document.createDocumentFragment();
+          activeDays.forEach((day, idx) => fragment.appendChild(buildDay(day, idx)));
+          feed.appendChild(fragment);
+          loadMore.classList.remove('is-visible');
+          loadMore.style.display = 'none';
+          const matching = meta && typeof meta.matchingEntries === 'number' ? meta.matchingEntries : 0;
+          const total = meta && typeof meta.totalEntries === 'number' ? meta.totalEntries : 0;
+          if (activeDays.length === 0) {
+            setEmptyMessage(total ? `No entries match those filters (${total} total entries). Try clearing them.` : 'No entries match those filters. Try clearing them.');
+            emptyEl.style.display = 'block';
+          } else {
+            emptyEl.style.display = 'none';
+          }
+          setStatus(`${matching} ${matching === 1 ? 'entry' : 'entries'} found`);
+          updateResultCount();
+          if (highlightQuery) highlightMatches(feed, highlightQuery);
+        });
+        if (meta && meta.scrollToFilters) {
+          const filtersEl = document.getElementById('journal-filters');
+          if (filtersEl) filtersEl.scrollIntoView({ behavior: 'smooth' });
         }
-        setStatus(`${matching} ${matching === 1 ? 'entry' : 'entries'} found`);
-        updateResultCount();
-        if (highlightQuery) highlightMatches(feed, highlightQuery);
-           if (meta && meta.scrollToFilters) {
-             const filtersEl = document.getElementById('journal-filters');
-             if (filtersEl) filtersEl.scrollIntoView({ behavior: 'smooth' });
-           }
-           setTimeout(updateToggleAllLabel, 0);
-         }
+        setTimeout(updateToggleAllLabel, 0);
+        restoreExpandedEntries();
+      }
 
       function showDefaultView() {
         loadMore.style.display = '';

@@ -268,6 +268,14 @@ main {
   margin-trim: block;
 }
 
+/* Journal feed bodies match the preview size so expanding an entry
+   doesn't change the text size. Scoped to #feed — .accordion-inner is
+   shared with the standalone article page. */
+#feed .entry-content,
+#feed .accordion-inner {
+  font-size: 0.82rem;
+}
+
 .entry-content a,
 .accordion-inner a {
   display: inline-flex;
@@ -1004,15 +1012,69 @@ html {
   position: relative;
   display: flex;
   width: fit-content;
-  margin: 0.4rem 0 0;
+  flex-shrink: 0;
+  margin: 0;
+}
+
+/* Pill buttons in the journal filter bar — same look as .filter-btn
+   elsewhere, but always showing the #tag label. Active state is driven
+   by aria-pressed so visual and accessible state can't diverge. */
+.tag-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-height: 30px;
+  padding: 0.28rem 0.65rem;
+  color: var(--text-muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.tag-pill-all {
+  color: var(--logo-teal);
+}
+
+.tag-pill[aria-pressed="true"] {
+  color: #fff;
+  background: var(--logo-teal);
+  border-color: var(--logo-teal);
+}
+
+@media (hover: hover) {
+  .tag-pill:not([aria-pressed="true"]):hover {
+    color: var(--text-primary);
+    border-color: var(--journal-accent);
+  }
+}
+
+.tag-pill:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+  .tag-pill {
+    min-height: 26px;
+    padding: 0.2rem 0.5rem;
+    font-size: 0.62rem;
+  }
 }
 
 .tag-filter-input {
   width: 9.5rem;
+  min-height: 30px;
   padding: 0.28rem 1.3rem 0.28rem 0.55rem;
   color: var(--text-primary);
   font: inherit;
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   background: var(--bg-secondary);
   border: 1px solid var(--border-color);
   border-radius: 999px;

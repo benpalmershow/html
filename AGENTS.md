@@ -75,6 +75,7 @@ This file is the main guidance for any prompt working with code in this reposito
 - Journal entries live as `.md` files in `article/posts/`; `json/journal.json` is the generated feed index.
 - Every journal entry should include a YouTube video embed (`<iframe ... src="https://www.youtube.com/embed/...">`), using the primary or official YouTube upload when available. Videos should be recent, relevant, and informative.
 - Tags are canonical in the markdown frontmatter. `npm run generate:content` embeds them in `json/journal.json` for file-backed entries.
+- For bulk tag renames/merges use `python3 scripts/retag.py --dry-run` to preview, then `python3 scripts/retag.py` to apply (covers all `SOURCE_DIRS`), then `npm run generate:content`. `TAG_ALIASES` in `js/journal-filters.js` canonicalizes variants for filtering and `?tag=` deep links.
 
 - Earnings automation:
   - Fetcher: `scripts/fetch_earnings.py` (yfinance) + `scripts/fetch_sec_quarterly.py` (SEC EDGAR) -> `json/earnings.json`

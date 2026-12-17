@@ -177,6 +177,14 @@
         return acc;
     }, {});
 
+    // Content-type labels, not topics — kept out of the pill row so the
+    // biggest buckets don't crowd out actual subjects.
+    const META_TAGS = new Set([
+        'external', 'dispatch', 'personal', 'curation',
+        'media-rec', 'nyt-critique', 'media-critique'
+    ]);
+    const TOP_PILL_COUNT = 8;
+
     let currentCategory = 'all';
     let currentTag = null;
     let currentTagKey = '';
@@ -244,12 +252,31 @@
         currentTagKey = tagParam ? canonicalTag(tagParam) : '';
     }
 
+    function toggleTagFilter(tagKey) {
+        if (currentTagKey && currentTagKey === tagKey) {
+            currentTag = null;
+            currentTagKey = '';
+        } else {
+            currentTag = tagKey;
+            currentTagKey = tagKey;
+        }
+        filterJournalEntries();
+        window.scrollTo(0, 0);
+    }
+
     function updateActiveTagUI() {
         document.querySelectorAll('.entry-tag-chip').forEach(chip => {
             const active = canonicalTag(chip.dataset.tag) === currentTagKey;
             chip.classList.toggle('active', active);
             chip.setAttribute('aria-pressed', active ? 'true' : 'false');
             chip.title = active ? 'Clear tag filter' : 'Filter by tag #' + chip.dataset.tag;
+        });
+        document.querySelectorAll('.tag-pill').forEach(pill => {
+            const isAll = pill.classList.contains('tag-pill-all');
+            const active = isAll
+                ? (!currentTagKey && currentCategory === 'all')
+                : pill.dataset.tag === currentTagKey;
+            pill.setAttribute('aria-pressed', active ? 'true' : 'false');
         });
         syncTagPickerUI();
     }
@@ -352,15 +379,7 @@
                     if (!chip) return;
                     e.preventDefault();
                     e.stopPropagation();
-                    const tagKey = canonicalTag(chip.dataset.tag);
-                    if (currentTagKey && currentTagKey === tagKey) {
-                        currentTag = null;
-                        currentTagKey = '';
-                    } else {
-                        currentTag = tagKey || chip.dataset.tag;
-                        currentTagKey = tagKey;
-                    }
-                    filterJournalEntries();
+                    toggleTagFilter(canonicalTag(chip.dataset.tag));
                 });
             }
 
@@ -380,14 +399,54 @@
                         });
                     });
                 });
-                Array.from(tagCounts.entries())
-                    .sort(function(a, b) { return b[1] - a[1] || a[0].localeCompare(b[0]); })
-                    .forEach(function(pair) {
-                        const opt = document.createElement('option');
-                        opt.value = pair[0];
-                        opt.label = pair[1] + (pair[1] === 1 ? ' entry' : ' entries');
-                        tagOptions.appendChild(opt);
+                const sortedTags = Array.from(tagCounts.entries())
+                    .sort(function(a, b) { return b[1] - a[1] || a[0].localeCompare(b[0]); });
+                sortedTags.forEach(function(pair) {
+                    const opt = document.createElement('option');
+                    opt.value = pair[0];
+                    opt.label = pair[1] + (pair[1] === 1 ? ' entry' : ' entries');
+                    tagOptions.appendChild(opt);
+                });
+
+                const pillRow = document.getElementById('journalFilterButtons');
+                if (pillRow) {
+                    const allPill = document.createElement('button');
+                    allPill.type = 'button';
+                    allPill.className = 'tag-pill tag-pill-all';
+                    allPill.dataset.tag = '';
+                    allPill.setAttribute('aria-pressed', 'true');
+                    allPill.textContent = 'All';
+                    allPill.title = 'Clear all filters';
+                    pillRow.appendChild(allPill);
+
+                    sortedTags
+                        .filter(function(pair) { return !META_TAGS.has(pair[0]); })
+                        .slice(0, TOP_PILL_COUNT)
+                        .forEach(function(pair) {
+                            const pill = document.createElement('button');
+                            pill.type = 'button';
+                            pill.className = 'tag-pill';
+                            pill.dataset.tag = pair[0];
+                            pill.setAttribute('aria-pressed', 'false');
+                            pill.textContent = '#' + pair[0];
+                            pill.title = pair[1] + (pair[1] === 1 ? ' entry' : ' entries');
+                            pillRow.appendChild(pill);
+                        });
+
+                    pillRow.addEventListener('click', function(e) {
+                        const pill = e.target.closest('.tag-pill');
+                        if (!pill) return;
+                        if (!pill.dataset.tag) {
+                            currentCategory = 'all';
+                            currentTag = null;
+                            currentTagKey = '';
+                            filterJournalEntries();
+                            window.scrollTo(0, 0);
+                            return;
+                        }
+                        toggleTagFilter(pill.dataset.tag);
                     });
+                }
 
                 syncTagPickerUI = function() {
                     if (tagPickerDirty) return;
@@ -411,6 +470,7 @@
                     }
                     filterJournalEntries();
                     tagInput.value = currentTag ? '#' + currentTag : '';
+                    window.scrollTo(0, 0);
                 }
 
                 tagInput.addEventListener('input', function() {
@@ -418,6 +478,7 @@
                 });
                 tagInput.addEventListener('change', applyTagInput);
                 tagInput.addEventListener('keydown', function(e) {
+                    if (e.isComposing) return;
                     if (e.key === 'Enter') {
                         e.preventDefault();
                         applyTagInput();
@@ -431,6 +492,7 @@
                         currentTag = null;
                         currentTagKey = '';
                         filterJournalEntries();
+                        window.scrollTo(0, 0);
                         tagInput.focus();
                     });
                 }

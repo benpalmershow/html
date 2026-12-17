@@ -17,9 +17,7 @@ const MarkdownUtils = require('../js/markdown.js');
 const ROOT = path.join(__dirname, '..');
 const SITE_URL = 'https://howdystranger.net';
 const INDEX_FILE = path.join(ROOT, 'json/article-index.json');
-const SEARCH_FILE = path.join(ROOT, 'json/journal-search.json');
 const JOURNAL_FILE = path.join(ROOT, 'json/journal.json');
-const SEARCH_SNIPPET_LIMIT = 800;
 
 // article/draft is intentionally excluded: drafts are not published.
 const SOURCE_DIRS = ['article', 'article/posts', 'article/docs', 'article/archive/posts'];
@@ -364,25 +362,6 @@ function buildRecord(relativePath, journalEntry) {
   };
 }
 
-function buildSearchIndex(journalLookup) {
-  const index = {};
-
-  journalLookup.forEach((_entry, relativePath) => {
-    try {
-      const raw = fs.readFileSync(path.join(ROOT, relativePath), 'utf8');
-      const { body } = parseFrontmatter(raw);
-      const text = plainText(body).replace(/\s+/g, ' ').trim();
-      index[relativePath] = text.length > SEARCH_SNIPPET_LIMIT
-        ? text.slice(0, SEARCH_SNIPPET_LIMIT).trimEnd()
-        : text;
-    } catch (error) {
-      console.warn(`Could not index ${relativePath}: ${error.message}`);
-    }
-  });
-
-  return index;
-}
-
 function main() {
   const synced = syncJournalTags();
   if (synced.updated) {
@@ -435,11 +414,7 @@ function main() {
 
   fs.writeFileSync(INDEX_FILE, JSON.stringify(index, null, 2) + '\n', 'utf8');
 
-  const searchIndex = buildSearchIndex(journalLookup);
-  fs.writeFileSync(SEARCH_FILE, JSON.stringify(searchIndex) + '\n', 'utf8');
-
   console.log(`Indexed ${records.length} articles in ${path.relative(ROOT, INDEX_FILE)}`);
-  console.log(`Indexed ${Object.keys(searchIndex).length} journal sources in ${path.relative(ROOT, SEARCH_FILE)}`);
   console.log(`Embedded tags for ${Object.keys(synced.tagsByFile || {}).length} journal sources in ${path.relative(ROOT, JOURNAL_FILE)}`);
   if (skipped.length) {
     console.log(`Skipped ${skipped.length} short articles (ARTICLE_MIN_WORDS=${MIN_WORDS}); their feed links use journal.html anchors.`);
@@ -449,7 +424,6 @@ function main() {
 module.exports = {
   SITE_URL,
   INDEX_FILE,
-  SEARCH_FILE,
   JOURNAL_FILE,
   buildJournalLookup,
   collectSources,

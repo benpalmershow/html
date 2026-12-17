@@ -55,9 +55,7 @@
     "dateTime": "2026-12-15T12:30:00Z",
     "category": "society",
     "tags": [
-      "microfluidics",
       "3d-printing",
-      "manufacturing-as-a-service",
       "manufacturing"
     ],
     "wordCount": 55,
@@ -75,8 +73,7 @@
     "tags": [
       "manufacturing",
       "ai",
-      "3d-printing",
-      "digital-thread"
+      "3d-printing"
     ],
     "wordCount": 80,
     "readingMinutes": 1,
@@ -108,8 +105,7 @@
     "category": "society",
     "tags": [
       "massachusetts",
-      "data",
-      "towns"
+      "data"
     ],
     "wordCount": 36,
     "readingMinutes": 1,
@@ -124,7 +120,7 @@
     "dateTime": "2026-12-13T12:00:00Z",
     "category": "society",
     "tags": [
-      "guns",
+      "second-amendment",
       "ai",
       "crime"
     ],
@@ -180,9 +176,7 @@
     "category": "society",
     "tags": [
       "music",
-      "obituary",
-      "don-mclean",
-      "american-pie"
+      "don-mclean"
     ],
     "wordCount": 184,
     "readingMinutes": 1,
@@ -198,7 +192,6 @@
     "category": "society",
     "tags": [
       "music",
-      "christmas",
       "the-kinks",
       "punk"
     ],
@@ -215,9 +208,8 @@
     "dateTime": "2026-12-11T17:26:00Z",
     "category": "society",
     "tags": [
-      "AI",
-      "film",
-      "nostalgia"
+      "ai",
+      "film"
     ],
     "wordCount": 152,
     "readingMinutes": 1,
@@ -234,9 +226,8 @@
     "tags": [
       "waymo",
       "robotaxi",
-      "AI",
-      "uber",
-      "autonomous-vehicles"
+      "ai",
+      "uber"
     ],
     "wordCount": 210,
     "readingMinutes": 1,
@@ -252,7 +243,6 @@
     "category": "society",
     "tags": [
       "ai",
-      "agtech",
       "precision-agriculture",
       "orchard-robotics"
     ],
@@ -269,7 +259,6 @@
     "dateTime": "2026-12-09T19:30:00Z",
     "category": "economic",
     "tags": [
-      "nvda",
       "nvidia",
       "earnings",
       "sec",
@@ -307,7 +296,6 @@
     "tags": [
       "california",
       "legislation",
-      "sb-9",
       "alpr",
       "privacy"
     ],
@@ -343,9 +331,7 @@
     "category": "policy",
     "tags": [
       "eeoc",
-      "labor",
-      "eeo-1",
-      "reporting"
+      "labor"
     ],
     "wordCount": 60,
     "readingMinutes": 1,
@@ -379,9 +365,7 @@
     "category": "society",
     "tags": [
       "nasa",
-      "space",
-      "astronomy",
-      "roman-space-telescope"
+      "space"
     ],
     "wordCount": 67,
     "readingMinutes": 1,
@@ -399,8 +383,7 @@
       "economy",
       "markets",
       "fed",
-      "inflation",
-      "retail"
+      "inflation"
     ],
     "wordCount": 99,
     "readingMinutes": 1,
@@ -435,7 +418,7 @@
     "tags": [
       "crime",
       "government",
-      "capital-punishment",
+      "death-penalty",
       "death"
     ],
     "wordCount": 36,
@@ -486,7 +469,6 @@
     "category": "economy",
     "tags": [
       "venture",
-      "private-equity",
       "ai"
     ],
     "wordCount": 0,
@@ -505,7 +487,7 @@
       "policy",
       "research",
       "safety",
-      "guns"
+      "second-amendment"
     ],
     "wordCount": 110,
     "readingMinutes": 1,
@@ -557,7 +539,7 @@
     "category": "global development",
     "tags": [
       "un",
-      "natue",
+      "nature",
       "policy"
     ],
     "wordCount": 32,
@@ -574,7 +556,6 @@
     "category": "technology",
     "tags": [
       "wave-energy",
-      "datacenters",
       "ocean"
     ],
     "wordCount": 359,
@@ -592,8 +573,7 @@
     "tags": [
       "billionaires",
       "wealth",
-      "ubs",
-      "report"
+      "ubs"
     ],
     "wordCount": 25,
     "readingMinutes": 1,
@@ -609,7 +589,6 @@
     "category": "journal",
     "tags": [
       "science",
-      "weight-loss",
       "glp1"
     ],
     "wordCount": 54,
@@ -625,10 +604,8 @@
     "dateTime": "2026-12-04T12:00:00Z",
     "category": "journal",
     "tags": [
-      "border-security",
-      "coast-guard",
-      "cocaine",
-      "drug-smuggling"
+      "drug-smuggling",
+      "coast-guard"
     ],
     "wordCount": 113,
     "readingMinutes": 1,
@@ -662,7 +639,6 @@
     "dateTime": "2026-12-03T12:00:00Z",
     "category": "journal",
     "tags": [
-      "religion",
       "philosophy"
     ],
     "wordCount": 38,
@@ -679,9 +655,7 @@
     "category": "journal",
     "tags": [
       "indicators",
-      "employment",
-      "commerce",
-      "fred"
+      "labor"
     ],
     "wordCount": 65,
     "readingMinutes": 1,
@@ -696,10 +670,8 @@
     "dateTime": "2026-12-03T00:00:00Z",
     "category": "journal",
     "tags": [
-      "diesel",
       "energy",
-      "economics",
-      "demand"
+      "economy"
     ],
     "wordCount": 281,
     "readingMinutes": 1,
@@ -769,8 +741,7 @@
       "legal",
       "scotus",
       "second-amendment",
-      "bruen",
-      "assault-weapons"
+      "bruen"
     ],
     "wordCount": 1563,
     "readingMinutes": 7,
@@ -788,7 +759,6 @@
       "legal",
       "scotus",
       "eighth-amendment",
-      "excessive-fines",
       "civil-forfeiture"
     ],
     "wordCount": 1472,
@@ -804,7 +774,6 @@
     "dateTime": "2026-12-01T00:00:00Z",
     "category": "journal",
     "tags": [
-      "cocktails",
       "food"
     ],
     "wordCount": 283,
@@ -835,8 +804,6 @@
     "dateTime": "2026-11-30T15:00:00Z",
     "category": "government",
     "tags": [
-      "border",
-      "cbp",
       "immigration"
     ],
     "wordCount": 96,
@@ -853,8 +820,7 @@
     "category": "journal",
     "tags": [
       "media",
-      "usaid",
-      "funding"
+      "usaid"
     ],
     "wordCount": 65,
     "readingMinutes": 1,
@@ -870,7 +836,6 @@
     "category": "economic",
     "tags": [
       "13f",
-      "$shaz",
       "situational-awareness"
     ],
     "wordCount": 205,
@@ -962,7 +927,6 @@
     "category": "journal",
     "tags": [
       "media",
-      "propaganda",
       "media-critique"
     ],
     "wordCount": 21,
@@ -979,8 +943,7 @@
     "category": "economy",
     "tags": [
       "gdp",
-      "economy",
-      "growth"
+      "economy"
     ],
     "wordCount": 124,
     "readingMinutes": 1,
@@ -997,9 +960,8 @@
     "tags": [
       "ecuador",
       "human-rights",
-      "us-foreign-policy",
-      "maritime",
-      "detention"
+      "foreign-policy",
+      "legal"
     ],
     "wordCount": 112,
     "readingMinutes": 1,
@@ -1069,8 +1031,6 @@
     "category": "journal",
     "tags": [
       "ai",
-      "medical",
-      "database",
       "healthcare"
     ],
     "wordCount": 18,
@@ -1087,7 +1047,7 @@
     "category": "journal",
     "tags": [
       "newsom",
-      "justice",
+      "legal",
       "politics",
       "crime",
       "ai"
@@ -1121,7 +1081,7 @@
     "category": "journal",
     "tags": [
       "media",
-      "narrative",
+      "space",
       "spacex"
     ],
     "wordCount": 90,
@@ -1137,9 +1097,9 @@
     "dateTime": "2026-11-14T20:00:00Z",
     "category": "media",
     "tags": [
-      "book",
+      "books",
       "technology",
-      "smartphone",
+      "digital-life",
       "media"
     ],
     "wordCount": 43,
@@ -1156,8 +1116,7 @@
     "category": "journal",
     "tags": [
       "faa",
-      "ground-stop",
-      "cybercab",
+      "aviation",
       "robotaxi",
       "tesla"
     ],
@@ -1176,7 +1135,6 @@
     "tags": [
       "opera",
       "music",
-      "livestream",
       "metropolitan-opera",
       "lincoln-bardo"
     ],
@@ -1195,7 +1153,6 @@
     "tags": [
       "ice",
       "immigration",
-      "deportations",
       "dhs",
       "media"
     ],
@@ -1248,8 +1205,7 @@
     "category": "journal",
     "tags": [
       "personal-finance",
-      "mortgage",
-      "rates"
+      "housing"
     ],
     "wordCount": 3,
     "readingMinutes": 1,
@@ -1264,10 +1220,7 @@
     "dateTime": "2026-11-11T12:00:00Z",
     "category": "journal",
     "tags": [
-      "css",
-      "design",
-      "census",
-      "web"
+      "css"
     ],
     "wordCount": 32,
     "readingMinutes": 1,
@@ -1299,8 +1252,7 @@
     "tags": [
       "automotive",
       "toyota",
-      "scion",
-      "kei"
+      "cars"
     ],
     "wordCount": 13,
     "readingMinutes": 1,
@@ -1366,9 +1318,8 @@
     "dateTime": "2026-11-10T15:53:00Z",
     "category": "science",
     "tags": [
-      "venus",
-      "nasa",
       "space",
+      "nasa",
       "video",
       "media"
     ],
@@ -1385,7 +1336,6 @@
     "dateTime": "2026-11-10T15:50:00Z",
     "category": "society",
     "tags": [
-      "weather",
       "climate",
       "nature",
       "philosophy"
@@ -1405,9 +1355,9 @@
     "tags": [
       "cpi",
       "inflation",
-      "employment",
+      "labor",
       "small-business",
-      "debt"
+      "indicators"
     ],
     "wordCount": 302,
     "readingMinutes": 1,
@@ -1456,7 +1406,7 @@
     "category": "journal",
     "tags": [
       "indicators",
-      "employment"
+      "labor"
     ],
     "wordCount": 45,
     "readingMinutes": 1,
@@ -1503,9 +1453,8 @@
     "dateTime": "2026-11-09T00:00:00Z",
     "category": "journal",
     "tags": [
-      "economics",
-      "keynes",
-      "history"
+      "economy",
+      "keynes"
     ],
     "wordCount": 543,
     "readingMinutes": 2,
@@ -1571,8 +1520,7 @@
     "category": "journal",
     "tags": [
       "wealth",
-      "family",
-      "dynasty"
+      "family"
     ],
     "wordCount": 23,
     "readingMinutes": 1,
@@ -1588,7 +1536,7 @@
     "category": "journal",
     "tags": [
       "foreign-policy",
-      "taxes",
+      "tax",
       "policy"
     ],
     "wordCount": 21,
@@ -1604,7 +1552,7 @@
     "dateTime": "2026-11-07T12:00:00Z",
     "category": "journal",
     "tags": [
-      "stocks",
+      "markets",
       "wealth"
     ],
     "wordCount": 22,
@@ -1620,9 +1568,8 @@
     "dateTime": "2026-11-06T12:00:00Z",
     "category": "journal",
     "tags": [
-      "efficiency",
       "gig-economy",
-      "business"
+      "corporate"
     ],
     "wordCount": 47,
     "readingMinutes": 1,
@@ -1671,7 +1618,7 @@
     "category": "journal",
     "tags": [
       "ftc",
-      "antitrust",
+      "legal",
       "regulation"
     ],
     "wordCount": 36,
@@ -1704,9 +1651,7 @@
     "dateTime": "2026-11-06T12:00:00Z",
     "category": "journal",
     "tags": [
-      "parenting",
-      "mindfulness",
-      "presence"
+      "parenting"
     ],
     "wordCount": 50,
     "readingMinutes": 1,
@@ -1757,8 +1702,8 @@
     "category": "journal",
     "tags": [
       "niosh",
-      "workplace",
-      "health",
+      "labor",
+      "healthcare",
       "safety",
       "external"
     ],
@@ -1832,7 +1777,7 @@
       "doj",
       "fraud",
       "minnesota",
-      "benefits",
+      "public-benefits",
       "external"
     ],
     "wordCount": 34,
@@ -1865,8 +1810,7 @@
     "dateTime": "2026-11-05T12:00:00Z",
     "category": "journal",
     "tags": [
-      "meta",
-      "instagram",
+      "social-media",
       "mental-health",
       "litigation",
       "external"
@@ -1885,8 +1829,6 @@
     "category": "journal",
     "tags": [
       "military",
-      "navy",
-      "conditions",
       "social-media",
       "external"
     ],
@@ -1904,7 +1846,6 @@
     "category": "journal",
     "tags": [
       "culture",
-      "creativity",
       "ai",
       "essay",
       "external"
@@ -1958,7 +1899,6 @@
     "category": "journal",
     "tags": [
       "freedom",
-      "states",
       "regulation",
       "cato"
     ],
@@ -1978,8 +1918,7 @@
       "lombard-credit",
       "finance",
       "banking",
-      "collateral",
-      "lombard-loan"
+      "collateral"
     ],
     "wordCount": 49,
     "readingMinutes": 1,
@@ -1994,10 +1933,8 @@
     "dateTime": "2026-10-28T02:55:00Z",
     "category": "media",
     "tags": [
-      "youtube",
       "video",
       "motorcycle",
-      "electric",
       "livewire"
     ],
     "wordCount": 17,
@@ -2013,7 +1950,6 @@
     "dateTime": "2026-10-28T02:50:00Z",
     "category": "social media",
     "tags": [
-      "x",
       "prediction-markets",
       "kalshi",
       "regulation"
@@ -2031,11 +1967,9 @@
     "dateTime": "2026-10-28T02:35:00Z",
     "category": "foreign policy",
     "tags": [
-      "southcom",
       "military",
-      "kinetic-strike",
-      "counter-narcotics",
-      "posture-statement"
+      "hard-power",
+      "counter-narcotics"
     ],
     "wordCount": 84,
     "readingMinutes": 1,
@@ -2050,11 +1984,8 @@
     "dateTime": "2026-10-28T02:30:00Z",
     "category": "public safety",
     "tags": [
-      "scooters",
-      "ems",
       "micromobility",
-      "public-safety",
-      "injuries"
+      "safety"
     ],
     "wordCount": 57,
     "readingMinutes": 1,
@@ -2070,10 +2001,7 @@
     "category": "education",
     "tags": [
       "education",
-      "colleges",
-      "rankings",
-      "party-schools",
-      "student-reviews"
+      "colleges"
     ],
     "wordCount": 241,
     "readingMinutes": 1,
@@ -2089,9 +2017,7 @@
     "category": "health",
     "tags": [
       "ketamine",
-      "special-k",
-      "party-drugs",
-      "campus",
+      "colleges",
       "harm-reduction"
     ],
     "wordCount": 151,
@@ -2108,7 +2034,6 @@
     "category": "finance",
     "tags": [
       "fed",
-      "yields",
       "term-premia",
       "treasury",
       "monetary-policy"
@@ -2183,7 +2108,6 @@
     "dateTime": "2026-10-26T12:00:00Z",
     "category": "journal",
     "tags": [
-      "personality",
       "psychology",
       "external"
     ],
@@ -2236,7 +2160,7 @@
     "category": "journal",
     "tags": [
       "california",
-      "taxes",
+      "tax",
       "legislation",
       "external"
     ],
@@ -2257,7 +2181,7 @@
       "fraud",
       "doj",
       "usda",
-      "benefits"
+      "public-benefits"
     ],
     "wordCount": 83,
     "readingMinutes": 1,
@@ -2274,7 +2198,7 @@
     "tags": [
       "wealth",
       "inequality",
-      "taxes"
+      "tax"
     ],
     "wordCount": 89,
     "readingMinutes": 1,
@@ -2362,7 +2286,7 @@
     "category": "journal",
     "tags": [
       "nyt-critique",
-      "media-ethics"
+      "media-critique"
     ],
     "wordCount": 221,
     "readingMinutes": 1,
@@ -2445,8 +2369,7 @@
     "tags": [
       "nyt-critique",
       "technology",
-      "politics",
-      "altruism"
+      "politics"
     ],
     "wordCount": 452,
     "readingMinutes": 2,
@@ -2500,8 +2423,6 @@
     "category": "journal",
     "tags": [
       "education",
-      "cost-of-living",
-      "debt",
       "government",
       "external"
     ],
@@ -2518,7 +2439,7 @@
     "dateTime": "2026-10-12T12:00:00Z",
     "category": "journal",
     "tags": [
-      "mathematics",
+      "science",
       "ai",
       "external"
     ],
@@ -2552,8 +2473,7 @@
     "category": "economy",
     "tags": [
       "wealth",
-      "income",
-      "federal-reserve"
+      "fed"
     ],
     "wordCount": 282,
     "readingMinutes": 1,
@@ -2589,8 +2509,7 @@
     "tags": [
       "litigation",
       "ai",
-      "climate-change",
-      "tort-reform",
+      "climate",
       "entrepreneurship"
     ],
     "wordCount": 70,
@@ -2607,10 +2526,7 @@
     "category": "journal",
     "tags": [
       "recycling",
-      "waste-management",
-      "computer-vision",
-      "anaerobic",
-      "waste-to-energy"
+      "computer-vision"
     ],
     "wordCount": 121,
     "readingMinutes": 1,
@@ -2627,7 +2543,7 @@
     "tags": [
       "israel",
       "biden",
-      "softpower"
+      "soft-power"
     ],
     "wordCount": 21,
     "readingMinutes": 1,
@@ -2643,7 +2559,7 @@
     "category": "journal",
     "tags": [
       "ai",
-      "platform",
+      "technology",
       "external"
     ],
     "wordCount": 7,
@@ -2693,8 +2609,7 @@
     "dateTime": "2026-10-07T12:00:00Z",
     "category": "journal",
     "tags": [
-      "nobel",
-      "physics",
+      "science",
       "external"
     ],
     "wordCount": 11,
@@ -2710,9 +2625,9 @@
     "dateTime": "2026-10-07T12:00:00Z",
     "category": "journal",
     "tags": [
-      "debt",
+      "national-debt",
       "france",
-      "irs",
+      "tax",
       "gdp"
     ],
     "wordCount": 37,
@@ -2728,9 +2643,8 @@
     "dateTime": "2026-10-07T12:00:00Z",
     "category": "journal",
     "tags": [
-      "nfl",
-      "prediction-markets",
-      "sports"
+      "sports",
+      "prediction-markets"
     ],
     "wordCount": 68,
     "readingMinutes": 1,
@@ -2749,7 +2663,7 @@
       "climate",
       "preemption",
       "clean-air-act",
-      "jurisdiction"
+      "legal"
     ],
     "wordCount": 2524,
     "readingMinutes": 11,
@@ -2765,7 +2679,6 @@
     "category": "journal",
     "tags": [
       "legal",
-      "ethics",
       "video",
       "external",
       "media"
@@ -2784,7 +2697,6 @@
     "category": "journal",
     "tags": [
       "legal",
-      "ethics",
       "external"
     ],
     "wordCount": 54,
@@ -2854,7 +2766,7 @@
     "tags": [
       "child-care",
       "education",
-      "health",
+      "healthcare",
       "personal-finance",
       "external"
     ],
@@ -2872,7 +2784,6 @@
     "category": "journal",
     "tags": [
       "brazil",
-      "courts",
       "legal",
       "external"
     ],
@@ -2926,7 +2837,7 @@
     "category": "journal",
     "tags": [
       "iran",
-      "hardpower",
+      "hard-power",
       "aviation",
       "external"
     ],
@@ -2998,8 +2909,7 @@
     "category": "journal",
     "tags": [
       "massachusetts",
-      "budget",
-      "chapter-62f",
+      "fiscal",
       "government",
       "external"
     ],
@@ -3017,8 +2927,7 @@
     "category": "journal",
     "tags": [
       "media-critique",
-      "oversight",
-      "inspector-general",
+      "government",
       "external"
     ],
     "wordCount": 32,
@@ -3054,7 +2963,6 @@
     "tags": [
       "housing",
       "investing",
-      "case-shiller",
       "external"
     ],
     "wordCount": 10,
@@ -3089,7 +2997,6 @@
     "tags": [
       "media-critique",
       "politics",
-      "campaign-finance",
       "external"
     ],
     "wordCount": 40,
@@ -3107,7 +3014,7 @@
     "tags": [
       "wealth",
       "inequality",
-      "federal-reserve",
+      "fed",
       "external"
     ],
     "wordCount": 19,
@@ -3144,7 +3051,7 @@
     "tags": [
       "parenting",
       "technology",
-      "tiktok",
+      "social-media",
       "external"
     ],
     "wordCount": 9,
@@ -3162,7 +3069,6 @@
     "tags": [
       "legal",
       "tax",
-      "washington",
       "external"
     ],
     "wordCount": 11,
@@ -3180,7 +3086,7 @@
     "tags": [
       "policy",
       "government",
-      "spending"
+      "public-spending"
     ],
     "wordCount": 103,
     "readingMinutes": 1,
@@ -3197,7 +3103,7 @@
     "tags": [
       "policy",
       "hard-power",
-      "international-relations",
+      "geopolitics",
       "middle-east"
     ],
     "wordCount": 11,
@@ -3268,7 +3174,6 @@
       "scotus",
       "immigration",
       "voting-rights",
-      "stay",
       "dhs"
     ],
     "wordCount": 668,
@@ -3285,7 +3190,6 @@
     "category": "journal",
     "tags": [
       "fraud",
-      "aca",
       "obamacare",
       "policy"
     ],
@@ -3302,9 +3206,8 @@
     "dateTime": "2026-09-24T12:00:00Z",
     "category": "journal",
     "tags": [
-      "aca",
-      "healthcare",
       "obamacare",
+      "healthcare",
       "fraud",
       "hhs"
     ],
@@ -3341,7 +3244,6 @@
     "category": "journal",
     "tags": [
       "aviation",
-      "flights",
       "external",
       "data"
     ],
@@ -3394,8 +3296,7 @@
     "category": "journal",
     "tags": [
       "clancy-trial",
-      "medical",
-      "testimony",
+      "healthcare",
       "podcast",
       "legal"
     ],
@@ -3413,9 +3314,7 @@
     "category": "journal",
     "tags": [
       "clancy-trial",
-      "medical",
-      "testimony",
-      "forensics",
+      "healthcare",
       "legal"
     ],
     "wordCount": 288,
@@ -3483,7 +3382,6 @@
     "category": "journal",
     "tags": [
       "military",
-      "munition",
       "defense-spending",
       "hard-power",
       "external"
@@ -3520,7 +3418,7 @@
       "iran",
       "human-rights",
       "war-crimes",
-      "UN",
+      "un",
       "hard-power"
     ],
     "wordCount": 108,
@@ -3575,7 +3473,7 @@
     "category": "journal",
     "tags": [
       "foreign-aid",
-      "state-department",
+      "foreign-policy",
       "soft-power",
       "external",
       "tariffs"
@@ -3595,7 +3493,7 @@
     "tags": [
       "iran",
       "energy",
-      "gasoline",
+      "oil",
       "external",
       "indicators"
     ],
@@ -3616,7 +3514,7 @@
       "public-charge",
       "snap",
       "attorney-general",
-      "lawsuit"
+      "litigation"
     ],
     "wordCount": 60,
     "readingMinutes": 1,
@@ -3633,8 +3531,7 @@
     "tags": [
       "clancy-trial",
       "podcast",
-      "medical",
-      "testimony",
+      "healthcare",
       "legal"
     ],
     "wordCount": 110,
@@ -4915,8 +4812,7 @@
     "category": "journal",
     "tags": [
       "energy",
-      "external",
-      "settlement"
+      "external"
     ],
     "wordCount": 14,
     "readingMinutes": 1,
@@ -5098,9 +4994,8 @@
     "category": "poem",
     "tags": [
       "media",
-      "college",
-      "technology",
-      "journalism"
+      "colleges",
+      "technology"
     ],
     "wordCount": 1089,
     "readingMinutes": 5,
@@ -6141,7 +6036,7 @@
     "tags": [
       "external",
       "regulation",
-      "AI",
+      "ai",
       "immigration"
     ],
     "wordCount": 14,
@@ -6718,8 +6613,7 @@
     "category": "journal",
     "tags": [
       "media-critique",
-      "nyt-critique",
-      "critique"
+      "nyt-critique"
     ],
     "wordCount": 48,
     "readingMinutes": 1,
@@ -7775,9 +7669,8 @@
     "dateTime": "2026-03-28T12:00:00Z",
     "category": "journal",
     "tags": [
-      "demographics",
-      "screentime",
-      "digital-life"
+      "digital-life",
+      "screentime"
     ],
     "wordCount": 30,
     "readingMinutes": 1,
@@ -8632,7 +8525,6 @@
     "category": "journal",
     "tags": [
       "media-critique",
-      "critique",
       "npr"
     ],
     "wordCount": 9,
@@ -8745,7 +8637,6 @@
     "category": "journal",
     "tags": [
       "media-critique",
-      "critique",
       "npr"
     ],
     "wordCount": 55,
@@ -9641,8 +9532,7 @@
     "category": "journal",
     "tags": [
       "media-critique",
-      "nyt-critique",
-      "critique"
+      "nyt-critique"
     ],
     "wordCount": 11,
     "readingMinutes": 1,
@@ -10661,8 +10551,7 @@
     "dateTime": "2026-02-02T12:00:00Z",
     "category": "journal",
     "tags": [
-      "energy",
-      "settlement"
+      "energy"
     ],
     "wordCount": 82,
     "readingMinutes": 1,
@@ -12038,7 +11927,7 @@
       "corporate",
       "earnings",
       "video",
-      "kei",
+      "cars",
       "privacy"
     ],
     "wordCount": 124,
@@ -12463,7 +12352,6 @@
     "dateTime": "2025-11-26T18:00:00Z",
     "category": "employment",
     "tags": [
-      "employment",
       "labor"
     ],
     "wordCount": 87,
@@ -13323,7 +13211,7 @@
     "category": "policy",
     "tags": [
       "regulation",
-      "kei"
+      "cars"
     ],
     "wordCount": 667,
     "readingMinutes": 3,
@@ -13354,7 +13242,7 @@
     "dateTime": "2025-10-29T00:00:00Z",
     "category": "consumer",
     "tags": [
-      "consumer-confidence",
+      "sentiment",
       "indicators"
     ],
     "wordCount": 54,
@@ -13719,9 +13607,7 @@
     "dateTime": "2025-10-14T00:00:00Z",
     "category": "political",
     "tags": [
-      "crime",
-      "urban",
-      "analysis"
+      "crime"
     ],
     "wordCount": 66,
     "readingMinutes": 1,

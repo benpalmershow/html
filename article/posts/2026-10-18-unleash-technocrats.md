@@ -1,5 +1,5 @@
 ---
-tags: ["nyt-critique", "technology", "politics", "altruism"]
+tags: ["nyt-critique", "technology", "politics"]
 ---
 
 

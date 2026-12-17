@@ -1,7 +1,7 @@
 ---
 date: 2026-10-20T17:19:00Z
 category: economy
-tags: ["wealth", "inequality", "taxes"]
+tags: ["wealth", "inequality", "tax"]
 ---
 [United Airlines CEO Scott Kirby](https://en.wikipedia.org/wiki/Scott_Kirby) earned $33.9 million in compensation in 2025 and is a proponent of a national inheritance and wealth tax.
 

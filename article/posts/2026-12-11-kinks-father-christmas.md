@@ -1,7 +1,7 @@
 ---
 date: 2026-12-11T17:38:00Z
 category: society
-tags: ["music", "christmas", "the-kinks", "punk"]
+tags: ["music", "the-kinks", "punk"]
 ---
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/tVZTTPCxLCY" title="YouTube video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>

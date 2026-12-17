@@ -1,5 +1,5 @@
 ---
-tags: ["economics", "keynes", "history"]
+tags: ["economy", "keynes"]
 ---
 
 <i data-lucide='book-open' class='post-icon'></i> <b>Samuelson's Economics: The Textbook That Built Modern Mainstream Economics</b>

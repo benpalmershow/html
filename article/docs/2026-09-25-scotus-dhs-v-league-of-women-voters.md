@@ -2,7 +2,7 @@
 title: "DHS v. League of Women Voters — Stay Granted (26A308)"
 date: 2026-09-25
 category: "scotus"
-tags: ["scotus", "immigration", "voting-rights", "stay", "dhs"]
+tags: ["scotus", "immigration", "voting-rights", "dhs"]
 ---
 # Department of Homeland Security, et al. v. League of Women Voters, et al.
 

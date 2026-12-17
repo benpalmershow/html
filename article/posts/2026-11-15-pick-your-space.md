@@ -1,7 +1,7 @@
 ---
 date: 2026-11-15T15:42:30Z
 category: journal
-tags: ["media", "narrative", "spacex"]
+tags: ["media", "space", "spacex"]
 ---
 ## Chopstick Picking
 

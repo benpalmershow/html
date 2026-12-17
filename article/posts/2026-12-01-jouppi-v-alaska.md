@@ -19,7 +19,7 @@ resources:
   - title: SCOTUSblog Case Page
     url: https://www.scotusblog.com/case-files/cases/jouppi-v-alaska/
     icon: book-open
-tags: ["legal", "scotus", "eighth-amendment", "excessive-fines", "civil-forfeiture"]
+tags: ["legal", "scotus", "eighth-amendment", "civil-forfeiture"]
 ---
 
 ## Issues at Hand

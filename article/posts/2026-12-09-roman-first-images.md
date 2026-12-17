@@ -1,7 +1,7 @@
 ---
 date: 2026-12-09T12:00:00Z
 category: society
-tags: ["nasa", "space", "astronomy", "roman-space-telescope"]
+tags: ["nasa", "space"]
 ---
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/sdqmf-ZuWJ4" title="YouTube video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>

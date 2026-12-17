@@ -2,7 +2,7 @@
 
 date: 2026-12-08T14:00:00Z
 category: economy
-tags: ["economy", "markets", "fed", "inflation", "retail"]
+tags: ["economy", "markets", "fed", "inflation"]
 ---
 
 

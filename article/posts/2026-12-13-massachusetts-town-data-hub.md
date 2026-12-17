@@ -1,7 +1,7 @@
 ---
 date: 2026-12-13T12:00:00Z
 category: society
-tags: ["massachusetts", "data", "towns"]
+tags: ["massachusetts", "data"]
 ---
 [YouTube: Massachusetts Towns Are PLEADING For Help](https://www.youtube.com/watch?v=-NpJsgifvNw)
 

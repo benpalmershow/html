@@ -1,7 +1,7 @@
 ---
 date: 2026-11-16T12:00:00Z
 category: 
-tags: ["ai", "medical", "database", "healthcare"]
+tags: ["ai", "healthcare"]
 ---
 
 "We have the best, largest database for that observation data ever constructed in human history."

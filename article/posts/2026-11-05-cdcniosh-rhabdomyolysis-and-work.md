@@ -1,7 +1,7 @@
 ---
 date: 2026-11-05T12:00:00Z
 category: 
-tags: ["niosh", "workplace", "health", "safety", "external"]
+tags: ["niosh", "labor", "healthcare", "safety", "external"]
 ---
 
 NIOSH overview of rhabdomyolysis (rhabdo), including workplace-related risks and prevention context.

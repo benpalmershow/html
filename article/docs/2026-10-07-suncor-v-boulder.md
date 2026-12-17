@@ -2,7 +2,7 @@
 title: "Suncor Energy v. County Commissioners of Boulder County - Oral Argument (25-170)"
 date: "10/07/26"
 category: "policy"
-tags: ["scotus", "climate", "preemption", "clean-air-act", "jurisdiction"]
+tags: ["scotus", "climate", "preemption", "clean-air-act", "legal"]
 ---
 # Suncor Energy (U.S.A.) Inc. v. County Commissioners of Boulder County
 

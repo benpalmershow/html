@@ -1,7 +1,7 @@
 ---
 date: 2026-06-25T12:00:00Z
 category: 
-tags: ["energy", "external", "settlement"]
+tags: ["energy", "external"]
 ---
 
 $115 billion/day in Cross-Border Interbank Payment System (CIPS) v. $5 trillion/day via SWIFT

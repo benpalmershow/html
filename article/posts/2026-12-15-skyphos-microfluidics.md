@@ -1,7 +1,7 @@
 ---
 date: 2026-12-15T12:30:00Z
 category: society
-tags: ["microfluidics", "3d-printing", "manufacturing-as-a-service", "manufacturing"]
+tags: ["3d-printing", "manufacturing"]
 ---
 <iframe width="560" height="315" src="https://www.youtube.com/embed/373qFc8e_i4" title="YouTube video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 

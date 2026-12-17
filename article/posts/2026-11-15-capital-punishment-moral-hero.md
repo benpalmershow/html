@@ -1,7 +1,7 @@
 ---
 date: 2026-11-15T16:00:00Z
 category: journal
-tags: ["newsom", "justice", "politics", "crime", "ai"]
+tags: ["newsom", "legal", "politics", "crime", "ai"]
 ---
 Lauding Newsom for moral leadership for saving 548 souls is the same sycophancy esteemed by the right.
 

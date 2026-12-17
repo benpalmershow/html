@@ -1,7 +1,7 @@
 ---
 date: 2026-10-07T12:00:00Z
 category: 
-tags: ["nobel", "physics", "external"]
+tags: ["science", "external"]
 ---
 
 Francis Halzen, IceCube principal investigator, wins 2026 Physics Nobel Prize

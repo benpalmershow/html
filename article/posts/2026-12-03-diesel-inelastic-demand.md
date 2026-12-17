@@ -1,6 +1,6 @@
 ---
 category: journal
-tags: ["diesel", "energy", "economics", "demand"]
+tags: ["energy", "economy"]
 ---
 <i data-lucide="fuel"></i>
 

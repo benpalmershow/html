@@ -1,7 +1,7 @@
 ---
 date: 2026-11-14T16:18:00Z
 category: media
-tags: ["opera", "music", "livestream", "metropolitan-opera", "lincoln-bardo"]
+tags: ["opera", "music", "metropolitan-opera", "lincoln-bardo"]
 ---
 Lincoln in the Bardo, a live performance from the Metropolitan Opera.
 

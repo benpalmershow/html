@@ -1,7 +1,7 @@
 ---
 date: 2026-12-09T12:00:00Z
 category: policy
-tags: ["california", "legislation", "sb-9", "alpr", "privacy"]
+tags: ["california", "legislation", "alpr", "privacy"]
 ---
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/hrCLT178f4Q" title="YouTube video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>

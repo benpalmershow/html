@@ -1,6 +1,6 @@
 /* ============================================================
    journal.css — Journal-specific styles for journal.html
-   Loaded after theme.css, body.css, nav.css and filter-bar.css.
+   Loaded after theme.css, body.css and nav.css.
    ============================================================ */
 
 /* ── Touch Target System ─────────────────────────────────── */
@@ -29,11 +29,7 @@
   label:has(input[type="checkbox"], input[type="radio"]),
   .entry-head,
   .entry-tag-chip,
-  .sub-filter-btn,
-  .filter-btn,
-  .clear-search-btn,
   .load-more,
-  .active-tag-chip button,
   .entry-permalink,
   .entry-source-link,
   .video-placeholder,
@@ -49,11 +45,6 @@
   label:has(input[type="checkbox"], input[type="radio"]),
   .entry-head,
   .entry-tag-chip,
-  .sub-filter-btn,
-  .filter-btn,
-  .clear-search-btn,
-  .load-more,
-  .active-tag-chip button,
   .video-placeholder
 ) {
   display: inline-flex;
@@ -148,114 +139,6 @@ main {
 .day,
 .entry {
   scroll-margin-top: calc(var(--journal-sticky-space) + env(safe-area-inset-top, 0px));
-}
-
-/* ── Search Bar ──────────────────────────────────────────── */
-.search-bar {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  width: min(100%, var(--content-narrow));
-  margin: 0 auto 0.85rem;
-  padding: 0 1rem;
-}
-
-.search-bar[hidden],
-.active-filter-bar[hidden] {
-  display: none;
-}
-
-.filter-bar .search-bar {
-  width: auto;
-  margin: 0;
-  padding: 0;
-  flex: 0 1 220px;
-  min-width: 140px;
-}
-
-.filter-bar {
-  gap: var(--journal-gap);
-  min-block-size: 72px;
-  height: auto;
-}
-
-.search-input {
-  flex: 1;
-  min-inline-size: 0;
-  padding: 0.62rem 0.95rem;
-  font-size: 1rem;
-  font-family: inherit;
-  color: var(--text-primary);
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-color);
-  border-radius: var(--control-radius);
-  outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.search-input:focus {
-  border-color: var(--logo-teal);
-  box-shadow: 0 0 0 3px rgba(var(--color-primary-rgb), 0.1);
-}
-
-/* Keyboard users get a solid, high-contrast ring on top of the soft glow. */
-.search-input:focus-visible {
-  outline: 2px solid var(--accent-primary);
-  outline-offset: 1px;
-}
-
-.search-input::placeholder {
-  color: var(--text-muted);
-}
-
-/* The custom clear button already handles clearing; hide the native
-   WebKit search cancel affordance so two clear controls never show. */
-.search-input::-webkit-search-cancel-button,
-.search-input::-webkit-search-decoration {
-  -webkit-appearance: none;
-  appearance: none;
-}
-
-.clear-search-btn {
-  display: none;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  color: var(--text-muted);
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-color);
-  border-radius: 50%;
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-/* Extend hit area for small icon button */
-.clear-search-btn::after {
-  content: "";
-  position: absolute;
-  inset: -6px;
-}
-
-@media (pointer: coarse) {
-  .clear-search-btn {
-    width: var(--target-size);
-    height: var(--target-size);
-  }
-}
-
-.clear-search-btn:hover {
-  color: var(--text-primary);
-  background: var(--bg-tertiary);
-}
-
-.clear-search-btn:focus-visible {
-  outline: 2px solid var(--accent-primary);
-  outline-offset: 2px;
-}
-
-.clear-search-btn.is-visible {
-  display: flex;
 }
 
 /* ── Entry ───────────────────────────────────────────────── */
@@ -797,134 +680,6 @@ main {
   border-width: 2px;
 }
 
-/* ── Sub-Filter Bar (Secondary Categories) ───────────────── */
-.sub-filter-bar {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: min(100%, var(--max-content-width, 760px));
-  margin: 0 auto 0.85rem;
-  padding: 0 var(--content-padding, 1rem);
-  overflow-x: auto;
-  scrollbar-width: none;
-  scrollbar-gutter: stable;
-  container: sub-filter-bar / inline-size;
-}
-
-.sub-filter-bar::-webkit-scrollbar {
-  display: none;
-}
-
-.sub-filters {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-  flex-wrap: balance;
-  padding: 2px 0;
-}
-
-@container sub-filter-bar (inline-size > 400px) {
-  .sub-filters {
-    flex-wrap: nowrap;
-  }
-}
-
-.sub-filter-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.35rem 0.75rem;
-  min-block-size: var(--target-size);
-  min-inline-size: var(--target-size);
-  color: var(--text-secondary);
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  white-space: nowrap;
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-color);
-  border-radius: 999px;
-  cursor: pointer;
-  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
-}
-
-.sub-filter-btn:hover {
-  color: var(--text-primary);
-  background: var(--bg-tertiary);
-  border-color: var(--text-muted);
-}
-
-.sub-filter-btn:focus-visible {
-  outline: 2px solid var(--accent-primary);
-  outline-offset: 2px;
-}
-
-.sub-filter-btn.active {
-  color: var(--accent-foreground);
-  background: var(--journal-accent);
-  border-color: var(--journal-accent);
-}
-
-/* ── Active Tag Filter Bar ───────────────────────────────── */
-.active-filter-bar {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: -0.25rem auto 0.75rem;
-  padding: 0 1rem;
-}
-
-.filter-bar .active-filter-bar {
-  margin: 0;
-  padding: 0;
-  width: auto;
-  flex: 0 0 auto;
-}
-
-.active-tag-chip {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.45rem;
-  padding: 0.32rem 0.75rem;
-  min-block-size: var(--target-size);
-  min-inline-size: var(--target-size);
-  color: var(--journal-accent);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.75rem;
-  font-weight: 600;
-  white-space: nowrap;
-  background: var(--bg-secondary);
-  border: 1px solid var(--journal-accent);
-  border-radius: 999px;
-}
-
-.active-tag-chip button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  line-height: 1;
-  color: var(--journal-accent);
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  transition: opacity 0.15s ease;
-  min-block-size: var(--target-size);
-  min-inline-size: var(--target-size);
-}
-
-.active-tag-chip button:hover {
-  opacity: 0.7;
-}
-
-.active-tag-chip button:focus-visible {
-  outline: 2px solid var(--accent-primary);
-  outline-offset: 2px;
-  border-radius: 2px;
-}
-
 /* ── Entry Tags & Subcategory Pill ───────────────────────── */
 .entry-tags {
   display: inline-flex;
@@ -934,22 +689,6 @@ main {
   gap: 0.25rem;
   margin-inline-start: 0.3rem;
   vertical-align: middle;
-}
-
-.entry-subcat-pill {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.1rem 0.4rem;
-  min-block-size: var(--target-size);
-  color: var(--journal-accent);
-  font-size: 0.68rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-sm);
 }
 
 .entry-tag-chip {
@@ -1173,10 +912,6 @@ main {
     padding: 0 14px 3rem;
   }
 
-  .filter-bar {
-    min-block-size: 56px;
-  }
-
   .entry-head {
     column-gap: 10px;
   }
@@ -1197,35 +932,10 @@ main {
     gap: 0.18rem;
   }
 
-  .sub-filter-btn {
-    min-height: 2.2rem;
-    padding: 0.5rem 0.85rem;
-    font-size: 0.75rem;
-  }
-
-  .filter-bar {
-    padding-inline: 14px;
-  }
-
-  .search-bar {
-    padding: 0;
-  }
-
-  .search-input {
-    padding: 0.5rem 0.8rem;
-    font-size: 1rem;
-  }
-
   .load-more {
     min-height: 3rem;
     font-size: 1rem;
   }
-}
-
-.filter-btn[aria-pressed="true"] {
-  color: var(--accent-foreground);
-  background: var(--journal-accent);
-  border-color: var(--journal-accent);
 }
 
 /* ── Reduced Motion ──────────────────────────────────────── */
@@ -1261,18 +971,6 @@ html {
   :root {
     --journal-sticky-space: 3.75rem;
   }
-}
-
-/* ── Search match highlight ──────────────────────────────── */
-::highlight(journal-search) {
-  background-color: color-mix(in oklab, var(--accent-primary) 30%, transparent);
-  color: var(--text-primary);
-}
-
-mark.journal-hl {
-  color: inherit;
-  background: color-mix(in oklab, var(--accent-primary) 30%, transparent);
-  border-radius: 2px;
 }
 
 /* ── New-since-last-visit marker ─────────────────────────── */
@@ -1435,7 +1133,6 @@ mark.journal-hl {
 /* ── Print ───────────────────────────────────────────────── */
 @media print {
   .page-header,
-  .filter-bar,
   .toggle-all-entries,
   .load-more,
   .result-count,

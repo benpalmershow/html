@@ -1,7 +1,7 @@
 ---
 date: 2026-10-28T02:55:00Z
 category: media
-tags: ["youtube", "video", "motorcycle", "electric", "livewire"]
+tags: ["video", "motorcycle", "livewire"]
 ---
 A first ride review of the 2026 LiveWire S4 Honcho, an electric motorcycle from Harley-Davidson's LiveWire brand.
 

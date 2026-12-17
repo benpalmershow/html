@@ -1,7 +1,7 @@
 ---
 date: 2026-12-07T12:00:00Z
 category: society
-tags: ["crime", "government", "capital-punishment", "death"]
+tags: ["crime", "government", "death-penalty", "death"]
 ---
 
 # Nidal Hasan 

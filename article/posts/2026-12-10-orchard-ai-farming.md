@@ -1,7 +1,7 @@
 ---
 date: 2026-12-10T15:39:00Z
 category: society
-tags: ["ai", "agtech", "precision-agriculture", "orchard-robotics"]
+tags: ["ai", "precision-agriculture", "orchard-robotics"]
 ---
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/_c7yA27tzn8" title="YouTube video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>

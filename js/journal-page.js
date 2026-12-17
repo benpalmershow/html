@@ -12,12 +12,9 @@
       const monthLabels = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
       let allDays = [];
       let renderIndex = 0;
-      let searchIndex = null;
-      let searchIndexPromise = null;
       let journalTags = {};
       let activeDays = [];
       let filteredMode = false;
-      let highlightQuery = '';
       let newEntryKeys = new Set();
       const resultCountEl = document.getElementById('resultCount');
       const imageLightbox = document.getElementById('imageLightbox');
@@ -139,82 +136,6 @@
         });
       }
 
-      const HIGHLIGHT_NAME = 'journal-search';
-      function clearHighlights() {
-        if (window.CSS && CSS.highlights && CSS.highlights.delete) CSS.highlights.delete(HIGHLIGHT_NAME);
-        if (feed) feed.querySelectorAll('mark.journal-hl').forEach(mark => {
-          mark.replaceWith(document.createTextNode(mark.textContent));
-        });
-        if (feed) feed.normalize();
-      }
-
-      function highlightMatches(root, query) {
-        if (!root) return;
-        clearHighlights();
-        if (!query) return;
-        const q = String(query).toLowerCase();
-        if (!q) return;
-        if (window.CSS && CSS.highlights && typeof window.Highlight === 'function') {
-          const ranges = [];
-          const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
-            acceptNode(node) {
-              if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
-              const parent = node.parentElement;
-              if (!parent || parent.closest('script, style, mark.journal-hl')) return NodeFilter.FILTER_REJECT;
-              return NodeFilter.FILTER_ACCEPT;
-            }
-          });
-          let node;
-          while ((node = walker.nextNode())) {
-            const lower = node.nodeValue.toLowerCase();
-            let idx = lower.indexOf(q);
-            while (idx !== -1) {
-              const range = document.createRange();
-              range.setStart(node, idx);
-              range.setEnd(node, idx + q.length);
-              ranges.push(range);
-              idx = lower.indexOf(q, idx + q.length);
-            }
-          }
-          if (ranges.length) CSS.highlights.set(HIGHLIGHT_NAME, new Highlight(...ranges));
-          return;
-        }
-        highlightFallback(root, q);
-      }
-
-      function highlightFallback(root, q) {
-        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
-          acceptNode(node) {
-            if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
-            const parent = node.parentElement;
-            if (!parent || parent.closest('script, style, mark.journal-hl')) return NodeFilter.FILTER_REJECT;
-            return NodeFilter.FILTER_ACCEPT;
-          }
-        });
-        const nodes = [];
-        let node;
-        while ((node = walker.nextNode())) nodes.push(node);
-        nodes.forEach(textNode => {
-          const text = textNode.nodeValue;
-          const lower = text.toLowerCase();
-          if (!lower.includes(q)) return;
-          const frag = document.createDocumentFragment();
-          let last = 0;
-          let idx = lower.indexOf(q);
-          while (idx !== -1) {
-            frag.appendChild(document.createTextNode(text.slice(last, idx)));
-            const mark = document.createElement('mark');
-            mark.className = 'journal-hl';
-            mark.textContent = text.slice(idx, idx + q.length);
-            frag.appendChild(mark);
-            last = idx + q.length;
-            idx = lower.indexOf(q, last);
-          }
-          frag.appendChild(document.createTextNode(text.slice(last)));
-          textNode.replaceWith(frag);
-        });
-      }
-
       function openLightbox(src, alt) {
         if (!imageLightbox || !src) return;
         let img = imageLightbox.querySelector('img');
@@ -235,24 +156,6 @@
         if (typeof imageLightbox.close === 'function') imageLightbox.close();
         else imageLightbox.removeAttribute('open');
       }
-
-      function loadSearchIndex() {
-        if (searchIndexPromise) return searchIndexPromise;
-        searchIndexPromise = fetch('json/journal-search.json')
-          .then(response => response.ok ? response.json() : {})
-          .then(index => {
-            searchIndex = index && typeof index === 'object' ? index : {};
-            window.journalSearchIndex = searchIndex;
-            return searchIndex;
-          })
-          .catch(() => {
-            searchIndex = {};
-            window.journalSearchIndex = searchIndex;
-            return searchIndex;
-          });
-        return searchIndexPromise;
-      }
-      window.loadJournalSearchIndex = loadSearchIndex;
 
       const {
         escapeHtml,
@@ -453,7 +356,6 @@ footer.classList.add('has-source');
             window.ChartRenderer.render(inner);
             promoteSourceToFooter(inner, entryFooter);
             enhanceCodeBlocks(inner);
-            if (highlightQuery) highlightMatches(inner, highlightQuery);
           }
           function loadContent() {
             if (loaded) return;
@@ -550,6 +452,8 @@ footer.classList.add('has-source');
             chip.dataset.tag = tag;
             chip.innerHTML = iconHtml + '#' + escapeHtml(tag);
             chip.setAttribute('aria-label', 'Filter by tag #' + tag);
+            chip.setAttribute('aria-pressed', 'false');
+            chip.title = 'Filter by tag #' + tag;
             tagsEl.appendChild(chip);
           });
           titleEl.appendChild(tagsEl);
@@ -599,7 +503,6 @@ footer.classList.add('has-source');
           contentEl.innerHTML = normalizeContent(parseInline(entry.content, true));
           window.ChartRenderer.render(contentEl);
           enhanceCodeBlocks(contentEl);
-          if (highlightQuery) highlightMatches(contentEl, highlightQuery);
           div.appendChild(contentEl);
         }
         if (accordionEl) div.appendChild(accordionEl);
@@ -650,8 +553,11 @@ footer.classList.add('has-source');
       function updateResultCount() {
         if (!resultCountEl) return;
         const shown = feed.querySelectorAll('.entry').length;
-        const total = activeDays.reduce((sum, day) => sum + ((day.entries || []).length), 0);
-        resultCountEl.textContent = `Showing ${shown} of ${total} entries`;
+        const total = window.journalApp && window.journalApp.getTotalEntries
+          ? window.journalApp.getTotalEntries()
+          : activeDays.reduce((sum, day) => sum + ((day.entries || []).length), 0);
+        const desc = typeof window.getJournalFilterDesc === 'function' ? window.getJournalFilterDesc() : '';
+        resultCountEl.textContent = `Showing ${shown} of ${total} entries` + (desc ? ` · ${desc}` : '');
         resultCountEl.hidden = total === 0 || shown === 0;
       }
 
@@ -695,11 +601,11 @@ footer.classList.add('has-source');
         const fragment = document.createDocumentFragment();
         next.forEach((day, idx) => fragment.appendChild(buildDay(day, renderIndex + idx)));
         feed.appendChild(fragment);
+        if (window.syncJournalTagStates) window.syncJournalTagStates();
         renderIndex += next.length;
         loadMore.classList.toggle('is-visible', renderIndex < activeDays.length);
         emptyEl.style.display = activeDays.length === 0 ? 'block' : 'none';
         updateResultCount();
-        if (highlightQuery) highlightMatches(feed, highlightQuery);
         if (keepHash !== false && window.location.hash) {
           if (!scrollToHash() && renderIndex < activeDays.length) {
             renderMore(true);
@@ -716,6 +622,7 @@ footer.classList.add('has-source');
           const fragment = document.createDocumentFragment();
           activeDays.forEach((day, idx) => fragment.appendChild(buildDay(day, idx)));
           feed.appendChild(fragment);
+          if (window.syncJournalTagStates) window.syncJournalTagStates();
           loadMore.classList.remove('is-visible');
           loadMore.style.display = 'none';
           const matching = meta && typeof meta.matchingEntries === 'number' ? meta.matchingEntries : 0;
@@ -728,12 +635,7 @@ footer.classList.add('has-source');
           }
           setStatus(`${matching} ${matching === 1 ? 'entry' : 'entries'} found`);
           updateResultCount();
-          if (highlightQuery) highlightMatches(feed, highlightQuery);
         });
-        if (meta && meta.scrollToFilters) {
-          const filtersEl = document.getElementById('journal-filters');
-          if (filtersEl) filtersEl.scrollIntoView({ behavior: 'smooth' });
-        }
         setTimeout(updateToggleAllLabel, 0);
         restoreExpandedEntries();
       }
@@ -748,19 +650,13 @@ footer.classList.add('has-source');
         isReady: function () { return allDays.length > 0 || journalTags !== null; },
         getDays: function () { return allDays; },
         getTagsMap: function () { return journalTags; },
-        getSearchIndex: function () { return searchIndex || {}; },
         getEntryTags: getEntryTags,
         getTotalEntries: function () {
           return allDays.reduce((sum, day) => sum + ((day.entries || []).length), 0);
         },
         renderDefault: showDefaultView,
         renderFiltered: renderFilteredDays,
-        setEmptyMessage: setEmptyMessage,
-        highlight: function (query) {
-          highlightQuery = query || '';
-          if (highlightQuery) highlightMatches(feed, highlightQuery);
-          else clearHighlights();
-        }
+        setEmptyMessage: setEmptyMessage
       };
 
       function activateVideo(target) {
@@ -805,10 +701,7 @@ footer.classList.add('has-source');
         const target = event.target;
         const typing = target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT' || target.isContentEditable);
         if (typing || event.metaKey || event.ctrlKey || event.altKey) return;
-        if (event.key === '/') {
-          event.preventDefault();
-          if (typeof window.openJournalSearch === 'function') window.openJournalSearch();
-        } else if (event.key === 'j' || event.key === 'k') {
+        if (event.key === 'j' || event.key === 'k') {
           const heads = Array.prototype.slice.call(document.querySelectorAll('.entry-head.has-toggle .entry-toggle-trigger'));
           if (!heads.length) return;
           event.preventDefault();

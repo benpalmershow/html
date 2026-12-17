@@ -1,7 +1,7 @@
 ---
 date: 2026-03-20T19:00:00Z
 category: journal
-tags: ["media-critique", "critique", "npr"]
+tags: ["media-critique", "npr"]
 ---
 **NPR Deserts, Hurricane James & Afroman**
 

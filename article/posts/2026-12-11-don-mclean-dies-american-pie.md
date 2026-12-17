@@ -1,7 +1,7 @@
 ---
 date: 2026-12-11T17:45:00Z
 category: society
-tags: ["music", "obituary", "don-mclean", "american-pie"]
+tags: ["music", "don-mclean"]
 ---
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/PRpiBpDy7MQ" title="YouTube video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>

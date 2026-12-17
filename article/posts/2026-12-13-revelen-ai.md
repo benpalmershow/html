@@ -1,7 +1,7 @@
 ---
 date: 2026-12-13T12:00:00Z
 category: society
-tags: ["guns", "ai", "crime"]
+tags: ["second-amendment", "ai", "crime"]
 ---
 [YouTube: New AI tool claims to help police process ballistic evidence in minutes](https://www.youtube.com/watch?v=TMzdqMAy5u8)
 

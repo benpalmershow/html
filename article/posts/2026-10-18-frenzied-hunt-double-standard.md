@@ -1,5 +1,5 @@
 ---
-tags: ["nyt-critique", "media-ethics"]
+tags: ["nyt-critique", "media-critique"]
 ---
 
 1

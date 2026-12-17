@@ -1,7 +1,7 @@
 ---
 date: 2026-10-21T09:00:00Z
 category: policy
-tags: ["snap", "fraud", "doj", "usda", "benefits"]
+tags: ["snap", "fraud", "doj", "usda", "public-benefits"]
 ---
 Remember when the press said, nothing to see here? Click #snap filter above. Here are the receipts.
 

@@ -8,8 +8,8 @@ json/financials-data.json.
 USCIS publishes quarterly "Form I-821 ... Receipts, Approvals, Denials, and
 Pending by Country of Designation" reports as XLSX files. This fetcher
 discovers the latest report link on the USCIS Immigration and Citizenship
-Data page, downloads it, and records the TOTAL approved count for the most
-recent quarter that has data.
+Data page, downloads it, and records the TOTAL approved count for every
+quarter of that fiscal year that has data.
 
 Usage:
     python3 scripts/fetch_tps.py            # fetch and update
@@ -47,13 +47,8 @@ USCIS_DATA_PAGE = (
     "https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data"
 )
 
-# Quarter -> (quarter-end month name, fiscal quarter label)
-QUARTER_MONTH = {
-    1: "december",
-    2: "march",
-    3: "june",
-    4: "september",
-}
+# Fiscal quarters are stored as q1-q4 keys inside a year bucket named for the
+# fiscal year (FY runs October 1 - September 30; Q1 ends in December).
 
 # Sheet column layout on the TOTAL row:
 # 0=Country, then per quarter: Received, Approved, Denied, Pending.
@@ -113,11 +108,12 @@ def latest_i821_url():
 
 
 def parse_i821(xlsx_bytes):
-    """Parse the I-821 XLSX bytes and return (quarter_label, approved_count).
+    """Parse the I-821 XLSX bytes and return (fy_end, [(q, approved), ...]).
 
-    ``quarter_label`` is like ``"Q4 FY2026"`` and ``approved_count`` is the
-    TOTAL approved applications for that quarter, or (None, None) when no
-    usable data is found.
+    ``fy_end`` is the fiscal year end (e.g. 2026 for FY2026) and the list
+    holds ``(quarter, approved_count)`` pairs for every quarter of that
+    fiscal year with a reported TOTAL, or (None, []) when no usable data
+    is found.
     """
     if openpyxl is None:
         raise RuntimeError("openpyxl is required. Install with: pip install openpyxl")
@@ -148,7 +144,7 @@ def parse_i821(xlsx_bytes):
             period_text = m.group(0)
 
     if header_idx is None:
-        return None, None
+        return None, []
 
     # Determine fiscal year end from the period text: "October 1, 2025 -
     # September 30, 2026" -> FY2026 (year in which the fiscal year ends).
@@ -164,38 +160,25 @@ def parse_i821(xlsx_bytes):
             total_row = row
             break
     if total_row is None:
-        return None, None
+        return None, []
 
-    # Pick the latest quarter with a non-zero approved count.
-    for q in (4, 3, 2, 1):
+    # Collect every quarter with a reported TOTAL. Quarters past the latest
+    # reported one are blank/zero placeholders, so truncate at the last
+    # quarter whose approved cell is populated.
+    quarters = []
+    last_reported = 0
+    for q in (1, 2, 3, 4):
         approved = total_row[Q_INDEX[q]["approved"]]
         if approved is not None:
-            try:
-                approved = int(approved)
-            except (TypeError, ValueError):
-                continue
-            if approved > 0:
-                quarter_label = f"Q{q} FY{fy_end}" if fy_end else f"Q{q}"
-                return quarter_label, approved
+            last_reported = q
+        try:
+            approved = int(approved)
+        except (TypeError, ValueError):
+            continue
+        quarters.append((q, approved))
+    quarters = [(q, a) for q, a in quarters if q <= last_reported]
 
-    return None, None
-
-
-def format_value(quarter_label, approved):
-    """Build the stored value string, e.g. '8,741 (Q4 FY2026)'."""
-    m = re.match(r"Q(\d) FY(\d{4})", quarter_label)
-    if not m:
-        return f"{approved:,} ({quarter_label})"
-    q, fy = int(m.group(1)), int(m.group(2))
-    month = QUARTER_MONTH[q]
-    # Quarter-end calendar year: Q4 ends in Sep of FY end year; Q1 ends in Dec
-    # of the prior calendar year, etc.
-    if q == 1:
-        year = fy - 1
-    else:
-        # Q2 ends Mar, Q3 ends Jun, Q4 ends Sep of FY end year.
-        year = fy
-    return month, year, f"{approved:,} ({quarter_label})"
+    return fy_end, quarters
 
 
 def main(dry_run=False):
@@ -217,16 +200,20 @@ def main(dry_run=False):
         print(f"  Error downloading I-821 report: {e}")
         return
 
-    quarter_label, approved = parse_i821(xlsx_bytes)
-    if not quarter_label or approved is None:
+    fy_end, quarters = parse_i821(xlsx_bytes)
+    if fy_end is None or not quarters:
         print("  No usable TPS data parsed from report")
         return
 
-    month, year, value = format_value(quarter_label, approved)
-    print(f"  TPS {quarter_label} total approved: {approved:,} -> {value}")
+    updates = [(fy_end, f"q{q}", f"{approved:,}") for q, approved in quarters]
+    for fy, quarter, value in updates:
+        print(f"  TPS FY{fy} {quarter}: {value}")
 
     if dry_run:
-        print(json.dumps({str(year): {month: value}}, indent=2))
+        out = {}
+        for fy, quarter, value in updates:
+            out.setdefault(str(fy), {})[quarter] = value
+        print(json.dumps(out, indent=2))
         return
 
     data = load_json(FINANCIALS_PATH)
@@ -235,15 +222,23 @@ def main(dry_run=False):
         print(f"  Indicator '{INDICATOR_ID}' (agency={AGENCY}) not found in JSON")
         sys.exit(1)
 
-    changed = set_monthly_value(indicator, year, month, value)
-    if changed:
-        now = datetime.now(timezone.utc)
-        indicator["lastUpdated"] = now.strftime("%Y-%m-%dT%H:%M:%SZ")
-        indicator["releaseTimeISO"] = now.strftime("%Y-%m-%dT%H:%M:%SZ")
-        print(f"  Set {year} {month} = {value}")
-    else:
-        print(f"  {year} {month} already {value}; no change")
+    # Values are levels (counts), not growth rates: the card renders QoQ/YoY
+    # as percent changes between quarters when quarterly_levels is set.
+    indicator["quarterly_levels"] = True
+
+    any_changed = False
+    for fy, quarter, value in updates:
+        if set_monthly_value(indicator, fy, quarter, value):
+            any_changed = True
+            print(f"  Set FY{fy} {quarter} = {value}")
+        else:
+            print(f"  FY{fy} {quarter} already {value}; no change")
+    if not any_changed:
         return
+
+    now = datetime.now(timezone.utc)
+    indicator["lastUpdated"] = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+    indicator["releaseTimeISO"] = now.strftime("%Y-%m-%dT%H:%M:%SZ")
 
     data["lastUpdated"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     atomic_write_json(FINANCIALS_PATH, data)

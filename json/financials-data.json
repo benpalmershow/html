@@ -439,7 +439,7 @@
         "june": "1,002,734",
         "july": "960,464",
         "august": "955,907",
-        "october": "1,026,872"
+        "october": "1,026,871.65"
       },
       "2025": {
         "march": "778,405.70",
@@ -457,12 +457,12 @@
       "color": "#1abc9c",
       "agency": "Port of LA/Long Beach",
       "name": "20ft Equivalents (TEUs)",
-      "lastUpdated": "2026-12-17T01:32:35Z",
+      "lastUpdated": "2026-12-17T02:32:44Z",
       "releaseDay": 15,
       "url": "https://www.portoflosangeles.org/business/statistics/container-statistics",
       "change": "",
       "explanation": "A standard measure of cargo capacity, where 1 TEU represents a container 20 feet long. The Port of LA/Long Beach is the busiest port complex in the Western Hemisphere, handling about 40% of U.S. imports. TEU volume is a key indicator of trade flows, consumer demand, and supply chain health. Monthly fluctuations can reflect seasonal patterns, economic conditions, and supply chain disruptions. The data is reported with a one-month lag and is closely watched by economists and businesses for insights into trade trends and potential inventory buildups.",
-      "releaseTimeISO": "2026-12-17T01:32:35Z",
+      "releaseTimeISO": "2026-12-17T02:32:44Z",
       "releaseTimeZone": "America/New_York"
     },
     {
@@ -586,7 +586,7 @@
       "color": "#f39c12",
       "agency": "EIA",
       "name": "3:2:1 Crack Spread",
-      "lastUpdated": "2026-12-17T01:00:00Z",
+      "lastUpdated": "2026-12-17T02:00:00Z",
       "releaseDay": 0,
       "url": "https://www.eia.gov/todayinenergy/prices.php",
       "change": "",
@@ -1431,39 +1431,44 @@
     },
     {
       "id": "tps-applications-approved",
+      "2024": {
+        "december": "234,060 (Q1 FY2025)"
+      },
       "2025": {
-        "q1": "234,060",
-        "q2": "42,492",
-        "q3": "35,943",
-        "q4": "9,318"
+        "june": "35,943 (Q3 FY2025)",
+        "march": "42,492 (Q2 FY2025)"
       },
       "2026": {
-        "q2": "8,066",
-        "q4": "8,741",
-        "q1": "10,148",
-        "q3": "7,385"
+        "september": "8,741 (Q4 FY2026)",
+        "june": "8,071 (Q2 FY2026)"
       },
       "category": "Government",
       "color": "#3498db",
       "agency": "USCIS",
       "name": "TPS Applications Approved",
-      "lastUpdated": "2026-12-17T02:33:19Z",
+      "lastUpdated": "2026-12-17T02:24:19Z",
       "releaseDay": 0,
       "url": "https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data",
-      "fiscalYear": "2026",
-      "reportingPeriod": "October 1, 2025 - September 30, 2026",
-      "source": "U.S. Citizenship and Immigration Services, Office of Performance and Quality (NPD, RADP Form I-821 by country of designation, FY2026 Q4)",
+      "fiscalYear": "2025",
+      "reportingPeriod": "October 1, 2024 - September 30, 2025",
+      "source": "U.S. Citizenship and Immigration Services, Office of Performance and Quality (NPD, queried 10/2025, PAER0019078)",
+      "q1_approved": "234,060",
+      "q2_approved": "42,492",
+      "q3_approved": "35,943",
+      "q4_approved": "9,318",
       "quarterly_levels": true,
-      "fiscal_year_total": "34,340",
+      "fiscal_year_total": "321,813",
       "top_countries": {
-        "Ukraine": "22,023",
-        "El Salvador": "11,644",
-        "Lebanon": "524",
-        "Ethiopia": "82",
-        "Somalia": "32"
+        "Venezuela": "121,133",
+        "Haiti": "117,028",
+        "Ukraine": "46,685",
+        "El Salvador": "13,727",
+        "Honduras": "10,553"
       },
-      "explanation": "Form I-821 applications for Temporary Protected Status (TPS) approved by USCIS, broken down by fiscal-year quarter (FY runs October 1 - September 30) and by country of designation. TPS is a temporary immigration status granted to eligible nationals of designated countries who are already in the United States, allowing them to live and work legally while conditions in their home country prevent safe return. The program covers countries experiencing armed conflict, environmental disasters, or other extraordinary conditions. The leading countries of designation shift over time (Venezuela and Haiti dominated FY2025; Ukraine and El Salvador lead FY2026), reflecting changes in TPS designations and renewal cycles. Quarterly approvals show significant variance, with Q1 (Oct-Dec) typically seeing the highest volume and Q4 (Jul-Sep) the lowest, often reflecting processing backlogs and staffing patterns. This data is published quarterly by USCIS in the RADP (Refugee, Asylum, and Temporary Protected Status) data report.",
-      "releaseTimeISO": "2026-12-17T02:33:19Z",
+      "change": "Q3→Q4: -26,625 (-74.1%)",
+      "change_label": "QoQ",
+      "explanation": "Form I-821 applications for Temporary Protected Status (TPS) approved by USCIS, broken down by fiscal-year quarter (FY runs October 1 - September 30) and by country of designation. TPS is a temporary immigration status granted to eligible nationals of designated countries who are already in the United States, allowing them to live and work legally while conditions in their home country prevent safe return. The program covers countries experiencing armed conflict, environmental disasters, or other extraordinary conditions. Venezuela and Haiti represented the largest cohorts of approved applications in FY2025, reflecting ongoing designations for those countries. Quarterly approvals show significant variance, with Q1 (Oct-Dec) typically seeing the highest volume and Q4 (Jul-Sep) the lowest, often reflecting processing backlogs and staffing patterns. This data is published quarterly by USCIS in the RADP (Refugee, Asylum, and Temporary Protected Status) data report.",
+      "releaseTimeISO": "2026-12-17T02:24:19Z",
       "releaseTimeZone": "America/New_York"
     },
     {
@@ -4537,13 +4542,13 @@
       "color": "#9b59b6",
       "agency": "S&P / Multpl",
       "name": "S&P 500 P/E Ratio",
-      "lastUpdated": "2026-12-16T16:09:21Z",
+      "lastUpdated": "2026-12-17T02:32:39Z",
       "releaseDay": 0,
       "url": "https://historyofmarket.com/sp500/pe-by-year",
       "change": "",
       "explanation": "The S&P 500 Price-to-Earnings (P/E) ratio measures the index price divided by the aggregate earnings of its constituent companies. It is a key valuation metric for U.S. equities. Historical extremes: 1973 peak of 18.0x before the bear market, 1975 trough of 8.0x during the recession. The long-term average is approximately 16x. Current level of 24x suggests elevated valuations relative to history.",
       "newMonth": true,
-      "releaseTimeISO": "2026-12-16T16:09:21Z",
+      "releaseTimeISO": "2026-12-17T02:32:39Z",
       "releaseTimeZone": "America/New_York",
       "2026": {
         "january": "29.65",
@@ -4556,7 +4561,7 @@
         "september": "27.76",
         "october": "24.90",
         "november": "24.13",
-        "december": "23.32"
+        "december": "23.57"
       },
       "2025": {
         "january": "28.16",

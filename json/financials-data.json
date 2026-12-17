@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-17T05:11:20Z",
+  "lastUpdated": "2026-12-17T15:30:36Z",
   "indices": [
     {
       "id": "consumer-sentiment",
@@ -33,7 +33,7 @@
       "color": "#9b59b6",
       "agency": "FRED",
       "name": "Consumer Sentiment",
-      "lastUpdated": "2026-12-16T16:03:28Z",
+      "lastUpdated": "2026-12-17T15:25:04Z",
       "releaseDay": 15,
       "url": "https://fred.stlouisfed.org/series/UMCSENT",
       "source_url": "https://www.sca.isr.umich.edu",
@@ -580,17 +580,17 @@
         "september": "58.43",
         "october": "41.93",
         "november": "31.42",
-        "december": "21.07"
+        "december": "23.52"
       },
       "category": "Commodities",
       "color": "#f39c12",
       "agency": "EIA",
       "name": "3:2:1 Crack Spread",
-      "lastUpdated": "2026-12-17T12:00:00Z",
+      "lastUpdated": "2026-12-17T15:00:00Z",
       "releaseDay": 0,
       "url": "https://www.eia.gov/todayinenergy/prices.php",
       "change": "",
-      "explanation": "The 3:2:1 crack spread measures the difference between the purchase price of crude oil and the selling price of finished products (gasoline and distillate fuel) that a refinery produces from the crude oil. It approximates the product yield at a typical U.S. refinery: for every three barrels of crude oil processed, the refinery makes two barrels of gasoline and one barrel of distillate fuel. The crack spread is an indicator of short-term refinery profit margins. Current Gulf Coast (LLS) 3:2:1 crack spread: $21.07/barrel.",
+      "explanation": "The 3:2:1 crack spread measures the difference between the purchase price of crude oil and the selling price of finished products (gasoline and distillate fuel) that a refinery produces from the crude oil. It approximates the product yield at a typical U.S. refinery: for every three barrels of crude oil processed, the refinery makes two barrels of gasoline and one barrel of distillate fuel. The crack spread is an indicator of short-term refinery profit margins. Current Gulf Coast (LLS) 3:2:1 crack spread: $23.52/barrel.",
       "releaseTimeISO": "2026-10-15T15:00:00Z",
       "releaseTimeZone": "America/New_York"
     },
@@ -2641,7 +2641,8 @@
         "july": "71.0",
         "august": "71.2",
         "september": "66.1",
-        "october": "63.0"
+        "october": "63.1",
+        "november": "62.7"
       },
       "2025": {
         "march": "74.5",
@@ -2659,13 +2660,13 @@
       "color": "#e67e22",
       "agency": "NAR",
       "name": "Pending Home Sales Index",
-      "lastUpdated": "2026-11-26T06:14:12Z",
+      "lastUpdated": "2026-12-17T15:30:36Z",
       "releaseDay": 28,
       "url": "https://www.nar.realtor/research-and-statistics/housing-statistics/pending-home-sales",
       "change": "",
       "explanation": "The Pending Home Sales Index (PHS), a leading indicator of housing activity, measures housing contract activity, and is based on signed real estate contracts for existing single-family homes, condos, and co-ops. Because a home goes under contract a month or two before it is sold, the Pending Home Sales Index generally leads Existing-Home Sales by a month or two.",
-      "newMonth": false,
-      "releaseTimeISO": "2026-11-26T06:14:12Z",
+      "newMonth": true,
+      "releaseTimeISO": "2026-12-17T15:30:36Z",
       "releaseTimeZone": "America/New_York"
     },
     {
@@ -2745,7 +2746,7 @@
       "url": "https://www.nahb.org/news-and-economics/housing-economics/indices/housing-market-index",
       "change": "",
       "explanation": "The NAHB/Wells Fargo Housing Market Index measures homebuilder confidence in the market for newly built single-family homes. Based on a monthly survey of NAHB members, the index ranges from 0-100, with scores above 50 indicating more builders view conditions as good than poor. The survey includes three components: current sales conditions, sales expectations for the next six months, and traffic of prospective buyers. The HMI is a leading indicator of housing market health, often predicting changes in housing starts and new home sales. The index is seasonally adjusted and has historically correlated well with future housing market activity.",
-      "newMonth": true,
+      "newMonth": false,
       "releaseTimeISO": "2026-12-16T16:09:19Z",
       "releaseTimeZone": "America/New_York"
     },
@@ -2983,8 +2984,9 @@
         "june": "1,439,000",
         "july": "1,369,000",
         "august": "1,280,000",
-        "september": "1,191,000",
-        "october": "1,309,000"
+        "september": "1,197,000",
+        "october": "1,282,000",
+        "november": "1,191,000"
       },
       "2025": {
         "march": "1,346,000",
@@ -3004,13 +3006,13 @@
       "color": "#e67e22",
       "agency": "FRED",
       "name": "Housing Starts",
-      "lastUpdated": "2026-11-18T17:58:39Z",
+      "lastUpdated": "2026-12-17T15:25:04Z",
       "releaseDay": 18,
       "url": "https://fred.stlouisfed.org/series/HOUST",
       "source_url": "https://www.census.gov/construction/nrc/current/index.html",
       "change": "",
       "explanation": "The number of new residential construction projects that began during the month, as reported by the U.S. Census Bureau. This leading indicator of housing market activity includes single-family homes, townhomes, and multi-family buildings with five or more units. The data is seasonally adjusted and annualized to project yearly totals. Housing starts are sensitive to interest rates, with higher rates typically depressing new construction. The report also includes building permits (a forward-looking indicator) and housing completions. Economists monitor the ratio of single-family to multi-family starts for insights into housing market trends and demographic shifts.",
-      "newMonth": false,
+      "newMonth": true,
       "releaseTimeISO": "2026-10-18T15:00:00Z",
       "releaseTimeZone": "America/New_York",
       "2024": {
@@ -3285,7 +3287,7 @@
         "september": "200,500",
         "october": "195,800",
         "november": "194,000",
-        "december": "193,000"
+        "december": "188,000"
       },
       "2025": {
         "march": "223,000",
@@ -3299,18 +3301,18 @@
         "november": "222,400",
         "december": "219,250",
         "february": "225,000",
-        "january": "218,000"
+        "january": "217,500"
       },
       "category": "Employment Indicators",
       "color": "#34495e",
       "agency": "FRED",
       "name": "Jobless Claims",
-      "lastUpdated": "2026-12-10T22:08:58Z",
+      "lastUpdated": "2026-12-17T15:25:03Z",
       "releaseDay": 0,
       "url": "https://fred.stlouisfed.org/series/ICSA",
       "change": "",
       "explanation": "The number of individuals who filed for unemployment insurance for the first time during the reference week, presented as a monthly average and seasonally adjusted. This weekly indicator, published by the Department of Labor, serves as a real-time measure of layoffs and labor market health. The four-week moving average smooths volatility and provides a clearer trend. Initial claims below 300,000 typically indicate a healthy job market, while sustained increases may signal economic weakening. The data includes all 50 states plus the District of Columbia, Puerto Rico, and the Virgin Islands. Economists watch this indicator closely as it provides one of the most current snapshots of labor market conditions.",
-      "newMonth": true,
+      "newMonth": false,
       "releaseTimeISO": "2026-10-15T12:00:00Z",
       "releaseTimeZone": "America/New_York",
       "2024": {
@@ -3993,7 +3995,7 @@
       "source_url": "https://www.federalreserve.gov/releases/g17/current/",
       "change": "",
       "explanation": "The Industrial Production Index (IPI) measures the real output of manufacturing, mining, electric and gas utilities, and other industrial sectors. Published by the Federal Reserve, it's a key indicator of economic activity and industrial capacity utilization. The index is seasonally adjusted and expressed as a percentage of real output relative to a base year (currently 2017=100). Changes in the index reflect both cyclical and structural shifts in the economy. The manufacturing component is particularly watched as a leading indicator of economic health. The report also includes capacity utilization rates, which measure how much of the nation's industrial capacity is being used.",
-      "newMonth": true,
+      "newMonth": false,
       "releaseTimeISO": "2026-10-15T15:00:00Z",
       "releaseTimeZone": "America/New_York",
       "2024": {
@@ -4429,7 +4431,7 @@
       "url": "https://fred.stlouisfed.org/series/TCU",
       "change": "",
       "explanation": "The capacity utilization rate for total industry (including manufacturing, mining, and utilities), published by the Federal Reserve. It measures the percentage of available resources being used to produce goods and services, serving as a key indicator of economic slack and inflationary pressure.",
-      "newMonth": true,
+      "newMonth": false,
       "releaseTimeISO": "2026-10-15T15:00:00Z",
       "releaseTimeZone": "America/New_York",
       "2025": {
@@ -4594,18 +4596,19 @@
         "july": "1,433,000",
         "august": "1,403,000",
         "september": "1,398,000",
-        "october": "1,297,000"
+        "october": "1,297,000",
+        "november": "1,191,000"
       },
       "category": "Housing Market",
       "color": "#e67e22",
       "agency": "FRED",
       "name": "Building Permits",
-      "lastUpdated": "2026-11-25T20:38:14Z",
+      "lastUpdated": "2026-12-17T15:25:04Z",
       "releaseDay": 19,
       "url": "https://fred.stlouisfed.org/series/PERMIT",
       "change": "",
       "explanation": "The number of building permits issued for new privately owned housing units, published by the U.S. Census Bureau. This is a leading indicator of future residential construction activity and housing market conditions, as permits are typically filed before construction begins.",
-      "newMonth": false,
+      "newMonth": true,
       "releaseTimeISO": "2026-10-19T15:00:00Z",
       "releaseTimeZone": "America/New_York",
       "2025": {

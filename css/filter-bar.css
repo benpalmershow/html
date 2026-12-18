@@ -151,6 +151,14 @@
   .filter-btn .filter-text {
     display: none;
   }
+  .filter-btn[aria-pressed="true"] {
+    gap: 0.4rem;
+    padding: 0.3rem 0.7rem;
+  }
+  .filter-btn[aria-pressed="true"] .filter-text {
+    display: inline;
+    font-size: 0.68rem;
+  }
   .filters {
     gap: 4px;
   }

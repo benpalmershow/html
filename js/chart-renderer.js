@@ -12,12 +12,12 @@
   function loadFinancialData() {
     if (!financialDataPromise) {
       financialDataPromise = Promise.all([
-        fetch('json/financials-data.json')
+        fetch('/json/financials-data.json')
           .then(response => {
             if (!response.ok) throw new Error(`Financial data request failed: ${response.status}`);
             return response.json();
           }),
-        fetch('json/financials-prediction-markets.json')
+        fetch('/json/financials-prediction-markets.json')
           .then(response => {
             if (!response.ok) throw new Error(`Prediction markets request failed: ${response.status}`);
             return response.json();

@@ -1066,6 +1066,10 @@ html {
     padding: 0.2rem 0.5rem;
     font-size: 0.62rem;
   }
+  .tag-filter-input {
+    min-height: 26px;
+    padding: 0.2rem 1rem 0.2rem 0.55rem;
+  }
 }
 
 .journal-search-input {
@@ -1073,9 +1077,10 @@ html {
 }
 
 .tag-filter-input {
-  width: 9.5rem;
+  width: fit-content;
+  min-width: 7rem;
   min-height: 30px;
-  padding: 0.28rem 1.3rem 0.28rem 0.55rem;
+  padding: 0.28rem 0.65rem;
   color: var(--text-primary);
   font: inherit;
   font-size: 16px;

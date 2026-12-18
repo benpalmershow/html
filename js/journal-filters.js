@@ -199,7 +199,7 @@
     // first non-empty search so it never touches the critical path.
     function ensureSearchIndex() {
         if (!searchIndexPromise) {
-            searchIndexPromise = fetch('json/journal-search.json')
+            searchIndexPromise = fetch('/json/journal-search.json')
                 .then(function(r) { return r.ok ? r.json() : {}; })
                 .then(function(data) { searchIndexData = data || {}; })
                 .catch(function() { searchIndexData = {}; });

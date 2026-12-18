@@ -389,7 +389,7 @@ footer.classList.add('has-source');
                 setContent(normalizeContent(parseMarkdown(mdCache[entry.file])));
                 return;
               }
-              fetch(entry.file)
+              fetch('/' + entry.file)
                 .then(response => response.ok ? response.text() : Promise.reject(response.status))
                 .then(text => {
                   mdCache[entry.file] = text;
@@ -742,7 +742,7 @@ footer.classList.add('has-source');
         if (e.target.closest('.entry-head.has-toggle')) setTimeout(updateToggleAllLabel, 0);
       }, true);
 
-      fetch('json/journal.json').then(response => response.ok ? response.json() : Promise.reject(response.status))
+      fetch('/json/journal.json').then(response => response.ok ? response.json() : Promise.reject(response.status))
         .then((data) => {
           allDays = Array.isArray(data) ? data : [];
           computeNewEntries();

@@ -2,6 +2,7 @@
 title: Navan
 date: 2025-10-21
 category: ipo
+tags: ["corporate", "ipo"]
 icon: plane
 summary: Navan (NAVN) files for $963M IPO, targeting $6.2B valuation as corporate travel and expense management platform disrupts legacy systems
 ticker: NAVN

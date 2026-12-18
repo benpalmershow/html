@@ -131,7 +131,7 @@
     var(--bg-secondary);
   padding: 6px 10px 6px 14px;
   border-radius: 6px;
-  font-size: 11px;
+  font-size: 0.6875rem;
   transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
   display: flex;
   align-items: center;
@@ -172,7 +172,7 @@
 .holding-ticker {
   font-weight: 700;
   color: var(--text-primary);
-  font-size: 12px;
+  font-size: 0.75rem;
   letter-spacing: -0.02em;
   flex-shrink: 0;
   position: relative;
@@ -193,7 +193,7 @@
 .holding-name {
   font-weight: 500;
   color: var(--text-secondary);
-  font-size: 10px;
+  font-size: 0.625rem;
   line-height: 1.25;
   flex: 1;
   min-inline-size: 0;
@@ -212,7 +212,7 @@
 
 .holding-pct {
   color: var(--logo-teal);
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-weight: 600;
   min-inline-size: 36px;
   text-align: right;
@@ -224,7 +224,7 @@
 }
 
 .holding-change {
-  font-size: 10px;
+  font-size: 0.625rem;
   font-weight: 600;
   margin-left: 4px;
   flex-shrink: 0;
@@ -317,18 +317,18 @@
   .firm-filter-buttons { gap: 0.25rem; }
   .firm-filter-btn { padding: 3px 6px; font-size: 0.65rem; }
   .holding-item { padding: 4px 6px 4px 10px; }
-  .holding-ticker { font-size: 11px; }
+  .holding-ticker { font-size: 0.6875rem; }
   .holding-name { display: none; }
-  .holding-pct { font-size: 10px; min-inline-size: 28px; }
+  .holding-pct { font-size: 0.625rem; min-inline-size: 28px; }
   .holding-change { min-inline-size: 24px; }
 }
 
 @container firm-card (min-width: 300px) {
   .firm-holdings-list { max-height: 400px; }
   .holding-item { padding: 7px 12px 7px 16px; }
-  .holding-ticker { font-size: 13px; }
-  .holding-name { font-size: 11px; }
-  .holding-pct { font-size: 12px; min-inline-size: 38px; }
+  .holding-ticker { font-size: 0.8125rem; }
+  .holding-name { font-size: 0.6875rem; }
+  .holding-pct { font-size: 0.75rem; min-inline-size: 38px; }
   .holding-change { min-inline-size: 36px; }
 }
 

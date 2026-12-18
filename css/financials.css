@@ -613,13 +613,13 @@
 .prediction-bar-value { font-size: 0.75rem; font-weight: 700; min-width: 32px; text-align: right; }
 
 .prediction-value {
-    font-size: 12px;
+    font-size: 0.75rem;
     margin-right: 4px;
     font-weight: bold;
 }
 
 .prediction-value-left {
-    font-size: 12px;
+    font-size: 0.75rem;
     margin-left: 4px;
     font-weight: bold;
 }
@@ -652,7 +652,7 @@
 
 .prediction-history-date-inline {
     min-width: 70px;
-    font-size: 11px;
+    font-size: 0.6875rem;
     font-weight: 600;
     color: var(--text-secondary);
 }
@@ -668,31 +668,31 @@
 }
 
 .prediction-yes-value {
-    font-size: 11px;
+    font-size: 0.6875rem;
     font-weight: 700;
     color: var(--signal-positive, #15803d);
 }
 
 .prediction-no-value {
-    font-size: 11px;
+    font-size: 0.6875rem;
     font-weight: 700;
     color: var(--signal-negative, #c81e1e);
 }
 
 .prediction-hold-value {
-    font-size: 11px;
+    font-size: 0.6875rem;
     font-weight: 700;
     color: var(--signal-blue, #1d4ed8);
 }
 
 .prediction-hike-value {
-    font-size: 11px;
+    font-size: 0.6875rem;
     font-weight: 700;
     color: var(--signal-amber, #92400e);
 }
 
 .prediction-cut-value {
-    font-size: 11px;
+    font-size: 0.6875rem;
     font-weight: 700;
     color: var(--signal-negative, #c81e1e);
 }
@@ -705,7 +705,7 @@
 }
 
 .prediction-history-team {
-    font-size: 10px;
+    font-size: 0.625rem;
     font-weight: 600;
     color: var(--text-secondary);
     min-width: 52px;
@@ -713,7 +713,7 @@
 }
 
 .prediction-history-value {
-    font-size: 11px;
+    font-size: 0.6875rem;
     font-weight: 700;
     color: var(--text-primary);
     white-space: nowrap;
@@ -756,7 +756,7 @@
 .chart-overlay-loading { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 12px; color: var(--text-muted); }
 .chart-overlay-loading-spinner { width: 32px; height: 32px; border: 3px solid var(--color-gray-200); border-top: 3px solid var(--color-primary); border-radius: 50%; animation: spin 1s linear infinite; }
 .chart-overlay-error { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; color: var(--text-muted); padding: 20px; }
-.chart-overlay-error-icon { font-size: 48px; margin-bottom: 12px; opacity: 0.5; }
+.chart-overlay-error-icon { font-size: 3rem; margin-bottom: 12px; opacity: 0.5; }
 
 /* ICON BUTTON STYLING */
 .info-btn, .chart-btn, .category-filter-btn {

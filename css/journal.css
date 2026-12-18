@@ -253,7 +253,7 @@ main {
 .entry-preview {
   margin: 0.35rem 0 0.5rem;
   color: var(--text-secondary);
-  font-size: 0.82rem;
+  font-size: 0.9rem;
   line-height: 1.5;
   text-wrap: pretty;
 }
@@ -273,7 +273,7 @@ main {
    shared with the standalone article page. */
 #feed .entry-content,
 #feed .accordion-inner {
-  font-size: 0.82rem;
+  font-size: 0.9rem;
 }
 
 .entry-content a,
@@ -1079,11 +1079,11 @@ html {
 .tag-filter-input {
   width: fit-content;
   min-width: 7rem;
-  min-height: 30px;
+  min-block-size: 1.875rem;
   padding: 0.28rem 0.65rem;
   color: var(--text-primary);
   font: inherit;
-  font-size: 16px;
+  font-size: 1rem;
   background: var(--bg-secondary);
   border: 1px solid var(--border-color);
   border-radius: 999px;

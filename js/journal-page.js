@@ -47,7 +47,7 @@
           requestAnimationFrame(function () { saveScroll(); scrollTicking = false; });
           scrollTicking = true;
         }
-      });
+      }, { passive: true });
 
       /* ── View-transition helper ── */
       function renderWithTransition(fn) {

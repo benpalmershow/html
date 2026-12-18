@@ -560,9 +560,8 @@
                     dropdown.replaceChildren();
                     tagInput.setAttribute('aria-expanded', 'false');
                     tagInput.removeAttribute('aria-activedescendant');
-                    window.removeEventListener('scroll', positionTagDropdown, true);
                     window.removeEventListener('scroll', positionTagDropdown, { passive: true });
-                    document.removeEventListener('scroll', positionTagDropdown, true);
+                    document.removeEventListener('scroll', positionTagDropdown, { passive: true });
                     window.removeEventListener('resize', positionTagDropdown);
                     if (window.visualViewport) {
                         window.visualViewport.removeEventListener('resize', positionTagDropdown);
@@ -593,9 +592,8 @@
                     if (dropdown.hidden) {
                         dropdown.hidden = false;
                         tagInput.setAttribute('aria-expanded', 'true');
-                        window.addEventListener('scroll', positionTagDropdown, true);
                         window.addEventListener('scroll', positionTagDropdown, { passive: true });
-                        document.addEventListener('scroll', positionTagDropdown, true);
+                        document.addEventListener('scroll', positionTagDropdown, { passive: true });
                         window.addEventListener('resize', positionTagDropdown);
                         if (window.visualViewport) {
                             window.visualViewport.addEventListener('resize', positionTagDropdown);

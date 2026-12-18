@@ -102,7 +102,7 @@
 }
 
 .filter-btn .filter-text {
-    display: none;
+    display: inline;
 }
 
 @media (hover: hover) {

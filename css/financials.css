@@ -1,17 +1,10 @@
 .last-updated { font-size: 0.72rem; font-family: var(--font-mono); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); text-align: center; margin: 2px 0 0; min-height: 1.25rem; line-height: 1.25; }
 
-.contained-category { contain: layout; }
-
 .contained-grid {
   contain: layout;
   scrollbar-gutter: stable;
   min-height: 200px;
 }
-
-.contained-grid-firm { min-height: 250px; }
-
-.skeleton-card-sm { height: 160px; }
-.skeleton-card-md { height: 200px; }
 
 .chart-modal-layout {
   contain: layout;
@@ -345,9 +338,7 @@
 /* Hide sparkline when card is expanded to avoid clutter */
 .indicator.expanded .sparkline-container { display: none; }
 
-.latest-data-row { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; margin-bottom: 0; min-inline-size: 0; overflow: visible; gap: 8px; }
-
-.latest-data-row { background: rgba(var(--border-color-rgb), 0.28); border-radius: 4px; padding: 5px 8px; margin: 3px 0; }
+.latest-data-row { display: flex; justify-content: space-between; align-items: center; padding: 5px 8px; margin: 3px 0; min-inline-size: 0; overflow: visible; gap: 8px; background: rgba(var(--border-color-rgb), 0.28); border-radius: 4px; }
 
 .latest-data-row .month-label { color: var(--text-secondary); font-weight: 600; font-size: 0.72rem; flex-shrink: 0; }
 .latest-data-row .month-value { color: var(--text-primary); font-weight: 700; font-size: 1rem; letter-spacing: -0.01em; }
@@ -624,7 +615,6 @@
     font-weight: bold;
 }
 
-.prediction-bar-value.yes-value { color: #22c55e; }
 .prediction-bar-value.no-value { color: #ef4444; }
 .prediction-change { font-size: 0.65rem; margin-left: 4px; font-weight: 600; }
 .prediction-change.positive { color: #22c55e; }
@@ -674,24 +664,6 @@
 }
 
 .prediction-no-value {
-    font-size: 0.6875rem;
-    font-weight: 700;
-    color: var(--signal-negative, #c81e1e);
-}
-
-.prediction-hold-value {
-    font-size: 0.6875rem;
-    font-weight: 700;
-    color: var(--signal-blue, #1d4ed8);
-}
-
-.prediction-hike-value {
-    font-size: 0.6875rem;
-    font-weight: 700;
-    color: var(--signal-amber, #92400e);
-}
-
-.prediction-cut-value {
     font-size: 0.6875rem;
     font-weight: 700;
     color: var(--signal-negative, #c81e1e);
@@ -952,10 +924,6 @@
 
 .indicator.explanation-open .indicator-explanation {
   display: block;
-}
-
-.info-btn.active {
-  color: var(--logo-teal);
 }
 
 .indicator-explanation-header {
@@ -1295,6 +1263,61 @@
   to { opacity: 1; }
 }
 
+.dashboard-loading {
+  contain: layout;
+  min-height: 600px;
+}
+
+.dashboard-loading .category,
+.dashboard-loading-category {
+  min-height: 200px;
+}
+
+.dashboard-loading-line {
+  height: 22px;
+  margin-bottom: 12px;
+}
+
+.dashboard-loading-grid {
+  min-height: 180px;
+}
+
+.dashboard-loading-card {
+  height: 160px;
+}
+
+.dashboard-noscript {
+  padding: 2rem;
+  text-align: center;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--card-radius);
+}
+
+.dashboard-noscript h2 {
+  margin: 0 0 12px;
+  color: var(--logo-teal);
+}
+
+.dashboard-noscript p {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.skeleton-filter-btn {
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+}
+
+.skeleton-filter-xs { width: 42px; }
+.skeleton-filter-lg { width: 90px; }
+.skeleton-filter-xl { width: 110px; }
+.skeleton-filter-60 { width: 60px; }
+.skeleton-filter-70 { width: 70px; }
+
 /* 13F styles moved to css/components/13f-holdings.css */
 
 .firm-delta { margin-inline-start: 6px; font-size: 0.75rem; font-weight: 700; font-variant-numeric: tabular-nums; }
@@ -1348,11 +1371,6 @@
     color-mix(in srgb, var(--indicator-accent) 7%, var(--bg-primary)) 0%,
     var(--bg-primary) 100%
   );
-}
-
-.fec-data-visible {
-    max-height: none;
-    overflow: visible;
 }
 
 .fec-candidate-row .month-label {

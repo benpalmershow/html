@@ -56,18 +56,6 @@ main {
   flex: 1;
 }
 
-.page-title {
-  margin: 0;
-  text-align: center;
-  color: var(--text-muted);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.85rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  text-wrap: balance;
-}
-
 .content {
   width: min(100%, 820px);
   margin: 0 auto;
@@ -223,14 +211,10 @@ main {
   white-space: nowrap;
 }
 
-.entry-time {
-  color: var(--text-muted);
-  font-size: 0.72rem;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.entry-time-ago {
+.entry-time,
+.entry-time-ago,
+.entry-time-full,
+.entry-time-short {
   color: var(--text-muted);
   font-size: 0.72rem;
   font-variant-numeric: tabular-nums;
@@ -735,18 +719,18 @@ main {
 .entry-tag-chip.tag-video,
 .entry-tag-chip.tag-external { --tag: var(--accent-primary); }
 
-.entry-tag-chip.tag-scoutus { --tag: var(--logo-teal); }
+.entry-tag-chip.tag-scotus { --tag: var(--logo-teal); }
 
 /* :where() keeps specificity flat so the .active rule below always wins
    without !important. */
-.entry-tag-chip:where(.tag-financials, .tag-media, .tag-video, .tag-external, .tag-scoutus) {
+.entry-tag-chip:where(.tag-financials, .tag-media, .tag-video, .tag-external, .tag-scotus) {
   color: var(--tag);
   background: color-mix(in oklab, var(--tag) 8%, transparent);
   border-color: color-mix(in oklab, var(--tag) 25%, transparent);
 }
 
 @media (hover: hover) {
-  .entry-tag-chip:where(.tag-financials, .tag-media, .tag-video, .tag-external, .tag-scoutus):hover {
+  .entry-tag-chip:where(.tag-financials, .tag-media, .tag-video, .tag-external, .tag-scotus):hover {
     color: var(--tag);
     background: color-mix(in oklab, var(--tag) 16%, transparent);
     border-color: var(--tag);
@@ -1164,10 +1148,6 @@ html {
     min-height: 40px;
     padding: 0.2rem 1rem 0.2rem 2rem;
   }
-}
-
-.journal-search-input {
-  width: 10rem;
 }
 
 .tag-filter-input {

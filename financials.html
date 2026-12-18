@@ -2,8 +2,8 @@
 <html lang="en">
 
 <head>
+  <meta charset="utf-8">
   <!-- Critical meta tags must be inline for first paint -->
-  <meta charset="UTF-8">
   <!-- Declare color-scheme early to avoid a flash of un-themed native UI
        (scrollbars, form controls, canvas background) before CSS loads. -->
   <meta name="color-scheme" content="light dark">
@@ -88,11 +88,11 @@
 
   <!-- Critical CSS - loaded synchronously for first paint -->
   <link rel="stylesheet" href="/css/theme.css?v=20261208">
-  <link rel="stylesheet" href="/css/body.css?v=20261128">
+  <link rel="stylesheet" href="/css/body.css?v=20261218">
   <link rel="stylesheet" href="/css/nav.css?v=20261128-icons">
   <script src="/js/nav-scroll.js?v=20261204a" defer></script>
   <link rel="stylesheet" href="/css/filter-bar.css?v=20261204">
-  <link rel="stylesheet" href="/css/financials.css?v=20261217b">
+  <link rel="stylesheet" href="/css/financials.css?v=20261218d">
   <link rel="preload" href="/css/components/13f-holdings.css?v=20261208" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <link rel="preload" href="/css/components/earnings-cards.css?v=20261209o" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <noscript>
@@ -121,6 +121,7 @@
 
 </head>
 <body>
+  <a href="#main-content" class="skip-to-content">Skip to content</a>
   
   <!-- Dark Mode Toggle -->
   <script src="/js/dark-mode-toggle.js" defer></script>
@@ -310,10 +311,10 @@
       <div class="chart-modal-content">
         <div class="chart-modal-range-picker" id="chartRangePicker">
           <h3 id="chartModalTitle" class="chart-modal-title">Chart View</h3>
-          <button class="range-btn" data-range="3">3M</button>
-          <button class="range-btn" data-range="6">6M</button>
-          <button class="range-btn active" data-range="12">1Y</button>
-          <button id="closeChartModal" aria-label="Close chart dialog">&times;</button>
+          <button class="range-btn" type="button" data-range="3">3M</button>
+          <button class="range-btn" type="button" data-range="6">6M</button>
+          <button class="range-btn active" type="button" data-range="12">1Y</button>
+          <button id="closeChartModal" type="button" aria-label="Close chart dialog">&times;</button>
         </div>
         <div class="chart-modal-body">
         </div>

@@ -1,13 +1,24 @@
 /* ========================================
-   FOOTER
+   PERSISTENT FOOTER BAR + SCROLL REVEAL
+   Fixed slim bar on every page with #social-footer;
+   hides on scroll down, reveals on scroll up
+   (behavior wired by js/footer-reveal.js).
    ======================================== */
 
 #social-footer {
-  background: transparent;
-  padding: 2rem 1rem;
-  margin-top: auto;
-  position: relative;
-  width: 100%;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+  margin-top: 0;
+  padding: 0.35rem 1rem calc(0.35rem + env(safe-area-inset-bottom));
+  background: color-mix(in srgb, var(--bg-primary) 82%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  will-change: transform;
+  transform: translateY(0);
+  transition: transform 0.25s ease;
 }
 
 #social-footer .footer-container {
@@ -82,28 +93,6 @@ html.dark-mode #social-footer .social-links svg {
   html:not(.theme-init) #social-footer .social-links svg {
     filter: brightness(0) invert(1);
   }
-}
-/* ========================================
-   PERSISTENT FOOTER BAR + SCROLL REVEAL
-   Fixed slim bar on every page with #social-footer;
-   hides on scroll down, reveals on scroll up
-   (behavior wired by js/footer-reveal.js).
-   ======================================== */
-
-#social-footer {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 100;
-  margin-top: 0;
-  padding: 0.35rem 1rem calc(0.35rem + env(safe-area-inset-bottom));
-  background: color-mix(in srgb, var(--bg-primary) 82%, transparent);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  will-change: transform;
-  transform: translateY(0);
-  transition: transform 0.25s ease;
 }
 
 #social-footer.is-hidden {

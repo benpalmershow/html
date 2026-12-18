@@ -1425,7 +1425,7 @@
       "url": "https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/debt-to-the-penny",
       "change": "",
       "explanation": "The total outstanding debt of the U.S. government, representing the cumulative amount of money borrowed by the federal government to finance budget deficits over time. This includes debt held by the public (Treasury securities owned by individuals, corporations, and foreign governments) and intragovernmental holdings (debt held by government trust funds like Social Security). The debt level is influenced by annual budget deficits, economic conditions, and interest rates. A growing debt can lead to higher interest payments and potentially crowd out other government spending. The debt-to-GDP ratio is a key metric for assessing the sustainability of government finances.",
-      "newMonth": true,
+      "newMonth": false,
       "releaseTimeISO": "2026-10-15T16:00:00Z",
       "releaseTimeZone": "America/New_York"
     },
@@ -1794,7 +1794,7 @@
       "explanation": "The Manheim Used Vehicle Value Index tracks used vehicle prices at wholesale auctions, providing insight into used car market trends. The index is adjusted for seasonality, mileage, and vehicle mix, with a base of 100 in 1997. Rising values indicate strong demand or limited supply in the used vehicle market, while declining values suggest softening demand. The index is closely watched as used car prices significantly impact inflation measures and consumer spending. The index includes all major vehicle manufacturers and segments, making it a comprehensive measure of the used vehicle market's health.",
       "releaseTimeISO": "2026-12-11T19:05:10Z",
       "releaseTimeZone": "America/New_York",
-      "newMonth": true
+      "newMonth": false
     },
     {
       "id": "personal-consumption-expenditures",
@@ -2621,7 +2621,7 @@
       "url": "https://newsroom.transunion.com/q3-2026-ciir/",
       "change": "",
       "explanation": "The average credit card balance per consumer carrying a balance, as reported quarterly by TransUnion's Credit Industry Insights Report (CIIR). The Q3 2026 report showed the average balance rose to $6,678, up 1.0% quarter-over-quarter from $6,610 in Q2 2026 and up 2.4% year-over-year from $6,523 in Q3 2025. This metric reflects the typical debt burden among consumers who carry a credit card balance, and tends to rise during holiday spending periods (Q4) and fall during tax refund season (Q1). Rising balances combined with elevated interest rates (averaging above 22% APR) increase the monthly cost of carrying debt.",
-      "newMonth": true,
+      "newMonth": false,
       "quarterly_levels": true,
       "releaseTimeISO": "2026-11-04T12:00:00Z",
       "releaseTimeZone": "America/Chicago",

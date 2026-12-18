@@ -28,7 +28,11 @@ def main() -> int:
         return 1
 
     now = datetime.now(timezone.utc)
-    set_monthly_value(indicator, now.year, now.strftime("%B").lower(), val)
+    changed = set_monthly_value(indicator, now.year, now.strftime("%B").lower(), val)
+    if not changed:
+        print("crack spread unchanged; skipping write")
+        return 0
+
     indicator["lastUpdated"] = now.strftime("%Y-%m-%dT%H:00:00Z")
     indicator["explanation"] = (
         indicator["explanation"].split("Current Gulf Coast")[0]

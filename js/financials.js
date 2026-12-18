@@ -1172,12 +1172,16 @@ function setActiveFilter(category, preserveIndicator = false) {
 
 const _scriptLoads = {};
 function loadScriptOnce(src) {
-    if (_scriptLoads[src]) return _scriptLoads[src];
-    if (document.querySelector(`script[src="${src}"]`)) {
-        _scriptLoads[src] = Promise.resolve();
-        return _scriptLoads[src];
+    const absoluteSrc = new URL(src, document.baseURI).href;
+    if (_scriptLoads[absoluteSrc]) return _scriptLoads[absoluteSrc];
+    const alreadyLoaded = Array.from(document.scripts).some(
+        script => script.src && new URL(script.src, document.baseURI).href === absoluteSrc
+    );
+    if (alreadyLoaded) {
+        _scriptLoads[absoluteSrc] = Promise.resolve();
+        return _scriptLoads[absoluteSrc];
     }
-    _scriptLoads[src] = new Promise((resolve, reject) => {
+    _scriptLoads[absoluteSrc] = new Promise((resolve, reject) => {
         const script = document.createElement('script');
         script.src = src;
         script.defer = true;
@@ -1185,7 +1189,7 @@ function loadScriptOnce(src) {
         script.onerror = () => reject(new Error(`Failed to load ${src}`));
         document.head.appendChild(script);
     });
-    return _scriptLoads[src];
+    return _scriptLoads[absoluteSrc];
 }
 
 function setupLazySectionLoad(sectionId, loader) {

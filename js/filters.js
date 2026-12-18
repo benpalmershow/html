@@ -112,6 +112,11 @@ const createFilterBtn = (id, icon, text, isLatest = false) => {
         frag.appendChild(createFilterBtn(category, getCategoryIcon(category), category));
       });
 
+      // Earnings data lazy-loads on selection, so its button must exist
+      // before the category is present in the data.
+      if (!categories.includes('Earnings')) {
+        frag.appendChild(createFilterBtn('Earnings', getCategoryIcon('Earnings'), 'Earnings'));
+      }
       frag.appendChild(createFilterBtn('13F Holdings', getCategoryIcon('13F Holdings'), '13F Holdings'));
       frag.appendChild(createFilterBtn('Elections', getCategoryIcon('Elections'), 'Elections'));
       buttonsContainer.appendChild(frag);

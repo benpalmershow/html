@@ -9,8 +9,8 @@
   <meta name="color-scheme" content="light dark">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <!-- Load services and HtmlUtils first - required for data fetching and component loading -->
-  <script src="/js/services.js" defer></script>
-  <script src="/js/html-utils.js" defer></script>
+  <script src="/js/services.js?v=20261218" defer></script>
+  <script src="/js/html-utils.js?v=20261218" defer></script>
 
   <!-- Common Meta Tags Component -->
   <script>
@@ -70,7 +70,7 @@
    <link href="/css/fonts.css?v=20261013" rel="stylesheet">
 
   <!-- Preload critical scripts -->
-  <link rel="preload" href="/js/media.js" as="script">
+  <link rel="preload" href="/js/media.js?v=20261218" as="script">
 
   <!-- Apply theme before first paint to avoid flash -->
   <script>
@@ -110,7 +110,7 @@
   <title>Media - Howdy, Stranger</title>
 
   <!-- Analytics -->
-  <script src="/js/analytics.js" defer></script>
+  <script src="/js/analytics.js?v=20261218" defer></script>
 
 
 
@@ -197,7 +197,7 @@
 </head>
 <body>
   <a href="#main-content" class="skip-to-content">Skip to content</a>
-  <script src="/js/dark-mode-toggle.js" defer></script>
+  <script src="/js/dark-mode-toggle.js?v=20261218" defer></script>
 
 
   <header class="page-header" role="banner">
@@ -271,12 +271,12 @@
   </script>
 
 <!-- Load scripts - nav and socials defer but load quickly for header/footer -->
-   <script src="/js/media.js" defer></script>
-   <script src="/js/footer-reveal.js" defer></script>
-   <script src="/js/register-sw.js" defer></script>
+   <script src="/js/media.js?v=20261218" defer></script>
+   <script src="/js/footer-reveal.js?v=20261218" defer></script>
+   <script src="/js/register-sw.js?v=20261218" defer></script>
 
    <!-- Load Lucide icons on-demand after page load -->
-   <script src="/js/lucide-loader.js" defer></script>
+   <script src="/js/lucide-loader.js?v=20261218" defer></script>
  
 
    <!-- Back to top button -->
@@ -284,7 +284,7 @@
     (function() {
       function loadBackToTop() {
         var s = document.createElement('script');
-        s.src = 'js/back-to-top.js';
+        s.src = 'js/back-to-top.js?v=20261218';
         s.dataset.threshold = '300';
         s.dataset.duration = '400';
         s.dataset.label = 'Back to top';

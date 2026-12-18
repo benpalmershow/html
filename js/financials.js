@@ -47,6 +47,7 @@ const DashboardState = (function () {
     let financialData = null;
     let fecData = null;
     let has13FLoaded = false;
+    let earningsMerged = false;
 
     return {
         getData: () => financialData,
@@ -54,7 +55,9 @@ const DashboardState = (function () {
         getFECData: () => fecData,
         setFECData: (data) => { fecData = data; },
         is13FLoaded: () => has13FLoaded,
-        mark13FLoaded: () => { has13FLoaded = true; }
+        mark13FLoaded: () => { has13FLoaded = true; },
+        isEarningsMerged: () => earningsMerged,
+        markEarningsMerged: () => { earningsMerged = true; }
     };
 })();
 
@@ -353,6 +356,38 @@ function renderDashboard(filterCategory = 'all', sortByLatest = false, forceLate
 function _renderDashboardImpl(filterCategory = 'all', sortByLatest = false, forceLatestSort = true) {
     const financialData = DashboardState.getData();
     const indicatorContainer = document.getElementById('indicator-categories');
+
+    // 13F Holdings is heavy (~29 KB JS + JSON); only fetch it when its
+    // category is actually selected, then re-render once loaded.
+    if (filterCategory === '13F Holdings'
+        && typeof ensureLoad13F === 'function'
+        && !DashboardState.is13FLoaded()) {
+        indicatorContainer.innerHTML = '<div class="category"><p class="dashboard-loading">Loading 13F holdings&hellip;</p></div>';
+        ensureLoad13F().then(() => {
+            if ((document.getElementById('categories')?.dataset.filter || '') === '13F Holdings') {
+                renderDashboard('13F Holdings', false);
+            }
+        });
+        return;
+    }
+
+    // Earnings (~341 KB JSON + 73 KB JS + 37 KB CSS) is likewise deferred
+    // until its filter is selected. _earningsLoadState prevents a re-render
+    // loop when the source data is empty.
+    if (filterCategory === 'Earnings' && !DashboardState.isEarningsMerged() && _earningsLoadState !== 'done') {
+        const load = ensureLoadEarnings();
+        if (load) {
+            indicatorContainer.innerHTML = '<div class="category"><p class="dashboard-loading">Loading earnings&hellip;</p></div>';
+            load.then(() => {
+                if ((document.getElementById('categories')?.dataset.filter || '') === 'Earnings') {
+                    renderDashboard('Earnings', false);
+                }
+            });
+        } else {
+            indicatorContainer.innerHTML = '<div class="category"><p class="dashboard-loading">Loading earnings&hellip;</p></div>';
+        }
+        return;
+    }
 
     let categories = [...new Set(financialData.indices.map(item => item.category))];
 
@@ -684,10 +719,17 @@ async function mergeEarningsData(data) {
         data.indices = (data.indices || []).filter(item => item.category !== 'Earnings');
         if (earningsIndicators.length > 0) {
             try {
+                if (!document.querySelector('link[href*="earnings-cards.css"]')) {
+                    const css = document.createElement('link');
+                    css.rel = 'stylesheet';
+                    css.href = 'css/components/earnings-cards.css?v=20261209o';
+                    document.head.appendChild(css);
+                }
                 await loadScriptOnce('js/earnings-cards.js?v=20261215');
             } catch (err) {
                 console.error('Failed to load earnings cards script:', err);
             }
+            DashboardState.markEarningsMerged();
         }
         data.indices.push(...earningsIndicators);
         return earningsIndicators.length > 0;
@@ -736,13 +778,8 @@ async function fetchFinancialData() {
         } catch (e) {
             console.error('Could not load FEC data:', e);
         }
-        try {
-            await loadScriptOnce('js/13f-holdings.js?v=20261217');
-            if (typeof load13FData === 'function') await load13FData();
-            DashboardState.mark13FLoaded();
-        } catch (e) {
-            console.error('Could not load 13F data:', e);
-        }
+        // 13F Holdings is lazy-loaded on demand: renderDashboard triggers
+        // ensureLoad13F() when its filter/category is selected.
 
         initializeDashboard();
 
@@ -764,31 +801,14 @@ async function fetchFinancialData() {
             }
         };
 
-        const loadEarningsLater = async () => {
-            const added = await mergeEarningsData(data);
-            if (!added) return;
-            DashboardState.setData(data);
-            if (typeof setupFilters === 'function') setupFilters(data);
-            const active = (document.getElementById('categories')?.dataset.filter || 'latest');
-            if (active === 'Earnings') {
-                renderDashboard('Earnings', false);
-                applyInitialSort();
-                setupChartIconHandlers(SELECTORS, DATA_ATTRS);
-                setupCategoryFilterHandlers(SELECTORS);
-                setupExpandHandlers(SELECTORS);
-                setupInfoHandlers(SELECTORS);
-                setupCategorySortHandlers();
-                makeCardsFocusable(document.getElementById('indicator-categories'));
-            }
-        };
-
         const schedule = (fn, timeout) => {
             if ('requestIdleCallback' in window) requestIdleCallback(() => { fn(); }, { timeout });
             else setTimeout(fn, timeout);
         };
 
+        // Earnings is lazy-loaded on demand: renderDashboard triggers
+        // ensureLoadEarnings() when its filter is selected.
         if (!wantsPredictions) schedule(loadPredLater, 2000);
-        if (!wantsEarnings) schedule(loadEarningsLater, 3000);
     } catch (error) {
         console.error('Could not load financial data:', error);
         document.getElementById('categories').innerHTML =
@@ -1219,12 +1239,41 @@ async function ensureLoad13F() {
     }
     DashboardState.mark13FLoaded();
     try {
+        if (!document.querySelector('link[href*="13f-holdings.css"]')) {
+            const css = document.createElement('link');
+            css.rel = 'stylesheet';
+            css.href = 'css/components/13f-holdings.css?v=20261208';
+            document.head.appendChild(css);
+        }
         await loadScriptOnce('js/13f-holdings.js?v=20261217');
     } catch (err) {
         console.error(err);
         return;
     }
-    if (typeof load13FData === 'function') load13FData();
+    if (typeof load13FData === 'function') await load13FData();
+}
+
+/* =========================================
+   Earnings Lazy Loading (SRP)
+   earnings.json is ~341 KB; only fetch/merge it
+   when the Earnings filter is selected.
+   ========================================= */
+
+let _earningsLoadState = 'idle'; // idle | loading | done
+function ensureLoadEarnings() {
+    if (_earningsLoadState !== 'idle') return null;
+    const data = DashboardState.getData();
+    if (!data) { _earningsLoadState = 'done'; return null; }
+    _earningsLoadState = 'loading';
+    return mergeEarningsData(data)
+        .then(added => {
+            if (added) {
+                DashboardState.setData(data);
+                if (typeof setupFilters === 'function') setupFilters(data);
+            }
+        })
+        .catch(err => console.error('Earnings lazy load failed:', err))
+        .then(() => { _earningsLoadState = 'done'; });
 }
 
 /* =========================================

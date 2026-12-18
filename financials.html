@@ -92,13 +92,8 @@
   <link rel="stylesheet" href="/css/nav.css?v=20261128-icons">
   <script src="/js/nav-scroll.js?v=20261204a" defer></script>
   <link rel="stylesheet" href="/css/filter-bar.css?v=20261204">
-  <link rel="stylesheet" href="/css/financials.css?v=20261218e">
-  <link rel="preload" href="/css/components/13f-holdings.css?v=20261208" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <link rel="preload" href="/css/components/earnings-cards.css?v=20261209o" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript>
-    <link rel="stylesheet" href="/css/components/13f-holdings.css?v=20261208">
-    <link rel="stylesheet" href="/css/components/earnings-cards.css?v=20261209o">
-  </noscript>
+  <link rel="stylesheet" href="/css/financials.css?v=20261218f">
+  <!-- earnings-cards.css is injected on demand by mergeEarningsData (Earnings filter) -->
   <!-- Force a style resolution so the @view-transition opt-in is set before first paint (avoids aborted-transition console errors) -->
   <script>getComputedStyle(document.documentElement).color</script>
   
@@ -124,7 +119,7 @@
   <a href="#main-content" class="skip-to-content">Skip to content</a>
   
   <!-- Dark Mode Toggle -->
-  <script src="/js/dark-mode-toggle.js" defer></script>
+  <script src="/js/dark-mode-toggle.js?v=20261218" defer></script>
 
    <header class="page-header" role="banner">
       <a href="/index.html" class="header-home" aria-label="Howdy, Stranger home">
@@ -226,7 +221,7 @@
     (function() {
       function loadAnalytics() {
         var s = document.createElement('script');
-        s.src = 'js/analytics.js';
+        s.src = 'js/analytics.js?v=20261218';
         s.defer = true;
         document.head.appendChild(s);
       }
@@ -252,10 +247,10 @@
   <script src="/js/utils.js?v=20260816" defer></script>
   <script src="/js/color-scales.js?v=20261208a" defer></script>
   <script src="/js/indicators.js?v=20261217" defer></script>
-  <script src="/js/filters.js?v=20261217" defer></script>
-  <script src="/js/financials.js?v=20261217" defer></script>
-  <script src="/js/footer-reveal.js" defer></script>
-  <script src="/js/register-sw.js" defer></script>
+  <script src="/js/filters.js?v=20261218" defer></script>
+  <script src="/js/financials.js?v=20261218b" defer></script>
+  <script src="/js/footer-reveal.js?v=20261218" defer></script>
+  <script src="/js/register-sw.js?v=20261218" defer></script>
 
   <!-- Non-critical scripts loaded after idle to reduce TBT -->
   <script>

@@ -322,7 +322,7 @@
 .new-badge, .week-badge { background: color-mix(in srgb, var(--color-secondary), #000 40%); }
 .latest-month-badge { background: color-mix(in srgb, var(--color-primary), #000 20%); }
 
-.badge-link { cursor: pointer; text-decoration: none; color: inherit; }
+.badge-link { cursor: pointer; text-decoration: none; color: #fff; }
 .badge-link:hover { opacity: 0.85; }
 
 .indicator-actions { display: flex; gap: 4px; flex-shrink: 0; }

@@ -12,7 +12,7 @@
   body {
     min-height: 100vh;
     margin: 0;
-    padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+    padding: 0 0 env(safe-area-inset-bottom);
     display: flex;
     flex-direction: column;
     font: var(--type-base)/1.6 var(--font-body);
@@ -90,7 +90,7 @@ input:focus:not(:focus-visible) {
 
 .skip-to-content:focus,
 .skip-to-content:focus-visible {
-  top: 0;
+  top: env(safe-area-inset-top, 0px);
   left: 50%;
   transform: translateX(-50%);
 }
@@ -117,7 +117,7 @@ input:focus:not(:focus-visible) {
 
 .error-toast {
   position: fixed;
-  inset-block-start: 20px;
+  inset-block-start: calc(20px + env(safe-area-inset-top, 0px));
   inset-inline-end: 20px;
   z-index: 1000;
   max-inline-size: 300px;

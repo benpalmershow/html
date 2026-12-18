@@ -20,6 +20,7 @@
   position: sticky;
   inset-block-start: 0;
   z-index: 5001;
+  padding-top: env(safe-area-inset-top, 0px);
   background: rgba(var(--bg-primary-rgb), 0.92);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);

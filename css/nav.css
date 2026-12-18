@@ -21,7 +21,7 @@
   background: var(--bg-primary);
   background: color-mix(in srgb, var(--bg-primary) 90%, transparent);
   padding-inline: clamp(0.75rem, 2vw, 1.25rem);
-  padding-top: clamp(0.5rem, 1.5vw, 0.75rem);
+  padding-top: calc(clamp(0.5rem, 1.5vw, 0.75rem) + env(safe-area-inset-top, 0px));
   padding-bottom: clamp(0.5rem, 1.5vw, 0.75rem);
   max-width: 100%;
   overflow-anchor: none;

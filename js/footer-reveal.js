@@ -4,11 +4,6 @@
 (function () {
   var footers = document.querySelectorAll('#social-footer, .one-pager-footer');
   if (!footers.length) return;
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduced) {
-    footers.forEach(function (f) { f.classList.remove('is-hidden'); });
-    return;
-  }
   var lastY = window.scrollY;
   var pending = 0;
   var ticking = false;

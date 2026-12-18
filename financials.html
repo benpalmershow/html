@@ -86,13 +86,23 @@
     })();
   </script>
 
-  <!-- Critical CSS - loaded synchronously for first paint -->
+  <!-- Critical CSS - loaded synchronously for first paint.
+       scripts/inline-critical-css.js replaces these links with a single
+       inline <style> block at build time (see vercel.json buildCommand). -->
+  <!--INLINE_CRITICAL_CSS-->
   <link rel="stylesheet" href="/css/theme.css?v=20261208">
   <link rel="stylesheet" href="/css/body.css?v=20261218b">
   <link rel="stylesheet" href="/css/nav.css?v=20261218">
-  <script src="/js/nav-scroll.js?v=20261204a" defer></script>
   <link rel="stylesheet" href="/css/filter-bar.css?v=20261218">
-  <link rel="stylesheet" href="/css/financials.css?v=20261218g">
+  <link rel="stylesheet" href="/css/financials-critical.css?v=20261218">
+  <!--/INLINE_CRITICAL_CSS-->
+  <script src="/js/nav-scroll.js?v=20261204a" defer></script>
+  <!-- financials.css is deferred: card styles are only needed once the
+       dashboard data renders, so it swaps in after first paint. -->
+  <link rel="preload" href="/css/financials.css?v=20261218h" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript>
+    <link rel="stylesheet" href="/css/financials.css?v=20261218h">
+  </noscript>
   <!-- earnings-cards.css is injected on demand by mergeEarningsData (Earnings filter) -->
   <!-- Force a style resolution so the @view-transition opt-in is set before first paint (avoids aborted-transition console errors) -->
   <script>getComputedStyle(document.documentElement).color</script>
@@ -165,6 +175,20 @@
          <div class="categories" id="categories">
            <!-- Indicator categories rendered here by renderDashboard -->
            <div id="indicator-categories" class="dashboard-loading">
+             <!-- Static first-paint shell: gives LCP a real text element before
+                  JS runs. renderDashboard replaces this container's innerHTML
+                  wholesale, and the header markup matches the JS output exactly
+                  so the swap causes no layout shift. -->
+             <div class="category">
+               <h2 class="category-title">
+                 <span class="category-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></span>
+                 <button type="button" class="category-name latest-updates-sort-btn" title="Sort by last updated">Latest Updates</button>
+               </h2>
+               <div class="indicators-grid dashboard-loading-grid">
+                 <div class="skeleton-card dashboard-loading-card"></div>
+                 <div class="skeleton-card dashboard-loading-card"></div>
+               </div>
+             </div>
              <div class="category skeleton-category dashboard-loading-category">
                <div class="skeleton-line long dashboard-loading-line"></div>
                <div class="indicators-grid dashboard-loading-grid">
@@ -247,12 +271,12 @@
 
   <!-- Critical Financials Module Scripts (loaded in dependency order) -->
   <script src="/js/services.js?v=20261208" defer></script>
-  <script src="/js/html-utils.js?v=20261019" defer></script>
+  <script src="/js/html-utils.js?v=20261218d" defer></script>
   <script src="/js/utils.js?v=20260816" defer></script>
   <script src="/js/color-scales.js?v=20261208a" defer></script>
-  <script src="/js/indicators.js?v=20261217" defer></script>
-  <script src="/js/filters.js?v=20261218" defer></script>
-  <script src="/js/financials.js?v=20261218c" defer></script>
+  <script src="/js/indicators.js?v=20261218d" defer></script>
+  <script src="/js/filters.js?v=20261218d" defer></script>
+  <script src="/js/financials.js?v=20261218d" defer></script>
   <script src="/js/footer-reveal.js?v=20261218b" defer></script>
   <script src="/js/register-sw.js?v=20261218" defer></script>
 

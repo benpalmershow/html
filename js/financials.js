@@ -357,6 +357,10 @@ function _renderDashboardImpl(filterCategory = 'all', sortByLatest = false, forc
     const financialData = DashboardState.getData();
     const indicatorContainer = document.getElementById('indicator-categories');
 
+    // Cards re-created by this render register fresh lazy-history entries;
+    // drop tokens belonging to cards that are about to be replaced.
+    if (typeof resetPendingIndicatorHistory === 'function') resetPendingIndicatorHistory();
+
     // 13F Holdings is heavy (~29 KB JS + JSON); only fetch it when its
     // category is actually selected, then re-render once loaded.
     if (filterCategory === '13F Holdings'
@@ -760,6 +764,13 @@ async function fetchFinancialData() {
         const wantsEarnings = initialFilter === 'Earnings';
         const wantsPredictions = initialFilter === 'Sports' || initialFilter === 'Prediction Markets';
 
+        // Kick off the Elections (FEC) fetch in parallel with the main data
+        // fetch so its latency overlaps instead of adding a serial round trip
+        // before the dashboard's first render.
+        const fecPromise = loadScriptOnce('js/fec-data.js?v=20261019')
+            .then(() => Services.dataService.fetchJSON('json/fec-data.json').catch(() => null))
+            .catch(() => null);
+
         const data = await Services.dataService.fetchJSON('json/financials-data.json');
         if (wantsPredictions) {
             await mergePredictionMarkets(data);
@@ -772,8 +783,7 @@ async function fetchFinancialData() {
         // Load Elections (FEC) and 13F Holdings data so they render as standard
         // dashboard categories alongside the rest of the indicators.
         try {
-            await loadScriptOnce('js/fec-data.js?v=20261019');
-            const fec = await Services.dataService.fetchJSON('json/fec-data.json').catch(() => null);
+            const fec = await fecPromise;
             if (fec) DashboardState.setFECData(fec);
         } catch (e) {
             console.error('Could not load FEC data:', e);

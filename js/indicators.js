@@ -21,6 +21,28 @@ const IndicatorRenderers = (function () {
         return dayMs;
     }
 
+    // Snapshot-history renderers format the same market dates repeatedly
+    // (daily Polymarket/Kalshi snapshots are shared across indicators), so
+    // memoize the two toLocale* calls which dominate the card render loop.
+    const snapshotLabelCache = new Map();
+    const SNAPSHOT_LABEL_CACHE_MAX = 2000;
+
+    function formatSnapshotLabel(dateKey, indicator) {
+        const hasTime = dateKey.includes('T');
+        // Parse date-only keys as local midnight so the label doesn't shift a day.
+        const d = new Date(hasTime ? dateKey : dateKey + 'T00:00:00');
+        // Date-only keys have no recorded time; fall back to the indicator's lastUpdated.
+        const timeSource = hasTime ? d : (indicator.lastUpdated ? new Date(indicator.lastUpdated) : null);
+        const cacheKey = dateKey + '|' + (timeSource ? timeSource.getTime() : '');
+        const cached = snapshotLabelCache.get(cacheKey);
+        if (cached !== undefined) return cached;
+        const label = d.toLocaleDateString('en-US', { month: 'long', day: 'numeric' }) +
+            (timeSource ? ', ' + timeSource.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) : '');
+        if (snapshotLabelCache.size >= SNAPSHOT_LABEL_CACHE_MAX) snapshotLabelCache.clear();
+        snapshotLabelCache.set(cacheKey, label);
+        return label;
+    }
+
     // The binary market helpers live in html-utils.js. Resolve them lazily so a
     // stale cached copy of that file degrades the rendering instead of throwing
     // and blanking the whole dashboard.
@@ -166,13 +188,7 @@ const IndicatorRenderers = (function () {
             return html + '</div>';
         };
 
-        const snapshotLabel = (dateKey) => {
-            const hasTime = dateKey.includes('T');
-            const d = new Date(hasTime ? dateKey : dateKey + 'T00:00:00');
-            const timeSource = hasTime ? d : (indicator.lastUpdated ? new Date(indicator.lastUpdated) : null);
-            return d.toLocaleDateString('en-US', { month: 'long', day: 'numeric' }) +
-                (timeSource ? ', ' + timeSource.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) : '');
-        };
+        const snapshotLabel = (dateKey) => formatSnapshotLabel(dateKey, indicator);
 
         let snapshots = [];
         if (indicator.probabilities && typeof indicator.probabilities === 'object') {
@@ -417,13 +433,7 @@ latestDataHtml = `
         if (probabilities && typeof probabilities === 'object') {
             const sorted = Object.entries(probabilities).sort(([a], [b]) => snapshotSortTime(b, indicator) - snapshotSortTime(a, indicator));
             const buildCandidateBar = ([date, candidates], large, showLabel = true, prevCandidates = null) => {
-                const hasTime = date.includes('T');
-                // Parse date-only keys as local midnight so the label doesn't shift a day.
-                const d = new Date(hasTime ? date : date + 'T00:00:00');
-                // Date-only keys have no recorded time; fall back to the indicator's lastUpdated.
-                const timeSource = hasTime ? d : (indicator.lastUpdated ? new Date(indicator.lastUpdated) : null);
-                const dateLabel = d.toLocaleDateString('en-US', { month: 'long', day: 'numeric' }) +
-                    (timeSource ? ', ' + timeSource.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) : '');
+                const dateLabel = formatSnapshotLabel(date, indicator);
                 const entries = Object.entries(candidates).sort((a, b) => parseFloat(b[1]) - parseFloat(a[1]));
                 const fontSize = large ? '12px' : '11px', labelWidth = large ? '70px' : '90px';
                 let html = `<div class="prediction-bar-container">`;
@@ -880,6 +890,35 @@ function showsNewBadge(indicator) {
     return isIndicatorNew(indicator) && !indicator.game_time_iso;
 }
 
+/* Expanded history rows are hidden until the card is expanded, so keep the
+   generated HTML out of the initial DOM and inject it on first expand. This
+   mirrors the lazy-history pattern EarningsCards already uses and keeps the
+   first render's DOM size (and parse/layout cost) small. */
+const pendingHistoryHtml = new Map();
+let lazyHistorySeq = 0;
+
+function deferCardHistory(html) {
+    const key = 'lh' + (++lazyHistorySeq);
+    pendingHistoryHtml.set(key, html);
+    return `<div class="lazy-history" data-lazy-history="${key}"></div>`;
+}
+
+function ensureIndicatorHistory(cardEl) {
+    if (!cardEl) return;
+    const placeholder = cardEl.querySelector('.data-rows-container [data-lazy-history]');
+    if (!placeholder) return;
+    const key = placeholder.getAttribute('data-lazy-history');
+    const html = pendingHistoryHtml.get(key);
+    if (html == null) return;
+    const container = cardEl.querySelector('.data-rows-container');
+    if (container) container.innerHTML = html;
+    pendingHistoryHtml.delete(key);
+}
+
+function resetPendingIndicatorHistory() {
+    pendingHistoryHtml.clear();
+}
+
 function createIndicatorCard(indicator, MONTHS, MONTH_LABELS, DATA_ATTRS) {
     const momChange = calculateMoMChange(indicator, MONTHS);
     const yoyChange = calculateYoYChange(indicator, MONTHS);
@@ -911,7 +950,14 @@ function createIndicatorCard(indicator, MONTHS, MONTH_LABELS, DATA_ATTRS) {
         }
     }
 
-    return buildIndicatorCardHTML({ indicator, DATA_ATTRS, url, explanation, changeIndicators, latestDataHtml, historyDataHtml, hasHistory, sparklineValues, latestMonthTag });
+    // Earnings cards manage their own lazy history via EarningsCards.ensureHistory;
+    // their placeholder already carries data-lazy-history, so leave it alone.
+    const showHistoryContainer = hasHistory || indicator.category === 'Prediction Markets';
+    const embeddedHistory = (showHistoryContainer && historyDataHtml && !historyDataHtml.includes('data-lazy-history'))
+        ? deferCardHistory(historyDataHtml)
+        : historyDataHtml;
+
+    return buildIndicatorCardHTML({ indicator, DATA_ATTRS, url, explanation, changeIndicators, latestDataHtml, historyDataHtml: embeddedHistory, hasHistory, sparklineValues, latestMonthTag });
 }
 
 function collectQuarterlyPoints(indicator) {

@@ -1,5 +1,5 @@
 {
-  "buildCommand": "npm run generate:content",
+  "buildCommand": "npm run generate:content && node scripts/bake-last-updated.js && node scripts/inline-critical-css.js",
   "outputDirectory": ".",
   "redirects": [
     {
@@ -84,6 +84,15 @@
     },
     {
       "source": "/js/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/fonts/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

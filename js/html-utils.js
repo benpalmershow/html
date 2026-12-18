@@ -11,6 +11,13 @@
       .replace(/'/g, '&#39;');
   }
 
+  // The template-based fallback sanitizer runs once per rendered card on
+  // pages that re-render often (filter switches), so identical explanation
+  // strings would be re-parsed every time. Cache results; DOMPurify output
+  // is only cached implicitly by never reaching this path when it is loaded.
+  const sanitizeCache = new Map();
+  const SANITIZE_CACHE_MAX = 500;
+
   function sanitizeHtml(html, options = {}) {
     if (!html) return '';
 
@@ -22,6 +29,11 @@
 
     if (window.DOMPurify && typeof window.DOMPurify.sanitize === 'function') {
       return window.DOMPurify.sanitize(html, config);
+    }
+
+    if (!options.dompurify) {
+      const cached = sanitizeCache.get(html);
+      if (cached !== undefined) return cached;
     }
 
     const template = document.createElement('template');
@@ -44,7 +56,12 @@
       });
     });
 
-    return template.innerHTML;
+    const result = template.innerHTML;
+    if (!options.dompurify) {
+      if (sanitizeCache.size >= SANITIZE_CACHE_MAX) sanitizeCache.clear();
+      sanitizeCache.set(html, result);
+    }
+    return result;
   }
 
   function parseFrontmatter(md) {
@@ -114,7 +131,17 @@
     return category.charAt(0).toUpperCase() + category.slice(1);
   }
 
+  // Date strings repeat heavily across indicator cards (shared market
+  // snapshot dates), so memoize the locale formatting which is the expensive
+  // part of these helpers.
+  const formatDateCache = new Map();
+  const FORMAT_DATE_CACHE_MAX = 2000;
+
   function formatDate(dateString, formatType = 'full') {
+    const cacheKey = formatType + '|' + dateString;
+    const cached = formatDateCache.get(cacheKey);
+    if (cached !== undefined) return cached;
+
     let date;
     if (/^\d{4}-\d{2}-\d{2}$/.test(dateString)) {
       const [year, month, day] = dateString.split('-').map(Number);
@@ -122,23 +149,33 @@
     } else {
       date = new Date(dateString);
     }
-    if (formatType === 'short') {
-      return date.toLocaleDateString('en-US', { month: 'numeric', day: 'numeric' });
-    }
-    return date.toLocaleDateString('en-US', {
-      year: 'numeric', month: 'long', day: 'numeric',
-      hour: '2-digit', minute: '2-digit'
-    });
+    const result = formatType === 'short'
+      ? date.toLocaleDateString('en-US', { month: 'numeric', day: 'numeric' })
+      : date.toLocaleDateString('en-US', {
+          year: 'numeric', month: 'long', day: 'numeric',
+          hour: '2-digit', minute: '2-digit'
+        });
+    if (formatDateCache.size >= FORMAT_DATE_CACHE_MAX) formatDateCache.clear();
+    formatDateCache.set(cacheKey, result);
+    return result;
   }
 
   function formatDateShort(date) {
+    // The "today" branch depends on the current day, so include it in the key
+    // to keep labels correct if a tab stays open across midnight.
+    const cacheKey = date + '|' + new Date().toDateString();
+    const cached = formatDateCache.get('short|' + cacheKey);
+    if (cached !== undefined) return cached;
+
     const dateStr = date.includes('T') ? date : date + 'T00:00:00Z';
     const parsedDate = new Date(dateStr);
     const now = new Date();
-    if (parsedDate.toDateString() === now.toDateString()) {
-      return parsedDate.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'UTC' }) + ' UTC';
-    }
-    return parsedDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+    const result = parsedDate.toDateString() === now.toDateString()
+      ? parsedDate.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'UTC' }) + ' UTC'
+      : parsedDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+    if (formatDateCache.size >= FORMAT_DATE_CACHE_MAX) formatDateCache.clear();
+    formatDateCache.set('short|' + cacheKey, result);
+    return result;
   }
 
   function formatTimeAgoCompact(dateString) {

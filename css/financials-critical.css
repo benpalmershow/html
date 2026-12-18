@@ -1,0 +1,214 @@
+/* Critical CSS for financials.html first paint: header-adjacent layout,
+   skeleton loading state, and filter-bar skeleton buttons. The remainder of
+   financials.css loads deferred (preload + rel swap) since card styles are
+   only needed once the dashboard data renders. */
+
+.last-updated { font-size: 0.72rem; font-family: var(--font-mono); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); text-align: center; margin: 2px 0 0; min-height: 1.25rem; line-height: 1.25; }
+
+.data-rows-container { max-height: 0; overflow: clip; interpolate-size: allow-keywords; transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+
+.categories { display: grid; grid-template-columns: minmax(0, 1fr); gap: 15px; content-visibility: auto; contain-intrinsic-size: auto 1200px; scrollbar-gutter: stable; }
+
+.content { min-height: 80dvh; }
+
+.category { --category-accent: var(--logo-teal); background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--card-radius); padding: 1rem clamp(1rem, 2vw, 1.3rem) 1.1rem; box-shadow: none; word-break: break-word; contain: layout style paint; container: category / inline-size; content-visibility: auto; contain-intrinsic-size: auto 400px; }
+
+.category:hover { border-color: color-mix(in srgb, var(--accent-primary) 35%, var(--border-color)); }
+
+.category-title { font-size: clamp(1.15rem, 3vw, 1.5rem); color: var(--category-accent); margin-top: 0; margin-bottom: 0.8rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.7rem; display: flex; align-items: center; gap: 10px }
+
+.category-icon { display: inline-flex; align-items: center; justify-content: center; width: 1.5em; height: 1.5em; color: var(--category-accent); transition: transform var(--transition-base), color var(--transition-base); }
+
+.category:hover .category-icon { color: var(--logo-teal); }
+
+.category-icon i { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center }
+
+.category-name { position: relative; top: 1px }
+
+/* Make category titles behave like clickable reset buttons while
+   keeping the existing title look. */
+.category-name.category-sort-btn,
+.category-name.latest-updates-sort-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    text-align: left;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    display: inline;
+}
+
+.category-name.category-sort-btn:hover,
+.category-name.category-sort-btn:focus-visible,
+.category-name.latest-updates-sort-btn:hover,
+.category-name.latest-updates-sort-btn:focus-visible {
+    color: var(--logo-orange);
+    outline: none;
+}
+
+.category-name.category-sort-btn:active,
+.category-name.latest-updates-sort-btn:active {
+    color: var(--logo-orange);
+}
+
+/* Active state mirrors the filter bar so the category title reflects which
+   section is currently shown. */
+.category-name.category-sort-btn.active,
+.category-name.latest-updates-sort-btn.active {
+    color: var(--logo-teal);
+    font-weight: 700;
+}
+
+.indicators-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    gap: 1rem;
+    align-items: start;
+    align-content: start;
+    overflow-x: auto;
+    scrollbar-gutter: stable;
+    padding-bottom: 4px;
+    content-visibility: auto;
+    contain-intrinsic-size: auto 400px;
+    width: 100%;
+    max-width: 100%;
+}
+
+/* Skeleton loading cards */
+.skeleton-card {
+  border-radius: var(--card-radius);
+  border: 1px solid var(--border-color);
+  background: linear-gradient(135deg, var(--bg-secondary) 0%, rgba(255,255,255,0.04) 100%);
+  overflow: clip;
+  position: relative;
+  content-visibility: auto;
+  contain-intrinsic-size: 220px 160px;
+}
+
+.skeleton-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.08),
+    transparent
+  );
+  transform: translateX(-100%);
+  animation: skeleton-card-shimmer 1.5s infinite;
+}
+
+@keyframes skeleton-card-shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.skeleton-line {
+  height: 14px;
+  border-radius: 4px;
+  background: linear-gradient(90deg,
+    rgba(255,255,255,0.04) 0%,
+    rgba(255,255,255,0.12) 40%,
+    rgba(255,255,255,0.04) 80%
+  );
+  background-size: 200% 100%;
+  margin-bottom: 10px;
+  animation: skeleton-line-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes skeleton-line-pulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+.skeleton-line.short { width: 65%; }
+.skeleton-line.medium { width: 85%; }
+.skeleton-line.long { width: 95%; }
+.skeleton-line.tiny { height: 10px; width: 40%; margin-top: 12px; }
+
+.skeleton-category {
+  background: rgba(var(--bg-secondary-rgb), 0.4);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1px solid rgba(var(--border-color-rgb), 0.4);
+  animation: skeleton-fade-in 0.3s ease-out;
+}
+
+@keyframes skeleton-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.dashboard-loading {
+  contain: layout;
+  min-height: 600px;
+}
+
+.dashboard-loading .category,
+.dashboard-loading-category {
+  min-height: 200px;
+}
+
+.dashboard-loading-line {
+  height: 22px;
+  margin-bottom: 12px;
+}
+
+.dashboard-loading-grid {
+  min-height: 180px;
+}
+
+.dashboard-loading-card {
+  height: 160px;
+}
+
+.dashboard-noscript {
+  padding: 2rem;
+  text-align: center;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--card-radius);
+}
+
+.dashboard-noscript h2 {
+  margin: 0 0 12px;
+  color: var(--logo-teal);
+}
+
+.dashboard-noscript p {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.skeleton-filter-btn {
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+}
+
+.skeleton-filter-xs { width: 42px; }
+.skeleton-filter-lg { width: 90px; }
+.skeleton-filter-xl { width: 110px; }
+.skeleton-filter-60 { width: 60px; }
+.skeleton-filter-70 { width: 70px; }
+
+/* Filter bar: full-bleed width, flush edges (matches journal filter bar) */
+.filter-bar {
+    width: 100vw;
+    max-width: none;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+    padding-left: var(--content-padding);
+    padding-right: var(--content-padding);
+}

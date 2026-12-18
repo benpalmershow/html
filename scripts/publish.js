@@ -224,10 +224,11 @@ function main() {
     console.log(`Synced markdown tags into ${synced.updated} journal entries.`);
   }
 
-  if (!noRss && filePath) {
-    console.log('\nExporting articles and generating RSS...');
-    runCommand('npm run generate:content');
-  }
+  // Always regenerate indexes, RSS, and sitemaps before publishing so that
+  // frontmatter tag changes in article/*.md are reflected in json/journal.json,
+  // json/article-index.json, and the feeds — regardless of entry type or flags.
+  console.log('\nExporting articles and generating RSS...');
+  runCommand('npm run generate:content');
 
   if (!noValidate) {
     console.log('\nRunning validation...');

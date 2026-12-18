@@ -202,6 +202,7 @@
             });
             btn.classList.add('active');
             btn.setAttribute('aria-pressed', 'true');
+            btn.scrollIntoView({ inline: 'nearest', block: 'nearest' });
 
             currentMediaType = btn.dataset.type;
             filterAndSortMedia();
@@ -285,6 +286,7 @@
                 });
                 activeBtn.classList.add('active');
                 activeBtn.setAttribute('aria-pressed', 'true');
+                activeBtn.scrollIntoView({ inline: 'nearest', block: 'nearest' });
             }
         }
 

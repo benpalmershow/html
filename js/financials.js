@@ -1179,6 +1179,11 @@ function setActiveFilter(category, preserveIndicator = false) {
         btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
     });
 
+    const activeBtn = document.querySelector('.filter-btn.active');
+    if (activeBtn) {
+        activeBtn.scrollIntoView({ inline: 'nearest', block: 'nearest' });
+    }
+
     if (typeof syncCategoryTitleActive === 'function') syncCategoryTitleActive(category);
 
     if (typeof syncFilterToURL === 'function') syncFilterToURL(category, category === 'latest', preserveIndicator);

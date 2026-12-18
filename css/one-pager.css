@@ -785,7 +785,7 @@
   z-index: 100;
   margin-top: 0;
   border-radius: 0;
-  padding: 0.35rem 1rem calc(0.35rem + env(safe-area-inset-bottom));
+  padding: 0.35rem 1rem;
   background: color-mix(in srgb, var(--bg-primary) 82%, transparent);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
@@ -844,6 +844,21 @@
 
 body:has(.one-pager-footer) {
   padding-bottom: calc(3rem + env(safe-area-inset-bottom));
+}
+
+/* Keep the bar clear of the iOS home indicator and meet touch-target size on coarse pointers */
+@media (pointer: coarse) {
+  .one-pager-footer {
+    padding-bottom: 0.7rem;
+  }
+  .footer-social-list .header-social-item {
+    min-height: 44px;
+  }
+}
+
+/* Keep focused/anchored content clear of the fixed bar */
+html {
+  scroll-padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
 }
 
 @media (max-width: 800px) {

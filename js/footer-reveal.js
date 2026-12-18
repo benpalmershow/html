@@ -10,14 +10,16 @@
     return;
   }
   var lastY = window.scrollY;
+  var pending = 0;
   var ticking = false;
   function update() {
     ticking = false;
     var y = window.scrollY;
-    var delta = y - lastY;
+    pending += y - lastY;
     lastY = y;
-    if (Math.abs(delta) <= 3) return;
-    var hidden = delta > 0 && y > 24;
+    if (Math.abs(pending) < 24) return;
+    var hidden = pending > 0 && y > 24;
+    pending = 0;
     footers.forEach(function (footer) {
       if (hidden) footer.classList.add('is-hidden');
       else footer.classList.remove('is-hidden');

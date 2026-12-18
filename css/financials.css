@@ -319,8 +319,8 @@
     border-radius: 2px;
     line-height: 1.1;
 }
-.new-badge, .week-badge { background: var(--color-secondary); }
-.latest-month-badge { background: color-mix(in oklab, var(--color-primary), white 30%); }
+.new-badge, .week-badge { background: color-mix(in srgb, var(--color-secondary), #000 40%); }
+.latest-month-badge { background: color-mix(in srgb, var(--color-primary), #000 20%); }
 
 .badge-link { cursor: pointer; text-decoration: none; color: inherit; }
 .badge-link:hover { opacity: 0.85; }

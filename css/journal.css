@@ -14,7 +14,7 @@
 
 @media (pointer: coarse) {
   :root {
-    --target-size: 44px;
+    --target-size: 32px;
   }
 }
 

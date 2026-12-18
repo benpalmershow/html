@@ -1133,6 +1133,68 @@ html {
   display: none;
 }
 
+/* Custom tag suggestions: a portaled popover because the filter bar clips
+   overflow, and native datalists are unreliable on mobile. */
+.tag-dropdown {
+  position: fixed;
+  z-index: 1000;
+  max-block-size: 320px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24);
+}
+
+.tag-dropdown[hidden] {
+  display: none;
+}
+
+.tag-dropdown-empty {
+  padding: 0.75rem;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.tag-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 44px;
+  padding: 0.5rem 0.65rem;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.tag-option[aria-selected="true"] {
+  background: color-mix(in oklab, var(--logo-teal) 18%, transparent);
+}
+
+@media (hover: hover) {
+  .tag-option:hover {
+    background: color-mix(in oklab, var(--logo-teal) 10%, transparent);
+  }
+}
+
+.tag-option-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tag-option-count {
+  flex-shrink: 0;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+}
+
 /* ── Image lightbox ──────────────────────────────────────── */
 .image-lightbox {
   max-inline-size: 92vw;

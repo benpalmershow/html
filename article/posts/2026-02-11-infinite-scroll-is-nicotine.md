@@ -1,7 +1,7 @@
 ---
 date: 2026-02-11T12:00:00Z
 category: 
-tags: ["corporate"]
+tags: ["corporate","screentime", "digital-life"]
 ---
 
 Infinite scroll is nicotine. Smoke at your own risk. Companies will navigate their own risk. They will pursue the vigorish from your expected reward. How to engage but not addict? How to advise but not be sycophantic?

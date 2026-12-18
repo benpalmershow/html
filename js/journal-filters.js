@@ -466,9 +466,11 @@
     }
 
     function initJournalFilters() {
+        if (window.journalFiltersInitialized) return;
+        const app = getApp();
+        if (!app) return;
+        window.journalFiltersInitialized = true;
         try {
-            const app = getApp();
-            if (!app) return;
             appReady = true;
 
             const feed = document.getElementById('feed');
@@ -484,10 +486,13 @@
             }
 
             const tagInput = document.getElementById('tagFilterInput');
-            const tagOptions = document.getElementById('journalTagOptions');
             const clearTagBtn = document.getElementById('clearTagFilter');
-            if (tagInput && tagOptions) {
+            if (tagInput) {
                 let tagPickerDirty = false;
+                let focusList = false;
+                let renderedQuery = null;
+                let visibleTags = [];
+                let highlightedIndex = -1;
                 const knownTags = new Set();
                 const tagCounts = new Map();
                 (app.getDays ? app.getDays() : []).forEach(function(day) {
@@ -501,12 +506,7 @@
                 });
                 const sortedTags = Array.from(tagCounts.entries())
                     .sort(function(a, b) { return b[1] - a[1] || a[0].localeCompare(b[0]); });
-                sortedTags.forEach(function(pair) {
-                    const opt = document.createElement('option');
-                    opt.value = pair[0];
-                    opt.label = pair[1] + (pair[1] === 1 ? ' entry' : ' entries');
-                    tagOptions.appendChild(opt);
-                });
+                const sortedTagKeys = sortedTags.map(function(pair) { return pair[0]; });
 
                 const pillRow = document.getElementById('journalFilterButtons');
                 if (pillRow) {
@@ -546,11 +546,139 @@
                     });
                 }
 
-                syncTagPickerUI = function() {
-                    if (tagPickerDirty) return;
-                    tagInput.value = currentTag ? '#' + currentTag : '';
-                    if (clearTagBtn) clearTagBtn.hidden = !currentTag;
-                };
+                const tagPicker = tagInput.closest('.tag-picker');
+                const dropdown = document.getElementById('journalTagDropdown') || document.createElement('div');
+                dropdown.id = 'journalTagDropdown';
+                dropdown.className = 'tag-dropdown';
+                dropdown.setAttribute('role', 'listbox');
+                dropdown.setAttribute('aria-label', 'Journal tags');
+                dropdown.hidden = true;
+                document.body.appendChild(dropdown);
+
+                function closeTagDropdown() {
+                    if (dropdown.hidden) return;
+                    dropdown.hidden = true;
+                    dropdown.replaceChildren();
+                    tagInput.setAttribute('aria-expanded', 'false');
+                    tagInput.removeAttribute('aria-activedescendant');
+                    window.removeEventListener('scroll', positionTagDropdown, true);
+                    window.removeEventListener('scroll', positionTagDropdown, { passive: true });
+                    document.removeEventListener('scroll', positionTagDropdown, true);
+                    window.removeEventListener('resize', positionTagDropdown);
+                    if (window.visualViewport) {
+                        window.visualViewport.removeEventListener('resize', positionTagDropdown);
+                    }
+                }
+
+                function positionTagDropdown() {
+                    if (dropdown.hidden) return;
+                    const rect = tagInput.getBoundingClientRect();
+                    const viewport = window.visualViewport;
+                    const vw = viewport ? viewport.width : window.innerWidth;
+                    const vh = viewport ? viewport.height : window.innerHeight;
+                    const margin = 8;
+                    const width = Math.min(20 * 16, Math.max(rect.width, 15 * 16), vw - margin * 2);
+                    dropdown.style.width = width + 'px';
+                    const maxHeight = Math.min(Math.round(vh * 0.5), 320);
+                    dropdown.style.maxHeight = maxHeight + 'px';
+                    let top = rect.bottom + 4;
+                    if (top + maxHeight > vh - margin) {
+                        top = Math.max(margin, rect.top - maxHeight - 4);
+                    }
+                    const left = Math.min(Math.max(margin, rect.left), vw - width - margin);
+                    dropdown.style.top = top + 'px';
+                    dropdown.style.left = left + 'px';
+                }
+
+                function openTagDropdown() {
+                    if (dropdown.hidden) {
+                        dropdown.hidden = false;
+                        tagInput.setAttribute('aria-expanded', 'true');
+                        window.addEventListener('scroll', positionTagDropdown, true);
+                        window.addEventListener('scroll', positionTagDropdown, { passive: true });
+                        document.addEventListener('scroll', positionTagDropdown, true);
+                        window.addEventListener('resize', positionTagDropdown);
+                        if (window.visualViewport) {
+                            window.visualViewport.addEventListener('resize', positionTagDropdown);
+                        }
+                    }
+                    positionTagDropdown();
+                }
+
+                function renderTagOptions(query) {
+                    const q = query.trim().replace(/^#/, '').toLowerCase();
+                    visibleTags = sortedTagKeys.filter(function(tag) { return !q || tag.indexOf(q) !== -1; });
+                    highlightedIndex = -1;
+                    renderedQuery = query;
+                    dropdown.replaceChildren();
+                    if (!visibleTags.length) {
+                        const empty = document.createElement('div');
+                        empty.className = 'tag-dropdown-empty';
+                        empty.textContent = 'No matching tags';
+                        dropdown.appendChild(empty);
+                        return;
+                    }
+                    const fragment = document.createDocumentFragment();
+                    visibleTags.forEach(function(tag, index) {
+                        const option = document.createElement('div');
+                        option.className = 'tag-option';
+                        option.id = 'journal-tag-option-' + index;
+                        option.setAttribute('role', 'option');
+                        option.setAttribute('aria-selected', 'false');
+                        option.dataset.tag = tag;
+                        const name = document.createElement('span');
+                        name.className = 'tag-option-name';
+                        name.textContent = '#' + tag;
+                        const count = document.createElement('span');
+                        count.className = 'tag-option-count';
+                        const n = tagCounts.get(tag) || 0;
+                        count.textContent = n + (n === 1 ? ' entry' : ' entries');
+                        option.append(name, count);
+                        fragment.appendChild(option);
+                    });
+                    dropdown.appendChild(fragment);
+                }
+
+                function ensureTagOptions() {
+                    const query = focusList ? '' : tagInput.value;
+                    if (renderedQuery !== query) renderTagOptions(query);
+                }
+
+                function setHighlighted(index) {
+                    if (!visibleTags.length) return;
+                    highlightedIndex = ((index % visibleTags.length) + visibleTags.length) % visibleTags.length;
+                    Array.from(dropdown.children).forEach(function(option, i) {
+                        if (i >= visibleTags.length) return;
+                        const selected = i === highlightedIndex;
+                        option.setAttribute('aria-selected', selected ? 'true' : 'false');
+                        if (selected) {
+                            tagInput.setAttribute('aria-activedescendant', option.id);
+                            const pad = 4;
+                            const optionRect = option.getBoundingClientRect();
+                            const listRect = dropdown.getBoundingClientRect();
+                            if (optionRect.top < listRect.top + pad) {
+                                dropdown.scrollTop -= (listRect.top - optionRect.top) - pad;
+                            } else if (optionRect.bottom > listRect.bottom - pad) {
+                                dropdown.scrollTop += (optionRect.bottom - listRect.bottom) + pad;
+                            }
+                        } else {
+                            option.removeAttribute('aria-selected');
+                        }
+                    });
+                }
+
+                function applyTagKey(key, blurInput) {
+                    tagPickerDirty = false;
+                    currentTag = key;
+                    currentTagKey = key;
+                    filterJournalEntries();
+                    tagInput.value = '#' + key;
+                    closeTagDropdown();
+                    if (blurInput && window.matchMedia('(pointer: coarse)').matches) {
+                        tagInput.blur();
+                    }
+                    window.scrollTo(0, 0);
+                }
 
                 function applyTagInput() {
                     tagPickerDirty = false;
@@ -559,31 +687,92 @@
                     if (!key) {
                         currentTag = null;
                         currentTagKey = '';
-                    } else if (knownTags.has(key)) {
-                        currentTag = key;
-                        currentTagKey = key;
-                    } else {
-                        syncTagPickerUI();
+                        filterJournalEntries();
+                        tagInput.value = '';
+                        closeTagDropdown();
+                        window.scrollTo(0, 0);
                         return;
                     }
-                    filterJournalEntries();
-                    tagInput.value = currentTag ? '#' + currentTag : '';
-                    window.scrollTo(0, 0);
+                    if (knownTags.has(key)) {
+                        applyTagKey(key, false);
+                    } else {
+                        syncTagPickerUI();
+                    }
                 }
+
+                syncTagPickerUI = function() {
+                    if (tagPickerDirty) return;
+                    closeTagDropdown();
+                    tagInput.value = currentTag ? '#' + currentTag : '';
+                    if (clearTagBtn) clearTagBtn.hidden = !currentTag;
+                };
+
+                function onDocumentPointerDown(event) {
+                    if (dropdown.hidden) return;
+                    if ((tagPicker && tagPicker.contains(event.target)) || dropdown.contains(event.target)) return;
+                    closeTagDropdown();
+                }
+                document.addEventListener('pointerdown', onDocumentPointerDown);
 
                 tagInput.addEventListener('input', function() {
                     tagPickerDirty = true;
+                    focusList = false;
+                    openTagDropdown();
+                    renderTagOptions(tagInput.value);
+                    tagInput.removeAttribute('aria-activedescendant');
+                });
+                tagInput.addEventListener('focus', function() {
+                    if (dropdown.hidden) {
+                        focusList = true;
+                        openTagDropdown();
+                        renderTagOptions('');
+                    }
                 });
                 tagInput.addEventListener('change', applyTagInput);
                 tagInput.addEventListener('keydown', function(e) {
                     if (e.isComposing) return;
-                    if (e.key === 'Enter') {
+                    if (e.key === 'ArrowDown') {
                         e.preventDefault();
-                        applyTagInput();
-                    } else if (e.key === 'Escape' && tagInput.value) {
-                        tagInput.value = '';
-                        applyTagInput();
+                        openTagDropdown();
+                        ensureTagOptions();
+                        if (visibleTags.length) setHighlighted(highlightedIndex < 0 ? 0 : highlightedIndex + 1);
+                    } else if (e.key === 'ArrowUp') {
+                        e.preventDefault();
+                        openTagDropdown();
+                        ensureTagOptions();
+                        if (visibleTags.length) {
+                            setHighlighted(highlightedIndex <= 0 ? visibleTags.length - 1 : highlightedIndex - 1);
+                        }
+                    } else if (e.key === 'Enter') {
+                        e.preventDefault();
+                        if (highlightedIndex >= 0 && visibleTags[highlightedIndex]) {
+                            applyTagKey(visibleTags[highlightedIndex], false);
+                        } else {
+                            applyTagInput();
+                        }
+                    } else if (e.key === 'Escape') {
+                        if (!dropdown.hidden) {
+                            e.preventDefault();
+                            closeTagDropdown();
+                        } else if (tagInput.value) {
+                            e.preventDefault();
+                            tagInput.value = '';
+                            applyTagInput();
+                        }
+                    } else if (e.key === 'Tab') {
+                        closeTagDropdown();
                     }
+                });
+                dropdown.addEventListener('pointerdown', function(e) {
+                    const option = e.target.closest('[role="option"]');
+                    if (!option) return;
+                    applyTagKey(option.dataset.tag, true);
+                });
+                dropdown.addEventListener('click', function(e) {
+                    const option = e.target.closest('[role="option"]');
+                    if (!option) return;
+                    if (dropdown.hidden && tagInput.value === '#' + option.dataset.tag) return;
+                    applyTagKey(option.dataset.tag, true);
                 });
                 if (clearTagBtn) {
                     clearTagBtn.addEventListener('click', function() {
@@ -591,6 +780,7 @@
                         currentTagKey = '';
                         filterJournalEntries();
                         window.scrollTo(0, 0);
+                        closeTagDropdown();
                         tagInput.focus();
                     });
                 }
@@ -647,6 +837,24 @@
         } catch (error) {
             console.error('Failed to initialize journal filters:', error);
         }
+    }
+
+    function bootstrapJournalFilters(attempts) {
+        attempts = attempts || 0;
+        if (window.journalFiltersInitialized) return;
+        if (window.journalApp && window.journalApp.isReady()) {
+            initJournalFilters();
+            return;
+        }
+        if (attempts >= 100) return;
+        setTimeout(function() { bootstrapJournalFilters(attempts + 1); }, 100);
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', function() { bootstrapJournalFilters(0); });
+        window.addEventListener('load', function() { bootstrapJournalFilters(0); });
+    } else {
+        bootstrapJournalFilters(0);
     }
 
     window.addEventListener('popstate', function() {

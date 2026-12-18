@@ -145,7 +145,7 @@
   <link rel="stylesheet" href="/css/nav.css?v=20261128-icons">
   <script src="/js/nav-scroll.js?v=20261204a" defer></script>
   <link rel="stylesheet" href="/css/filter-bar.css?v=20261217">
-  <link rel="stylesheet" href="/css/journal.css?v=20261217l">
+  <link rel="stylesheet" href="/css/journal.css?v=20261218m">
   <link rel="stylesheet" href="/css/article.css?v=20261128">
   <link rel="stylesheet" href="/css/components/cards.css?v=20260614">
   <link rel="stylesheet" href="/css/components/tables.css?v=20260614">
@@ -201,11 +201,13 @@
       <div class="filter-bar journal-filter-bar" role="toolbar" aria-label="Filter journal">
         <div class="filters" id="journalFilterButtons"></div>
         <div class="tag-picker">
-          <input id="tagFilterInput" class="tag-filter-input" type="text" list="journalTagOptions"
+          <input id="tagFilterInput" class="tag-filter-input" type="text"
                  placeholder="#tag" aria-label="Filter journal by tag"
+                 role="combobox" aria-expanded="false" aria-controls="journalTagDropdown"
+                 aria-autocomplete="list" aria-haspopup="listbox"
                  autocomplete="off" spellcheck="false">
           <button id="clearTagFilter" class="tag-filter-clear" type="button" aria-label="Clear tag filter" title="Clear tag filter" hidden>×</button>
-          <datalist id="journalTagOptions"></datalist>
+          <div id="journalTagDropdown" class="tag-dropdown" role="listbox" aria-label="Journal tags" hidden></div>
         </div>
       </div>
       <div id="feed" aria-busy="true">
@@ -286,7 +288,7 @@
       }
     })();
   </script>
-   <script src="/js/journal-filters.js?v=20261217k" defer></script>
+   <script src="/js/journal-filters.js?v=20261218q" defer></script>
   <script src="/js/footer-reveal.js" defer></script>
   <script src="/js/register-sw.js" defer></script>
   <script>

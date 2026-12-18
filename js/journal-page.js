@@ -119,6 +119,62 @@
         return diffDays + (diffDays === 1 ? ' day ago' : ' days ago');
       }
 
+      /* Compact relative label for narrow screens ("3d ago", "2h ago"). */
+      function shortAgo(label) {
+        if (!label) return '';
+        return String(label)
+          .replace(/\bjust now\b/i, 'now')
+          .replace(/\b(\d+) minutes? ago\b/i, '$1m ago')
+          .replace(/\b(\d+) hours? ago\b/i, '$1h ago')
+          .replace(/\b(\d+) days? ago\b/i, '$1d ago');
+      }
+
+      /* Full timestamp for tooltip + <time datetime>. */
+      function formatExactTime(dateStr, timeStr) {
+        const m = /^(\d{2})\/(\d{2})\/(\d{2})$/.exec(String(dateStr || ''));
+        if (!m) return { label: '', iso: '' };
+        const year = 2000 + Number(m[3]);
+        const month = Number(m[1]);
+        const day = Number(m[2]);
+        const d = new Date(year, month - 1, day);
+        const pad = n => String(n).padStart(2, '0');
+        const dateLabel = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        const mins = parseEntryTime(timeStr);
+        let label = dateLabel;
+        let iso = year + '-' + pad(month) + '-' + pad(day);
+        if (mins !== null) {
+          const h24 = Math.floor(mins / 60);
+          const mm = mins % 60;
+          const ampm = h24 >= 12 ? 'PM' : 'AM';
+          const h12 = h24 % 12 || 12;
+          label += ', ' + h12 + ':' + pad(mm) + ' ' + ampm;
+          iso += 'T' + pad(h24) + ':' + pad(mm);
+        }
+        return { label, iso };
+      }
+
+      /* Day-group separator label: "Today · Dec 18", "Yesterday · Dec 17", etc. */
+      function formatDayLabel(dateStr) {
+        const m = /^(\d{2})\/(\d{2})\/(\d{2})$/.exec(String(dateStr || ''));
+        if (!m) return '';
+        const year = 2000 + Number(m[3]);
+        const month = Number(m[1]);
+        const day = Number(m[2]);
+        const d = new Date(year, month - 1, day);
+        const now = new Date();
+        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const diff = Math.round((today - d) / 86400000);
+        const sameYear = d.getFullYear() === now.getFullYear();
+        const dateLabel = d.toLocaleDateString('en-US', sameYear
+          ? { month: 'short', day: 'numeric' }
+          : { month: 'short', day: 'numeric', year: 'numeric' });
+        if (diff === 0) return 'Today · ' + dateLabel;
+        if (diff === 1) return 'Yesterday · ' + dateLabel;
+        return d.toLocaleDateString('en-US', sameYear
+          ? { weekday: 'short', month: 'short', day: 'numeric' }
+          : { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+      }
+
       function computeNewEntries() {
         let lastSeen = 0;
         try { lastSeen = Number(localStorage.getItem('journal-last-seen') || 0); } catch (e) {}
@@ -296,6 +352,7 @@ footer.classList.add('has-source');
         const div = document.createElement('div');
         div.className = 'entry';
         let previewEl = null;
+        let toggleEntry = null;
         if (hasFile && entry.file.startsWith('article/')) {
           div.id = entry.file.split('/').pop().replace(/\.md$/, '');
         }
@@ -336,10 +393,26 @@ footer.classList.add('has-source');
         metaEl.className = 'entry-meta';
         const ago = timeAgo(dayDate, entry.time);
         if (ago) {
-          const agoEl = document.createElement('span');
+          const agoEl = document.createElement('time');
           agoEl.className = 'entry-time-ago';
-          agoEl.textContent = ago;
           agoEl.setAttribute('aria-label', ago);
+          const exact = formatExactTime(dayDate, entry.time);
+          if (exact.label) agoEl.title = exact.label;
+          if (exact.iso) agoEl.dateTime = exact.iso;
+          const shortText = shortAgo(ago);
+          if (shortText && shortText !== ago) {
+            const fullSpan = document.createElement('span');
+            fullSpan.className = 'entry-time-full';
+            fullSpan.textContent = ago;
+            const shortSpan = document.createElement('span');
+            shortSpan.className = 'entry-time-short';
+            shortSpan.setAttribute('aria-hidden', 'true');
+            shortSpan.textContent = shortText;
+            agoEl.appendChild(fullSpan);
+            agoEl.appendChild(shortSpan);
+          } else {
+            agoEl.textContent = ago;
+          }
           metaEl.appendChild(agoEl);
         }
         if (newEntryKeys.has(entryKey(entry))) {
@@ -440,6 +513,7 @@ footer.classList.add('has-source');
           accordionEl.addEventListener('beforematch', () => {
             toggleTrigger.setAttribute('aria-expanded', 'true');
             headEl.setAttribute('data-expanded', 'true');
+            if (previewEl) previewEl.hidden = true;
             loadContent();
           });
           headEl.addEventListener('click', event => {
@@ -460,6 +534,7 @@ footer.classList.add('has-source');
               toggle();
             }
           });
+          toggleEntry = toggle;
         }
         if (tags.length > 0) {
           const tagsEl = document.createElement('span');
@@ -492,6 +567,10 @@ footer.classList.add('has-source');
           previewEl = document.createElement('p');
           previewEl.className = 'entry-preview';
           previewEl.textContent = entry.preview;
+          if (toggleEntry) {
+            previewEl.classList.add('entry-preview-toggle');
+            previewEl.addEventListener('click', () => toggleEntry());
+          }
           div.appendChild(previewEl);
         }
 
@@ -548,6 +627,13 @@ footer.classList.add('has-source');
         }
         section.dataset.date = day.date;
         section.id = day.date;
+        const dayLabel = formatDayLabel(day.date);
+        if (dayLabel) {
+          const heading = document.createElement('h2');
+          heading.className = 'day-header';
+          heading.textContent = dayLabel;
+          section.appendChild(heading);
+        }
         (day.entries || []).forEach(entry => section.appendChild(buildEntry(entry, day.date)));
         return section;
       }

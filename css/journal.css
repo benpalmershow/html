@@ -84,6 +84,24 @@ main {
   margin-block-end: 6px;
 }
 
+/* Subtle separator label for each day group (Today · Dec 18, etc.). */
+.day-header {
+  margin: 0.85rem 0 0.1rem;
+  padding-block-start: 0.45rem;
+  color: var(--text-muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.day:first-child .day-header {
+  margin-block-start: 0.15rem;
+  padding-block-start: 0;
+}
+
 /* Defer rendering for off-screen day sections.
    `contain-intrinsic-size` is required alongside `content-visibility: auto`
    so the browser keeps a stable placeholder height and does not shift layout
@@ -108,6 +126,10 @@ main {
 /* ── Entry ───────────────────────────────────────────────── */
 .entry {
   padding-block: 4px;
+  /* 4px inset so the hover highlight has breathing room around the text
+     while the -4px margin keeps content aligned with the rest of the page. */
+  padding-inline: 4px;
+  margin-inline: -4px;
   border-bottom: 1px solid color-mix(in oklab, var(--border-color) 78%, transparent);
 }
 .entry:has(.entry-head[data-expanded="false"]) {
@@ -116,6 +138,20 @@ main {
 
 .entry:last-child {
   border-bottom: 0;
+}
+
+/* Highlight the whole expandable entry (head + preview), not just the head. */
+@media (hover: hover) {
+  .entry:has(> .entry-head.has-toggle):hover {
+    background: color-mix(in oklab, var(--logo-teal) 6%, transparent);
+    border-radius: var(--radius-sm);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .entry:has(> .entry-head.has-toggle) {
+    transition: background-color 0.15s ease;
+  }
 }
 
 .entry-head {
@@ -143,13 +179,6 @@ main {
   cursor: pointer;
 }
 
-@media (hover: hover) {
-  .entry-head.has-toggle:hover {
-    background: color-mix(in oklab, var(--logo-teal) 6%, transparent);
-    border-radius: var(--radius-sm);
-  }
-}
-
 .entry-head.has-toggle:focus-visible,
 .entry-head.has-toggle .entry-toggle-trigger:focus-visible {
   outline: 2px solid var(--accent-primary);
@@ -171,15 +200,23 @@ main {
 }
 
 .entry-title-text {
+  display: block;
   min-width: 0;
   min-inline-size: 0;
   min-block-size: 0;
-  overflow-wrap: anywhere;
+  white-space: nowrap;
+  /* Long titles fade out at the right edge (same treatment as tags) instead
+     of ending in an ellipsis. The 20px padding keeps fitting titles clear of
+     the fade zone. */
+  padding-inline-end: 20px;
   overflow: hidden;
-  text-overflow: ellipsis;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 1;
+  text-overflow: clip;
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 20px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 20px), transparent);
+}
+
+.entry-title-text:focus-visible {
+  outline-offset: -2px;
 }
 
 .entry-title a {
@@ -225,34 +262,13 @@ main {
   white-space: nowrap;
 }
 
-/* ── Entry Head Clickable Area ───────────────────────────── */
-/* Entire .entry-head is clickable for accordion entries — no separate chevron. */
-.entry-head.has-toggle {
-  cursor: pointer;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .entry-head.has-toggle {
-    transition: background-color 0.15s ease;
-  }
-}
-
-@media (hover: hover) {
-  .entry-head.has-toggle:hover {
-    background: color-mix(in oklab, var(--logo-teal) 6%, transparent);
-    border-radius: var(--radius-sm);
-  }
-}
-
-.entry-head.has-toggle:focus-visible,
-.entry-head.has-toggle .entry-toggle-trigger:focus-visible {
-  outline: 2px solid var(--accent-primary);
-  outline-offset: 4px;
-  border-radius: var(--radius-md);
+/* Compact relative time on narrow screens; full wording stays in aria-label. */
+.entry-time-short {
+  display: none;
 }
 
 /* ── Entry Preview ────────────────────────────────────────── */
-/* One-line teaser under each title so the feed is scannable without expanding. */
+/* Two-line teaser under each title so the feed is scannable without expanding. */
 .entry-preview {
   /* Align with the first tag chip under the title. */
   margin-block: 0.2rem 0.3rem;
@@ -261,6 +277,15 @@ main {
   font-size: 0.85rem;
   line-height: 1.45;
   text-wrap: pretty;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+/* Clicking the preview also expands/collapses the entry. */
+.entry-preview-toggle {
+  cursor: pointer;
 }
 
 /* ── Entry Content ───────────────────────────────────────── */
@@ -668,12 +693,16 @@ main {
   max-inline-size: calc(100% - 0.8rem);
   min-inline-size: 0;
   margin-inline-start: 0.8rem;
-  padding: 3px 4px;
+  padding: 3px 24px 3px 4px;
   overflow-x: auto;
   overflow-y: hidden;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
+  /* Right-edge fade only shows when tags overflow; at scroll end the 24px
+     padding keeps the last chip clear of the 20px fade zone. */
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 20px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 20px), transparent);
 }
 
 .entry-tags::-webkit-scrollbar {
@@ -687,6 +716,7 @@ main {
   align-items: center;
   justify-content: center;
   gap: 0.22rem;
+  min-inline-size: 0;
   min-height: 1.4rem;
   min-block-size: var(--target-size);
   white-space: nowrap;
@@ -911,6 +941,15 @@ main {
     gap: 0.5rem;
   }
 
+  /* Compact relative time ("3d ago") keeps more room for the title. */
+  .entry-time-full {
+    display: none;
+  }
+
+  .entry-time-short {
+    display: inline;
+  }
+
   /* Larger touch targets for mobile - handled by --target-size via @media (pointer: coarse) */
   .entry-tag-chip {
     min-height: 1.5rem;
@@ -1020,6 +1059,41 @@ html {
 
 .result-count[hidden] {
   display: none;
+}
+
+/* ── Journal filter bar layout ──────────────────────────── */
+/* Pills scroll horizontally on their own so the tag filter input stays pinned
+   at the right edge and visible at every viewport width. */
+.filter-bar.journal-filter-bar {
+  overflow: hidden;
+}
+
+.journal-filter-bar .filters {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 12px;
+  padding-inline: 4px 24px;
+  scrollbar-gutter: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 20px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 20px), transparent);
+}
+
+.journal-filter-bar .filters::-webkit-scrollbar {
+  display: none;
+}
+
+.journal-filter-bar .tag-picker {
+  flex: 0 0 auto;
+  margin-inline-start: auto;
+}
+
+.journal-filter-bar .tag-picker .tag-filter-input {
+  width: 8.5rem;
 }
 
 /* ── Tag picker ─────────────────────────────────────────── */

@@ -153,28 +153,6 @@
         return { label, iso };
       }
 
-      /* Day-group separator label: "Today · Dec 18", "Yesterday · Dec 17", etc. */
-      function formatDayLabel(dateStr) {
-        const m = /^(\d{2})\/(\d{2})\/(\d{2})$/.exec(String(dateStr || ''));
-        if (!m) return '';
-        const year = 2000 + Number(m[3]);
-        const month = Number(m[1]);
-        const day = Number(m[2]);
-        const d = new Date(year, month - 1, day);
-        const now = new Date();
-        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-        const diff = Math.round((today - d) / 86400000);
-        const sameYear = d.getFullYear() === now.getFullYear();
-        const dateLabel = d.toLocaleDateString('en-US', sameYear
-          ? { month: 'short', day: 'numeric' }
-          : { month: 'short', day: 'numeric', year: 'numeric' });
-        if (diff === 0) return 'Today · ' + dateLabel;
-        if (diff === 1) return 'Yesterday · ' + dateLabel;
-        return d.toLocaleDateString('en-US', sameYear
-          ? { weekday: 'short', month: 'short', day: 'numeric' }
-          : { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
-      }
-
       function computeNewEntries() {
         let lastSeen = 0;
         try { lastSeen = Number(localStorage.getItem('journal-last-seen') || 0); } catch (e) {}
@@ -627,13 +605,6 @@ footer.classList.add('has-source');
         }
         section.dataset.date = day.date;
         section.id = day.date;
-        const dayLabel = formatDayLabel(day.date);
-        if (dayLabel) {
-          const heading = document.createElement('h2');
-          heading.className = 'day-header';
-          heading.textContent = dayLabel;
-          section.appendChild(heading);
-        }
         (day.entries || []).forEach(entry => section.appendChild(buildEntry(entry, day.date)));
         return section;
       }

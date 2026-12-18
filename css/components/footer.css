@@ -21,6 +21,8 @@
   align-items: center;
   flex-wrap: wrap;
   margin-bottom: 1rem;
+  list-style: none;
+  padding: 0;
 }
 
 #social-footer .social-links a {
@@ -95,10 +97,11 @@ html.dark-mode #social-footer .social-links svg {
   bottom: 0;
   z-index: 100;
   margin-top: 0;
-  padding: 0.45rem 1rem calc(0.45rem + env(safe-area-inset-bottom));
+  padding: 0.35rem 1rem calc(0.35rem + env(safe-area-inset-bottom));
   background: color-mix(in srgb, var(--bg-primary) 82%, transparent);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
+  will-change: transform;
   transform: translateY(0);
   transition: transform 0.25s ease;
 }
@@ -139,7 +142,7 @@ html.dark-mode #social-footer .social-links svg {
 }
 
 body:has(#social-footer) {
-  padding-bottom: calc(4rem + env(safe-area-inset-bottom));
+  padding-bottom: calc(3rem + env(safe-area-inset-bottom));
 }
 
 @media (prefers-reduced-motion: reduce) {

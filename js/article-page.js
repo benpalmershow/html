@@ -111,7 +111,7 @@
           return;
         }
         tagsEl.innerHTML = record.tags.map(tag =>
-          '<a class="article-tag" href="/tag/' + encodeURIComponent(tag) + '">#' + escapeHtml(tag) + '</a>'
+          '<a class="article-tag" href="/?tag=' + encodeURIComponent(tag) + '">#' + escapeHtml(tag) + '</a>'
         ).join('');
       }
 

@@ -4,19 +4,24 @@
 (function () {
   var footers = document.querySelectorAll('#social-footer, .one-pager-footer');
   if (!footers.length) return;
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced) {
+    footers.forEach(function (f) { f.classList.remove('is-hidden'); });
+    return;
+  }
   var lastY = window.scrollY;
   var ticking = false;
   function update() {
     ticking = false;
     var y = window.scrollY;
     var delta = y - lastY;
-    if (Math.abs(delta) > 6) {
-      var hidden = delta > 0 && y > 80;
-      footers.forEach(function (footer) {
-        footer.classList.toggle('is-hidden', hidden);
-      });
-      lastY = y;
-    }
+    lastY = y;
+    if (Math.abs(delta) <= 3) return;
+    var hidden = delta > 0 && y > 24;
+    footers.forEach(function (footer) {
+      if (hidden) footer.classList.add('is-hidden');
+      else footer.classList.remove('is-hidden');
+    });
   }
   window.addEventListener('scroll', function () {
     if (!ticking) { ticking = true; requestAnimationFrame(update); }

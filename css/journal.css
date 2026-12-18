@@ -84,24 +84,6 @@ main {
   margin-block-end: 6px;
 }
 
-/* Subtle separator label for each day group (Today · Dec 18, etc.). */
-.day-header {
-  margin: 0.85rem 0 0.1rem;
-  padding-block-start: 0.45rem;
-  color: var(--text-muted);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.64rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  line-height: 1.4;
-  text-transform: uppercase;
-}
-
-.day:first-child .day-header {
-  margin-block-start: 0.15rem;
-  padding-block-start: 0;
-}
-
 /* Defer rendering for off-screen day sections.
    `contain-intrinsic-size` is required alongside `content-visibility: auto`
    so the browser keeps a stable placeholder height and does not shift layout
@@ -249,13 +231,6 @@ main {
 }
 
 .entry-time-ago {
-  color: var(--text-muted);
-  font-size: 0.72rem;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.entry-date {
   color: var(--text-muted);
   font-size: 0.72rem;
   font-variant-numeric: tabular-nums;
@@ -1066,6 +1041,12 @@ html {
    at the right edge and visible at every viewport width. */
 .filter-bar.journal-filter-bar {
   overflow: hidden;
+  /* Full-bleed width override — doubled class beats css/filter-bar.css
+     regardless of stylesheet load order so the width wins. */
+  width: 100vw;
+  max-width: none;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
 }
 
 .journal-filter-bar .filters {
@@ -1401,6 +1382,59 @@ html {
   .entry-copy-btn {
     transition: none;
   }
+}
+
+/* ── Splash overlay ── */
+/* "Howdy" wordmark shown once per 24h over the journal feed. */
+.splash-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-primary);
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.splash-overlay.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+.hero-wordmark {
+  font-family: 'Crimson Pro', Georgia, 'Times New Roman', serif;
+  font-size-adjust: from-font;
+  font-size: clamp(4rem, 12vw, 7.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  gap: 0.08em;
+}
+.hero-letter {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.35em);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .splash-overlay .hero-letter {
+    animation: splash-letter 0.55s cubic-bezier(0.2, 0, 0, 1) forwards;
+  }
+  .splash-overlay .hero-letter:nth-child(1) { animation-delay: 0s; }
+  .splash-overlay .hero-letter:nth-child(2) { animation-delay: 0.09s; }
+  .splash-overlay .hero-letter:nth-child(3) { animation-delay: 0.18s; }
+  .splash-overlay .hero-letter:nth-child(4) { animation-delay: 0.27s; }
+  .splash-overlay .hero-letter:nth-child(5) { animation-delay: 0.36s; }
+  @keyframes splash-letter {
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-letter { opacity: 1; transform: none; }
+  .splash-overlay { transition: none; }
 }
 
 /* ── Print ───────────────────────────────────────────────── */

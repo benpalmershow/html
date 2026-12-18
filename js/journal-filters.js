@@ -288,13 +288,7 @@
         } else {
             url.searchParams.delete('search');
         }
-        // Prefer clean /tag/<tag> URLs when the tag is the only active filter
-        if (currentTag && currentCategory === 'all' && !currentSearch) {
-            url.pathname = '/tag/' + encodeURIComponent(currentTag);
-            url.searchParams.delete('tag');
-        } else {
-            url.pathname = '/';
-        }
+        url.pathname = '/';
         if (push && url.href !== window.location.href) {
             window.history.pushState({}, '', url);
         } else if (!push) {

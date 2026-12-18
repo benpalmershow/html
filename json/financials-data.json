@@ -586,7 +586,7 @@
       "color": "#f39c12",
       "agency": "EIA",
       "name": "3:2:1 Crack Spread",
-      "lastUpdated": "2026-12-17T23:00:00Z",
+      "lastUpdated": "2026-12-18T02:00:00Z",
       "releaseDay": 0,
       "url": "https://www.eia.gov/todayinenergy/prices.php",
       "change": "",
@@ -4548,13 +4548,13 @@
       "color": "#9b59b6",
       "agency": "S&P / Multpl",
       "name": "S&P 500 P/E Ratio",
-      "lastUpdated": "2026-12-17T12:22:23Z",
+      "lastUpdated": "2026-12-18T02:29:20Z",
       "releaseDay": 0,
       "url": "https://historyofmarket.com/sp500/pe-by-year",
       "change": "",
       "explanation": "The S&P 500 Price-to-Earnings (P/E) ratio measures the index price divided by the aggregate earnings of its constituent companies. It is a key valuation metric for U.S. equities. Historical extremes: 1973 peak of 18.0x before the bear market, 1975 trough of 8.0x during the recession. The long-term average is approximately 16x. Current level of 24x suggests elevated valuations relative to history.",
       "newMonth": true,
-      "releaseTimeISO": "2026-12-17T12:22:23Z",
+      "releaseTimeISO": "2026-12-18T02:29:20Z",
       "releaseTimeZone": "America/New_York",
       "2026": {
         "january": "29.65",
@@ -4567,7 +4567,7 @@
         "september": "27.76",
         "october": "24.90",
         "november": "24.13",
-        "december": "23.37"
+        "december": "24.06"
       },
       "2025": {
         "january": "28.16",

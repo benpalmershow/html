@@ -116,7 +116,7 @@
           const hours = Math.floor(elapsed / 60);
           return hours + ' hour' + (hours === 1 ? '' : 's') + ' ago';
         }
-        return diffDays + ' days ago';
+        return diffDays + (diffDays === 1 ? ' day ago' : ' days ago');
       }
 
       function computeNewEntries() {
@@ -319,6 +319,9 @@ footer.classList.add('has-source');
 
         const headEl = document.createElement('div');
         headEl.className = 'entry-head' + (hasToggle ? ' has-toggle' : '');
+        // Title and relative time share one row; tags hang beneath it.
+        const headRowEl = document.createElement('div');
+        headRowEl.className = 'entry-head-row';
         const titleEl = document.createElement('span');
         titleEl.className = 'entry-title';
         const titleText = document.createElement('span');
@@ -346,8 +349,9 @@ footer.classList.add('has-source');
           dot.setAttribute('aria-label', 'New since last visit');
           metaEl.appendChild(dot);
         }
-        headEl.appendChild(titleEl);
-        headEl.appendChild(metaEl);
+        headRowEl.appendChild(titleEl);
+        headRowEl.appendChild(metaEl);
+        headEl.appendChild(headRowEl);
 
         let accordionEl = null;
         if (hasToggle) {
@@ -479,7 +483,7 @@ footer.classList.add('has-source');
             chip.title = 'Filter by tag #' + tag;
             tagsEl.appendChild(chip);
           });
-          titleEl.appendChild(tagsEl);
+          headEl.appendChild(tagsEl);
         }
 
         div.appendChild(headEl);
@@ -567,7 +571,7 @@ footer.classList.add('has-source');
       function scrollToHash() {
         const id = window.location.hash.slice(1);
         if (!id) return false;
-        const escaped = window.CSS && CSS.escape ? CSS.escape(id) : id.replace(/"/g, '\\"');
+        const escaped = id.replace(/"/g, '\\"');
         const target = document.getElementById(id)
           || document.querySelector('[data-slug="' + escaped + '"]')
           || document.querySelector('[data-date="' + escaped + '"]');
@@ -646,7 +650,16 @@ footer.classList.add('has-source');
       function showDefaultView() {
         loadMore.style.display = '';
         setEmptyMessage('No entries found.');
-        renderDefault(false);
+        // If entries are already rendered (e.g. filterJournalEntries ran after
+        // initial load), don't wipe and re-render the whole archive just to
+        // satisfy the hash. Just scroll to it if present, then restore state.
+        if (document.querySelectorAll('.entry').length > 0) {
+            if (window.location.hash) scrollToHash();
+            restoreExpandedEntries();
+            restoreScroll();
+            return;
+        }
+        renderDefault(window.location.hash ? true : false);
       }
 
       window.journalApp = {

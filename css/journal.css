@@ -120,13 +120,23 @@ main {
 
 .entry-head {
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 0.5rem var(--journal-gap);
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
   min-block-size: var(--target-size);
   min-width: 0;
   min-inline-size: 0;
-  padding-block: 2px;
+  padding-block: 1px;
+}
+
+/* Title + relative time on a single row; tags hang beneath. */
+.entry-head-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-width: 0;
+  min-inline-size: 0;
 }
 
 .entry-head.has-toggle {
@@ -152,32 +162,24 @@ main {
   min-width: 0;
   min-inline-size: 0;
   color: var(--text-primary);
-  font-size: clamp(0.94rem, 0.9rem + 0.35cqi, 1.02rem);
+  font-size: clamp(0.88rem, 0.85rem + 0.25cqi, 0.98rem);
   font-weight: 600;
-  line-height: 1.5;
+  line-height: 1.4;
   white-space: normal;
-  display: inline-flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.4rem 0.6rem;
+  display: block;
   max-inline-size: 100%;
 }
 
 .entry-title-text {
   min-width: 0;
   min-inline-size: 0;
+  min-block-size: 0;
   overflow-wrap: anywhere;
-}
-
-/* Tags wrap to next line if no space on title line */
-.entry-head .entry-tags {
-  flex: 0 1 auto;
-  min-inline-size: 0;
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.25rem;
-  margin-inline-start: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
 }
 
 .entry-title a {
@@ -194,11 +196,12 @@ main {
 
 .entry-meta {
   display: flex;
+  flex: 0 0 auto;
   align-items: center;
-  gap: 0.45rem;
-  flex-shrink: 0;
+  gap: 0.3rem;
   margin-inline-start: auto;
-  padding-block: 0.15rem;
+  padding-block: 0.05rem;
+  white-space: nowrap;
 }
 
 .entry-time {
@@ -251,10 +254,12 @@ main {
 /* ── Entry Preview ────────────────────────────────────────── */
 /* One-line teaser under each title so the feed is scannable without expanding. */
 .entry-preview {
-  margin: 0.35rem 0 0.5rem;
+  /* Align with the first tag chip under the title. */
+  margin-block: 0.2rem 0.3rem;
+  margin-inline: calc(0.8rem + 4px) 0;
   color: var(--text-secondary);
-  font-size: 0.9rem;
-  line-height: 1.5;
+  font-size: 0.85rem;
+  line-height: 1.45;
   text-wrap: pretty;
 }
 
@@ -311,8 +316,8 @@ main {
 }
 
 .accordion-inner {
-  margin-top: var(--journal-gap);
-  padding-top: var(--journal-gap);
+  margin-top: 8px;
+  padding-top: 8px;
   border-top: 1px solid var(--border-color);
 }
 
@@ -448,9 +453,9 @@ main {
   box-sizing: border-box;
   width: 100%;
   inline-size: 100%;
-  min-height: 220px;
-  margin: 0.75rem 0;
-  padding: 1rem;
+  min-height: 180px;
+  margin: 0.5rem 0;
+  padding: 0.75rem;
   color: var(--text-primary);
   font-weight: 800;
   text-align: center;
@@ -653,24 +658,38 @@ main {
 }
 
 /* ── Entry Tags & Subcategory Pill ───────────────────────── */
+/* Tags hang indented beneath the title row, kept to a single line and
+   horizontally scrollable if a post carries more tags than fit. */
 .entry-tags {
-  display: inline-flex;
-  flex-wrap: wrap;
-  flex-wrap: balance;
+  display: flex;
+  flex-wrap: nowrap;
   align-items: center;
   gap: 0.25rem;
-  margin-inline-start: 0.3rem;
-  vertical-align: middle;
+  max-inline-size: calc(100% - 0.8rem);
+  min-inline-size: 0;
+  margin-inline-start: 0.8rem;
+  padding: 3px 4px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.entry-tags::-webkit-scrollbar {
+  display: none;
 }
 
 .entry-tag-chip {
   --tag: var(--text-muted);
   display: inline-flex;
+  flex: 0 0 auto;
   align-items: center;
   justify-content: center;
   gap: 0.22rem;
   min-height: 1.4rem;
   min-block-size: var(--target-size);
+  white-space: nowrap;
   margin: 0.15rem 0;
   padding: 0.04rem 0.3rem;
   color: var(--tag);
@@ -885,15 +904,11 @@ main {
   }
 
   .entry-head {
-    column-gap: 10px;
+    column-gap: 2px;
   }
 
-  /* Hide tags on mobile until entry is expanded (for accordion entries) */
-  .entry-head.has-toggle:not([data-expanded="true"]) .entry-tags {
-    display: none;
-  }
-  .entry-head.has-toggle[data-expanded="true"] .entry-tags {
-    display: inline-flex;
+  .entry-head-row {
+    gap: 0.5rem;
   }
 
   /* Larger touch targets for mobile - handled by --target-size via @media (pointer: coarse) */
@@ -1016,6 +1031,30 @@ html {
   margin: 0;
 }
 
+.tag-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+}
+
+.tag-field .tag-filter-input {
+  padding-left: 1.9rem;
+}
+
+.tag-field-caret {
+  position: absolute;
+  left: 0.7rem;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform: translateY(-50%);
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid var(--text-muted);
+  pointer-events: none;
+}
+
 /* Pill buttons in the journal filter bar — same look as .filter-btn
    elsewhere, but always showing the #tag label. Active state is driven
    by aria-pressed so visual and accessible state can't diverge. */
@@ -1066,9 +1105,9 @@ html {
     padding: 0.2rem 0.5rem;
     font-size: 0.62rem;
   }
-  .tag-filter-input {
-    min-height: 26px;
-    padding: 0.2rem 1rem 0.2rem 0.55rem;
+  .tag-field .tag-filter-input {
+    min-height: 40px;
+    padding: 0.2rem 1rem 0.2rem 2rem;
   }
 }
 

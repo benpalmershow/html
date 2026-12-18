@@ -269,7 +269,7 @@
         return parts.join(' + ');
     }
 
-    function syncURL() {
+    function syncURL(push) {
         const url = new URL(window.location);
         if (currentCategory && currentCategory !== 'all') {
             url.searchParams.set('media', currentCategory);
@@ -295,7 +295,11 @@
         } else {
             url.pathname = '/';
         }
-        window.history.replaceState({}, '', url);
+        if (push && url.href !== window.location.href) {
+            window.history.pushState({}, '', url);
+        } else if (!push) {
+            window.history.replaceState({}, '', url);
+        }
     }
 
     function readURL() {
@@ -317,7 +321,7 @@
             currentTag = tagKey;
             currentTagKey = tagKey;
         }
-        filterJournalEntries();
+        filterJournalEntries(true);
         window.scrollTo(0, 0);
     }
 
@@ -368,7 +372,7 @@
             btn.textContent = 'Clear filters';
             btn.addEventListener('click', function clearFilters() {
                 resetAllFilters();
-                filterJournalEntries();
+                filterJournalEntries(true);
             });
             emptyEl.parentNode.insertBefore(btn, emptyEl.nextSibling);
         } else if (!shouldShow && existing) {
@@ -418,7 +422,8 @@
         CSS.highlights.set('journal-search', new Highlight(...ranges));
     }
 
-    function filterJournalEntries() {
+    function filterJournalEntries(pushHistory) {
+        const push = !!pushHistory;
         const app = getApp();
         if (!app || !appReady) return;
 
@@ -432,7 +437,7 @@
             app.setEmptyMessage('No entries found.');
             announceResult(totalEntries, totalEntries);
             updateActiveTagUI();
-            syncURL();
+            syncURL(push);
             highlightSearchTerms();
             return;
         }
@@ -461,7 +466,7 @@
         syncEmptyCta(matchingEntries, true);
         updateActiveTagUI();
         announceResult(matchingEntries, totalEntries);
-        syncURL();
+        syncURL(push);
         highlightSearchTerms();
     }
 
@@ -538,7 +543,7 @@
                         if (!pill) return;
                         if (!pill.dataset.tag) {
                             resetAllFilters();
-                            filterJournalEntries();
+                            filterJournalEntries(true);
                             window.scrollTo(0, 0);
                             return;
                         }
@@ -671,7 +676,7 @@
                     tagPickerDirty = false;
                     currentTag = key;
                     currentTagKey = key;
-                    filterJournalEntries();
+                    filterJournalEntries(true);
                     tagInput.value = '#' + key;
                     closeTagDropdown();
                     if (blurInput && window.matchMedia('(pointer: coarse)').matches) {
@@ -687,7 +692,7 @@
                     if (!key) {
                         currentTag = null;
                         currentTagKey = '';
-                        filterJournalEntries();
+                        filterJournalEntries(true);
                         tagInput.value = '';
                         closeTagDropdown();
                         window.scrollTo(0, 0);
@@ -778,7 +783,7 @@
                     clearTagBtn.addEventListener('click', function() {
                         currentTag = null;
                         currentTagKey = '';
-                        filterJournalEntries();
+                        filterJournalEntries(true);
                         window.scrollTo(0, 0);
                         closeTagDropdown();
                         tagInput.focus();

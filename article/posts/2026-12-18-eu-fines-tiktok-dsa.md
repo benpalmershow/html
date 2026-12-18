@@ -26,7 +26,7 @@ TikTok strongly disagrees with the decision and plans to appeal to the EU Genera
 
 The decision signals a shift in EU digital regulation toward platform architecture itself — not just content moderation — as a source of systemic risk.
 
-As noted in [an earlier entry](/index.html#2026-02-11-infinite-scroll-is-nicotine), infinite scroll functions as a behavioral nicotine — a mechanism designed to maximize engagement by removing natural stopping cues. The Commission's order to disable it marks the first time a major regulator has mandated the removal of a core engagement feature rather than merely adding parental controls or transparency labels.
+As noted in [an earlier entry](/article.html?slug=2026-02-11-infinite-scroll-is-nicotine), infinite scroll functions as a behavioral nicotine — a mechanism designed to maximize engagement by removing natural stopping cues. The Commission's order to disable it marks the first time a major regulator has mandated the removal of a core engagement feature rather than merely adding parental controls or transparency labels.
 
 The fine breakdown: €317 million for the Article 34 risk assessment failure, and €1.59 billion for the Article 35 mitigation failure. The Commission found that TikTok's existing tools (screen-time limits, family pairing, sleep reminders) were easily circumvented and negligibly used — they treated symptoms without addressing the mechanism.
 

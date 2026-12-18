@@ -205,7 +205,9 @@ async function loadLatestJournal(limit = LIMITS.journal) {
         time: entry.time,
         title: cleanText(entry.title),
         content: clip(entry.content, 135),
-        sourcePath: `index.html#${createEntryId(entry.title)}`
+        sourcePath: entry.file && entry.file.startsWith('article/')
+          ? '/article.html?slug=' + encodeURIComponent(entry.file.split('/').pop().replace(/\.md$/, ''))
+          : `index.html#${createEntryId(entry.title)}`
       }))
     )
     .slice(0, limit);

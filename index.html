@@ -145,7 +145,7 @@
   <link rel="stylesheet" href="/css/nav.css?v=20261128-icons">
   <script src="/js/nav-scroll.js?v=20261204a" defer></script>
   <link rel="stylesheet" href="/css/filter-bar.css?v=20261217">
-  <link rel="stylesheet" href="/css/journal.css?v=20261218m">
+  <link rel="stylesheet" href="/css/journal.css?v=20261218o">
   <link rel="stylesheet" href="/css/article.css?v=20261128">
   <link rel="stylesheet" href="/css/components/cards.css?v=20260614">
   <link rel="stylesheet" href="/css/components/tables.css?v=20260614">
@@ -201,11 +201,14 @@
       <div class="filter-bar journal-filter-bar" role="toolbar" aria-label="Filter journal">
         <div class="filters" id="journalFilterButtons"></div>
         <div class="tag-picker">
-          <input id="tagFilterInput" class="tag-filter-input" type="text"
-                 placeholder="#tag" aria-label="Filter journal by tag"
-                 role="combobox" aria-expanded="false" aria-controls="journalTagDropdown"
-                 aria-autocomplete="list" aria-haspopup="listbox"
-                 autocomplete="off" spellcheck="false">
+          <span class="tag-field">
+            <input id="tagFilterInput" class="tag-filter-input" type="text"
+                   placeholder="Filter tags" aria-label="Filter journal by tag"
+                   role="combobox" aria-expanded="false" aria-controls="journalTagDropdown"
+                   aria-autocomplete="list" aria-haspopup="listbox"
+                   autocomplete="off" spellcheck="false">
+            <span class="tag-field-caret" aria-hidden="true"></span>
+          </span>
           <button id="clearTagFilter" class="tag-filter-clear" type="button" aria-label="Clear tag filter" title="Clear tag filter" hidden>×</button>
           <div id="journalTagDropdown" class="tag-dropdown" role="listbox" aria-label="Journal tags" hidden></div>
         </div>
@@ -242,7 +245,7 @@
 
   <script src="/js/markdown.js?v=20261206i" defer></script>
   <script src="/js/chart-renderer.js?v=20261206l" defer></script>
-  <script src="/js/journal-page.js?v=20261217f" defer></script>
+  <script src="/js/journal-page.js?v=20261218b" defer></script>
    <!-- Inline Footer (available without JavaScript) -->
    <footer id="social-footer">
        <div class="footer-container">

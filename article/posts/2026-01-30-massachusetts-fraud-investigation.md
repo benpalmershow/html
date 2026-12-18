@@ -13,4 +13,4 @@ The bureau's work helped secure a guilty plea from a Hyannis woman for over $140
 
 [Full BSI Report](https://www.mass.gov/news/auditor-dizoglios-bureau-of-special-investigations-identifies-nearly-12-million-in-public-benefit-fraud-in-fy25)
 
-[See 12/26 - 🚨 Marxist Advocacy Masquerading as Journalism](../../index.html#marxist-advocacy-masquerading-as-journalism)
+[See 12/26 - 🚨 Marxist Advocacy Masquerading as Journalism](/article.html?slug=2025-12-26-marxist-advocacy-masquerading-as-journalism)

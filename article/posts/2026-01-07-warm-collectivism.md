@@ -15,7 +15,7 @@ PGE's new Base Services Charge decouples utility usage from service, matching en
 **Why It Matters:**
 This represents a fundamental shift in utility pricing philosophy - from market-based pricing to income-adjusted subsidies. Customers with higher incomes pay proportionally more to offset lower-income customers' bills, socializing energy costs through the utility system.
 
-[Learn more](https://www.pge.com/en/account/billing-and-assistance/base-services-charge.html) | [View in Journal](index.html#entry-warm-collectivism)
+[Learn more](https://www.pge.com/en/account/billing-and-assistance/base-services-charge.html) | [View in Journal](/article.html?slug=2026-01-07-warm-collectivism)
 
 ---
 

@@ -15,10 +15,10 @@ Massachusetts ranks among the higher states for noncitizen SNAP participation, p
 
 Massachusetts maintains a 14.10 percent payment error rate in SNAP administration - among the worst nationally. Starting in fiscal year 2028, federal penalties will apply to states exceeding a 6% error threshold, potentially costing Massachusetts 10-15 percent of its SNAP benefit costs.
 
-[Read full analysis](../news.html?article=snap-noncitizens-massachusetts) | [Journal entry on SNAP Media coverage](../../index.html#marxist-advocacy-masquerading-as-journalism)
+[Read full analysis](../news.html?article=snap-noncitizens-massachusetts) | [Journal entry on SNAP Media coverage](/article.html?slug=2025-12-26-marxist-advocacy-masquerading-as-journalism)
 
 ---
 
 ### 🤖 **AI Encounters**
 
-[Journal entry on AI Encounters](../../index.html#ai-encounters)
+[Journal entry on AI Encounters](/article.html?slug=2025-12-29-ai-encounters)

@@ -163,7 +163,9 @@ def validate_entries(journal_data):
             if not tags:
                 errors.append(f"{loc}: Missing tags - '{title}'")
             else:
-                if len(tags) > 5:
+                # Dispatches may carry up to six tags; narrative entries stay capped at five.
+                max_tags = 6 if entry.get('type') == 'dispatch' else 5
+                if len(tags) > max_tags:
                     errors.append(f"{loc}: Too many tags ({len(tags)}) - '{title}'")
                 for t in tags:
                     if not TAG_RE.match(str(t)):

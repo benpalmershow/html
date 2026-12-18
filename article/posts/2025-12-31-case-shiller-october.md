@@ -27,4 +27,4 @@ New SNAP retailer compliance policies take effect January 1, 2026, implementing 
 
 <div style='background: #000; color: #fff; padding: 1rem; border: 2px solid #ff0000; border-radius: 0; font-family: monospace; margin: 0 -0.5rem;'>Pierre Proudhon's powerful critique: "To be GOVERNED is to be watched, inspected, spied upon, directed, law-driven, numbered, regulated..."</div>
 
-[Read tweet](index.html#to-be-governed)
+[Read tweet](/article.html?slug=2025-12-31-to-be-governed)

@@ -33,12 +33,21 @@
     document.head.appendChild(script);
   }
 
-  // Load after idle; fall back to a short delay.
-  if ('requestIdleCallback' in window) {
-    window.requestIdleCallback(loadGtagScript, { timeout: 3000 });
-  } else {
-    window.setTimeout(loadGtagScript, 3000);
+  // Load gtag on first user interaction so it stays off the critical path;
+  // fall back to a 10s timer for sessions with no interaction.
+  var events = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+  var fallbackTimer = null;
+  function trigger() {
+    events.forEach(function (type) {
+      window.removeEventListener(type, trigger, true);
+    });
+    if (fallbackTimer) clearTimeout(fallbackTimer);
+    loadGtagScript();
   }
+  events.forEach(function (type) {
+    window.addEventListener(type, trigger, { once: true, passive: true, capture: true });
+  });
+  fallbackTimer = setTimeout(trigger, 10000);
 
   /**
    * Track a GA4 custom event.

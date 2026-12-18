@@ -302,8 +302,10 @@
           stale.remove();
         }
 source.classList.add('entry-source-link');
-source.textContent = '📎';
+const sourceHost = source.href ? new URL(source.href).hostname : '';
+source.innerHTML = '<span class="entry-source-icon">📎</span><span class="entry-source-text">' + escapeHtml(sourceHost) + '</span>';
 source.title = 'Source';
+source.setAttribute('aria-label', 'Source: ' + sourceHost);
 const anchor = footer.querySelector('.entry-permalink');
 const parent = anchor ? anchor.parentNode : footer;
 if (anchor && parent) parent.insertBefore(source, anchor);
@@ -432,7 +434,9 @@ footer.classList.add('has-source');
           function setContent(html) {
             inner.innerHTML = html;
             window.ChartRenderer.render(inner);
-            promoteSourceToFooter(inner, entryFooter);
+            if (entry.preview !== 'Source') {
+              promoteSourceToFooter(inner, entryFooter);
+            }
             enhanceCodeBlocks(inner);
           }
           function loadContent() {
@@ -542,17 +546,29 @@ footer.classList.add('has-source');
         div.appendChild(headEl);
 
         if (entry.preview) {
-          previewEl = document.createElement('p');
+          const isSource = entry.preview === 'Source';
+          previewEl = document.createElement(isSource ? 'a' : 'p');
           previewEl.className = 'entry-preview';
-          previewEl.textContent = entry.preview;
-          if (toggleEntry) {
-            previewEl.classList.add('entry-preview-toggle');
-            previewEl.addEventListener('click', () => toggleEntry());
+          if (isSource) {
+            previewEl.className = 'entry-preview';
+            previewEl.href = entry.link || 'https://omegleweb.io/';
+            previewEl.target = '_blank';
+            previewEl.rel = 'noopener noreferrer';
+            previewEl.title = 'Source';
+            const sourceHost = entry.link ? new URL(entry.link).hostname : 'omegleweb.io';
+            previewEl.setAttribute('aria-label', 'Source: ' + sourceHost);
+            previewEl.innerHTML = '<span class="entry-source-icon">📎</span><span class="entry-source-text">' + escapeHtml(sourceHost) + '</span>';
+          } else {
+            previewEl.textContent = entry.preview;
+            if (toggleEntry) {
+              previewEl.classList.add('entry-preview-toggle');
+              previewEl.addEventListener('click', () => toggleEntry());
+            }
           }
           div.appendChild(previewEl);
         }
 
-        if (videoEmbedUrl(entry.link)) {
+        if (entry.preview !== 'Source' && videoEmbedUrl(entry.link)) {
           const videoEl = document.createElement('div');
           videoEl.className = 'video-placeholder';
           videoEl.setAttribute('role', 'button');
@@ -592,7 +608,9 @@ footer.classList.add('has-source');
         if (accordionEl) div.appendChild(accordionEl);
         if (!hasToggle) {
           const footer = appendPermalink(div, '#' + div.dataset.slug, 'Permalink');
-          promoteSourceToFooter(contentEl, footer);
+          if (entry.preview !== 'Source') {
+            promoteSourceToFooter(contentEl, footer);
+          }
         }
         return div;
       }

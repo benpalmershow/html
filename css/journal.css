@@ -247,6 +247,24 @@ main {
   cursor: pointer;
 }
 
+/* A "Source" preview is rendered as a plain inline link (no surrounding box). */
+.entry-preview a {
+  color: var(--journal-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.entry-preview a:hover,
+.entry-preview a:focus-visible {
+  color: var(--journal-accent);
+  outline: 2px solid var(--journal-accent);
+  outline-offset: 2px;
+}
+.entry-preview a .entry-source-icon,
+.entry-preview a .entry-source-text {
+  color: inherit;
+}
+
 /* ── Entry Content ───────────────────────────────────────── */
 .entry-content,
 .accordion-inner {
@@ -804,6 +822,19 @@ main {
 .entry-copy-btn:focus-visible {
   outline: 2px solid var(--accent-primary);
   outline-offset: 2px;
+}
+
+.entry-source-icon {
+  flex: 0 0 auto;
+}
+
+.entry-source-text {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  white-space: nowrap;
+  text-transform: none;
 }
 
 .permalink-icon {

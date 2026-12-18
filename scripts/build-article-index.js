@@ -181,6 +181,11 @@ function buildSummary(meta, body) {
   return summary.length > 200 ? summary.slice(0, 197).trimEnd() + '…' : summary;
 }
 
+function sourceUrlFromBody(body) {
+  const m = String(body).match(/\[Source\]\(([^)]+)\)/);
+  return m ? m[1] : null;
+}
+
 function collectSources() {
   const files = [];
   SOURCE_DIRS.forEach(dir => {
@@ -279,7 +284,7 @@ function syncJournalPreviews() {
 
   journal.forEach(day => {
     (day.entries || []).forEach(entry => {
-      if (!entry.file || entry.preview) return;
+      if (!entry.file) return;
 
       let raw;
       if (cache.has(entry.file)) {
@@ -296,13 +301,22 @@ function syncJournalPreviews() {
 
       try {
         const { meta, body } = parseFrontmatter(raw);
-        const preview = buildSummary(meta, body);
-        if (preview) {
-          entry.preview = preview;
-          updated++;
+        if (!entry.preview) {
+          const preview = buildSummary(meta, body);
+          if (preview) {
+            entry.preview = preview;
+            updated++;
+          }
+        }
+        if (entry.preview === 'Source' && !entry.link) {
+          const url = sourceUrlFromBody(body);
+          if (url) {
+            entry.link = url;
+            updated++;
+          }
         }
       } catch (error) {
-        console.warn(`Could not build preview for ${entry.file}: ${error.message}`);
+        console.warn(`Could not build preview/source for ${entry.file}: ${error.message}`);
       }
     });
   });

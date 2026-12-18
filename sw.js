@@ -62,7 +62,15 @@ if (self.location.hostname === 'localhost' || self.location.hostname === '127.0.
       return;
     }
 
+    const isFinancialData = event.request.url.match(/(financials-data|financials-prediction-markets)\.json$/i);
+
     if (event.request.url.match(/\.(js|html|json|md)$/i)) {
+      // Financial indicator data updates daily; never cache it so stale
+      // numbers are never served after a network failure.
+      if (isFinancialData) {
+        event.respondWith(fetch(event.request));
+        return;
+      }
       event.respondWith(
         fetch(event.request, { cache: 'no-store' })
           .then(response => {

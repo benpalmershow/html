@@ -6,3 +6,7 @@ logs/
 # Generated lint/report artifacts
 hint-report/
 lighthouse-report/
+
+# Journal backup recreated by scripts/compartmentalize-journal.py;
+# redundant with git history — do not track.
+json/journal.json.bak

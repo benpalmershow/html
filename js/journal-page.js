@@ -752,10 +752,11 @@ footer.classList.add('has-source');
       function showDefaultView() {
         loadMore.style.display = '';
         setEmptyMessage('No entries found.');
-        // If entries are already rendered (e.g. filterJournalEntries ran after
-        // initial load), don't wipe and re-render the whole archive just to
-        // satisfy the hash. Just scroll to it if present, then restore state.
-        if (document.querySelectorAll('.entry').length > 0) {
+        // If the unfiltered feed is already rendered (e.g. filterJournalEntries
+        // ran after initial load), don't wipe and re-render the whole archive
+        // just to satisfy the hash. Just scroll to it if present, then restore
+        // state. A filtered render must always be replaced, though.
+        if (!filteredMode && document.querySelectorAll('.entry').length > 0) {
             if (window.location.hash) scrollToHash();
             restoreExpandedEntries();
             restoreScroll();

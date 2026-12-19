@@ -80,6 +80,84 @@
     return Number.isFinite(number) ? number : null;
   }
 
+  // Prediction-market odds are stored as plain numbers or "80¢" strings;
+  // parseFloat after stripping non-numeric characters handles both.
+  function oddsValue(value) {
+    if (value === null || value === undefined || value === '') return null;
+    const number = parseFloat(String(value).replace(/[^0-9.-]/g, ''));
+    return Number.isFinite(number) ? number : null;
+  }
+
+  function predictionLabel(key) {
+    const labels = {
+      rate_hold_odds: 'Hold',
+      rate_hike_odds: 'Hike',
+      rate_cut_odds: 'Cut',
+      rate_cut_50_bps_odds: 'Cut 50 bps',
+      rate_hike_50_bps_odds: 'Hike 50 bps'
+    };
+    return labels[key] || key.replace(/_win_odds$/, '');
+  }
+
+  // Prediction markets keep a date-keyed `probabilities` history
+  // (e.g. { "2026-12-19": { "GB_win_odds": "90", ... } }) instead of the
+  // monthly fields extractSeries reads, plus flat top-level *_odds fields.
+  // Mirror the financials page (js/charts.js): one line per outcome key
+  // over the sorted dates, falling back to the latest snapshot.
+  function extractPredictionSeries(indicator) {
+    const probabilities = indicator.probabilities;
+    if (probabilities && typeof probabilities === 'object') {
+      const entries = Object.entries(probabilities)
+        .filter(([, value]) => value && typeof value === 'object')
+        .sort(([a], [b]) => new Date(a) - new Date(b));
+      if (entries.length > 1) {
+        const keys = entries.some(([, value]) => value.rate_hold_odds !== undefined)
+          ? ['rate_hold_odds', 'rate_hike_odds', 'rate_cut_odds']
+              .filter(key => entries.some(([, value]) => value[key] !== undefined))
+          : [...new Set(entries.flatMap(([, value]) => Object.keys(value)))];
+        if (keys.length) {
+          return {
+            labels: entries.map(([date]) => {
+              const parsed = new Date(`${date}T00:00:00Z`);
+              return Number.isNaN(parsed.getTime())
+                ? date
+                : parsed.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+            }),
+            datasets: keys.map(key => ({
+              label: predictionLabel(key),
+              data: entries.map(([, value]) => oddsValue(value[key]))
+            }))
+          };
+        }
+      }
+      if (entries.length) {
+        const labels = [];
+        const values = [];
+        Object.entries(entries[entries.length - 1][1]).forEach(([key, value]) => {
+          const number = oddsValue(value);
+          if (number !== null) {
+            labels.push(predictionLabel(key));
+            values.push(number);
+          }
+        });
+        if (labels.length) return { labels, values };
+      }
+    }
+
+    const labels = [];
+    const values = [];
+    Object.keys(indicator)
+      .filter(key => key.endsWith('_odds'))
+      .forEach(key => {
+        const number = oddsValue(indicator[key]);
+        if (number !== null) {
+          labels.push(predictionLabel(key));
+          values.push(number);
+        }
+      });
+    return labels.length ? { labels, values } : null;
+  }
+
   function hexToRgba(hex, alpha) {
     const match = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(String(hex));
     if (!match) return `rgba(44, 95, 90, ${alpha})`;
@@ -117,6 +195,11 @@
           values.push(number);
         }
       });
+    }
+
+    if (!labels.length) {
+      const predictionSeries = extractPredictionSeries(indicator);
+      if (predictionSeries) return predictionSeries;
     }
 
     if (!labels.length && indicator.portfolio_links && typeof indicator.portfolio_links === 'object') {
@@ -200,7 +283,7 @@
     );
     if (!indicator) { showError(container); return; }
 
-    const { labels, values } = extractSeries(indicator, container.dataset.chartRange);
+    const { labels, values, datasets: seriesDatasets } = extractSeries(indicator, container.dataset.chartRange);
     if (!labels.length) { showError(container); return; }
 
     const canvas = container.querySelector('canvas');
@@ -217,6 +300,54 @@
 
     await loadChartLibrary();
     if (status) status.remove();
+
+    if (seriesDatasets) {
+      if (chartType === 'bar') {
+        const snapshotLabels = seriesDatasets.map(dataset => dataset.label);
+        const snapshotValues = seriesDatasets.map(dataset => {
+          const latest = [...dataset.data].reverse().find(value => value !== null);
+          return latest === undefined ? 0 : latest;
+        });
+        return renderBarChart(canvas, indicator, snapshotLabels, snapshotValues);
+      }
+      const palette = ['#2C5F5A', '#D4822A', '#3b82f6', '#ef4444', '#22c55e', '#8b5cf6'];
+      new window.Chart(canvas.getContext('2d'), {
+        type: 'line',
+        data: {
+          labels,
+          datasets: seriesDatasets.map((dataset, index) => ({
+            label: dataset.label,
+            data: dataset.data,
+            borderColor: palette[index % palette.length],
+            backgroundColor: palette[index % palette.length],
+            borderWidth: 2,
+            tension: 0.35,
+            fill: false,
+            pointBackgroundColor: palette[index % palette.length],
+            pointBorderColor: '#fff',
+            pointBorderWidth: 1.5,
+            pointRadius: 2,
+            pointHoverRadius: 5,
+            spanGaps: true
+          }))
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          animation: { duration: 250 },
+          plugins: {
+            legend: { display: true, position: 'top', labels: { usePointStyle: true, pointStyle: 'circle', font: { size: 11 } } },
+            tooltip: { mode: 'index', intersect: false }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { maxTicksLimit: 10, maxRotation: 0 } },
+            y: { grid: { color: 'rgba(44, 95, 90, 0.1)' }, ticks: { maxTicksLimit: 5 } }
+          },
+          interaction: { mode: 'nearest', axis: 'x', intersect: false }
+        }
+      });
+      return;
+    }
 
     if (chartType === 'pie' || chartType === 'doughnut') {
       return renderTreemapChart(canvas, indicator, labels, values);

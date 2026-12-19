@@ -1,0 +1,31 @@
+---
+date: 2026-12-18T20:00:00Z
+category: economy
+tags: ["prediction-markets", "sports"]
+---
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/zwxO2DoXqDE" title="NFL Week 15 Bets: Steve Fezzik's Picks for Every Game" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+### <i data-lucide="trophy" class="post-icon"></i> **Prediction Markets: Week 15 Movers**
+
+**Won:** [SF @ LAC](financials.html?indicator=SF%20%40%20LAC) — San Francisco beat the Chargers, final 100/0. The 49ers were 89 on Dec 11 and 82 at kickoff.
+
+Odds movement below is the favorite since Dec 11, the first odds recorded for each game.
+
+- [MIA @ GB](financials.html?indicator=MIA%20%40%20GB) — Green Bay 90/10 over Miami, ↑1 (89 → 90)
+- [SEA @ PHI](financials.html?indicator=SEA%20%40%20PHI) — Seattle 84/16 at Philadelphia, ↑6 (78 → 84)
+- [NE @ KC](financials.html?indicator=NE%20%40%20KC) — Kansas City 84/16 over New England, ↑4 (80 → 84)
+- [DEN @ LV](financials.html?indicator=DEN%20%40%20LV) — Denver 74/26 at Las Vegas, ↑10 (64 → 74)
+- [NO @ TB](financials.html?indicator=NO%20%40%20TB) — Tampa Bay 72/28 over New Orleans, ↑2 (70 → 72)
+- [ATL @ WAS](financials.html?indicator=ATL%20%40%20WAS) — Washington 70/30 over Atlanta, ↑2 (68 → 70)
+- [NYJ @ ARI](financials.html?indicator=NYJ%20%40%20ARI) — Jets 68/32 at Arizona, ↑8 (60 → 68)
+- [JAX @ HOU](financials.html?indicator=JAX%20%40%20HOU) — Houston 66/34 over Jacksonville, ↑17 (49 → 66)
+- [DAL @ LAR](financials.html?indicator=DAL%20%40%20LAR) — Rams 66/34 over Dallas, ↓7 (73 → 66)
+- [DET @ MIN](financials.html?indicator=DET%20%40%20MIN) — Minnesota 66/34 over Detroit, ↑12 (54 → 66)
+- [CIN @ CAR](financials.html?indicator=CIN%20%40%20CAR) — Cincinnati 64/36 at Carolina, ↑2 (62 → 64)
+- [CHI @ BUF](financials.html?indicator=CHI%20%40%20BUF) — Buffalo 62/38 over Chicago, ↑9 (53 → 62)
+- [CLE @ NYG](financials.html?indicator=CLE%20%40%20NYG) — Giants 58/42 over Cleveland, no move (58 → 58)
+- [BAL @ PIT](financials.html?indicator=BAL%20%40%20PIT) — Pittsburgh 56/44 over Baltimore, ↓3 (59 → 56)
+- [IND @ TEN](financials.html?indicator=IND%20%40%20TEN) — closest game, Indianapolis 52/48 at Tennessee, ↑8 (44 → 52)
+
+[Full board](financials.html?filter=Sports)

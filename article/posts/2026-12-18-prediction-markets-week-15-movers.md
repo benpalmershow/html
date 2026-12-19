@@ -2,13 +2,14 @@
 date: 2026-12-18T20:00:00Z
 category: economy
 tags: ["prediction-markets", "sports"]
+summary: San Francisco beat the Chargers to open Week 15. Green Bay (90/10 over Miami), Seattle and Kansas City (84/16) lead the remaining favorites; Indianapolis at Tennessee (52/48) is the closest game.
 ---
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/zwxO2DoXqDE" title="NFL Week 15 Bets: Steve Fezzik's Picks for Every Game" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ### <i data-lucide="trophy" class="post-icon"></i> **Prediction Markets: Week 15 Movers**
 
-**Won:** [SF @ LAC](financials.html?indicator=SF%20%40%20LAC) — San Francisco beat the Chargers, final 100/0. The 49ers were 89 on Dec 11 and 82 at kickoff.
+**Won:** [SF @ LAC](financials.html?indicator=SF%20%40%20LAC) — San Francisco beat the Chargers. The 49ers were 89% on Dec 11 and 82 at kickoff.
 
 Odds movement below is the favorite since Dec 11, the first odds recorded for each game.
 

@@ -9,4 +9,3 @@ title: Six Things Your 5-Gallon Bucket Can't Do
 
 A quick look at what a 5-gallon bucket can - and can't - do, from Bilt Bayou.
 
-[Source](https://www.youtube.com/shorts/1tdl2nKjQUk)

@@ -76,7 +76,10 @@
 .article-body p,
 .article-body li { line-height: 1.65; overflow-wrap: anywhere; }
 
-.article-body p { margin-block: 0 1rem; }
+.article-body p { margin-block: 0 1rem; text-indent: 1.5em; }
+
+.article-body blockquote p,
+.article-body li p { text-indent: 0; }
 
 .article-body h2 {
   margin-block: 2.25rem .85rem;

@@ -343,6 +343,20 @@ main {
 
 .accordion-inner p {
   margin: 0 0 0.85em;
+  text-indent: 1.5em;
+}
+
+.entry-content p {
+  text-indent: 1.5em;
+}
+
+/* Quotes and list items already carry border/padding indents; no first-line
+   indent on top of those. */
+.accordion-inner blockquote p,
+.accordion-inner li p,
+.entry-content blockquote p,
+.entry-content li p {
+  text-indent: 0;
 }
 
 .entry-content .journal-chart,

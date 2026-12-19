@@ -146,12 +146,25 @@ function scrollToIndicatorByName(indicatorName) {
     // the Latest view hides cards past the first 12 behind "Show more", so
     // the deep-link target may not exist yet. Expand it / poll until it appears.
     let attempts = 0;
+    let sportsWeekFixAttempted = false;
     const poll = setInterval(() => {
         attempts += 1;
         const el = findTarget();
         if (!el && (window.__latestRestIndicators || [])
             .some(ind => (ind.name || '').trim().toLowerCase() === normalized)) {
             document.getElementById('loadMoreIndicators')?.click();
+        }
+        // Sports cards only render for the selected week; if the target
+        // game is in another week, switch to its week and re-render once.
+        if (!el && !sportsWeekFixAttempted) {
+            const data = (typeof DashboardState !== 'undefined' && DashboardState.getData) ? DashboardState.getData() : null;
+            const ind = (data?.indices || []).find(item => (item.name || '').trim().toLowerCase() === normalized);
+            if (ind && ind.category === 'Prediction Markets' && ind.game_time_iso
+                && Number(ind.week) !== selectedSportsWeek) {
+                sportsWeekFixAttempted = true;
+                selectedSportsWeek = Number(ind.week);
+                renderDashboard('Sports', false);
+            }
         }
         if (el || attempts >= 30) {
             clearInterval(poll);
@@ -761,8 +774,14 @@ async function fetchFinancialData() {
     try {
         const urlParams = new URLSearchParams(window.location.search);
         const initialFilter = urlParams.get('filter') || 'all';
-        const wantsEarnings = initialFilter === 'Earnings';
-        const wantsPredictions = initialFilter === 'Sports' || initialFilter === 'Prediction Markets';
+        // A bare ?indicator= deep link (e.g. from a journal post) carries no
+        // filter, so its target category data must be merged before init
+        // resolves the view; otherwise init only sees the Latest view (which
+        // excludes Sports/Earnings cards) and the link lands there instead
+        // of on the card.
+        const hasIndicatorParam = !!urlParams.get('indicator');
+        const wantsEarnings = initialFilter === 'Earnings' || hasIndicatorParam;
+        const wantsPredictions = initialFilter === 'Sports' || initialFilter === 'Prediction Markets' || hasIndicatorParam;
 
         // Kick off the Elections (FEC) fetch in parallel with the main data
         // fetch so its latency overlaps instead of adding a serial round trip
@@ -1152,6 +1171,11 @@ function initializeDashboard() {
         } else if (match && match.category === 'Prediction Markets' && match.game_time_iso) {
             initialFilter = 'Sports';
             isLatest = false;
+            // The Sports view only renders the selected week (default: the
+            // latest week in the data), so preset it to the target game's
+            // week or the card never enters the DOM for the deep link.
+            const week = Number(match.week);
+            if (Number.isInteger(week)) selectedSportsWeek = week;
         }
     }
 

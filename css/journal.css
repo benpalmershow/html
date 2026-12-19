@@ -100,6 +100,10 @@ main {
      while the -4px margin keeps content aligned with the rest of the page. */
   padding-inline: 4px;
   margin-inline: -4px;
+  /* Same measure as the expanded body (.article-body 60ch ≈ 33.15rem at the
+     feed body size), plus the 8px of inline padding, so the title row,
+     preview, and body all sit in one narrower column. */
+  max-inline-size: calc(33.15rem + 8px);
   border-bottom: 1px solid color-mix(in oklab, var(--border-color) 78%, transparent);
 }
 .entry:has(.entry-head[data-expanded="false"]) {
@@ -139,7 +143,7 @@ main {
 .entry-head-row {
   display: flex;
   align-items: baseline;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 0.75rem;
   min-width: 0;
   min-inline-size: 0;
@@ -157,7 +161,7 @@ main {
 }
 
 .entry-title {
-  flex: 1 1 0;
+  flex: 0 1 auto;
   min-width: 0;
   min-inline-size: 0;
   color: var(--text-primary);
@@ -206,7 +210,8 @@ main {
   flex: 0 0 auto;
   align-items: center;
   gap: 0.3rem;
-  margin-inline-start: auto;
+  /* Sit directly after the title instead of pushed to the row's right edge. */
+  margin-inline-start: 0.75rem;
   padding-block: 0.05rem;
   white-space: nowrap;
 }

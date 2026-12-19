@@ -19,8 +19,7 @@ The announcement follows the December 4 killing of Liang Jiecai, 42, a Brooklyn 
 
 Commissioner Jessica Tisch argued that recidivism, not random violence, is driving the problem. "Every time a violent offender is released and goes on to commit another violent crime, the name of the defendant stays the same," she said. "It is the name of the victim that changes." U.S. Attorney Jamie McDonald called the result "this revolving door recidivism problem" and described it as "an issue of state and local law." Barnacle said the goal is to "federalize cases" and target "recidivist offenders, the worst of the worst" in the federal system.
 
-The numbers are mixed. NYPD CompStat 2.0, for the week of December 7-13, shows 45 transit crimes citywide, up 7.1% from the same week a year earlier, while the 28-day total is down 6.2% and year-to-date transit crime is up 3.2% to 2,116. All major crime, by contrast, is down 5.9% year to date, at 109,899. [CompStat 2.0](https://compstat.nypdonline.org/) provides the weekly and year-to-date figures.
+The numbers are mixed. NYPD CompStat 2.0, for the week of December 7-13, shows 45 transit crimes citywide, up 7.1% from the same week a year earlier, while the 28-day total is down 6.2% and year-to-date transit crime is up 3.2% to 2,116. All major crime, by contrast, is down 5.9% year to date, at 109,899. 
+- [CompStat 2.0](https://compstat.nypdonline.org/) provides the weekly and year-to-date figures.
 
 The NYPD also said it is accelerating the deployment of 200 officers to the subway next week, raising the number permanently assigned to the Transit Bureau to more than 2,500. Governor Kathy Hochul announced an additional $350 million for modern fare gates at 50 more stations as part of a plan to cover 200 stations by the end of 2029, and her office said she supports the federal initiative. A spokesperson for Mayor Zohran Mamdani declined to comment.
-
-<a href="https://gothamist.com/news/feds-launch-crackdown-on-violent-crime-in-nyc-subways-targeting-repeat-offenders" target="_blank" rel="noopener noreferrer">Source: Gothamist</a>

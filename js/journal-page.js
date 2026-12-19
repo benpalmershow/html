@@ -555,7 +555,17 @@ footer.classList.add('has-source');
             previewEl.target = '_blank';
             previewEl.rel = 'noopener noreferrer';
             previewEl.title = 'Source';
-            const sourceHost = entry.link ? new URL(entry.link).hostname : 'omegleweb.io';
+            let sourceHost = 'omegleweb.io';
+            if (entry.link) {
+              try {
+                const linkUrl = new URL(entry.link, window.location.href);
+                sourceHost = linkUrl.host === window.location.host
+                  ? linkUrl.pathname.replace(/^\//, '') || linkUrl.host
+                  : linkUrl.hostname;
+              } catch (e) {
+                sourceHost = entry.link;
+              }
+            }
             previewEl.setAttribute('aria-label', 'Source: ' + sourceHost);
             previewEl.innerHTML = '<span class="entry-source-icon">📎</span><span class="entry-source-text">' + escapeHtml(sourceHost) + '</span>';
           } else {

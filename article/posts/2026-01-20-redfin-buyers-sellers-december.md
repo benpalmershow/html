@@ -15,6 +15,6 @@ Home sellers outnumbered buyers by a record margin in December, marking a dramat
 
 The buyer retreat accelerated dramatically. While sellers also pulled back, they did so at half the pace of buyers, creating unprecedented imbalance. High home prices, stubbornly elevated mortgage rates (6.19% for 30-year), and economic uncertainty drove many buyers out of the market entirely. Dallas experienced the sharpest price decline - down 7.6% YoY with 86.8% more sellers than buyers. Meanwhile, the Sun Belt dominated buyer's markets, while the entire Northeast and Midwest contained all five seller's markets.
 
-{{chart:Number of Days on Market (Median)}}
+{{chart:Mean Days to Pending}}
 
 [View housing indicators](financials.html?filter=Housing%20Market)

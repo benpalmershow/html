@@ -8,7 +8,7 @@ September saw the addition of 119,000 nonfarm jobs, bringing total employment to
 drinking places, and social assistance. Job losses occurred in transportation and warehousing and
 in federal government.
 
-{{chart:Total Nonfarm Employment}}
+{{chart:Jobs}}
 
 **Context:** Consistent job growth maintains labor market resilience, though monthly gains remain moderate relative to earlier in the year. Sustained employment supports consumer spending although sentiment is down 6%.
 

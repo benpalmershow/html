@@ -13,7 +13,7 @@ December nonfarm payrolls added 50,000 jobs as consumer sentiment bounced to 54 
 
 The modest job gain reflects a labor market that remains in equilibrium, neither accelerating nor contracting significantly. This level of hiring keeps pace with natural population growth and maintains existing employment levels without meaningful expansion.
 
-{{chart:Total Nonfarm Employment}}
+{{chart:Jobs}}
 
 **January Sentiment:** 54  
 **December Sentiment:** 52.9  

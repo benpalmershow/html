@@ -11,7 +11,8 @@
     "add-book": "node scripts/add-book.js",
     "add-podcast": "node scripts/add-podcast.js",
     "publish": "node scripts/publish.js",
-    "fred-fetch": "python3 scripts/fetch_fred.py"
+    "fred-fetch": "python3 scripts/fetch_fred.py",
+    "test:deep-links": "node scripts/check-deep-links.cjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1"

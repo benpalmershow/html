@@ -5,13 +5,11 @@ tags: ["housing", "markets"]
 ---
 ## Consumer Holds, Housing Cools, Yields Spike
 
-
 ### <i data-lucide='briefcase' class='post-icon'></i> **New Numbers**
 
 Broad snapshot: consumer resilience holds, housing cools, Treasury yields spike, employment index strengthens, commodities mixed. Container volumes and labor force both steady.
 
 [View all financial indicators](financials.html?filter=Latest)
-
 
 <i data-lucide="briefcase"></i> **Industrial Production Index**: 102.3 {{badge:Industrial Production Index}} {{chart:Industrial Production Index}}
 
@@ -25,11 +23,11 @@ Broad snapshot: consumer resilience holds, housing cools, Treasury yields spike,
 
 <i data-lucide="home"></i> **Case-Shiller Home Price Index**: 328.149 {{badge:Case-Shiller National Home Price Index}} {{chart:Case-Shiller National Home Price Index}}
 
-<i data-lucide="home"></i> **Days on Market**: 71 days {{badge:Number of Days on Market (Median)}} {{chart:Number of Days on Market (Median)}}
+<i data-lucide="home"></i> **Days on Market**: 71 days {{badge:Mean Days to Pending}} {{chart:Mean Days to Pending}}
 
 <i data-lucide="package"></i> **Copper Futures**: $5.87/lb {{badge:Copper Futures}} {{chart:Copper Futures}}
 
-<i data-lucide="package"></i> **Lumber Futures**: $576/Mbf {{badge:Lumber Futures}} {{chart:Lumber Futures}}
+<i data-lucide="package"></i> **Lumber Futures**: $576/Mbf
 
 <i data-lucide="package"></i> **Wheat**: $4.95/bu {{badge:Wheat}} {{chart:Wheat}}
 

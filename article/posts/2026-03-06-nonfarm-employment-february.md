@@ -14,6 +14,6 @@ Total nonfarm employment declined to 158.466 million in February, down 92,000 fr
 
 The February decline follows significant downward revisions to previous months. January's job growth was revised down by 69,000 from the initially reported 158.627 million, while December was revised down by 65,000 from the originally reported 158.497 million. The cumulative revisions of 134,000 across two months indicate the labor market was weaker than initially reported, with current employment levels 42,000 below December's revised figure.
 
-{{chart:Total Nonfarm Employment}}
+{{chart:Jobs}}
 
 [View all employment indicators](financials.html?filter=Employment%20Indicators)

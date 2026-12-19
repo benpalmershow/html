@@ -13,7 +13,7 @@ The Supreme Court heard whether Cox Communications can be held liable for copyri
 
 ISM Manufacturing PMI for November released at 48.2, marking the 13th consecutive month below the 50 threshold that separates expansion from contraction.
 
-{{chart:Manufact... PMI}}
+{{chart:Manufacturing PMI}}
 
 ---
 

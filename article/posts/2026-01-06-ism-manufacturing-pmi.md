@@ -15,6 +15,6 @@ December ISM Manufacturing PMI slipped to 47.9, extending the contraction that h
 
 Manufacturing continues to signal economic caution, with soft demand and inventory management constraining production activity. Below 50 readings typically precede broader economic slowdowns, making this an important early-warning indicator.
 
-{{chart:Manufact... PMI}}
+{{chart:Manufacturing PMI}}
 
 [View all business indicators](financials.html?filter=Business%20Indicators)

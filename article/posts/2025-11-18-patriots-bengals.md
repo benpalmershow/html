@@ -11,7 +11,7 @@ Patriots 79¢ win probability. [New England visits Cincinnati on Sunday 1:00 PM 
 
 October: $60.89/bbl (from $75.74 in January).
 
-{{chart:WTI Crude Oil}}
+{{chart:Oil (WTI)}}
 
 ---
 

@@ -23,7 +23,7 @@ Housing inventory continues to shift as homes spend increasingly longer on the m
 
 Existing Home Sales held steady at 4.35M in December, reflecting modest but stable activity heading into the new year. Days on market metrics suggest buyer patience is increasing as sellers adjust expectations in the current environment.
 
-{{chart:Number of Days on Market (Median)}}
+{{chart:Mean Days to Pending}}
 
 {{chart:Existing Home Sales}}
 
@@ -35,15 +35,13 @@ Existing Home Sales held steady at 4.35M in December, reflecting modest but stab
 
 **WTI Crude Oil:** $57.97 per barrel as of January 16, continuing its downward trajectory from the $75.74 peak in January 2025. The year-over-year decline reflects weaker global demand and oversupply concerns.
 
-{{chart:WTI Crude Oil}}
+{{chart:Oil (WTI)}}
 
 **Copper Futures:** $5.84 per pound, up from $5.54 in December. The metal's price movement continues to signal market expectations for industrial activity, particularly in China where economic conditions drive global demand.
 
 {{chart:Copper Futures}}
 
 **Lumber Futures:** $609 per 1,000 board feet in January 2026, stabilizing after December's $544 reading. The rebound suggests some recovery in construction expectations as the year begins.
-
-{{chart:Lumber Futures}}
 
 <a href="financials.html?filter=Commodities" target="_blank">View commodity prices</a>
 
@@ -81,7 +79,7 @@ Port of LA/Long Beach container volumes (TEUs) reflect ongoing trade patterns, w
 
 **Tax Revenue & Budget Deficit:** Government finances continue to operate under structural imbalances, with monthly deficits fluctuating based on seasonal tax receipt patterns and spending cycles.
 
-{{chart:Monthly Budget Deficit}}
+{{chart:Monthly Budget Deficit/Surplus}}
 
 <a href="financials.html?filter=Government" target="_blank">View fiscal data</a>
 

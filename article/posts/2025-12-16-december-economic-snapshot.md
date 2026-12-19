@@ -19,7 +19,7 @@ Wheat, soybeans, beef, and crude oil all declining. Shipping container rates fro
 {{chart:Beef}}
 
 **WTI Crude Oil** - November $60.06/bbl (-1.4% MoM)
-{{chart:WTI Crude Oil}}
+{{chart:Oil (WTI)}}
 
 [View all commodities](financials.html?filter=Commodities)
 
@@ -36,7 +36,7 @@ Wheat, soybeans, beef, and crude oil all declining. Shipping container rates fro
 #### <i data-lucide='home' class='post-icon'></i> Housing Market
 
 **Days on Market** - November 59 days (+5.4% MoM)
-{{chart:Number of Days on Market (Median)}}
+{{chart:Mean Days to Pending}}
 
 **Housing Market Index** - December 39 (+2.6% MoM)
 {{chart:Housing Market Index}}
@@ -69,10 +69,9 @@ Wheat, soybeans, beef, and crude oil all declining. Shipping container rates fro
 {{chart:Interest on Debt}}
 
 **Tax Revenue** - November $336B (-16.8% MoM)
-{{chart:Tax Revenue}}
 
 **Monthly Budget Deficit** - November -$173.3B (improved from -$284.4B)
-{{chart:Monthly Budget Deficit}}
+{{chart:Monthly Budget Deficit/Surplus}}
 
 **Treasury Debt Level** - December $38.34 trillion (-0.06% MoM)
 {{chart:Treasury Debt Level}}

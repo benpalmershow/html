@@ -71,6 +71,6 @@ New orders for manufactured goods rose modestly in September, signaling continue
 
 Manufacturers continue to place orders at steady levels, though growth remains muted and vulnerable to demand fluctuations.
 
-{{chart:New Orders}}
+{{chart:New Orders for Manufactured Goods}}
 
 [View all business indicators](financials.html?filter=Business%20Indicators)

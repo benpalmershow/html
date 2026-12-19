@@ -10,7 +10,7 @@ Total nonfarm payroll employment rose to 159,552,000 in November, adding 64,000 
 - **October**: 159,488,000 (-105,000 MoM)
 - **September**: 159,593,000 (+108,000 MoM)
 
-{{chart:Total Nonfarm Employment}}
+{{chart:Jobs}}
 
 The S&P Global Composite PMI (Flash) declined to 53.0 in December from November's 54.2, signaling slower private sector expansion. A reading above 50 still indicates growth, but the downward trend reflects cooling momentum heading into the new year. Manufacturing and services both contributing to the slowdown.
 {{chart:Composite PMI (Flash)}}

@@ -11,7 +11,7 @@ January's monthly budget deficit came in at $94.6 billion, the smallest monthly 
 
 The federal government collected $560 billion in tax revenue in January, up sharply from December's $484B (+15.6% MoM), while interest payments on the national debt dropped to $76 billion from $92 billion (-17.4% MoM).
 
-{{chart:Monthly Budget Deficit}}
+{{chart:Monthly Budget Deficit/Surplus}}
 
 {{chart:Interest on Debt}}
 

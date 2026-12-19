@@ -7,7 +7,7 @@ tags: ["macro-data", "indicators"]
 
 August hit $612B after summer's painful decline from $642.5B in May. Manufacturing has been bleeding orders, but August's recovery suggests stabilization rather than freefall. When manufacturers stop ordering, layoffs follow.
 
-{{chart:New Orders}}
+{{chart:New Orders for Manufactured Goods}}
 
 ---
 
@@ -24,6 +24,4 @@ August plummeted from July's $78.2B to $59.6B. Prior months revised lower across
 Companies are securing additional supply chains from non-China-based suppliers.
 
 [View Journal insights](/article.html?slug=2025-11-19-tariff-squeeze)
-
-
 

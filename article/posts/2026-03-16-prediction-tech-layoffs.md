@@ -6,6 +6,4 @@ tags: ["prediction-markets", "markets"]
 
 <p>Prediction markets show an 84% probability that there will be more tech layoffs in 2026 compared to 2025.</p>
 
-{{chart:More tech layoffs in 2026 than in 2025?}}
-
 <a href="financials.html?filter=Prediction%20Markets"><b>View prediction markets</b></a>

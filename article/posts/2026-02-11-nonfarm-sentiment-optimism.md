@@ -13,7 +13,7 @@ January saw payroll growth of 130,000 jobs, slightly above the 127,000 added in 
 
 The consistent monthly additions keep the economy near full employment, though employment growth has slowed from the faster pace seen earlier in 2025. Job cuts announcements remain elevated, suggesting ongoing corporate restructuring even as hiring continues.
 
-{{chart:Total Nonfarm Employment}}
+{{chart:Jobs}}
 
 [View all employment indicators](financials.html?filter=Employment%20Indicators)
 
@@ -44,7 +44,6 @@ The data breaks down starkly by political affiliation. Democrats plummeted 7.6 p
 The gap between current life satisfaction and future life expectations reveals deep anxiety: while Americans' views of their present lives haven't recovered to 2020 lows, their expectations for the next five years have deteriorated significantly. At current trends, Gallup estimates roughly 24.5 million fewer people consider themselves optimistic about their future compared to 2020.
 
 [Read the Gallup analysis](https://news.gallup.com/poll/702125/american-optimism-slumps-record-low.aspx)
-
 
 ### <i data-lucide='fuel' class='post-icon'></i> **Venezuela Oil: Trump Opens Door for Investment**
 

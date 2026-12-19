@@ -9,7 +9,7 @@ Crude oil rebounded 3.6% in January while builder confidence slipped modestly.
 
 **WTI Crude Oil**: $60.04/barrel (+3.6% MoM)
 
-{{chart:WTI Crude Oil}}
+{{chart:Oil (WTI)}}
 
 **Housing Market Index**: 36 (-1 point)
 

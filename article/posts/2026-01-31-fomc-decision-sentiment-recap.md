@@ -11,8 +11,6 @@ The Federal Reserve made its January rate decision official this week, holding t
 
 As markets predicted, the FOMC voted to keep rates unchanged at the January 27-28 meeting. The 95¢ probability in prediction markets proved accurate - a hold was the overwhelming consensus. The decision reflects confidence that inflation remains manageable and the labor market, while cooling, remains resilient enough to avoid aggressive cutting cycles.
 
-{{chart:FOMC Rate Decision - January 2026}}
-
 **Dollar Weakens in January:**
 
 The U.S. dollar lost ground in January, with the Dollar Value Index declining to 119.28 from December's 120.57 (-1.1% MoM). The softer dollar reflects softer rate hold expectations and suggests traders are pricing in potential cuts later in 2026, despite this month's hold decision.

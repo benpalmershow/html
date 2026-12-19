@@ -301,6 +301,46 @@ function validateMediaCatalog() {
   });
 }
 
+function validateChartEmbeds() {
+  // The journal chart renderer (js/chart-renderer.js) resolves {{chart:Name}}
+  // and {{badge:Name}} against financials-data.json plus
+  // financials-prediction-markets.json. An unknown name renders
+  // "Chart unavailable", so fail validation instead of shipping it.
+  const indicatorNames = new Set();
+  ['json/financials-data.json', 'json/financials-prediction-markets.json'].forEach(file => {
+    const filePath = path.join(ROOT, file);
+    if (!fs.existsSync(filePath)) return;
+    try {
+      const data = JSON.parse(read(filePath));
+      (data.indices || []).forEach(indicator => {
+        if (indicator.name) indicatorNames.add(indicator.name.trim().toLowerCase());
+      });
+    } catch (error) {
+      fail(`${file} is invalid JSON: ${error.message}`);
+    }
+  });
+  if (!indicatorNames.size) return;
+
+  const embedPattern = /\{\{(chart|badge):([^}]+)\}\}/g;
+  const reported = new Set();
+  listFiles('article', filePath => filePath.endsWith('.md')).forEach(filePath => {
+    const relative = rel(filePath);
+    if (relative.startsWith(`article${path.sep}draft${path.sep}`)) return;
+    const text = read(filePath);
+    embedPattern.lastIndex = 0;
+    let match;
+    while ((match = embedPattern.exec(text)) !== null) {
+      const kind = match[1];
+      const name = match[2].split('|')[0].trim();
+      if (!name || indicatorNames.has(name.toLowerCase())) continue;
+      const key = `${relative}|${kind}|${name.toLowerCase()}`;
+      if (reported.has(key)) continue;
+      reported.add(key);
+      fail(`${relative} ${kind} embed references unknown indicator "${name}" (renders "Chart unavailable")`);
+    }
+  });
+}
+
 function validateLocalReferences() {
   const sourceFiles = listFiles('.', filePath => /\.(html|css|webmanifest)$/.test(filePath));
   const attrPattern = /\b(?:href|src)=["']([^"']+)["']/g;
@@ -382,6 +422,7 @@ function runValidation() {
   validateContentIndexes();
   validateArticleIndex();
   validateMediaCatalog();
+  validateChartEmbeds();
   validateLocalReferences();
   validateSitemaps();
   

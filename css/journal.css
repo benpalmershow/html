@@ -96,13 +96,13 @@ main {
 /* ── Entry ───────────────────────────────────────────────── */
 .entry {
   padding-block: 4px;
-  /* 4px inset so the hover highlight has breathing room around the text
-     while the -4px margin keeps content aligned with the rest of the page. */
+  /* 4px inset so the hover highlight has breathing room around the text. */
   padding-inline: 4px;
-  margin-inline: -4px;
-  /* Same measure as the expanded body (.article-body 60ch ≈ 33.15rem at the
-     feed body size), plus the 8px of inline padding, so the title row,
-     preview, and body all sit in one narrower column. */
+  /* Centered in the feed column. Same measure as the expanded body
+     (.article-body 60ch ≈ 33.15rem at the feed body size), plus the 8px of
+     inline padding, so the title row, preview, and body all sit in one
+     narrower column. */
+  margin-inline: auto;
   max-inline-size: calc(33.15rem + 8px);
   border-bottom: 1px solid color-mix(in oklab, var(--border-color) 78%, transparent);
 }

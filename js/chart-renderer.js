@@ -6,6 +6,18 @@
     'july', 'august', 'september', 'october', 'november', 'december'
   ];
   const QUARTERS = ['q1', 'q2', 'q3', 'q4'];
+  // Mirrors DataUtils.TEAM_COLORS in js/utils.js (not loaded on journal
+  // pages) so NFL embeds use the same team colors as the Numbers cards.
+  const TEAM_COLORS = {
+    'ARI': '#97233F', 'ATL': '#A71930', 'BAL': '#241773', 'BUF': '#00338D',
+    'CAR': '#0085CA', 'CHI': '#0B162A', 'CIN': '#FB4F14', 'CLE': '#311D00',
+    'DAL': '#003594', 'DEN': '#FB4F14', 'DET': '#0076B6', 'GB': '#203731',
+    'HOU': '#03202F', 'IND': '#002C5F', 'JAX': '#006778', 'KC': '#E31837',
+    'LAC': '#0080C6', 'LAR': '#003594', 'LA': '#003594', 'LV': '#000000', 'MIA': '#008E97',
+    'MIN': '#4F2683', 'NE': '#002244', 'NO': '#D3BC8D', 'NYG': '#0B2265',
+    'NYJ': '#125740', 'PHI': '#004C54', 'PIT': '#FFB612', 'SEA': '#002244',
+    'SF': '#AA0000', 'TB': '#D50A0A', 'TEN': '#4B925E', 'WAS': '#5A1414'
+  };
   let financialDataPromise;
   let chartLibraryPromise;
 
@@ -311,6 +323,7 @@
         return renderBarChart(canvas, indicator, snapshotLabels, snapshotValues);
       }
       const palette = ['#2C5F5A', '#D4822A', '#3b82f6', '#ef4444', '#22c55e', '#8b5cf6'];
+      const teamColors = window.DataUtils?.TEAM_COLORS || TEAM_COLORS;
       new window.Chart(canvas.getContext('2d'), {
         type: 'line',
         data: {
@@ -318,12 +331,12 @@
           datasets: seriesDatasets.map((dataset, index) => ({
             label: dataset.label,
             data: dataset.data,
-            borderColor: palette[index % palette.length],
-            backgroundColor: palette[index % palette.length],
+            borderColor: teamColors[dataset.label] || palette[index % palette.length],
+            backgroundColor: teamColors[dataset.label] || palette[index % palette.length],
             borderWidth: 2,
             tension: 0.35,
             fill: false,
-            pointBackgroundColor: palette[index % palette.length],
+            pointBackgroundColor: teamColors[dataset.label] || palette[index % palette.length],
             pointBorderColor: '#fff',
             pointBorderWidth: 1.5,
             pointRadius: 2,

@@ -2,6 +2,19 @@
   "extends": [
     "development"
   ],
+  "connector": {
+    "name": "local",
+    "options": {
+      "pattern": [
+        "**",
+        "!.git/**",
+        "!.venv/**",
+        "!node_modules/**",
+        "!hint-report/**",
+        "!lighthouse-report/**"
+      ]
+    }
+  },
   "hints": {
     "compat-api/css": [
       "default",

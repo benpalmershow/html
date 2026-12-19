@@ -51,8 +51,19 @@
 
       /* ── View-transition helper ── */
       function renderWithTransition(fn) {
+        const guarded = function () {
+          try {
+            fn();
+          } catch (err) {
+            console.error('Journal render failed:', err);
+            const feedEl = document.getElementById('feed');
+            if (feedEl && !feedEl.querySelector('.entry')) {
+              feedEl.innerHTML = '<p class="journal-load-error">Some entries could not be displayed. Please reload the page.</p>';
+            }
+          }
+        };
         if (document.startViewTransition) {
-          const transition = document.startViewTransition(fn);
+          const transition = document.startViewTransition(guarded);
           if (transition) {
             const swallowAbort = (e) => { if (e && e.name !== 'AbortError') console.error(e); };
             transition.finished.catch(swallowAbort);
@@ -60,7 +71,7 @@
             transition.updateCallbackDone.catch(swallowAbort);
           }
         } else {
-          fn();
+          guarded();
         }
       }
 
@@ -633,7 +644,13 @@ footer.classList.add('has-source');
         }
         section.dataset.date = day.date;
         section.id = day.date;
-        (day.entries || []).forEach(entry => section.appendChild(buildEntry(entry, day.date)));
+        (day.entries || []).forEach(entry => {
+          try {
+            section.appendChild(buildEntry(entry, day.date));
+          } catch (err) {
+            console.error('Failed to render entry:', entry && entry.title, err);
+          }
+        });
         return section;
       }
 

@@ -1,6 +1,7 @@
 // Journal tag/category filtering.
 // Filter state lives in the URL (?media=, ?tag=) and is driven by the
-// per-entry tag chips; there is no separate filter bar UI.
+// tag pills in the filter bar (all tags, horizontally scrollable) and
+// the per-entry tag chips.
 (function() {
     'use strict';
 
@@ -156,8 +157,9 @@
         "youtube": "video",
     };
 
-    // Media-type categories, matched against entry tags. Kept for ?media=
-    // deep links (e.g. index.html?media=book) since no pill UI exists.
+    // Media-type categories, matched against entry tags. Only reachable
+    // via ?media= deep links (e.g. index.html?media=book); there is no
+    // media pill UI, tag pills filter by single tags instead.
     const MEDIA_FILTERS = [
         { id: 'movie', name: 'Movies', tags: ['movie', 'film'] },
         { id: 'book', name: 'Books', tags: ['book', 'books'] },
@@ -177,23 +179,17 @@
         return acc;
     }, {});
 
-    // Content-type labels, not topics — kept out of the pill row so the
-    // biggest buckets don't crowd out actual subjects.
-    const META_TAGS = new Set([
-        'external', 'dispatch', 'personal', 'curation',
-        'media-rec', 'nyt-critique', 'media-critique'
-    ]);
-    const TOP_PILL_COUNT = 8;
-
     let currentCategory = 'all';
-    let currentTag = null;
-    let currentTagKey = '';
+    const currentTags = new Set();
+    let currentTagSort = 'freq';
     let currentSearch = '';
     let searchInputEl = null;
     let searchIndexData = null;
     let searchIndexPromise = null;
     let appReady = false;
-    let syncTagPickerUI = function() {};
+    let tagPillRowEl = null;
+    let tagPillEls = [];
+    let appliedTagSort = '';
 
     // Full-text index (json/journal-search.json) is fetched lazily on the
     // first non-empty search so it never touches the critical path.
@@ -209,8 +205,7 @@
 
     function resetAllFilters() {
         currentCategory = 'all';
-        currentTag = null;
-        currentTagKey = '';
+        currentTags.clear();
         currentSearch = '';
         if (searchInputEl) searchInputEl.value = '';
     }
@@ -264,7 +259,7 @@
         if (currentCategory && currentCategory !== 'all') {
             parts.push(MEDIA_NAMES[currentCategory] || currentCategory);
         }
-        if (currentTag) parts.push('#' + currentTag);
+        if (currentTags.size) parts.push(Array.from(currentTags, function(t) { return '#' + t; }).join(' + '));
         if (currentSearch) parts.push('"' + currentSearch + '"');
         return parts.join(' + ');
     }
@@ -278,10 +273,12 @@
         }
         url.searchParams.delete('category');
         url.searchParams.delete('filter');
-        if (currentTag) {
-            url.searchParams.set('tag', currentTag);
+        url.searchParams.delete('tag');
+        currentTags.forEach(function(t) { url.searchParams.append('tag', t); });
+        if (currentTagSort === 'az') {
+            url.searchParams.set('sort', 'az');
         } else {
-            url.searchParams.delete('tag');
+            url.searchParams.delete('sort');
         }
         if (currentSearch) {
             url.searchParams.set('search', currentSearch);
@@ -301,39 +298,95 @@
         const cat = params.get('media') || params.get('category') || params.get('filter');
         currentCategory = cat && (cat === 'all' || MEDIA_IDS.has(cat)) ? cat : 'all';
         const pathTag = window.location.pathname.match(/^\/tag\/([^/]+)\/?$/);
-        const tagParam = params.get('tag') || (pathTag ? decodeURIComponent(pathTag[1]) : null);
-        currentTag = tagParam ? (canonicalTag(tagParam) || tagParam) : null;
-        currentTagKey = tagParam ? canonicalTag(tagParam) : '';
+        const rawTags = params.getAll('tag');
+        if (pathTag) rawTags.push(decodeURIComponent(pathTag[1]));
+        currentTags.clear();
+        rawTags.forEach(function(raw) {
+            const key = canonicalTag(raw);
+            if (key) currentTags.add(key);
+        });
+        currentTagSort = params.get('sort') === 'az' ? 'az' : 'freq';
         currentSearch = (params.get('search') || '').trim().toLowerCase();
     }
 
     function toggleTagFilter(tagKey) {
-        if (currentTagKey && currentTagKey === tagKey) {
-            currentTag = null;
-            currentTagKey = '';
+        if (currentTags.has(tagKey)) {
+            currentTags.delete(tagKey);
         } else {
-            currentTag = tagKey;
-            currentTagKey = tagKey;
+            currentTags.add(tagKey);
         }
         filterJournalEntries(true);
         window.scrollTo(0, 0);
     }
 
+    function syncSortToggleUI() {
+        const btn = document.getElementById('tagSortToggle');
+        if (!btn) return;
+        const az = currentTagSort === 'az';
+        btn.setAttribute('aria-pressed', az ? 'true' : 'false');
+        btn.textContent = az ? 'A–Z' : 'Freq';
+        const label = az ? 'Sort tags by frequency' : 'Sort tags alphabetically';
+        btn.setAttribute('aria-label', label);
+        btn.title = label;
+    }
+
+    // Reorders tag pills (All stays first) when the sort mode changes;
+    // a no-op when the requested order is already applied.
+    function applyTagSort() {
+        if (!tagPillRowEl || appliedTagSort === currentTagSort) return;
+        const focused = tagPillEls.find(function(p) { return p === document.activeElement; });
+        const ordered = tagPillEls.slice();
+        if (currentTagSort === 'az') {
+            ordered.sort(function(a, b) { return a.dataset.tag.localeCompare(b.dataset.tag); });
+        } else {
+            ordered.sort(function(a, b) { return Number(a.dataset.freqOrder) - Number(b.dataset.freqOrder); });
+        }
+        ordered.forEach(function(p) { tagPillRowEl.appendChild(p); });
+        appliedTagSort = currentTagSort;
+        syncSortToggleUI();
+        if (focused) focused.focus({ preventScroll: true });
+    }
+
     function updateActiveTagUI() {
         document.querySelectorAll('.entry-tag-chip').forEach(chip => {
-            const active = canonicalTag(chip.dataset.tag) === currentTagKey;
+            const active = currentTags.has(canonicalTag(chip.dataset.tag));
             chip.classList.toggle('active', active);
             chip.setAttribute('aria-pressed', active ? 'true' : 'false');
-            chip.title = active ? 'Clear tag filter' : 'Filter by tag #' + chip.dataset.tag;
+            chip.title = active ? 'Remove tag filter' : 'Filter by tag #' + chip.dataset.tag;
         });
-        document.querySelectorAll('.tag-pill').forEach(pill => {
+        const allPills = Array.from(document.querySelectorAll('.tag-pill'));
+        // Roving tabindex: exactly one tab stop — the first pressed pill
+        // in row order (All when nothing is pressed).
+        const tabStopPill = allPills.find(function(pill) {
+            return pill.classList.contains('tag-pill-all')
+                ? (currentTags.size === 0 && currentCategory === 'all')
+                : currentTags.has(pill.dataset.tag);
+        }) || allPills[0];
+        allPills.forEach(pill => {
             const isAll = pill.classList.contains('tag-pill-all');
             const active = isAll
-                ? (!currentTagKey && currentCategory === 'all')
-                : pill.dataset.tag === currentTagKey;
+                ? (currentTags.size === 0 && currentCategory === 'all')
+                : currentTags.has(pill.dataset.tag);
             pill.setAttribute('aria-pressed', active ? 'true' : 'false');
+            pill.tabIndex = pill === tabStopPill ? 0 : -1;
         });
-        syncTagPickerUI();
+        // Every tag is a pill now, so the active one may sit off-screen
+        // in the horizontal scroll — bring it into view when needed.
+        const activePill = document.querySelector('.tag-pill[aria-pressed="true"]');
+        const pillRowEl = activePill && activePill.closest('.filters');
+        if (activePill && pillRowEl) {
+            const pillRect = activePill.getBoundingClientRect();
+            const rowRect = pillRowEl.getBoundingClientRect();
+            const fullyVisible = pillRect.left >= rowRect.left && pillRect.right <= rowRect.right;
+            if (!fullyVisible) {
+                const target = pillRowEl.scrollLeft + (pillRect.left - rowRect.left)
+                    - (rowRect.width - pillRect.width) / 2;
+                pillRowEl.scrollTo({
+                    left: Math.max(0, target),
+                    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+                });
+            }
+        }
     }
 
     function matchesCategory(entryTags, categoryId) {
@@ -351,6 +404,14 @@
             statusEl.textContent = desc
                 ? `Showing ${countText} · ${desc} (of ${totalEntries})`
                 : `Showing ${countText}`;
+        }
+        // Visible counterpart to the sr-only status above (which stays the
+        // live announcer, so the banner itself is not a live region).
+        const bannerEl = document.getElementById('filter-banner');
+        const bannerTextEl = document.getElementById('filter-banner-text');
+        if (bannerEl && bannerTextEl) {
+            bannerTextEl.textContent = desc ? `Showing ${countText} · ${desc}` : '';
+            bannerEl.hidden = !desc;
         }
     }
 
@@ -421,8 +482,10 @@
         const app = getApp();
         if (!app || !appReady) return;
 
+        applyTagSort();
+
         const days = app.getDays ? app.getDays() : [];
-        const hasFilters = currentCategory !== 'all' || !!currentTagKey || !!currentSearch;
+        const hasFilters = currentCategory !== 'all' || currentTags.size > 0 || !!currentSearch;
         const totalEntries = app.getTotalEntries ? app.getTotalEntries() : 0;
 
         if (!hasFilters) {
@@ -443,7 +506,7 @@
             const matchedEntries = (day.entries || []).filter(entry => {
                 const tagKeys = entryTagKeys(entry);
                 if (!matchesCategory(tagKeys, currentCategory)) return false;
-                if (currentTagKey && !tagKeys.includes(currentTagKey)) return false;
+                if (currentTags.size && !Array.from(currentTags).every(function(t) { return tagKeys.includes(t); })) return false;
                 if (!matchesSearch(entry)) return false;
                 matchingEntries += 1;
                 return true;
@@ -484,304 +547,120 @@
                 });
             }
 
-            const tagInput = document.getElementById('tagFilterInput');
-            const clearTagBtn = document.getElementById('clearTagFilter');
-            if (tagInput) {
-                let tagPickerDirty = false;
-                let focusList = false;
-                let renderedQuery = null;
-                let visibleTags = [];
-                let highlightedIndex = -1;
-                const knownTags = new Set();
-                const tagCounts = new Map();
-                (app.getDays ? app.getDays() : []).forEach(function(day) {
-                    (day.entries || []).forEach(function(entry) {
-                        entryTagKeys(entry).forEach(function(key) {
-                            if (!key) return;
-                            knownTags.add(key);
-                            tagCounts.set(key, (tagCounts.get(key) || 0) + 1);
-                        });
+            const tagCounts = new Map();
+            (app.getDays ? app.getDays() : []).forEach(function(day) {
+                (day.entries || []).forEach(function(entry) {
+                    entryTagKeys(entry).forEach(function(key) {
+                        if (!key) return;
+                        tagCounts.set(key, (tagCounts.get(key) || 0) + 1);
                     });
                 });
-                const sortedTags = Array.from(tagCounts.entries())
-                    .sort(function(a, b) { return b[1] - a[1] || a[0].localeCompare(b[0]); });
-                const sortedTagKeys = sortedTags.map(function(pair) { return pair[0]; });
+            });
+            const sortedTags = Array.from(tagCounts.entries())
+                .sort(function(a, b) { return b[1] - a[1] || a[0].localeCompare(b[0]); });
 
-                const pillRow = document.getElementById('journalFilterButtons');
-                if (pillRow) {
-                    const allPill = document.createElement('button');
-                    allPill.type = 'button';
-                    allPill.className = 'tag-pill tag-pill-all';
-                    allPill.dataset.tag = '';
-                    allPill.setAttribute('aria-pressed', 'true');
-                    allPill.textContent = 'All';
-                    allPill.title = 'Clear all filters';
-                    pillRow.appendChild(allPill);
+            const pillRow = document.getElementById('journalFilterButtons');
+            if (pillRow) {
+                tagPillRowEl = pillRow;
+                const allPill = document.createElement('button');
+                allPill.type = 'button';
+                allPill.className = 'tag-pill tag-pill-all';
+                allPill.dataset.tag = '';
+                allPill.setAttribute('aria-pressed', 'true');
+                allPill.textContent = 'All';
+                allPill.title = 'Clear all filters';
+                pillRow.appendChild(allPill);
 
-                    sortedTags
-                        .filter(function(pair) { return !META_TAGS.has(pair[0]); })
-                        .slice(0, TOP_PILL_COUNT)
-                        .forEach(function(pair) {
-                            const pill = document.createElement('button');
-                            pill.type = 'button';
-                            pill.className = 'tag-pill';
-                            pill.dataset.tag = pair[0];
-                            pill.setAttribute('aria-pressed', 'false');
-                            pill.textContent = '#' + pair[0];
-                            pill.title = pair[1] + (pair[1] === 1 ? ' entry' : ' entries');
-                            pillRow.appendChild(pill);
-                        });
+                sortedTags.forEach(function(pair, pairIndex) {
+                    const pill = document.createElement('button');
+                    pill.type = 'button';
+                    pill.className = 'tag-pill';
+                    pill.dataset.tag = pair[0];
+                    pill.dataset.freqOrder = String(pairIndex);
+                    pill.setAttribute('aria-pressed', 'false');
+                    pill.tabIndex = -1;
+                    const entryLabel = pair[1] === 1 ? 'entry' : 'entries';
+                    pill.setAttribute('aria-label', '#' + pair[0] + ' (' + pair[1] + ' ' + entryLabel + ')');
+                    const name = document.createElement('span');
+                    name.textContent = '#' + pair[0];
+                    const count = document.createElement('span');
+                    count.className = 'tag-pill-count';
+                    count.setAttribute('aria-hidden', 'true');
+                    count.textContent = String(pair[1]);
+                    pill.append(name, count);
+                    pillRow.appendChild(pill);
+                    tagPillEls.push(pill);
+                });
 
-                    pillRow.addEventListener('click', function(e) {
-                        const pill = e.target.closest('.tag-pill');
-                        if (!pill) return;
-                        if (!pill.dataset.tag) {
-                            resetAllFilters();
-                            filterJournalEntries(true);
-                            window.scrollTo(0, 0);
-                            return;
-                        }
-                        toggleTagFilter(pill.dataset.tag);
+                pillRow.addEventListener('click', function(e) {
+                    const pill = e.target.closest('.tag-pill');
+                    if (!pill) return;
+                    pillRow.querySelectorAll('.tag-pill').forEach(function(p) {
+                        p.tabIndex = p === pill ? 0 : -1;
                     });
-                }
-
-                const tagPicker = tagInput.closest('.tag-picker');
-                const dropdown = document.getElementById('journalTagDropdown') || document.createElement('div');
-                dropdown.id = 'journalTagDropdown';
-                dropdown.className = 'tag-dropdown';
-                dropdown.setAttribute('role', 'listbox');
-                dropdown.setAttribute('aria-label', 'Journal tags');
-                dropdown.hidden = true;
-                document.body.appendChild(dropdown);
-
-                function closeTagDropdown() {
-                    if (dropdown.hidden) return;
-                    dropdown.hidden = true;
-                    dropdown.replaceChildren();
-                    tagInput.setAttribute('aria-expanded', 'false');
-                    tagInput.removeAttribute('aria-activedescendant');
-                    window.removeEventListener('scroll', positionTagDropdown, { passive: true });
-                    document.removeEventListener('scroll', positionTagDropdown, { passive: true });
-                    window.removeEventListener('resize', positionTagDropdown);
-                    if (window.visualViewport) {
-                        window.visualViewport.removeEventListener('resize', positionTagDropdown);
-                    }
-                }
-
-                function positionTagDropdown() {
-                    if (dropdown.hidden) return;
-                    const rect = tagInput.getBoundingClientRect();
-                    const viewport = window.visualViewport;
-                    const vw = viewport ? viewport.width : window.innerWidth;
-                    const vh = viewport ? viewport.height : window.innerHeight;
-                    const margin = 8;
-                    const width = Math.min(20 * 16, Math.max(rect.width, 15 * 16), vw - margin * 2);
-                    dropdown.style.width = width + 'px';
-                    const maxHeight = Math.min(Math.round(vh * 0.5), 320);
-                    dropdown.style.maxHeight = maxHeight + 'px';
-                    let top = rect.bottom + 4;
-                    if (top + maxHeight > vh - margin) {
-                        top = Math.max(margin, rect.top - maxHeight - 4);
-                    }
-                    const left = Math.min(Math.max(margin, rect.left), vw - width - margin);
-                    dropdown.style.top = top + 'px';
-                    dropdown.style.left = left + 'px';
-                }
-
-                function openTagDropdown() {
-                    if (dropdown.hidden) {
-                        dropdown.hidden = false;
-                        tagInput.setAttribute('aria-expanded', 'true');
-                        window.addEventListener('scroll', positionTagDropdown, { passive: true });
-                        document.addEventListener('scroll', positionTagDropdown, { passive: true });
-                        window.addEventListener('resize', positionTagDropdown);
-                        if (window.visualViewport) {
-                            window.visualViewport.addEventListener('resize', positionTagDropdown);
-                        }
-                    }
-                    positionTagDropdown();
-                }
-
-                function renderTagOptions(query) {
-                    const q = query.trim().replace(/^#/, '').toLowerCase();
-                    visibleTags = sortedTagKeys.filter(function(tag) { return !q || tag.indexOf(q) !== -1; });
-                    highlightedIndex = -1;
-                    renderedQuery = query;
-                    dropdown.replaceChildren();
-                    if (!visibleTags.length) {
-                        const empty = document.createElement('div');
-                        empty.className = 'tag-dropdown-empty';
-                        empty.textContent = 'No matching tags';
-                        dropdown.appendChild(empty);
+                    if (!pill.dataset.tag) {
+                        resetAllFilters();
+                        filterJournalEntries(true);
+                        window.scrollTo(0, 0);
                         return;
                     }
-                    const fragment = document.createDocumentFragment();
-                    visibleTags.forEach(function(tag, index) {
-                        const option = document.createElement('div');
-                        option.className = 'tag-option';
-                        option.id = 'journal-tag-option-' + index;
-                        option.setAttribute('role', 'option');
-                        option.setAttribute('aria-selected', 'false');
-                        option.dataset.tag = tag;
-                        const name = document.createElement('span');
-                        name.className = 'tag-option-name';
-                        name.textContent = '#' + tag;
-                        const count = document.createElement('span');
-                        count.className = 'tag-option-count';
-                        const n = tagCounts.get(tag) || 0;
-                        count.textContent = n + (n === 1 ? ' entry' : ' entries');
-                        option.append(name, count);
-                        fragment.appendChild(option);
-                    });
-                    dropdown.appendChild(fragment);
-                }
+                    toggleTagFilter(pill.dataset.tag);
+                });
 
-                function ensureTagOptions() {
-                    const query = focusList ? '' : tagInput.value;
-                    if (renderedQuery !== query) renderTagOptions(query);
-                }
-
-                function setHighlighted(index) {
-                    if (!visibleTags.length) return;
-                    highlightedIndex = ((index % visibleTags.length) + visibleTags.length) % visibleTags.length;
-                    Array.from(dropdown.children).forEach(function(option, i) {
-                        if (i >= visibleTags.length) return;
-                        const selected = i === highlightedIndex;
-                        option.setAttribute('aria-selected', selected ? 'true' : 'false');
-                        if (selected) {
-                            tagInput.setAttribute('aria-activedescendant', option.id);
-                            const pad = 4;
-                            const optionRect = option.getBoundingClientRect();
-                            const listRect = dropdown.getBoundingClientRect();
-                            if (optionRect.top < listRect.top + pad) {
-                                dropdown.scrollTop -= (listRect.top - optionRect.top) - pad;
-                            } else if (optionRect.bottom > listRect.bottom - pad) {
-                                dropdown.scrollTop += (optionRect.bottom - listRect.bottom) + pad;
+                // Toolbar keyboard pattern: arrows move between pills,
+                // Home/End jump to the ends, and typing a letter jumps to
+                // the next tag starting with it (Space/Enter still activate).
+                pillRow.addEventListener('keydown', function(e) {
+                    const current = e.target.closest('.tag-pill');
+                    if (!current) return;
+                    const pills = Array.from(pillRow.querySelectorAll('.tag-pill'));
+                    const index = pills.indexOf(current);
+                    if (index === -1) return;
+                    let target = null;
+                    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+                        target = pills[(index + 1) % pills.length];
+                    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                        target = pills[(index - 1 + pills.length) % pills.length];
+                    } else if (e.key === 'Home') {
+                        target = pills[0];
+                    } else if (e.key === 'End') {
+                        target = pills[pills.length - 1];
+                    } else if (e.key.length === 1 && e.key !== ' ' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+                        const letter = e.key.toLowerCase();
+                        const tags = pills.slice(1);
+                        const start = tags.indexOf(current);
+                        for (let i = 1; i <= tags.length; i++) {
+                            const candidate = tags[(start + i) % tags.length];
+                            if (candidate.dataset.tag.startsWith(letter)) {
+                                target = candidate;
+                                break;
                             }
-                        } else {
-                            option.removeAttribute('aria-selected');
                         }
-                    });
-                }
+                    }
+                    if (!target) return;
+                    e.preventDefault();
+                    pills.forEach(function(p) { p.tabIndex = p === target ? 0 : -1; });
+                    target.focus();
+                });
+            }
 
-                function applyTagKey(key, blurInput) {
-                    tagPickerDirty = false;
-                    currentTag = key;
-                    currentTagKey = key;
+            const bannerClearBtn = document.getElementById('filter-banner-clear');
+            if (bannerClearBtn) {
+                bannerClearBtn.addEventListener('click', function() {
+                    resetAllFilters();
                     filterJournalEntries(true);
-                    tagInput.value = '#' + key;
-                    closeTagDropdown();
-                    if (blurInput && window.matchMedia('(pointer: coarse)').matches) {
-                        tagInput.blur();
-                    }
                     window.scrollTo(0, 0);
-                }
+                });
+            }
 
-                function applyTagInput() {
-                    tagPickerDirty = false;
-                    const raw = tagInput.value.trim().replace(/^#/, '');
-                    const key = canonicalTag(raw);
-                    if (!key) {
-                        currentTag = null;
-                        currentTagKey = '';
-                        filterJournalEntries(true);
-                        tagInput.value = '';
-                        closeTagDropdown();
-                        window.scrollTo(0, 0);
-                        return;
-                    }
-                    if (knownTags.has(key)) {
-                        applyTagKey(key, false);
-                    } else {
-                        syncTagPickerUI();
-                    }
-                }
-
-                syncTagPickerUI = function() {
-                    if (tagPickerDirty) return;
-                    closeTagDropdown();
-                    tagInput.value = currentTag ? '#' + currentTag : '';
-                    if (clearTagBtn) clearTagBtn.hidden = !currentTag;
-                };
-
-                function onDocumentPointerDown(event) {
-                    if (dropdown.hidden) return;
-                    if ((tagPicker && tagPicker.contains(event.target)) || dropdown.contains(event.target)) return;
-                    closeTagDropdown();
-                }
-                document.addEventListener('pointerdown', onDocumentPointerDown);
-
-                tagInput.addEventListener('input', function() {
-                    tagPickerDirty = true;
-                    focusList = false;
-                    openTagDropdown();
-                    renderTagOptions(tagInput.value);
-                    tagInput.removeAttribute('aria-activedescendant');
+            const sortToggleBtn = document.getElementById('tagSortToggle');
+            if (sortToggleBtn) {
+                sortToggleBtn.addEventListener('click', function() {
+                    currentTagSort = currentTagSort === 'az' ? 'freq' : 'az';
+                    applyTagSort();
+                    syncURL(true);
+                    updateActiveTagUI();
                 });
-                tagInput.addEventListener('focus', function() {
-                    if (dropdown.hidden) {
-                        focusList = true;
-                        openTagDropdown();
-                        renderTagOptions('');
-                    }
-                });
-                tagInput.addEventListener('change', applyTagInput);
-                tagInput.addEventListener('keydown', function(e) {
-                    if (e.isComposing) return;
-                    if (e.key === 'ArrowDown') {
-                        e.preventDefault();
-                        openTagDropdown();
-                        ensureTagOptions();
-                        if (visibleTags.length) setHighlighted(highlightedIndex < 0 ? 0 : highlightedIndex + 1);
-                    } else if (e.key === 'ArrowUp') {
-                        e.preventDefault();
-                        openTagDropdown();
-                        ensureTagOptions();
-                        if (visibleTags.length) {
-                            setHighlighted(highlightedIndex <= 0 ? visibleTags.length - 1 : highlightedIndex - 1);
-                        }
-                    } else if (e.key === 'Enter') {
-                        e.preventDefault();
-                        if (highlightedIndex >= 0 && visibleTags[highlightedIndex]) {
-                            applyTagKey(visibleTags[highlightedIndex], false);
-                        } else {
-                            applyTagInput();
-                        }
-                    } else if (e.key === 'Escape') {
-                        if (!dropdown.hidden) {
-                            e.preventDefault();
-                            closeTagDropdown();
-                        } else if (tagInput.value) {
-                            e.preventDefault();
-                            tagInput.value = '';
-                            applyTagInput();
-                        }
-                    } else if (e.key === 'Tab') {
-                        closeTagDropdown();
-                    }
-                });
-                dropdown.addEventListener('pointerdown', function(e) {
-                    const option = e.target.closest('[role="option"]');
-                    if (!option) return;
-                    applyTagKey(option.dataset.tag, true);
-                });
-                dropdown.addEventListener('click', function(e) {
-                    const option = e.target.closest('[role="option"]');
-                    if (!option) return;
-                    if (dropdown.hidden && tagInput.value === '#' + option.dataset.tag) return;
-                    applyTagKey(option.dataset.tag, true);
-                });
-                if (clearTagBtn) {
-                    clearTagBtn.addEventListener('click', function() {
-                        currentTag = null;
-                        currentTagKey = '';
-                        filterJournalEntries(true);
-                        window.scrollTo(0, 0);
-                        closeTagDropdown();
-                        tagInput.focus();
-                    });
-                }
-                syncTagPickerUI();
             }
 
             searchInputEl = document.getElementById('journalSearchInput');

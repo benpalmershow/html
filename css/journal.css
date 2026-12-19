@@ -1059,9 +1059,53 @@ html {
   display: none;
 }
 
+/* ── Active filter banner ────────────────────────────────── */
+.filter-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 0 0.85rem;
+  padding: 0.55rem 0.9rem;
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+}
+
+.filter-banner[hidden] {
+  display: none;
+}
+
+#filter-banner-clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-height: 30px;
+  padding: 0.3rem 0.75rem;
+  color: var(--logo-teal);
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: none;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+#filter-banner-clear:hover {
+  border-color: var(--logo-teal);
+}
+
+#filter-banner-clear:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
 /* ── Journal filter bar layout ──────────────────────────── */
-/* Pills scroll horizontally on their own so the tag filter input stays pinned
-   at the right edge and visible at every viewport width. */
+/* All tag pills live in one horizontally scrolling row. */
 .filter-bar.journal-filter-bar {
   overflow: hidden;
   /* Full-bleed width override — doubled class beats css/filter-bar.css
@@ -1091,48 +1135,6 @@ html {
   display: none;
 }
 
-.journal-filter-bar .tag-picker {
-  flex: 0 0 auto;
-  margin-inline-start: auto;
-}
-
-.journal-filter-bar .tag-picker .tag-filter-input {
-  width: 8.5rem;
-}
-
-/* ── Tag picker ─────────────────────────────────────────── */
-.tag-picker {
-  position: relative;
-  display: flex;
-  width: fit-content;
-  flex-shrink: 0;
-  margin: 0;
-}
-
-.tag-field {
-  position: relative;
-  display: flex;
-  align-items: center;
-  flex: 0 0 auto;
-}
-
-.tag-field .tag-filter-input {
-  padding-left: 1.9rem;
-}
-
-.tag-field-caret {
-  position: absolute;
-  left: 0.7rem;
-  top: 50%;
-  width: 0;
-  height: 0;
-  transform: translateY(-50%);
-  border-left: 4px solid transparent;
-  border-right: 4px solid transparent;
-  border-top: 5px solid var(--text-muted);
-  pointer-events: none;
-}
-
 /* Pill buttons in the journal filter bar — same look as .filter-btn
    elsewhere, but always showing the #tag label. Active state is driven
    by aria-pressed so visual and accessible state can't diverge. */
@@ -1140,6 +1142,7 @@ html {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 0.35rem;
   flex-shrink: 0;
   min-height: 30px;
   padding: 0.28rem 0.65rem;
@@ -1157,6 +1160,64 @@ html {
 
 .tag-pill-all {
   color: var(--logo-teal);
+}
+
+/* Sort-mode toggle pinned at the end of the filter bar (outside the
+   horizontally scrolling pill row). Same pill metrics; pressed state
+   (A–Z active) uses the same teal treatment as .tag-pill. */
+.tag-sort-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-height: 30px;
+  padding: 0.28rem 0.65rem;
+  color: var(--text-muted);
+  font-size: 0.68rem;
+  font-weight: 600;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.tag-sort-toggle[aria-pressed="true"] {
+  color: #fff;
+  background: var(--logo-teal);
+  border-color: var(--logo-teal);
+}
+
+@media (hover: hover) {
+  .tag-sort-toggle:not([aria-pressed="true"]):hover {
+    color: var(--text-primary);
+    border-color: var(--journal-accent);
+  }
+}
+
+.tag-sort-toggle:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+  .tag-sort-toggle {
+    min-height: 26px;
+    padding: 0.2rem 0.5rem;
+    font-size: 0.62rem;
+  }
+}
+
+.tag-pill-count {
+  color: var(--text-muted);
+  font-size: 0.62rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.tag-pill[aria-pressed="true"] .tag-pill-count {
+  color: #fff;
+  opacity: 0.75;
 }
 
 .tag-pill[aria-pressed="true"] {
@@ -1183,129 +1244,6 @@ html {
     padding: 0.2rem 0.5rem;
     font-size: 0.62rem;
   }
-  .tag-field .tag-filter-input {
-    min-height: 40px;
-    padding: 0.2rem 1rem 0.2rem 2rem;
-  }
-}
-
-.tag-filter-input {
-  width: fit-content;
-  min-width: 7rem;
-  min-block-size: 1.875rem;
-  padding: 0.28rem 0.65rem;
-  color: var(--text-primary);
-  font: inherit;
-  font-size: 1rem;
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-color);
-  border-radius: 999px;
-}
-
-.tag-filter-input::placeholder {
-  color: var(--text-muted);
-}
-
-.tag-filter-input:focus-visible {
-  outline: 2px solid var(--accent-primary);
-  outline-offset: 1px;
-  border-color: transparent;
-}
-
-.tag-filter-clear {
-  position: absolute;
-  top: 50%;
-  right: 0.2rem;
-  transform: translateY(-50%);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.05rem;
-  height: 1.05rem;
-  padding: 0;
-  color: var(--text-muted);
-  font-size: 0.85rem;
-  line-height: 1;
-  background: none;
-  border: none;
-  border-radius: 50%;
-  cursor: pointer;
-}
-
-.tag-filter-clear:hover {
-  color: var(--text-primary);
-  background: var(--bg-tertiary);
-}
-
-.tag-filter-clear:focus-visible {
-  outline: 2px solid var(--accent-primary);
-  outline-offset: 1px;
-}
-
-.tag-filter-clear[hidden] {
-  display: none;
-}
-
-/* Custom tag suggestions: a portaled popover because the filter bar clips
-   overflow, and native datalists are unreliable on mobile. */
-.tag-dropdown {
-  position: fixed;
-  z-index: 1000;
-  max-block-size: 320px;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding: 4px;
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-color);
-  border-radius: 12px;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24);
-}
-
-.tag-dropdown[hidden] {
-  display: none;
-}
-
-.tag-dropdown-empty {
-  padding: 0.75rem;
-  color: var(--text-muted);
-  font-size: 0.85rem;
-}
-
-.tag-option {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  min-height: 44px;
-  padding: 0.5rem 0.65rem;
-  color: var(--text-primary);
-  font-size: 0.9rem;
-  cursor: pointer;
-  border-radius: 8px;
-}
-
-.tag-option[aria-selected="true"] {
-  background: color-mix(in oklab, var(--logo-teal) 18%, transparent);
-}
-
-@media (hover: hover) {
-  .tag-option:hover {
-    background: color-mix(in oklab, var(--logo-teal) 10%, transparent);
-  }
-}
-
-.tag-option-name {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.tag-option-count {
-  flex-shrink: 0;
-  color: var(--text-muted);
-  font-size: 0.72rem;
-  font-variant-numeric: tabular-nums;
 }
 
 /* ── Image lightbox ──────────────────────────────────────── */

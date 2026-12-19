@@ -143,7 +143,7 @@
   <link rel="stylesheet" href="/css/nav.css?v=20261218">
   <script src="/js/nav-scroll.js?v=20261204a" defer></script>
   <link rel="stylesheet" href="/css/filter-bar.css?v=20261218">
-  <link rel="stylesheet" href="/css/journal.css?v=20261218x">
+  <link rel="stylesheet" href="/css/journal.css?v=20261219a">
   <link rel="stylesheet" href="/css/article.css?v=20261128">
   <link rel="stylesheet" href="/css/components/cards.css?v=20260614">
   <link rel="stylesheet" href="/css/components/tables.css?v=20260614">
@@ -197,21 +197,10 @@
   <div class="content">
     <p id="journal-status" class="sr-only" role="status" aria-live="polite"></p>
       <div class="filter-bar journal-filter-bar" role="group" aria-label="Filter journal">
-        <div class="filters" id="journalFilterButtons"></div>
-        <div class="tag-picker">
-          <span class="tag-field">
-            <input id="tagFilterInput" class="tag-filter-input" type="text"
-                   placeholder="Filter tags" aria-label="Filter journal by tag"
-                   role="combobox" aria-controls="journalTagDropdown"
-                   aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="false"
-                   autocomplete="off" spellcheck="false">
-            <span class="tag-field-caret" aria-hidden="true"></span>
-          </span>
-          <button id="clearTagFilter" class="tag-filter-clear" type="button" aria-label="Clear tag filter" title="Clear tag filter" hidden>×</button>
-          <div id="journalTagDropdown" class="tag-dropdown" role="listbox" aria-label="Journal tags" hidden></div>
-        </div>
+        <div class="filters" id="journalFilterButtons" role="toolbar" aria-label="Journal tag filters"></div>
+        <button id="tagSortToggle" class="tag-sort-toggle" type="button" aria-pressed="false" aria-label="Sort tags alphabetically" title="Sort tags alphabetically">Freq</button>
       </div>
-      <div id="filter-banner" class="filter-banner" hidden role="status" aria-live="polite">
+      <div id="filter-banner" class="filter-banner" hidden>
         <span id="filter-banner-text"></span>
         <button id="filter-banner-clear" type="button" aria-label="Clear all filters">Clear filters</button>
       </div>
@@ -275,7 +264,7 @@
        </div>
    </footer>
   <script src="/js/back-to-top.js?v=20261218" defer></script>
-   <script src="/js/journal-filters.js?v=20261218r" defer></script>
+   <script src="/js/journal-filters.js?v=20261219a" defer></script>
   <script src="/js/footer-reveal.js?v=20261218b" defer></script>
   <script src="/js/register-sw.js?v=20261218" defer></script>
   <script>

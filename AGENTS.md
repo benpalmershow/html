@@ -19,8 +19,7 @@ This file is the main guidance for any prompt working with code in this reposito
   - `npm run generate:content`
   - (runs `node scripts/build-article-index.js` then `node scripts/generate-rss.js`)
   - `npm run publish` runs this automatically.
-- Keep short notes out of the index (their feed links fall back to `journal.html` anchors):
-  - `ARTICLE_MIN_WORDS=200 npm run generate:content`
+- All published entries are kept in the same index regardless of length:
 - Update World Cup data locally:
   - `FOOTBALL_DATA_API_KEY={{FOOTBALL_DATA_API_KEY}} python3 scripts/fetch_world_cup.py`
 

@@ -32,36 +32,17 @@ Standardize the creation and publishing of journal entries on the Howdy, Strange
 - YouTube is preferred but not required. Non-YouTube sources (Vimeo, direct MP4, etc.) are acceptable when no recent relevant YouTube video exists.
 - Embed convention may need adjustment for non-YouTube iframes.
 - Tags canonical in frontmatter; synced into `json/journal.json`.
-- Categories: economy, policy, trade, society, dispatches.# Video Fetcher PRD
+- Categories: economy, policy, trade, society, dispatches, video.
+
+# Video Fetcher PRD
 
 ## Goal
 
-Automatically select and embed a suitable YouTube video for each new journal
+Automatically select and embed a suitable video for each new journal
 post (`article/posts/*.md`), satisfying the AGENTS.md rule that every journal
-entry include a YouTube `<iframe>` embed. The two primary selection goals
+entry include an embeded video. The two primary selection goals
 are **recency** (prefer the newest relevant footage) and **relevance** (the
-video must be about this post's actual subject). Source identity is not a
-criterion — any channel is acceptable if the video passes the gates.
-
-## Current state
-
-- Embed convention: a single `<iframe>` placed immediately after the YAML
-  frontmatter (before the first paragraph) in each post markdown file:
-
-  ```html
-  <iframe width="560" height="315" src="https://www.youtube.com/embed/<ID>" title="YouTube video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-  ```
-
-- `js/markdown.js` `videoEmbedUrl()` converts any YouTube URL form (`watch`,
-  `youtu.be`, `shorts`, `live`, `embed`) into `/embed/<ID>` and adds
-  `enablejsapi`/`origin` params client-side.
-- `scripts/validate-site.js` warns when the same video ID appears in both
-  `json/journal.json` and `json/media.json` (and duplicate IDs within a file).
-- `scripts/validate_journal.py` checks for an iframe only on inline `content`
-  entries; file-backed posts are not checked for a video. This is a gap the
-  fetcher work should close.
-- No YouTube API key is used. All discovery and verification must work
-  keyless; the Data API v3 is out of scope.
+video must relate to post's actual subject).
 
 ## Selection criteria
 
@@ -79,11 +60,13 @@ Hard gates (candidate rejected if any fail):
 - **Availability** — the watch page must return 200 and the video must not
   be a private, deleted, or members-only upload.
 - **Language** — English.
-- **Not a premiere** — reject upcoming premieres and videos whose
-  `availability` is not playable.
 - **Dedup** — the video ID must not already appear in any
   `article/posts/*.md`, `json/journal.json`, or `json/media.json`
   (`validate-site.js` already warns on cross-file duplicates).
+- **AI/synthetic screening** — reject videos that appear AI-generated or
+  synthetic (AI voice, AI imagery, faceless automation channels) when the
+  post covers a specific data release; prefer human-authored footage or an
+  official statement/recording.
 
 Primary ranking criteria:
 

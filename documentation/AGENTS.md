@@ -108,7 +108,7 @@ This site publishes human-written economic commentary. Avoid these AI tells in a
 
 Every new entry in `json/journal.json` should include:
 - **title** - must include an emoji prefix
-- **category** - one of `economy`, `policy`, `trade`, `society`, `dispatches`
+- **category** - one of `economy`, `policy`, `trade`, `society`, `dispatches`, `video`
 - **subcategory** - focused sub-topic (for example `tariffs`, `housing`, `markets`, `legal`, `personal`)
 - **type** - `note`, `essay`, `data`, `curation`, `dispatch`, or `verse`
 - **tags** - lowercase kebab-case, maximum 5

@@ -15,6 +15,7 @@ The index has now recovered roughly half the ground it lost earlier in the year,
 
 The December print is the final revision, so the November figure of 51.5 stands as the prior comparison point. With the data month now closed, attention shifts to January's preliminary reading and whether the year-end lift holds into 2027.
 
-[Consumer Sentiment](financials.html?indicator=Consumer%20Sentiment)
+### Numbers to watch:
+- [Consumer Sentiment](financials.html?indicator=Consumer%20Sentiment)
 
 [Source](https://www.surveys.umich.edu)

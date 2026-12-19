@@ -1,13 +1,13 @@
 ---
 date: 2026-12-19T15:55:00Z
 category: economy
-summary: The University of Michigan's final December consumer sentiment reading printed at 55.7, up from 51.5 in November, the second consecutive monthly gain as inflation expectations retreated.
+summary: The University of Michigan's final December consumer sentiment reading printed at 56.4, up from 51.5 in November, the second consecutive monthly gain as inflation expectations retreated.
 tags: ["economy", "indicators", "markets"]
 ---
 
-### <i data-lucide="trending-up" class="post-icon"></i> **Consumer Sentiment Rises to 55.7 in December Final**
+### <i data-lucide="trending-up" class="post-icon"></i> **Consumer Sentiment Rises to 56.4 in December Final**
 
-The University of Michigan Surveys of Consumers final December reading printed at 55.7, up from 51.5 in November, marking the second consecutive monthly gain after October's soft patch. The improvement was broad-based across current conditions and expectations, with inflation expectations retreating from their recent highs as households dialed back anticipated price increases over the year ahead.
+The University of Michigan Surveys of Consumers final December reading printed at 56.4, up from 51.5 in November, marking the second consecutive monthly gain after October's soft patch. The improvement was broad-based across current conditions and expectations, with inflation expectations retreating from their recent highs as households dialed back anticipated price increases over the year ahead.
 
 The index has now recovered roughly half the ground it lost earlier in the year, though it remains well below readings consistent with strong consumer confidence. The gain suggests the labor market's resilience — initial jobless claims recently reclaimed a 57-year low — is keeping household sentiment from deteriorating further even as price pressures linger.
 

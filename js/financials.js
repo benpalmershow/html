@@ -61,6 +61,30 @@ const DashboardState = (function () {
     };
 })();
 
+// The current week is the one containing the next unfinished game at or
+// after now (falling back to the earliest unfinished game, then the most
+// recently completed game). Derived from the schedule in the data, so no
+// hardcoded calendar dates are needed.
+function currentSportsWeek(sportsIndicators) {
+    const timed = sportsIndicators
+        .filter(indicator => indicator.game_time_iso && !Number.isNaN(Date.parse(indicator.game_time_iso)))
+        .sort((a, b) => new Date(a.game_time_iso) - new Date(b.game_time_iso));
+    const now = Date.now();
+    const upcoming = timed.find(indicator => !indicator.winner && new Date(indicator.game_time_iso).getTime() >= now);
+    if (upcoming) return Number(upcoming.week);
+    // No future games in the data (e.g. a snapshot taken before the next
+    // week's fixtures loaded): the most recent unfinished game within the
+    // last few days still belongs to the week in progress.
+    const recentUnfinished = timed.filter(indicator => !indicator.winner
+        && new Date(indicator.game_time_iso).getTime() >= now - 4 * 24 * 60 * 60 * 1000);
+    if (recentUnfinished.length) return Number(recentUnfinished[recentUnfinished.length - 1].week);
+    const completed = timed.filter(indicator => indicator.winner);
+    const lastCompleted = completed[completed.length - 1];
+    if (lastCompleted) return Number(lastCompleted.week);
+    const firstUnfinished = timed.find(indicator => !indicator.winner);
+    return firstUnfinished ? Number(firstUnfinished.week) : null;
+}
+
 function buildSportsWeekFilter(sportsIndicators) {
     const availableWeeks = new Set(
         sportsIndicators
@@ -74,7 +98,10 @@ function buildSportsWeekFilter(sportsIndicators) {
     }
 
     if (!availableWeeks.has(selectedSportsWeek)) {
-        selectedSportsWeek = Math.max(...availableWeeks);
+        const currentWeek = currentSportsWeek(sportsIndicators);
+        selectedSportsWeek = availableWeeks.has(currentWeek)
+            ? currentWeek
+            : Math.max(...availableWeeks);
     }
 
     const weekButtons = Array.from({ length: 18 }, (_, index) => {
@@ -1172,8 +1199,8 @@ function initializeDashboard() {
             initialFilter = 'Sports';
             isLatest = false;
             // The Sports view only renders the selected week (default: the
-            // latest week in the data), so preset it to the target game's
-            // week or the card never enters the DOM for the deep link.
+            // current week), so preset it to the target game's week or the
+            // card never enters the DOM for the deep link.
             const week = Number(match.week);
             if (Number.isInteger(week)) selectedSportsWeek = week;
         }

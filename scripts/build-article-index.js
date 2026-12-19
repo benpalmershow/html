@@ -23,9 +23,7 @@ const JOURNAL_FILE = path.join(ROOT, 'json/journal.json');
 const SOURCE_DIRS = ['article', 'article/posts', 'article/docs', 'article/archive/posts'];
 const EXCLUDED_DIRS = ['article/draft'];
 
-// Set ARTICLE_MIN_WORDS to keep short notes out of the index; their feed
-// links then fall back to the journal page anchor.
-const MIN_WORDS = Number(process.env.ARTICLE_MIN_WORDS || 0);
+// All published entries are kept in the same index regardless of length.
 
 const { parseMarkdown, normalizeContent, slugify } = MarkdownUtils;
 
@@ -390,7 +388,6 @@ function main() {
   const sources = collectSources();
 
   const records = [];
-  const skipped = [];
   const slugs = new Map();
 
   sources.forEach(relativePath => {
@@ -401,11 +398,6 @@ function main() {
       return;
     }
     slugs.set(record.slug, relativePath);
-
-    if (record.wordCount < MIN_WORDS) {
-      skipped.push(record);
-      return;
-    }
 
     records.push(record);
   });
@@ -430,9 +422,6 @@ function main() {
 
   console.log(`Indexed ${records.length} articles in ${path.relative(ROOT, INDEX_FILE)}`);
   console.log(`Embedded tags for ${Object.keys(synced.tagsByFile || {}).length} journal sources in ${path.relative(ROOT, JOURNAL_FILE)}`);
-  if (skipped.length) {
-    console.log(`Skipped ${skipped.length} short articles (ARTICLE_MIN_WORDS=${MIN_WORDS}); their feed links use journal anchors.`);
-  }
 }
 
 module.exports = {

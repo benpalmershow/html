@@ -7,7 +7,7 @@ title: $1.4B worldwide solutions
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/DQDVDOKuA-I" title="Prestige Worldwide - Step Brothers" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
-Ranking Member Robert Garcia (D-CA) is demanding answers from DHS Secretary Kristi Noem regarding improper contracts awarded to Salus Worldwide Solutions, a company tied to Corey Lewandowski, after a whistleblower revealed alleged misconduct involving a $1.4 billion worldwide contract.
+Ranking Member Robert Garcia (D-CA) is demanding answers from DHS Secretary Kristi Noem regarding improper contracts awarded to Salus Worldwide Solutions after a whistleblower revealed alleged misconduct involving a $1.4 billion worldwide contract.
 
 - [Salus Worldwide](https://www.salusworldwide.com/)
 

@@ -12,4 +12,8 @@ The land was acquired with funding from the Land and Water Conservation Fund and
 
 The protection provides clean drinking water for more than 400,000 people and represents the culmination of a multi-decade conservation effort.
 
+<iframe width="560" height="315" src="https://www.youtube.com/embed/f62YcMmdAwE" title="Keep Tahoe Blue: A Watershed Management Proposal" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+<br><br>
+
 [Source](https://www.fs.usda.gov/r05/tahoe/newsroom/releases/conservation-groups-and-us-forest-service-announce-protection-7539)

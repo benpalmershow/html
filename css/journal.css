@@ -252,6 +252,14 @@ main {
 .entry-head[data-expanded="true"] + .entry-preview {
   display: none;
 }
+.entry-head[data-expanded="true"] .entry-title-text {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: unset;
+  -webkit-mask-image: none;
+  mask-image: none;
+  padding-inline-end: 0;
+}
 
 /* Clicking the preview also expands/collapses the entry. */
 .entry-preview-toggle {

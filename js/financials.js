@@ -454,18 +454,10 @@ function _renderDashboardImpl(filterCategory = 'all', sortByLatest = false, forc
         const visibleSportsIndicators = selectedSportsWeek === null
             ? sportsIndicators
             : sportsIndicators.filter(indicator => Number(indicator.week) === selectedSportsWeek);
-        // Sports always orders by kickoff: upcoming games first (earliest
-        // kickoff on top), then completed games (most recent first). A
-        // title-click "reset" keeps this ordering so tonight's game stays first.
-        sportsIndicators.sort((a, b) => {
-            const isCompletedA = !!a.winner;
-            const isCompletedB = !!b.winner;
-            if (isCompletedA !== isCompletedB) return isCompletedA ? 1 : -1;
-            const dateA = new Date(a.game_time_iso).getTime();
-            const dateB = new Date(b.game_time_iso).getTime();
-            if (isCompletedA && isCompletedB) return dateB - dateA;
-            return dateA - dateB;
-        });
+        // Sports orders by kickoff within the week (Thursday first),
+        // regardless of whether games have finished.
+        visibleSportsIndicators.sort((a, b) =>
+            new Date(a.game_time_iso).getTime() - new Date(b.game_time_iso).getTime());
         html = `
             <div class="category" data-category="sports">
                 <h2 class="category-title">

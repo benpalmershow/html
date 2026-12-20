@@ -193,7 +193,8 @@ def validate_entries(journal_data):
 
             # Video embed
             content = entry.get('content', '')
-            if 'iframe' not in content and not entry.get('file'):
+            has_video = any(marker in content for marker in ('iframe', '<video', 'youtube.com/', 'youtu.be/', 'vimeo.com/', 'embed/'))
+            if not has_video and not entry.get('file'):
                 warnings.append(f"{loc}: Missing video embed - '{title}'")
 
             # Em dash check

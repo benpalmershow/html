@@ -123,8 +123,9 @@ function createMarkdownPost(title, category, tags) {
     process.exit(1);
   }
   
-  const frontmatter = `---\ndate: ${today}T12:00:00Z\ncategory: ${canonicalCategory(category)}\ntags: ${JSON.stringify(tags || [])}\n---\n\n`;
-  const content = frontmatter + `## <i data-lucide='book-open' class='post-icon'></i> **${title}**\n\nContent here.\n`;
+  const summaryText = summary ? `summary: ${JSON.stringify(summary)}\n` : 'summary: \n';
+  const frontmatter = `---\ndate: ${today}T12:00:00Z\ncategory: ${canonicalCategory(category)}\n${summaryText}tags: ${JSON.stringify(tags || [])}\n---\n\n`;
+  const content = `### <i data-lucide='book-open' class='post-icon'></i> 💭 **${title}**\n\n<!-- Video embed goes here (YouTube iframe, or any embed source) -->\n\nContent here.\n\n{{chart:INDICATOR_NAME}}\n\n[INDICATOR_NAME indicator card](financials.html?indicator=INDICATOR_NAME)\n\n[Source](URL)\n`;
   
   fs.writeFileSync(filePath, content, 'utf8');
   console.log(`Created: ${path.relative(ROOT, filePath)}`);
@@ -169,6 +170,7 @@ function main() {
     console.log('  --type <post|docs|inline>  Type of entry (default: post)');
     console.log('  --category <name>          Category for markdown frontmatter');
     console.log('  --tags <a,b,c>             Comma-separated tags (max 5)');
+  console.log('  --summary <text>           One-line summary for the entry');
     console.log('  --no-collapse              Do not collapse the entry');
     console.log('  --no-rss                   Skip RSS generation');
     console.log('  --no-validate              Skip validation');
@@ -178,6 +180,7 @@ function main() {
     console.log('  node scripts/publish.js "Daily Notes" --type docs');
     console.log('  node scripts/publish.js "Quick Thought" --type inline');
     console.log('  node scripts/publish.js "Economic Update" --category finance --tags economy,finance');
+  console.log('  node scripts/publish.js "Economic Update" --summary "The Fed held rates steady." --tags economy');
     process.exit(0);
   }
   
@@ -188,6 +191,8 @@ function main() {
   const category = categoryIndex !== -1 ? args[categoryIndex + 1] : 'dispatches';
   const tagsIndex = args.indexOf('--tags');
   const tags = tagsIndex !== -1 ? parseTags(args[tagsIndex + 1]) : [];
+  const summaryIndex = args.indexOf('--summary');
+  const summary = summaryIndex !== -1 ? args[summaryIndex + 1] : '';
   const noCollapse = args.includes('--no-collapse');
   const noRss = args.includes('--no-rss');
   const noValidate = args.includes('--no-validate');
@@ -224,17 +229,17 @@ function main() {
     console.log(`Synced markdown tags into ${synced.updated} journal entries.`);
   }
 
-  // Always regenerate indexes, RSS, and sitemaps before publishing so that
-  // frontmatter tag changes in article/*.md are reflected in json/journal.json,
-  // json/article-index.json, and the feeds — regardless of entry type or flags.
-  console.log('\nExporting articles and generating RSS...');
-  runCommand('npm run generate:content');
-
   if (!noValidate) {
     console.log('\nRunning validation...');
     runCommand('npm run validate');
     runCommand('npm run validate:journal');
   }
+
+  // Always regenerate indexes, RSS, and sitemaps after validation passes so
+  // frontmatter tag changes in article/*.md are reflected in json/journal.json,
+  // json/article-index.json, and the feeds — regardless of entry type or flags.
+  console.log('\nExporting articles and generating RSS...');
+  runCommand('npm run generate:content');
   
   console.log('\nDone.');
 }

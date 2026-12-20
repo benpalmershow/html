@@ -115,17 +115,30 @@
         const entryDay = new Date(entryDate.getFullYear(), entryDate.getMonth(), entryDate.getDate());
         const nowDay = new Date(now.getFullYear(), now.getMonth(), now.getDate());
         const diffDays = Math.floor((nowDay - entryDay) / (1000 * 60 * 60 * 24));
-        if (diffDays < 0) return 'Today';
-        if (diffDays === 0) {
-          const mins = parseEntryTime(timeStr);
+        const mins = parseEntryTime(timeStr);
+        const nowMins = now.getHours() * 60 + now.getMinutes();
+        const elapsed = mins === null ? null : nowMins - mins;
+        if (diffDays < 0) {
           if (mins === null) return 'Today';
-          const nowMins = now.getHours() * 60 + now.getMinutes();
-          const elapsed = nowMins - mins;
-          if (elapsed < 0) return 'Today';
+          const until = -elapsed;
+          if (until < 1) return 'just now';
+          if (until < 60) return 'in ' + until + ' minute' + (until === 1 ? '' : 's');
+          const h = Math.floor(until / 60);
+          return 'in ' + h + ' hour' + (h === 1 ? '' : 's');
+        }
+        if (diffDays === 0) {
+          if (mins === null) return 'Today';
+          if (elapsed < 0) {
+            const until = -elapsed;
+            if (until < 1) return 'just now';
+            if (until < 60) return 'in ' + until + ' minute' + (until === 1 ? '' : 's');
+            const h = Math.floor(until / 60);
+            return 'in ' + h + ' hour' + (h === 1 ? '' : 's');
+          }
           if (elapsed < 1) return 'just now';
           if (elapsed < 60) return elapsed + ' minute' + (elapsed === 1 ? '' : 's') + ' ago';
-          const hours = Math.floor(elapsed / 60);
-          return hours + ' hour' + (hours === 1 ? '' : 's') + ' ago';
+          const h = Math.floor(elapsed / 60);
+          return h + ' hour' + (h === 1 ? '' : 's') + ' ago';
         }
         return diffDays + (diffDays === 1 ? ' day ago' : ' days ago');
       }

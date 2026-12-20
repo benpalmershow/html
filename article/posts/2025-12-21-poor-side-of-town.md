@@ -1,7 +1,7 @@
 ---
 date: 2025-12-21T10:30:00
 category: media
-tags: ["media-rec", "curation"]
+tags: ["media-rec"]
 ---
 ### **The Poor Side of Town**
 

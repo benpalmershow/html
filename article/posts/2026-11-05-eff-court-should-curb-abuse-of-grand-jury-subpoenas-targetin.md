@@ -1,7 +1,7 @@
 ---
 date: 2026-11-05T12:00:00Z
 category: 
-tags: ["privacy", "social-media", "external"]
+tags: ["privacy", "social-media"]
 ---
 
 EFF argues courts should limit abusive grand jury subpoenas used to target social media users.

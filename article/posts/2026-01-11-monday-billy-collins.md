@@ -1,6 +1,6 @@
 ---
 category: journal
-tags: ["dispatch", "personal"]
+tags: []
 ---
 <i data-lucide="book-open"></i>
 

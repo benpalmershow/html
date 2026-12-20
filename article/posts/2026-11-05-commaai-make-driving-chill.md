@@ -1,7 +1,7 @@
 ---
 date: 2026-11-05T12:00:00Z
 category: 
-tags: ["cars", "ai", "external"]
+tags: ["cars", "ai"]
 ---
 
 comma.ai’s comma four driver-assistance hardware.

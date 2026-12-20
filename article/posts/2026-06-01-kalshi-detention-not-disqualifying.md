@@ -1,7 +1,7 @@
 ---
 date: 2026-06-01T12:00:00Z
 category: 
-tags: ["external", "labor", "prediction-markets"]
+tags: ["labor", "prediction-markets"]
 ---
 
 So right after they issue this, Maduro shoots up. Removed from Numbers page. Doc don't like scams.

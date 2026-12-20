@@ -1,7 +1,7 @@
 ---
 date: 2026-01-11T12:00:00Z
 category: 
-tags: ["books", "film", "media-rec", "poetry", "curation"]
+tags: ["books", "film", "media-rec", "poetry"]
 ---
 
 I am at a window. I am on my phone. I can't stop watching videos of people reacting to the Minneapolis story. It's almost like a movie that doesn't end. So instead of augmenting that endless scroll, here is something LONG and something SHORT:

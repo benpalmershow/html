@@ -1,7 +1,7 @@
 ---
 date: 2026-03-21T19:00:00Z
 category: journal
-tags: ["dispatch", "hormuz", "personal"]
+tags: ["hormuz"]
 ---
 ### <i data-lucide='book-open' class='post-icon'></i> **Saudi Finance, Hormuz, Campus Food, and Gossip**
 

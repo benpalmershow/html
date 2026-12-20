@@ -1,7 +1,7 @@
 ---
 date: 2026-01-08T20:00:00
 category: media
-tags: ["media-rec", "music", "curation"]
+tags: ["media-rec", "music"]
 ---
 ### <i data-lucide='music' class='post-icon'></i> **JanCara Playlist**
 

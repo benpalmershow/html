@@ -1,7 +1,7 @@
 ---
 date: 2026-11-05T12:00:00Z
 category: 
-tags: ["social-media", "mental-health", "litigation", "external"]
+tags: ["social-media", "mental-health", "litigation"]
 ---
 
 California-led multistate complaint against Meta. At a March 25, 2021 congressional hearing, Zuckerberg declined to give a yes-or-no answer on whether passive consumption promoted by Instagram’s infinite scroll harmed children’s mental health.

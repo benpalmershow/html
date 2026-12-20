@@ -1,7 +1,7 @@
 ---
 date: 2026-01-20T12:00:00Z
 category: 
-tags: ["books", "media-rec", "nyt-critique", "curation"]
+tags: ["books", "media-rec", "nyt-critique"]
 ---
 
 Duck on a Bike: a kids book where a duck pedals around the farm and barnyard animals react with their characteristic sounds. Quack, Neigh, Bark, Moo. But the narration reveals what the cat really meant to say: "What a show-off!"

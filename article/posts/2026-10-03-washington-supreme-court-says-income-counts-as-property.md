@@ -1,7 +1,7 @@
 ---
 date: 2026-10-03T12:00:00Z
 category: 
-tags: ["legal", "tax", "external"]
+tags: ["legal", "tax"]
 ---
 
 1933 Washington Supreme Court ruling that income counts as property

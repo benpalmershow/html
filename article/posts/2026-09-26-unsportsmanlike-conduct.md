@@ -1,7 +1,7 @@
 ---
 date: 2026-09-26T12:00:00Z
 category: 
-tags: ["sports", "policy", "external"]
+tags: ["sports", "policy"]
 ---
 
 Rule 12, Section 3, Article 1 - Prohibited Acts

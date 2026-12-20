@@ -1,7 +1,7 @@
 ---
 date: 2025-11-18T14:00:00
 category: political
-tags: ["media-rec", "curation"]
+tags: ["media-rec"]
 ---
 ## **Patriots @ Bengals**
 

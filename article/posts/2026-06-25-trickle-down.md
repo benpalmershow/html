@@ -1,7 +1,7 @@
 ---
 date: 2026-06-25T12:00:00Z
 category: 
-tags: ["external", "markets"]
+tags: ["markets"]
 ---
 
 27% drop in crude oil to 4% drop in gas prices

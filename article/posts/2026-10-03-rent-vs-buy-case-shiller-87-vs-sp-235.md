@@ -1,7 +1,7 @@
 ---
 date: 2026-10-03T12:00:00Z
 category: 
-tags: ["housing", "investing", "external"]
+tags: ["housing", "investing"]
 ---
 
 Rent v. Buy Case Shiller 87% v. S&P 235%

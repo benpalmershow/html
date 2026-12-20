@@ -1,7 +1,7 @@
 ---
 date: 2026-04-15T12:00:00Z
 category: 
-tags: ["media-rec", "video", "curation"]
+tags: ["media-rec", "video"]
 ---
 
 Kill Tony #764. Ari Matti bringing the laughs for comedy royalty.

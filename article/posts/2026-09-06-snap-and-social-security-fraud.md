@@ -1,7 +1,7 @@
 ---
 date: 2026-09-06T12:00:00Z
 category: 
-tags: ["snap", "social-security", "fraud", "immigration", "external"]
+tags: ["snap", "social-security", "fraud", "immigration"]
 ---
 
 The Boston Globe tells you fraud is not borne out by their experience. But here it is. And it's not just this guy who's figured out how to get free money.

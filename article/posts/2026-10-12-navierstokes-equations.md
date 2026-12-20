@@ -1,7 +1,7 @@
 ---
 date: 2026-10-12T12:00:00Z
 category: 
-tags: ["science", "ai", "external"]
+tags: ["science", "ai"]
 ---
 
 The Navier–Stokes equations describe the motion of fluid substances. These nonlinear partial differential equations are fundamental to fluid dynamics and remain one of the seven Millennium Prize Problems. A $1 million reward awaits a proof of whether smooth solutions always exist in three dimensions.

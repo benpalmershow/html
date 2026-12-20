@@ -1,7 +1,7 @@
 ---
 date: 2026-02-14T18:00:00Z
 category: journal
-tags: ["dispatch", "housing", "personal"]
+tags: ["housing"]
 ---
 ### <i data-lucide='landmark' class='post-icon'></i> **Debt %, CPI, Housing Market, and Wagner**
 

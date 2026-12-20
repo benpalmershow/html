@@ -1,7 +1,7 @@
 ---
 date: 2026-10-03T12:00:00Z
 category: 
-tags: ["wealth", "inequality", "fed", "external"]
+tags: ["wealth", "inequality", "fed"]
 ---
 
 The $200 million family 0.1% holds $28 trillion or 15% of total U.S. wealth, which is $186 trillion.

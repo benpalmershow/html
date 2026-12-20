@@ -1,7 +1,7 @@
 ---
 date: 2026-03-19T20:25:00Z
 category: media
-tags: ["media-rec", "curation"]
+tags: ["media-rec"]
 ---
 ### <i data-lucide='music' class='post-icon'></i> **The Köln Concert**
 

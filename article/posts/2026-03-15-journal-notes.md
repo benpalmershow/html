@@ -1,7 +1,7 @@
 ---
 date: 2026-03-15T18:00:00Z
 category: journal
-tags: ["dispatch", "hormuz", "tariffs", "personal"]
+tags: ["hormuz", "tariffs"]
 ---
 ### <i data-lucide='book-open' class='post-icon'></i> **Treasuries, Tariffs, Hormuz & Torture Outsourcing**
 

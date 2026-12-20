@@ -1,7 +1,7 @@
 ---
 date: 2026-10-23T12:00:00Z
 category: 
-tags: ["academia", "liberalism", "external"]
+tags: ["academia", "liberalism"]
 ---
 
 Columbia Sundial argues the Cornell Seven frenzy infantilizes women and ignores the complexity of the case; calls for a more dignified sexual ethic recognizing agency.

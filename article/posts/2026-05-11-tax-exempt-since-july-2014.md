@@ -1,7 +1,7 @@
 ---
 date: 2026-05-11T12:00:00Z
 category: 
-tags: ["external", "policy", "fiscal"]
+tags: ["policy", "fiscal"]
 ---
 
 Valarie Jarrett $740,000

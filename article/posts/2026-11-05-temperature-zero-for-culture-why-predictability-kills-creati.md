@@ -1,7 +1,7 @@
 ---
 date: 2026-11-05T12:00:00Z
 category: 
-tags: ["culture", "ai", "essay", "external"]
+tags: ["culture", "ai", "essay"]
 ---
 
 Lauren Leek argues that predictability and safety-oriented culture can suppress creativity.

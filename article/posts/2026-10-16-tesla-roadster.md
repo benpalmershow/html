@@ -2,7 +2,7 @@
 date: 2026-10-16T14:00:00Z
 category: technology
 title: "🚗 Tesla Roadster"
-tags: ["tesla", "cars", "technology", "external", "media"]
+tags: ["tesla", "cars", "technology", "media"]
 ---
 <iframe width="560" height="315" src="https://www.youtube.com/embed/22rvpUecLts" title="Tesla Roadster Unveil" frameborder="0" allowfullscreen></iframe>
 

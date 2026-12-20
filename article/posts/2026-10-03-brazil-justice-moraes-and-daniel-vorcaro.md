@@ -1,7 +1,7 @@
 ---
 date: 2026-10-03T12:00:00Z
 category: 
-tags: ["brazil", "legal", "external"]
+tags: ["brazil", "legal"]
 ---
 
 Brazil: Justice Moraes y Daniel Vorcaro

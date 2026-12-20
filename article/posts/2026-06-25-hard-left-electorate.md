@@ -1,7 +1,7 @@
 ---
 date: 2026-06-25T12:00:00Z
 category: 
-tags: ["external", "nyt-critique", "politics"]
+tags: ["nyt-critique", "politics"]
 ---
 
 Democratic socialist

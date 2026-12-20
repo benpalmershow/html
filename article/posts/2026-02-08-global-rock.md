@@ -1,7 +1,7 @@
 ---
 date: 2026-02-08T00:00:00Z
 category: media
-tags: ["media-rec", "curation"]
+tags: ["media-rec"]
 ---
 ### <i data-lucide="globe" class="post-icon"></i> **Global Rock**
 

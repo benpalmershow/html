@@ -1,7 +1,7 @@
 ---
 date: 2025-12-10T11:00:00
 category: journal
-tags: ["dispatch", "personal"]
+tags: []
 ---
 ### <i data-lucide='heart' class='post-icon'></i> **Divorce Money**
 

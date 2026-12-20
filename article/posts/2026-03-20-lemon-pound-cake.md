@@ -1,7 +1,7 @@
 ---
 date: 2026-03-20T12:00:00Z
 category: 
-tags: ["media-rec", "video", "curation", "media"]
+tags: ["media-rec", "video", "media"]
 ---
 
 When life gives you lemons you make lemon pound cake - Lemon Pound Cake and Repair My Door. Afroman captured a police raid on his home and turned security footage of an officer eyeing his cake into a viral critique of the state.

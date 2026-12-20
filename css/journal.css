@@ -249,6 +249,9 @@ main {
   -webkit-line-clamp: 2;
   overflow: hidden;
 }
+.entry-head[data-expanded="true"] + .entry-preview {
+  display: none;
+}
 
 /* Clicking the preview also expands/collapses the entry. */
 .entry-preview-toggle {

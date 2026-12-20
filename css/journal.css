@@ -260,6 +260,16 @@ main {
   mask-image: none;
   padding-inline-end: 0;
 }
+/* Tags are expanded-entry metadata, not part of the collapsed scannable
+   row — except chips for the active tag filter, which stay visible so a
+   collapsed entry shows why it matched. Entries without a toggle never
+   get data-expanded, so their tags stay fully visible. */
+.entry-head[data-expanded="false"] .entry-tag-chip:not(.active) {
+  display: none;
+}
+.entry-head[data-expanded="false"] .entry-tags:not(:has(> .entry-tag-chip.active)) {
+  display: none;
+}
 
 /* Clicking the preview also expands/collapses the entry. */
 .entry-preview-toggle {

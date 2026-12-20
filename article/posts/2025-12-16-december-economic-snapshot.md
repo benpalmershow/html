@@ -1,7 +1,7 @@
 ---
 date: 2025-12-16T18:30:00Z
 category: economic
-tags: ["macro-data", "indicators"]
+tags: ["financials"]
 ---
 ### **What do the Numbers Say?**
 

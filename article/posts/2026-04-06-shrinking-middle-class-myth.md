@@ -1,7 +1,7 @@
 ---
 date: 2026-04-06T18:30:00Z
 category: economic
-tags: ["macro-data", "indicators"]
+tags: ["financials"]
 ---
 ### <i data-lucide='trending-up' class='post-icon'></i> **The Shrinking Middle Class Myth**
 

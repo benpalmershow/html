@@ -1,6 +1,6 @@
 ---
 category: economic
-tags: ["cpi", "macro-data", "indicators"]
+tags: ["cpi", "financials"]
 ---
 ### <i data-lucide='chart-line' class='post-icon'></i> **CPI up 2.4% YoY**
 

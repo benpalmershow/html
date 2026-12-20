@@ -1,7 +1,7 @@
 ---
 date: 2025-12-23T11:00:00
 category: economic
-tags: ["macro-data", "indicators"]
+tags: ["financials"]
 ---
 ### <i data-lucide='shopping-cart' class='post-icon'></i> **Consumer Confidence Down**
 

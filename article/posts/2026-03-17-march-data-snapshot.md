@@ -1,6 +1,6 @@
 ---
 category: economic
-tags: ["macro-data", "indicators"]
+tags: ["financials"]
 ---
 <i data-lucide='chart-line' class='post-icon'></i> <b>Oil +41%, Recession Odds Climbing</b>
 

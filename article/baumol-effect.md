@@ -4,7 +4,7 @@ date: 2026-05-19
 category: economic
 icon: trending-up
 summary: Baumol and Bowen, 1960s: wages in low-productivity sectors (healthcare, education) rise because they compete with high-productivity sectors (tech, manufacturing). Costs climb cumulatively, no productivity gains, wages go up, manufactured goods fall in relative price.
-tags: ["financials", "macro-data", "indicators"]
+tags: ["financials"]
 ---
 # The Baumol Effect
 

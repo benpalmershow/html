@@ -1,7 +1,7 @@
 ---
 date: 2025-12-02T15:00:00
 category: business
-tags: ["macro-data", "indicators"]
+tags: ["financials"]
 ---
 ### **Cox v. Sony Copyright Case**
 

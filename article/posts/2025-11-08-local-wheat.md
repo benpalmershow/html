@@ -1,6 +1,6 @@
 ---
 category: economic
-tags: ["macro-data", "indicators"]
+tags: ["financials"]
 ---
 ## Soybean Surplus
  [<img src="images/read.webp" alt="Read" width="30" height="30">](/article.html?slug=2025-11-08-local-wheat-1)

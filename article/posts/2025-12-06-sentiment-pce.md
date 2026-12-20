@@ -1,7 +1,7 @@
 ---
 date: 2025-12-06T15:00:00
 category: consumer
-tags: ["macro-data", "sentiment", "indicators"]
+tags: ["financials", "sentiment"]
 ---
 ### <i data-lucide='shopping-cart' class='post-icon'></i> **Consumer Spending**
 

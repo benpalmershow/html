@@ -1,7 +1,7 @@
 ---
 date: 2026-12-17T20:00:00Z
 category: economy
-tags: ["economy", "markets", "nfl", "earnings", "indicators"]
+tags: ["economy", "markets", "nfl", "earnings", "financials"]
 ---
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/eMmAPZXeXTI" title="YouTube video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>

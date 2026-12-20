@@ -1,6 +1,6 @@
 ---
 category: media
-tags: ["media-rec", "music", "curation"]
+tags: ["media-rec", "music"]
 ---
 # Coachella viewers guide - Weekend 2
 

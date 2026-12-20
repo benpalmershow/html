@@ -1,7 +1,7 @@
 ---
 date: 2025-11-22T23:50:00
 category: economic
-tags: ["macro-data", "indicators"]
+tags: ["financials"]
 ---
 ## Performance Upgrade Complete
 

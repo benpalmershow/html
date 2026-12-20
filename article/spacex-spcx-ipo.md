@@ -5,7 +5,7 @@ category: ipo
 icon: rocket
 summary: SpaceX (SPCX) files for IPO with $18.7B revenue, targeting dual Nasdaq listing as Starlink drives profitability while AI arm burns billions on gigawatt-scale compute buildout
 ticker: SPCX
-tags: ["corporate", "external", "ipo"]
+tags: ["corporate", "ipo"]
 ---
 <div class="article-wrapper">
 

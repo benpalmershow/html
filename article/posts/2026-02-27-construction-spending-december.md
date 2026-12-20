@@ -1,7 +1,7 @@
 ---
 date: 2026-02-27T15:00:00Z
 category: economic
-tags: ["macro-data", "indicators"]
+tags: ["financials"]
 ---
 ### <i data-lucide='home' class='post-icon'></i> **Construction Spending Edges Higher in December**
 

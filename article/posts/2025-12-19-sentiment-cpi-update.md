@@ -1,7 +1,7 @@
 ---
 date: 2025-12-19T19:00:00Z
 category: consumer
-tags: ["cpi", "macro-data", "sentiment", "indicators"]
+tags: ["cpi", "financials", "sentiment"]
 ---
 ### <i data-lucide='shopping-cart' class='post-icon'></i> **Consumer Sentiment Up, Inflation Down**
 

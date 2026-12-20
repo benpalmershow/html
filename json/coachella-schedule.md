@@ -1,6 +1,6 @@
 ---
 category: media
-tags: ["media-rec", "curation"]
+tags: ["media-rec"]
 ---
 # Coachella viewers guide
 

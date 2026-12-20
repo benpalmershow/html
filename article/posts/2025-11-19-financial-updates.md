@@ -1,7 +1,7 @@
 ---
 date: 2025-11-19T14:00:00
 category: economic
-tags: ["macro-data", "indicators"]
+tags: ["financials"]
 ---
 ### **Manufacturing Orders**
 

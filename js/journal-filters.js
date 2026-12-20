@@ -65,7 +65,7 @@
         "execution": "death-penalty",
         "federal-reserve": "fed",
         "flights": "aviation",
-        "fred": "indicators",
+        "fred": "financials",
         "funding": "usaid",
         "gasoline": "oil",
         "ground-stop": "aviation",

@@ -1,7 +1,7 @@
 ---
 date: 2025-11-22T10:50:00
 category: consumer
-tags: ["macro-data", "sentiment", "indicators"]
+tags: ["financials", "sentiment"]
 ---
 ### **Consumer Sentiment**
 

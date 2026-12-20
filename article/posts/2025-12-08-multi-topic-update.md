@@ -1,7 +1,7 @@
 ---
 date: 2025-12-08T21:30:00Z
 category: economic
-tags: ["macro-data", "indicators"]
+tags: ["financials"]
 ---
 ### <i data-lucide='package' class='post-icon'></i> **Your Tax Bill for Misconduct**
 

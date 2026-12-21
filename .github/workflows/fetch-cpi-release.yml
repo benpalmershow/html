@@ -16,8 +16,6 @@ jobs:
   fetch-cpi:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    env:
-      FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -26,8 +24,10 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
       - name: Fetch CPI
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: python3 scripts/fetch_fred.py --indicators "CPI"
       - uses: ./.github/actions/commit-changes
         with:
           message: "Update CPI"
-          files: json/
+          files: json/financials-data.json

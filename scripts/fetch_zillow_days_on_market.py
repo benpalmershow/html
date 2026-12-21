@@ -15,7 +15,7 @@ Usage:
   python3 scripts/fetch_zillow_days_on_market.py            # fetch and update JSON
   python3 scripts/fetch_zillow_days_on_market.py --dry-run  # preview, no write
 """
-from fetch_utils import atomic_write_json, find_indicator, http_get, load_json, set_monthly_value
+from fetch_utils import MONTH_NAMES, atomic_write_json, find_indicator, http_get, load_json, set_monthly_value
 import argparse
 import csv
 import io
@@ -40,10 +40,7 @@ ZILLOW_CSV_URL = (
     "mean_doz_pending/Metro_mean_doz_pending_uc_sfrcondo_sm_month.csv"
 )
 
-MONTHS = [
-    "january", "february", "march", "april", "may", "june",
-    "july", "august", "september", "october", "november", "december",
-]
+MONTHS = MONTH_NAMES
 MONTH_RE = re.compile(r"^(\d{4})-(\d{2})-\d{2}$")
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")

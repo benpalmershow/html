@@ -21,7 +21,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 load_dotenv()
 
-from fetch_utils import atomic_write_json, find_indicator, http_get, load_json
+from fetch_utils import MONTH_NAMES, atomic_write_json, find_indicator, http_get, load_json
 
 ROOT = Path(__file__).resolve().parent.parent
 FINANCIALS_PATH = ROOT / "json" / "financials-data.json"
@@ -30,10 +30,7 @@ NASS_API_BASE = "https://quickstats.nass.usda.gov/api"
 NASS_API_KEY = os.environ.get("NASS_API_KEY")
 NASS_API_LIMIT = 50000
 
-MONTHS = [
-    "january", "february", "march", "april", "may", "june",
-    "july", "august", "september", "october", "november", "december",
-]
+MONTHS = MONTH_NAMES
 MONTH_TO_NUM = {m: i + 1 for i, m in enumerate(MONTHS)}
 
 # Indicator config. "api" params are broad Quick Stats filters; rows are matched

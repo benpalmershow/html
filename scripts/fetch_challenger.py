@@ -17,7 +17,7 @@ Usage:
   python3 scripts/fetch_challenger.py            # fetch and update the JSON
   python3 scripts/fetch_challenger.py --dry-run  # preview changes without writing
 """
-from fetch_utils import atomic_write_json, find_indicator, http_get, load_json, set_monthly_value
+from fetch_utils import MONTH_NAMES, atomic_write_json, find_indicator, http_get, load_json, set_monthly_value
 import argparse
 import json
 import logging
@@ -41,10 +41,7 @@ WP_POSTS_URL = (
     "&_fields=date,slug,title,content"
 )
 
-MONTHS = [
-    "january", "february", "march", "april", "may", "june",
-    "july", "august", "september", "october", "november", "december",
-]
+MONTHS = MONTH_NAMES
 
 # Matches e.g. "U.S.-based employers announced 43,994 job cuts in October".
 JOB_CUTS_RE = re.compile(

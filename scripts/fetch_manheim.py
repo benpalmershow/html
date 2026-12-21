@@ -17,7 +17,7 @@ Usage:
   python3 scripts/fetch_manheim.py            # fetch and update the JSON
   python3 scripts/fetch_manheim.py --dry-run  # preview changes without writing
 """
-from fetch_utils import atomic_write_json, find_indicator, http_get, load_json, set_monthly_value
+from fetch_utils import MONTH_NAMES, atomic_write_json, find_indicator, http_get, load_json, set_monthly_value
 import argparse
 import io
 import json
@@ -47,10 +47,7 @@ INSIGHTS_URL_TEMPLATE = (
     "manheim-used-vehicle-value-index-{month}-{year}-trends/"
 )
 
-MONTHS = [
-    "january", "february", "march", "april", "may", "june",
-    "july", "august", "september", "october", "november", "december",
-]
+MONTHS = MONTH_NAMES
 
 # Matches e.g. "MUVVI) in October was 206.8" (full-month official reading).
 VALUE_RE = re.compile(

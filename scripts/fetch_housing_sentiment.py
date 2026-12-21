@@ -16,7 +16,7 @@ Usage:
   python3 scripts/fetch_housing_sentiment.py            # fetch and update JSON
   python3 scripts/fetch_housing_sentiment.py --dry-run  # preview, no write
 """
-from fetch_utils import atomic_write_json, find_indicator, http_get, load_json, set_monthly_value
+from fetch_utils import MONTH_NAMES, atomic_write_json, find_indicator, http_get, load_json, set_monthly_value
 import argparse
 import html as html_module
 import io
@@ -49,10 +49,7 @@ FINANCIALS_PATH = ROOT / "json" / "financials-data.json"
 NAR_PHSI_PAGE = "https://www.nar.realtor/research-and-statistics/housing-statistics/pending-home-sales"
 NAHB_HMI_URL = "https://www.nahb.org/news-and-economics/housing-economics/indices/housing-market-index"
 
-MONTHS = [
-    "january", "february", "march", "april", "may", "june",
-    "july", "august", "september", "october", "november", "december",
-]
+MONTHS = MONTH_NAMES
 MONTH_TO_NUM = {m: i+1 for i, m in enumerate(MONTHS)}
 
 # PDF table row pattern: "2026 Sept r 66.1 ..." or "2026 Jan 70.8 ..."

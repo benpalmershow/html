@@ -12,7 +12,7 @@ from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
-from fetch_utils import atomic_write_json, find_indicator, http_get, load_json, set_monthly_value
+from fetch_utils import MONTH_NAMES, atomic_write_json, find_indicator, http_get, load_json, set_monthly_value
 
 ROOT = Path(__file__).resolve().parent.parent
 FINANCIALS_PATH = ROOT / "json" / "financials-data.json"
@@ -23,10 +23,7 @@ CSV_LINK_RE = re.compile(
     re.IGNORECASE,
 )
 
-MONTHS = (
-    "january", "february", "march", "april", "may", "june",
-    "july", "august", "september", "october", "november", "december",
-)
+MONTHS = MONTH_NAMES
 MONTH_NUMBERS = {month[:3].upper(): index for index, month in enumerate(MONTHS, 1)}
 REQUIRED_COLUMNS = {"Fiscal Year", "Month (abbv)", "Encounter Count"}
 

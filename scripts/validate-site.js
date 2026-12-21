@@ -124,7 +124,6 @@ function validateJson() {
 
 function validateContentIndexes() {
   const journalPath = path.join(ROOT, 'json/journal.json');
-  const articlesPath = path.join(ROOT, 'json/articles.json');
 
   if (fs.existsSync(journalPath)) {
     const journal = JSON.parse(read(journalPath));
@@ -225,17 +224,53 @@ function validateContentIndexes() {
     }
   }
 
-  if (fs.existsSync(articlesPath)) {
-    const articles = JSON.parse(read(articlesPath));
-    articles.forEach((article, index) => {
-      if (!article.id) {
-        fail(`json/articles.json entry ${index} is missing id`);
-        return;
-      }
-      const articleFile = `article/${article.id}.md`;
-      if (!exists(articleFile)) fail(`json/articles.json references missing file: ${articleFile}`);
-      if (!article.date) warn(`json/articles.json entry ${article.id} is missing date`);
-    });
+}
+
+// Shape checks for data files written by fetchers. JSON validity is
+// covered by validateJson(); these catch top-level shape drift (renamed
+// keys, wrong types) that would otherwise ship silently to rendering.
+function validateDataFileShapes() {
+  const readJson = (relativePath) => {
+    const filePath = path.join(ROOT, relativePath);
+    if (!fs.existsSync(filePath)) {
+      fail(`${relativePath} is missing`);
+      return null;
+    }
+    try {
+      return JSON.parse(read(filePath));
+    } catch {
+      return null; // invalid JSON already reported by validateJson
+    }
+  };
+
+  const earnings = readJson('json/earnings.json');
+  if (earnings && !Array.isArray(earnings.earnings)) {
+    fail('json/earnings.json: expected top-level "earnings" array');
+  }
+
+  const fec = readJson('json/fec-data.json');
+  if (fec && !Array.isArray(fec.races)) {
+    fail('json/fec-data.json: expected top-level "races" array');
+  }
+
+  const worldCup = readJson('json/world-cup.json');
+  if (worldCup && !Array.isArray(worldCup.matches)) {
+    fail('json/world-cup.json: expected top-level "matches" array');
+  }
+
+  const holdings13f = readJson('json/13f-holdings.json');
+  if (holdings13f) {
+    if (!Array.isArray(holdings13f.firms)) fail('json/13f-holdings.json: expected top-level "firms" array');
+    if (!Array.isArray(holdings13f.holdings)) fail('json/13f-holdings.json: expected top-level "holdings" array');
+  }
+
+  const searchIndex = readJson('json/journal-search.json');
+  if (searchIndex) {
+    if (typeof searchIndex !== 'object' || Array.isArray(searchIndex)) {
+      fail('json/journal-search.json: expected top-level object keyed by entry file');
+    } else if (!Object.values(searchIndex).every(value => typeof value === 'string')) {
+      fail('json/journal-search.json: all values must be strings');
+    }
   }
 }
 
@@ -419,6 +454,7 @@ function runValidation() {
   warnings.length = 0;
   
   validateJson();
+  validateDataFileShapes();
   validateContentIndexes();
   validateArticleIndex();
   validateMediaCatalog();

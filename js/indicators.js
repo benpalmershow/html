@@ -65,10 +65,18 @@ const IndicatorRenderers = (function () {
     }
 
         const BAR_COLOR_MAP = { 'dem-bar': '#3498db', 'gop-bar': '#e74c3c', 'yes-bar': '#22c55e', 'no-bar': '#ef4444', 'fomc-hold': '#3b82f6', 'fomc-hike': '#f59e0b', 'fomc-cut': '#ef4444' };
+    // Colors from data files land inside style="..." — only allow hex/rgb/hsl.
+    function safeColor(value, fallback) {
+        const v = String(value || '').trim();
+        return (/^#[0-9a-f]{3,8}$/i.test(v) || /^(rgb|hsl)a?\([\d\s.,%]+\)$/i.test(v)) ? v : fallback;
+    }
     function predictionBarRow(name, value, barClass, labelWidth = '90px', fontSize = '12px') {
         const valueColor = BAR_COLOR_MAP[barClass] || '#22c55e';
         const width = parseFloat(value);
-        return `<div class="prediction-bar-row"><span class="prediction-bar-label" style="min-width: ${labelWidth}; font-size: ${fontSize};">${name}</span><div class="prediction-bar-track"><div class="prediction-bar-fill ${barClass}" style="width: ${width}%;"></div></div><span class="prediction-bar-value" style="color: ${valueColor};">${value}</span></div>`;
+        // `name` is data (candidate/outcome label) and must be escaped. `value`
+        // is allowed to contain our own change-indicator HTML, so callers must
+        // escape the data part before appending that HTML.
+        return `<div class="prediction-bar-row"><span class="prediction-bar-label" style="min-width: ${labelWidth}; font-size: ${fontSize};">${HtmlUtils.escapeHtml(name)}</span><div class="prediction-bar-track"><div class="prediction-bar-fill ${barClass}" style="width: ${width}%;"></div></div><span class="prediction-bar-value" style="color: ${valueColor};">${value}</span></div>`;
     }
 
     function collectMonthlyData(indicator, MONTHS, MONTH_LABELS) {
@@ -183,7 +191,7 @@ const IndicatorRenderers = (function () {
                     if (change > 0) changeIndicator = `<span class="prediction-change positive" title="+${change.toFixed(0)}¢">↑</span>`;
                     else if (change < 0) changeIndicator = `<span class="prediction-change negative" title="${change.toFixed(0)}¢">↓</span>`;
                 }
-                html += predictionBarRow(label, value + changeIndicator, barClass, labelWidth, fontSize);
+                html += predictionBarRow(label, HtmlUtils.escapeHtml(value) + changeIndicator, barClass, labelWidth, fontSize);
             });
             return html + '</div>';
         };
@@ -243,12 +251,12 @@ const IndicatorRenderers = (function () {
             latestDataHtml = `
                 <div class="${containerClass}">
                     <div class="prediction-bar-row prediction-bar-row-inline">
-                        <span class="prediction-value">${latestPair.yes}</span>
+                        <span class="prediction-value">${HtmlUtils.escapeHtml(latestPair.yes)}</span>
                         <div class="prediction-bar-track prediction-bar-track-inline">
-                            <div class="prediction-bar-fill bar-yes" style="width: ${yesProb}%; height: 100%;" title="${latestPair.yes} Yes"></div>
-                            <div class="prediction-bar-fill bar-no" style="width: ${noProb}%; position: absolute; right: 0; height: 100%;" title="${latestPair.no} No"></div>
+                            <div class="prediction-bar-fill bar-yes" style="width: ${yesProb}%; height: 100%;" title="${HtmlUtils.escapeAttr(latestPair.yes)} Yes"></div>
+                            <div class="prediction-bar-fill bar-no" style="width: ${noProb}%; position: absolute; right: 0; height: 100%;" title="${HtmlUtils.escapeAttr(latestPair.no)} No"></div>
                         </div>
-                        <span class="prediction-value-left">${latestPair.no}</span>
+                        <span class="prediction-value-left">${HtmlUtils.escapeHtml(latestPair.no)}</span>
                     </div>
                 </div>`;
         }
@@ -257,7 +265,7 @@ const IndicatorRenderers = (function () {
             hasHistory = true;
             historyDataHtml = pairs.slice(1).map(([date, pair]) => {
                 const dateLabel = HtmlUtils.formatDateShort(date);
-                return `<div class="prediction-history-row prediction-history-row-inline"><span class="prediction-history-date prediction-history-date-inline">${dateLabel}</span><div class="prediction-history-content"><div class="prediction-history-item"><span class="prediction-yes-value">${pair.yes}</span></div><div class="prediction-history-item"><span class="prediction-no-value">${pair.no}</span></div></div></div>`;
+                return `<div class="prediction-history-row prediction-history-row-inline"><span class="prediction-history-date prediction-history-date-inline">${dateLabel}</span><div class="prediction-history-content"><div class="prediction-history-item"><span class="prediction-yes-value">${HtmlUtils.escapeHtml(pair.yes)}</span></div><div class="prediction-history-item"><span class="prediction-no-value">${HtmlUtils.escapeHtml(pair.no)}</span></div></div></div>`;
             }).join('');
         }
 
@@ -269,17 +277,17 @@ const IndicatorRenderers = (function () {
                 latestDataHtml = `
                     <div class="${containerClass}">
                         <div class="prediction-bar-row prediction-bar-row-inline">
-                            <span class="prediction-value">${topYes}</span>
+                            <span class="prediction-value">${HtmlUtils.escapeHtml(topYes)}</span>
                             <div class="prediction-bar-track prediction-bar-track-inline">
-                                <div class="prediction-bar-fill bar-yes" style="width: ${yesProb}%; height: 100%;" title="${topYes} Yes"></div>
-                                <div class="prediction-bar-fill bar-no" style="width: ${noProb}%; position: absolute; right: 0; height: 100%;" title="${topNo} No"></div>
+                                <div class="prediction-bar-fill bar-yes" style="width: ${yesProb}%; height: 100%;" title="${HtmlUtils.escapeAttr(topYes)} Yes"></div>
+                                <div class="prediction-bar-fill bar-no" style="width: ${noProb}%; position: absolute; right: 0; height: 100%;" title="${HtmlUtils.escapeAttr(topNo)} No"></div>
                             </div>
-                            <span class="prediction-value-left">${topNo}</span>
+                            <span class="prediction-value-left">${HtmlUtils.escapeHtml(topNo)}</span>
                         </div>
                     </div>`;
             } else if (topYes && showCustomLabel) {
-                latestDataHtml = `<div class="latest-data-row"><span class="month-label">${customLabel}:</span> <span class="month-value">${topYes}</span></div>`;
-                if (topNo) latestDataHtml += `<div class="latest-data-row"><span class="month-label">No ${customLabel}:</span> <span class="month-value">${topNo}</span></div>`;
+                latestDataHtml = `<div class="latest-data-row"><span class="month-label">${HtmlUtils.escapeHtml(customLabel)}:</span> <span class="month-value">${HtmlUtils.escapeHtml(topYes)}</span></div>`;
+                if (topNo) latestDataHtml += `<div class="latest-data-row"><span class="month-label">No ${HtmlUtils.escapeHtml(customLabel)}:</span> <span class="month-value">${HtmlUtils.escapeHtml(topNo)}</span></div>`;
             }
         }
         return { latestDataHtml, historyDataHtml, hasHistory };
@@ -333,7 +341,7 @@ const IndicatorRenderers = (function () {
                     }
                 }
                 
-                return predictionBarRow(label, displayValue + changeIndicator, '', '70px', '12px');
+                return predictionBarRow(label, HtmlUtils.escapeHtml(displayValue) + changeIndicator, '', '70px', '12px');
             }).join('');
 
             latestDataHtml = `<div class="prediction-bar-container">${barRows}</div>`;
@@ -346,7 +354,7 @@ const IndicatorRenderers = (function () {
                 const dateLabel = HtmlUtils.formatDateShort(date);
                 const entries = Object.entries(probs);
                 const historyItems = entries.map(([label, value]) => {
-                    return `<div class="prediction-history-item"><span class="prediction-history-label">${label}</span><span class="prediction-history-value">${value}</span></div>`;
+                    return `<div class="prediction-history-item"><span class="prediction-history-label">${HtmlUtils.escapeHtml(label)}</span><span class="prediction-history-value">${HtmlUtils.escapeHtml(value)}</span></div>`;
                 }).join('');
                 return `<div class="prediction-history-row prediction-history-row-inline"><span class="prediction-history-date prediction-history-date-inline">${dateLabel}</span><div class="prediction-history-content">${historyItems}</div></div>`;
             }).join('');
@@ -361,18 +369,18 @@ const IndicatorRenderers = (function () {
             ? new Date(indicator.game_time_iso).toLocaleString('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', minute: '2-digit', hour12: true })
             : '';
         const winnerAbbr = indicator.winner || null;
-        const resultLabel = winnerAbbr
+        const resultLabel = HtmlUtils.escapeHtml(winnerAbbr
             ? `Final: ${winnerAbbr} wins`
-            : (indicator.result || indicator.game_time);
+            : (indicator.result || indicator.game_time));
         if (indicator.game_time_iso) {
             const d = new Date(indicator.game_time_iso);
             const localTime = d.toLocaleString('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', minute: '2-digit', hour12: true });
             rows.push(`<span class="month-label">Time:</span> <span class="month-value">${indicator.result ? `<span class="game-final">${resultLabel}</span>` : `<span class="game-time">${localTime}</span>`}</span>`);
         } else if (indicator.game_time) {
-            rows.push(`<span class="month-label">Time:</span> <span class="month-value">${indicator.result ? `<span class="game-final">${resultLabel}</span>` : `<span class="game-time">${indicator.game_time}</span>`}</span>`);
+            rows.push(`<span class="month-label">Time:</span> <span class="month-value">${indicator.result ? `<span class="game-final">${resultLabel}</span>` : `<span class="game-time">${HtmlUtils.escapeHtml(indicator.game_time)}</span>`}</span>`);
         }
         if (indicator.url) {
-            rows.push(`<span class="month-label">Source:</span> <span class="month-value"><a href="${indicator.url}" target="_blank" rel="noopener noreferrer">Polymarket</a></span>`);
+            rows.push(`<span class="month-label">Source:</span> <span class="month-value"><a href="${HtmlUtils.escapeAttr(HtmlUtils.safeUrl(indicator.url))}" target="_blank" rel="noopener noreferrer">Polymarket</a></span>`);
         }
 
 
@@ -386,8 +394,8 @@ const IndicatorRenderers = (function () {
             const awayOdds = indicator[awayKey], homeOdds = indicator[homeKey];
             const awayProb = parseFloat(awayOdds), homeProb = parseFloat(homeOdds);
             if (!isNaN(awayProb) && !isNaN(homeProb)) {
-            const awayColor = (window.DataUtils?.TEAM_COLORS || {})[awayKey.replace('_win_odds', '')] || indicator.away_color || '#22c55e';
-                const homeColor = (window.DataUtils?.TEAM_COLORS || {})[homeKey.replace('_win_odds', '')] || indicator.home_color || '#ef4444';
+            const awayColor = safeColor((window.DataUtils?.TEAM_COLORS || {})[awayKey.replace('_win_odds', '')] || indicator.away_color, '#22c55e');
+                const homeColor = safeColor((window.DataUtils?.TEAM_COLORS || {})[homeKey.replace('_win_odds', '')] || indicator.home_color, '#ef4444');
                 const awayState = awayProb === homeProb ? 'sports-even' : awayProb > homeProb ? 'sports-favorite' : 'sports-underdog';
                 const homeState = awayProb === homeProb ? 'sports-even' : homeProb > awayProb ? 'sports-favorite' : 'sports-underdog';
                 const awayFillState = awayState === 'sports-favorite' ? 'sports-favorite-fill' : awayState === 'sports-underdog' ? 'sports-underdog-fill' : 'sports-even-fill';
@@ -395,12 +403,12 @@ const IndicatorRenderers = (function () {
 latestDataHtml = `
                         <div class="prediction-bar-container prediction-dual-bar">
                             <div class="prediction-bar-row prediction-bar-row-inline">
-                                <span class="prediction-value sports-team-label sports-away ${awayState}${indicator.result && indicator.winner === awayKey.replace('_win_odds', '') ? ' sports-winner' : ''}" style="--team-color: ${awayColor};" title="${awayLabel}">${awayLabel} ${awayOdds}</span>
+                                <span class="prediction-value sports-team-label sports-away ${awayState}${indicator.result && indicator.winner === awayKey.replace('_win_odds', '') ? ' sports-winner' : ''}" style="--team-color: ${awayColor};" title="${HtmlUtils.escapeAttr(awayLabel)}">${HtmlUtils.escapeHtml(awayLabel)} ${HtmlUtils.escapeHtml(awayOdds)}</span>
                                 <div class="prediction-bar-track prediction-bar-track-inline">
-                                    <div class="prediction-bar-fill bar-away ${awayFillState}" style="width: ${awayProb}%; height: 100%; --team-color: ${awayColor};" title="${awayLabel} ${awayOdds}"></div>
-                                    <div class="prediction-bar-fill bar-home ${homeFillState}" style="width: calc(${homeProb}% - 2px); margin-left: calc(${awayProb}% + 2px); height: 100%; --team-color: ${homeColor};" title="${homeLabel} ${homeOdds}"></div>
+                                    <div class="prediction-bar-fill bar-away ${awayFillState}" style="width: ${awayProb}%; height: 100%; --team-color: ${awayColor};" title="${HtmlUtils.escapeAttr(awayLabel + ' ' + awayOdds)}"></div>
+                                    <div class="prediction-bar-fill bar-home ${homeFillState}" style="width: calc(${homeProb}% - 2px); margin-left: calc(${awayProb}% + 2px); height: 100%; --team-color: ${homeColor};" title="${HtmlUtils.escapeAttr(homeLabel + ' ' + homeOdds)}"></div>
                                 </div>
-                                <span class="prediction-value-left sports-team-label sports-home ${homeState}${indicator.result && indicator.winner === homeKey.replace('_win_odds', '') ? ' sports-winner' : ''}" style="--team-color: ${homeColor};" title="${homeLabel}">${homeLabel} ${homeOdds}</span>
+                                <span class="prediction-value-left sports-team-label sports-home ${homeState}${indicator.result && indicator.winner === homeKey.replace('_win_odds', '') ? ' sports-winner' : ''}" style="--team-color: ${homeColor};" title="${HtmlUtils.escapeAttr(homeLabel)}">${HtmlUtils.escapeHtml(homeLabel)} ${HtmlUtils.escapeHtml(homeOdds)}</span>
                             </div>
                         </div>`;
             }
@@ -416,15 +424,15 @@ latestDataHtml = `
                     const entries = Object.entries(probs).filter(([k]) => k.endsWith('_win_odds'));
                     const historyItems = entries.map(([key, val]) => {
                         const teamAbbr = key.replace('_win_odds', '');
-                        return `<div class="prediction-history-item"><span class="prediction-history-team">${teamAbbr}</span><span class="prediction-history-value">${val}</span></div>`;
+                        return `<div class="prediction-history-item"><span class="prediction-history-team">${HtmlUtils.escapeHtml(teamAbbr)}</span><span class="prediction-history-value">${HtmlUtils.escapeHtml(val)}</span></div>`;
                     }).join('');
                     return `<div class="prediction-history-row prediction-history-row-inline"><span class="prediction-history-date prediction-history-date-inline">${dateLabel}</span><div class="prediction-history-content">${historyItems}</div></div>`;
                 }).join('');
             }
         }
 
-        if (indicator.total_points) rows.push(`<span class="month-label">Total:</span> <span class="month-value">${indicator.total_points}</span>`);
-        if (indicator.venue) rows.push(`<span class="month-label">Venue:</span> <span class="month-value">${indicator.venue}</span>`);
+        if (indicator.total_points) rows.push(`<span class="month-label">Total:</span> <span class="month-value">${HtmlUtils.escapeHtml(indicator.total_points)}</span>`);
+        if (indicator.venue) rows.push(`<span class="month-label">Venue:</span> <span class="month-value">${HtmlUtils.escapeHtml(indicator.venue)}</span>`);
 
         rows.forEach((row, i) => { historyDataHtml += `<div class="data-row">${row}</div>`; });
         return { latestDataHtml, historyDataHtml, hasHistory };
@@ -448,7 +456,7 @@ latestDataHtml = `
                         if (change > 0) changeIndicator = `<span class="prediction-change positive" title="+${change.toFixed(0)}¢">↑</span>`;
                         else if (change < 0) changeIndicator = `<span class="prediction-change negative" title="${change.toFixed(0)}¢">↓</span>`;
                     }
-                    html += predictionBarRow(name, prob + changeIndicator, barClass, labelWidth, fontSize);
+                    html += predictionBarRow(name, HtmlUtils.escapeHtml(prob) + changeIndicator, barClass, labelWidth, fontSize);
                 });
                 html += `</div>`;
                 const dateWrapper = showLabel ? `<div class="prediction-date-label">${dateLabel}</div>` : '';
@@ -467,7 +475,7 @@ latestDataHtml = `
             latestDataHtml = `<div class="prediction-bar-container">`;
             entries.forEach(([name, prob]) => {
                 const barClass = name === 'Democratic Party' ? 'dem-bar' : name === 'Republican Party' ? 'gop-bar' : 'yes-bar';
-                latestDataHtml += predictionBarRow(name, prob, barClass, '90px', '12px');
+                latestDataHtml += predictionBarRow(name, HtmlUtils.escapeHtml(prob), barClass, '90px', '12px');
             });
             latestDataHtml += `</div>`;
             hasHistory = false;
@@ -485,7 +493,7 @@ latestDataHtml = `
                 if (candidates.length === 2) {
                     const [candidate1Name, candidate1Prob] = candidates[0], [candidate2Name, candidate2Prob] = candidates[1];
                     const dateLabel = HtmlUtils.formatDateShort(latestDate);
-                    latestDataHtml = `<div class="poll-table-container"><div class="poll-table-header"><span class="poll-date">${dateLabel}</span></div><div class="poll-table-row"><span class="poll-candidate">${candidate1Name}</span><span class="poll-prob">${candidate1Prob}</span></div><div class="poll-table-row"><span class="poll-candidate">${candidate2Name}</span><span class="poll-prob">${candidate2Prob}</span></div></div>`;
+                    latestDataHtml = `<div class="poll-table-container"><div class="poll-table-header"><span class="poll-date">${dateLabel}</span></div><div class="poll-table-row"><span class="poll-candidate">${HtmlUtils.escapeHtml(candidate1Name)}</span><span class="poll-prob">${HtmlUtils.escapeHtml(candidate1Prob)}</span></div><div class="poll-table-row"><span class="poll-candidate">${HtmlUtils.escapeHtml(candidate2Name)}</span><span class="poll-prob">${HtmlUtils.escapeHtml(candidate2Prob)}</span></div></div>`;
                 }
             }
             if (sorted.length > 1) {
@@ -495,7 +503,7 @@ latestDataHtml = `
                     if (candidates.length !== 2) return '';
                     const [candidate1Name, candidate1Prob] = candidates[0], [candidate2Name, candidate2Prob] = candidates[1];
                     const dateLabel = HtmlUtils.formatDateShort(date);
-                    return `<div class="poll-history-row"><span class="poll-history-date">${dateLabel}</span><span class="poll-history-prob">${candidate1Prob}</span><span class="poll-history-prob">${candidate2Prob}</span></div>`;
+                    return `<div class="poll-history-row"><span class="poll-history-date">${dateLabel}</span><span class="poll-history-prob">${HtmlUtils.escapeHtml(candidate1Prob)}</span><span class="poll-history-prob">${HtmlUtils.escapeHtml(candidate2Prob)}</span></div>`;
                 }).join('');
             }
         }
@@ -520,10 +528,10 @@ latestDataHtml = `
         if (currentProp) {
             const inOut = (currentProp.hormuzInbound !== undefined && currentProp.hormuzOutbound !== undefined) ? `${currentProp.hormuzInbound}↓ ${currentProp.hormuzOutbound}↑` : null;
             const metrics = [];
-            if (currentProp.vesselsInGulf !== undefined) metrics.push(`<div class="hormuz-metric"><span class="hormuz-metric-val">${currentProp.vesselsInGulf.toLocaleString()}</span><span class="hormuz-metric-lbl">Gulf Vessels</span></div>`);
-            if (inOut) metrics.push(`<div class="hormuz-metric"><span class="hormuz-metric-val">${inOut}</span><span class="hormuz-metric-lbl">In / Out</span></div>`);
-            if (currentProp.darkActivityEvents !== undefined) metrics.push(`<div class="hormuz-metric"><span class="hormuz-metric-val">${currentProp.darkActivityEvents}</span><span class="hormuz-metric-lbl">Dark Events</span></div>`);
-            if (currentProp.vesselsAttacked !== undefined) metrics.push(`<div class="hormuz-metric hormuz-metric--danger"><span class="hormuz-metric-val">${currentProp.vesselsAttacked}</span><span class="hormuz-metric-lbl">Attacked</span></div>`);
+            if (currentProp.vesselsInGulf !== undefined) metrics.push(`<div class="hormuz-metric"><span class="hormuz-metric-val">${HtmlUtils.escapeHtml(Number(currentProp.vesselsInGulf).toLocaleString())}</span><span class="hormuz-metric-lbl">Gulf Vessels</span></div>`);
+            if (inOut) metrics.push(`<div class="hormuz-metric"><span class="hormuz-metric-val">${HtmlUtils.escapeHtml(inOut)}</span><span class="hormuz-metric-lbl">In / Out</span></div>`);
+            if (currentProp.darkActivityEvents !== undefined) metrics.push(`<div class="hormuz-metric"><span class="hormuz-metric-val">${HtmlUtils.escapeHtml(currentProp.darkActivityEvents)}</span><span class="hormuz-metric-lbl">Dark Events</span></div>`);
+            if (currentProp.vesselsAttacked !== undefined) metrics.push(`<div class="hormuz-metric hormuz-metric--danger"><span class="hormuz-metric-val">${HtmlUtils.escapeHtml(currentProp.vesselsAttacked)}</span><span class="hormuz-metric-lbl">Attacked</span></div>`);
             const metricsHtml = metrics.join('');
             if (metricsHtml) historyDataHtml += `<div class="hormuz-metrics-grid">${metricsHtml}</div>`;
         }
@@ -536,7 +544,7 @@ latestDataHtml = `
                 const dateStr = date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
                 const snap = indicator.probabilities?.[dateKey];
                 const isLow = parseInt(count, 10) < 20;
-                historyDataHtml += `<div class="hormuz-daily-item ${isLow ? 'hormuz-daily--low' : ''}"><span class="hormuz-daily-date">${dateStr}</span><span class="hormuz-daily-count">${count}</span>${isLow ? `<span class="hormuz-daily-badge">&lt;20</span>` : ''}${snap?.vesselsAttacked ? `<span class="hormuz-daily-badge">⚠ ${snap.vesselsAttacked}</span>` : ''}</div>`;
+                historyDataHtml += `<div class="hormuz-daily-item ${isLow ? 'hormuz-daily--low' : ''}"><span class="hormuz-daily-date">${dateStr}</span><span class="hormuz-daily-count">${HtmlUtils.escapeHtml(count)}</span>${isLow ? `<span class="hormuz-daily-badge">&lt;20</span>` : ''}${snap?.vesselsAttacked ? `<span class="hormuz-daily-badge">⚠ ${HtmlUtils.escapeHtml(snap.vesselsAttacked)}</span>` : ''}</div>`;
             });
             historyDataHtml += `</div>`;
         }
@@ -578,8 +586,8 @@ latestDataHtml = `
         const [div, suffix] = abs >= 1e12 ? [1e12, 'T'] : abs >= 1e9 ? [1e9, 'B'] : [1e6, 'M'];
         const compact = truncateFixed(num / div, 1).replace(/\.0$/, '');
         const compactText = `${match[1]}${match[2]}${compact}${suffix}${match[5] || ''}`;
-        if (abs >= 1e12) return `<span class="mv-compact mv-compact-forced">${compactText}</span>`;
-        return `<span class="mv-full" title="${text}">${text}</span><span class="mv-compact">${compactText}</span>`;
+        if (abs >= 1e12) return `<span class="mv-compact mv-compact-forced">${HtmlUtils.escapeHtml(compactText)}</span>`;
+        return `<span class="mv-full" title="${HtmlUtils.escapeAttr(text)}">${text}</span><span class="mv-compact">${HtmlUtils.escapeHtml(compactText)}</span>`;
     }
 
     function renderInterestOnDebt(indicator, MONTHS, MONTH_LABELS) {
@@ -617,18 +625,18 @@ latestDataHtml = `
             const latest = availableData[0];
             const extraHtml = buildExtraHtml(indicator, latest, MONTHS);
             const latestTooltip = buildLabelTooltip(indicator, latest, MONTHS);
-            latestDataHtml = `<div class="latest-data-row"><span class="month-label" title="${latestTooltip}">${latest.label}:</span><span class="month-value">${renderMonthValueHtml(latest.value)}${extraHtml}</span></div>`;
+            latestDataHtml = `<div class="latest-data-row"><span class="month-label" title="${HtmlUtils.escapeAttr(latestTooltip)}">${latest.label}:</span><span class="month-value">${renderMonthValueHtml(HtmlUtils.escapeHtml(latest.value))}${extraHtml}</span></div>`;
             if (availableData.length > 1) {
                 const second = availableData[1];
                 const secondExtraHtml = buildExtraHtml(indicator, second, MONTHS);
                 const secondTooltip = buildLabelTooltip(indicator, second, MONTHS);
-                latestDataHtml += `<div class="latest-data-row"><span class="month-label" title="${secondTooltip}">${second.label}:</span><span class="month-value">${renderMonthValueHtml(second.value)}${secondExtraHtml}</span></div>`;
+                latestDataHtml += `<div class="latest-data-row"><span class="month-label" title="${HtmlUtils.escapeAttr(secondTooltip)}">${second.label}:</span><span class="month-value">${renderMonthValueHtml(HtmlUtils.escapeHtml(second.value))}${secondExtraHtml}</span></div>`;
                 hasHistory = availableData.length > 2;
                 for (let i = 2; i < availableData.length; i++) {
                     const item = availableData[i];
                     const historyExtraHtml = buildExtraHtml(indicator, item, MONTHS);
                     const historyTooltip = buildLabelTooltip(indicator, item, MONTHS);
-                    historyDataHtml += `<div class="data-row"><span class="month-label" title="${historyTooltip}">${item.label}:</span><span class="month-value">${renderMonthValueHtml(item.value)}${historyExtraHtml}</span></div>`;
+                    historyDataHtml += `<div class="data-row"><span class="month-label" title="${HtmlUtils.escapeAttr(historyTooltip)}">${item.label}:</span><span class="month-value">${renderMonthValueHtml(HtmlUtils.escapeHtml(item.value))}${historyExtraHtml}</span></div>`;
                 }
             }
         } else {
@@ -663,21 +671,21 @@ latestDataHtml = `
         const renderValue = (value) => {
             const entries = parseCommodity(value);
             if (entries) return entries.map(([name, val]) => (
-                `<span class="commodity-part"><span class="commodity-name">${name}</span><span class="commodity-value">${val}</span></span>`
+                `<span class="commodity-part"><span class="commodity-name">${HtmlUtils.escapeHtml(name)}</span><span class="commodity-value">${HtmlUtils.escapeHtml(val)}</span></span>`
             )).join('');
             if (indicator.name === 'GDP') {
                 const pct = parseFloat(String(value));
                 if (!Number.isNaN(pct)) {
-                    return `<span style="color: ${ColorScales.getGdpGrowthColor(pct)}">${String(value || '')}</span>`;
+                    return `<span style="color: ${ColorScales.getGdpGrowthColor(pct)}">${HtmlUtils.escapeHtml(value)}</span>`;
                 }
             }
             if (indicator.name === 'SCE Inflation Expectations (1-Year)') {
                 const pct = parseFloat(String(value));
                 if (!Number.isNaN(pct)) {
-                    return `<span style="color: ${ColorScales.getSceInflationColor(pct)}">${String(value || '')}</span>`;
+                    return `<span style="color: ${ColorScales.getSceInflationColor(pct)}">${HtmlUtils.escapeHtml(value)}</span>`;
                 }
             }
-            return String(value || '');
+            return HtmlUtils.escapeHtml(value);
         };
 
         const commodityRows = availableData.map(item => ({ item, entries: parseCommodity(item.value) })).filter(r => r.entries);
@@ -691,14 +699,14 @@ latestDataHtml = `
                 if (!seen.has(name)) { seen.add(name); colNames.push(name); }
             }));
 
-            const tableHead = `<tr><th scope="col">Month</th>${colNames.map(n => `<th scope="col">${n}</th>`).join('')}</tr>`;
+            const tableHead = `<tr><th scope="col">Month</th>${colNames.map(n => `<th scope="col">${HtmlUtils.escapeHtml(n)}</th>`).join('')}</tr>`;
 
             const visibleRows = commodityRows.slice(0, MAX_VISIBLE_ROWS);
             const historyRows = commodityRows.slice(MAX_VISIBLE_ROWS);
 
             const visibleBody = visibleRows.map(({ item, entries }) => {
                 const valueMap = new Map(entries);
-                const cells = colNames.map(name => `<td>${valueMap.get(name) || '\u2014'}</td>`).join('');
+                const cells = colNames.map(name => `<td>${HtmlUtils.escapeHtml(valueMap.get(name) || '\u2014')}</td>`).join('');
                 return `<tr><th scope="row">${item.label}</th>${cells}</tr>`;
             }).join('');
 
@@ -713,7 +721,7 @@ latestDataHtml = `
             if (historyRows.length > 0) {
                 const historyBody = historyRows.map(({ item, entries }) => {
                     const valueMap = new Map(entries);
-                    const cells = colNames.map(name => `<td>${valueMap.get(name) || '\u2014'}</td>`).join('');
+                    const cells = colNames.map(name => `<td>${HtmlUtils.escapeHtml(valueMap.get(name) || '\u2014')}</td>`).join('');
                     return `<tr><th scope="row">${item.label}</th>${cells}</tr>`;
                 }).join('');
                 historyDataHtml = `
@@ -732,13 +740,13 @@ latestDataHtml = `
             const latest = availableData[0];
             const extraHtml = buildExtraHtml(indicator, latest, MONTHS);
             const latestTooltip = buildLabelTooltip(indicator, latest, MONTHS);
-            latestDataHtml = `<div class="latest-data-row"><span class="month-label" title="${latestTooltip}">${latest.label}:</span><span class="month-value">${renderMonthValueHtml(renderValue(latest.value), indicator.name)}${extraHtml}</span></div>`;
+            latestDataHtml = `<div class="latest-data-row"><span class="month-label" title="${HtmlUtils.escapeAttr(latestTooltip)}">${latest.label}:</span><span class="month-value">${renderMonthValueHtml(renderValue(latest.value), indicator.name)}${extraHtml}</span></div>`;
             hasHistory = availableData.length > 1;
             for (let i = 1; i < availableData.length; i++) {
                 const item = availableData[i];
                 const historyExtraHtml = buildExtraHtml(indicator, item, MONTHS);
                 const historyTooltip = buildLabelTooltip(indicator, item, MONTHS);
-                historyDataHtml += `<div class="data-row"><span class="month-label" title="${historyTooltip}">${item.label}:</span><span class="month-value">${renderMonthValueHtml(renderValue(item.value), indicator.name)}${historyExtraHtml}</span></div>`;
+                historyDataHtml += `<div class="data-row"><span class="month-label" title="${HtmlUtils.escapeAttr(historyTooltip)}">${item.label}:</span><span class="month-value">${renderMonthValueHtml(renderValue(item.value), indicator.name)}${historyExtraHtml}</span></div>`;
             }
         } else {
             latestDataHtml = `<div class="latest-data-row"><span class="month-label">Status:</span><span class="month-value">No Data</span></div>`;
@@ -833,7 +841,7 @@ function buildExtraHtml(indicator, dataItem, MONTHS) {
         if (yoyValue) {
             const pct = parseFloat(yoyValue);
             const color = ColorScales.getCpiYoyColor(pct);
-            extraHtml = `<span class="month-change month-change-inline" style="color: ${color}">${yoyValue}</span>`;
+            extraHtml = `<span class="month-change month-change-inline" style="color: ${color}">${HtmlUtils.escapeHtml(yoyValue)}</span>`;
         }
     }
     return extraHtml;
@@ -859,10 +867,10 @@ function buildLabelTooltip(indicator, dataItem, MONTHS) {
 // --- Change Metric Button builder ---
 
 function buildChangeMetricButton(label, changeInfo, title) {
-    const safeTitle = String(title || label || '').replace(/"/g, '&quot;');
-    const accessibleName = `${label ? label + ' ' : ''}${changeInfo.formatted}`.replace(/"/g, '&quot;');
-    const metricLabel = label ? `<span class="change-metric-title" aria-hidden="true">${label}</span>` : '';
-    return `<div class="change-metric-block"><button type="button" class="change-metric-btn ${changeInfo.cssClass}" title="${safeTitle}" aria-label="${accessibleName}">${metricLabel}<span class="change-metric-value">${changeInfo.formatted}</span></button></div>`;
+    const safeTitle = HtmlUtils.escapeAttr(title || label || '');
+    const accessibleName = HtmlUtils.escapeAttr(`${label ? label + ' ' : ''}${changeInfo.formatted}`);
+    const metricLabel = label ? `<span class="change-metric-title" aria-hidden="true">${HtmlUtils.escapeHtml(label)}</span>` : '';
+    return `<div class="change-metric-block"><button type="button" class="change-metric-btn ${changeInfo.cssClass}" title="${safeTitle}" aria-label="${accessibleName}">${metricLabel}<span class="change-metric-value">${HtmlUtils.escapeHtml(changeInfo.formatted)}</span></button></div>`;
 }
 
 // --- Card Creation ---
@@ -1091,7 +1099,7 @@ function relativeTime(date) {
 
 function formatUpdatedDate(value) {
     const raw = String(value || '');
-    const date = /^\\d{4}-\\d{2}-\\d{2}$/.test(raw)
+    const date = /^\d{4}-\d{2}-\d{2}$/.test(raw)
         ? new Date(raw + 'T00:00:00')
         : new Date(raw);
     if (Number.isNaN(date.getTime())) return '';
@@ -1108,12 +1116,13 @@ function buildIndicatorCardHTML({ indicator, DATA_ATTRS, url, explanation, chang
     const domainLabel = (u) => {
         try { const p = new URL(u).hostname.split('.'); return p.slice(-2).join('.'); } catch { return 'Source'; }
     };
+    const safeHref = (u) => HtmlUtils.escapeAttr(HtmlUtils.safeUrl(u));
     const sourceLinks = [
-        `<a href="${url}" target="_blank" rel="noopener noreferrer">${/fred\.stlouisfed\.org/i.test(url) ? 'FRED' : indicator.agency}</a>`,
-        indicator.source_url ? `<a href="${indicator.source_url}" target="_blank" rel="noopener noreferrer">${domainLabel(indicator.source_url)}</a>` : '',
-        indicator.portwatch_url ? `<a href="${indicator.portwatch_url}" target="_blank" rel="noopener noreferrer">PortWatch</a>` : '',
-        indicator.category === 'Prediction Markets' && indicator.kalshi_url ? `<a href="${indicator.kalshi_url}" target="_blank" rel="noopener noreferrer">Kalshi</a>` : '',
-        indicator.category === 'Prediction Markets' && indicator.polymarket_url && indicator.polymarket_url !== url ? `<a href="${indicator.polymarket_url}" target="_blank" rel="noopener noreferrer">Polymarket</a>` : ''
+        `<a href="${safeHref(url)}" target="_blank" rel="noopener noreferrer">${/fred\.stlouisfed\.org/i.test(url) ? 'FRED' : HtmlUtils.escapeHtml(indicator.agency)}</a>`,
+        indicator.source_url ? `<a href="${safeHref(indicator.source_url)}" target="_blank" rel="noopener noreferrer">${HtmlUtils.escapeHtml(domainLabel(indicator.source_url))}</a>` : '',
+        indicator.portwatch_url ? `<a href="${safeHref(indicator.portwatch_url)}" target="_blank" rel="noopener noreferrer">PortWatch</a>` : '',
+        indicator.category === 'Prediction Markets' && indicator.kalshi_url ? `<a href="${safeHref(indicator.kalshi_url)}" target="_blank" rel="noopener noreferrer">Kalshi</a>` : '',
+        indicator.category === 'Prediction Markets' && indicator.polymarket_url && indicator.polymarket_url !== url ? `<a href="${safeHref(indicator.polymarket_url)}" target="_blank" rel="noopener noreferrer">Polymarket</a>` : ''
     ].filter(Boolean).join(' &middot; ');
 
     const ec = earningsCards();
@@ -1144,7 +1153,7 @@ function buildIndicatorCardHTML({ indicator, DATA_ATTRS, url, explanation, chang
     // Earnings cards pack their front-face rows into a two-column stat grid.
     const frontRowsHtml = isEarningsCard ? ec.wrapFrontRows(decoratedLatestHtml) : decoratedLatestHtml;
 
-    const nameTitle = String(indicator.company || indicator.name || '').replace(/"/g, '&quot;');
+    const nameTitle = HtmlUtils.escapeAttr(indicator.company || indicator.name || '');
 
     // For earnings cards, show company name only (no ticker)
     let displayName = indicator.name;
@@ -1165,7 +1174,7 @@ function buildIndicatorCardHTML({ indicator, DATA_ATTRS, url, explanation, chang
 
     const badges = [
         (isNew && !indicator.game_time_iso) ? `<a href="${badgeUrl}" class="badge-link new-badge" data-indicator-name="${indicatorNameAttr}" data-sort-key="new" data-sort-value="1">New</a>` : '',
-        (latestMonthTag && !indicator.game_time_iso && indicator.category !== 'Prediction Markets' && !(isEarningsCard && ec.suppressMonthBadge)) ? `<a href="${badgeUrl}" class="badge-link latest-month-badge" data-indicator-name="${indicatorNameAttr}" data-sort-key="month" data-sort-value="${htmlAttr(latestMonthTag)}">${latestMonthTag}</a>` : '',
+        (latestMonthTag && !indicator.game_time_iso && indicator.category !== 'Prediction Markets' && !(isEarningsCard && ec.suppressMonthBadge)) ? `<a href="${badgeUrl}" class="badge-link latest-month-badge" data-indicator-name="${indicatorNameAttr}" data-sort-key="month" data-sort-value="${htmlAttr(latestMonthTag)}">${HtmlUtils.escapeHtml(latestMonthTag)}</a>` : '',
     ].filter(Boolean).join('');
     const gameWeekAttr = hasGameWeek ? ` data-game-week="${gameWeek}"` : '';
         const gameDayChip = hasGameWeek && indicator.game_time_iso
@@ -1178,7 +1187,7 @@ function buildIndicatorCardHTML({ indicator, DATA_ATTRS, url, explanation, chang
             : '';
     const indicatorMetaHtml = updatedHtml ? `<div class="indicator-agency">${updatedHtml}</div>` : '';
 
-    return `<div class="indicator${isEarningsCard ? ec.cardClass() : ''}${hasGameWeek ? ' nfl-card' : ''}" ${DATA_ATTRS.INDICATOR_NAME}="${indicator.name.replace(/"/g, '&quot;')}"${gameWeekAttr}${accentStyle}>${gameDayChip}<div class="indicator-header"><div class="indicator-name" title="${nameTitle}">${formattedTitle}${badges}</div><div class="indicator-actions">${explanation ? `<button class="info-btn" aria-label="Toggle explanation" title="Why this matters"><svg class="info-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg></button>` : ''}<button class="chart-btn" title="View Interactive Chart" aria-label="View chart"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"></path><path d="M18 17V9"></path><path d="M13 17V5"></path><path d="M8 17v-3"></path></svg></button>${(hasHistory || indicator.category === 'Prediction Markets') ? `<button class="expand-toggle" aria-label="Toggle historical data"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>` : ''}</div></div>${indicatorMetaHtml}${changeIndicators ? `<div class="change-indicators">${changeIndicators}</div>` : ''}<div class="indicator-content">${frontRowsHtml}${sparklineValues.length > 2 ? `<div class="sparkline-container"><canvas data-sparkline='${JSON.stringify(sparklineValues)}'></canvas></div>` : ''}${(hasHistory || indicator.category === 'Prediction Markets') ? `<div class="data-rows-container">${historyDataHtml}</div>` : ''}${explanationHtml}</div></div>`;
+    return `<div class="indicator${isEarningsCard ? ec.cardClass() : ''}${hasGameWeek ? ' nfl-card' : ''}" ${DATA_ATTRS.INDICATOR_NAME}="${indicatorNameAttr}"${gameWeekAttr}${accentStyle}>${gameDayChip}<div class="indicator-header"><div class="indicator-name" title="${nameTitle}">${formattedTitle}${badges}</div><div class="indicator-actions">${explanation ? `<button class="info-btn" aria-label="Toggle explanation for ${nameTitle}" aria-expanded="false" title="Why this matters"><svg class="info-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg></button>` : ''}<button class="chart-btn" title="View Interactive Chart" aria-label="View chart for ${nameTitle}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"></path><path d="M18 17V9"></path><path d="M13 17V5"></path><path d="M8 17v-3"></path></svg></button>${(hasHistory || indicator.category === 'Prediction Markets') ? `<button class="expand-toggle" aria-label="Toggle historical data for ${nameTitle}" aria-expanded="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>` : ''}</div></div>${indicatorMetaHtml}${changeIndicators ? `<div class="change-indicators">${changeIndicators}</div>` : ''}<div class="indicator-content">${frontRowsHtml}${sparklineValues.length > 2 ? `<div class="sparkline-container"><canvas data-sparkline='${htmlAttr(JSON.stringify(sparklineValues))}'></canvas></div>` : ''}${(hasHistory || indicator.category === 'Prediction Markets') ? `<div class="data-rows-container">${historyDataHtml}</div>` : ''}${explanationHtml}</div></div>`;
 }
  
 

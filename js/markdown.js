@@ -69,11 +69,23 @@
   function sanitizeHtml(html) {
     if (!html) return html;
     return String(html)
-      // Remove <script> elements and their content.
+      // Remove <script> and <style> elements and their content.
       .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
-      // Remove inline event-handler attributes (onclick, onerror, ...).
-      .replace(/\s(on\w+)\s*=\s*(?:"[^"]*"|'[^']*'|[^>\s]+)/gi, '')
-      // Strip javascript: URL schemes.
+      .replace(/<style\b[^<]*(?:(?!<\/style>)<[^<]*)*<\/style>/gi, '')
+      // Remove tags that can hijack the page or inject styles/metadata.
+      .replace(/<(link|meta|base|title)\b[^>]*>/gi, '')
+      // Remove SVG animation tags (can retarget href at runtime).
+      .replace(/<(animate|set|mpath)\b[^>]*>/gi, '')
+      // Remove inline event-handler attributes and srcdoc.
+      .replace(/\s(on\w+|srcdoc)\s*=\s*(?:"[^"]*"|'[^']*'|[^>\s]+)/gi, '')
+      // Strip dangerous URL schemes from URL-bearing attributes. Browsers
+      // ignore tabs/control chars inside schemes, so normalize before testing.
+      .replace(/\s(href|src|xlink:href|action|formaction|poster|background|ping|cite)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/gi,
+        (match, attr, dq, sq, uq) => {
+          const value = String(dq ?? sq ?? uq ?? '').replace(/[\u0000-\u0020\u007f]/g, '').toLowerCase();
+          return (/^(javascript|vbscript):/.test(value) || value.startsWith('data:text/html')) ? '' : match;
+        })
+      // Strip any remaining javascript: schemes.
       .replace(/\bjavascript\s*:/gi, '');
   }
 
@@ -99,6 +111,12 @@
 
   function imageSize(src) {
     return IMAGE_SIZES[src] || [1200, 675];
+  }
+
+  // Dimensions only when actually known; inventing a 16:9 ratio for
+  // portrait images causes layout shift and distortion.
+  function knownImageSize(src) {
+    return IMAGE_SIZES[src] || null;
   }
 
   function renderTableRows(rows) {
@@ -129,7 +147,20 @@
   }
 
   function renderTitle(title, link) {
-    if (/<a\s/i.test(title)) return title;
+    // Titles may contain an authored link. Rebuild it safely instead of
+    // returning the raw HTML: only http(s)/site-relative hrefs survive,
+    // link text is escaped, and any other markup is stripped.
+    if (/<a\s/i.test(title)) {
+      return String(title).split(/(<a\b[^>]*>[\s\S]*?<\/a>)/gi).map(part => {
+        const m = part.match(/^<a\b[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>$/i);
+        const text = escapeHtml((m ? m[2] : part).replace(/<[^>]*>/g, ''));
+        if (!m) return text;
+        const href = m[1].trim();
+        if (!/^(https?:\/\/|\/)/i.test(href)) return text;
+        const ext = /^https?:\/\//i.test(href) ? ' target="_blank" rel="noopener noreferrer"' : '';
+        return '<a href="' + escapeAttr(href) + '"' + ext + '>' + text + '</a>';
+      }).join('');
+    }
     const esc = escapeHtml(title);
     if (link) {
       const ext = /^https?:\/\//i.test(link) ? ' target="_blank" rel="noopener noreferrer"' : '';
@@ -189,7 +220,9 @@
     const images = [];
     out = out.replace(/!\[([^\]]*)]\(([^\s)]+)\)/g, (_, alt, url) => {
       const src = resolveTokens(url, urls, targets);
-      images.push('<img src="' + escapeAttr(src) + '" alt="' + escapeAttr(alt) + '" loading="lazy" decoding="async">');
+      const knownSize = knownImageSize(src);
+      const dims = knownSize ? ' width="' + knownSize[0] + '" height="' + knownSize[1] + '"' : '';
+      images.push('<img src="' + escapeAttr(src) + '" alt="' + escapeAttr(alt) + '"' + dims + ' loading="lazy" decoding="async">');
       return '@@IMAGE' + (images.length - 1) + '@@';
     });
 
@@ -276,7 +309,7 @@
           html += '</code></pre>';
           inCode = false;
         } else {
-          const lang = codeFence[1] ? ' class="language-' + codeFence[1] + '"' : '';
+          const lang = codeFence[1] ? ' class="language-' + escapeAttr(codeFence[1]) + '"' : '';
           html += '<pre><code' + lang + '>';
           inCode = true;
         }
@@ -429,12 +462,16 @@
   }
 
   function normalizeImages(html) {
+    let seen = 0;
     return String(html || '').replace(/<img\b[^>]*>/gi, tag => {
       const src = getAttr(tag, 'src');
       if (!src) return '';
       const alt = getAttr(tag, 'alt') || '';
-      const size = imageSize(src);
-      const attrs = 'src="' + escapeAttr(src) + '" alt="' + escapeAttr(alt) + '" width="' + size[0] + '" height="' + size[1] + '" loading="lazy" decoding="async"';
+      const size = knownImageSize(src);
+      const isFirst = seen++ === 0;
+      const dims = size ? ' width="' + size[0] + '" height="' + size[1] + '"' : '';
+      const loading = isFirst ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"';
+      const attrs = 'src="' + escapeAttr(src) + '" alt="' + escapeAttr(alt) + '"' + dims + ' ' + loading + ' decoding="async"';
       const external = /^https?:\/\//i.test(src);
       const img = '<img ' + attrs + (external ? ' referrerpolicy="no-referrer" crossorigin="anonymous"' : '') + '>';
       return external ? '<a class="media-link" href="' + escapeAttr(src) + '" target="_blank" rel="noopener noreferrer" aria-label="Open image">' + img + '</a>' : img;
@@ -445,6 +482,11 @@
     return String(html || '').replace(/<iframe\b[^>]*>/gi, tag => {
       const src = getAttr(tag, 'src');
       if (!src) return '';
+      // Only YouTube embeds become video placeholders; anything else is dropped.
+      let parsed;
+      try { parsed = new URL(src); } catch { return ''; }
+      const allowedHosts = ['www.youtube.com', 'youtube.com', 'www.youtube-nocookie.com', 'youtube-nocookie.com'];
+      if (parsed.protocol !== 'https:' || !allowedHosts.includes(parsed.hostname) || !parsed.pathname.startsWith('/embed/')) return '';
       const title = getAttr(tag, 'title') || 'Embedded video';
       return '<div class="video-placeholder" role="button" tabindex="0" data-video-src="' + escapeAttr(src) + '" aria-label="Play ' + escapeAttr(title) + '">Play video</div>';
     });
@@ -459,12 +501,25 @@
     });
   }
 
+  // Authored target="_blank" links get rel="noopener noreferrer" here so
+  // individual posts don't each have to remember it.
+  function normalizeAnchors(html) {
+    return String(html || '').replace(/<a\b[^>]*>/gi, tag => {
+      if (!/\starget\s*=\s*"_blank"/i.test(tag)) return tag;
+      const relMatch = tag.match(/\srel\s*=\s*"([^"]*)"/i);
+      if (!relMatch) return tag.replace(/\s*>$/, ' rel="noopener noreferrer">');
+      const tokens = relMatch[1].split(/\s+/).filter(Boolean);
+      ['noopener', 'noreferrer'].forEach(t => { if (!tokens.includes(t)) tokens.push(t); });
+      return tag.replace(/\srel\s*=\s*"[^"]*"/i, ' rel="' + tokens.join(' ') + '"');
+    });
+  }
+
   function normalizeContent(html) {
     // Sanitize the raw parsed HTML first so <script>, on* handlers and
     // javascript: URLs are stripped before normalizeImages/Iframes/VideoLinks
     // add their own wrappers (those wrappers' data-* and aria-* attributes
     // must survive, so sanitization runs before them, not after).
-    return normalizeVideoLinks(normalizeIframes(normalizeImages(sanitizeHtml(html))));
+    return normalizeAnchors(normalizeVideoLinks(normalizeIframes(normalizeImages(sanitizeHtml(html)))));
   }
 
   /**
@@ -501,6 +556,7 @@
     normalizeImages,
     normalizeIframes,
     normalizeVideoLinks,
+    normalizeAnchors,
     videoEmbedUrl,
     withEmbedClientParams,
     normalizeContent,

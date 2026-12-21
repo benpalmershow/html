@@ -90,7 +90,7 @@ function formatUpdatedDate(value) {
 
 
 function isETF(holding) {
-    const name = holding.name.toUpperCase();
+    const name = String(holding.name || '').toUpperCase();
     
     const etfIssuers = [
         'ISHARES', 'VANGUARD', 'SPDR', 'INVESCO',
@@ -189,7 +189,9 @@ function buildHoldingItem(holding, priorSnapshot, index) {
     const safeName = HtmlUtils.escapeHtml(holding.name);
     const safeTicker = HtmlUtils.escapeHtml(holding.ticker || '');
     const isValidLink = holding.link && typeof holding.link === 'string' && (holding.link.startsWith('https://') || holding.link.startsWith('http://'));
-    const safeLink = isValidLink ? holding.link : 'https://www.perplexity.ai/finance/' + safeName;
+    const safeLink = HtmlUtils.safeUrl(isValidLink ? holding.link : 'https://www.perplexity.ai/finance/' + encodeURIComponent(holding.ticker || holding.name || ''));
+    const pctSafe = Number.isFinite(Number(holding.pct)) ? Number(holding.pct) : 0;
+    const valueSafe = Number.isFinite(Number(holding.value)) ? Number(holding.value) : 0;
 
     // Check if ticker is a CIK number (10 digits) or purely numeric
     const isCIK = /^\d{10}$/.test(holding.ticker) || /^\d+$/.test(holding.ticker);
@@ -206,20 +208,20 @@ function buildHoldingItem(holding, priorSnapshot, index) {
         : '';
 
     const formattedValue = holding.value ? '$' + Number(holding.value).toLocaleString() : '';
-    const pctTitle = formattedValue ? `${formattedValue} • ${holding.pct}%` : `${holding.pct}%`;
+    const pctTitle = formattedValue ? `${formattedValue} • ${pctSafe}%` : `${pctSafe}%`;
 
     // Unresolved tickers (no real market symbol) render the company name plainly
     // instead of a misleading Perplexity Finance link to a synthetic id.
     const tickerHtml = isUnresolved
         ? `<div class="holding-ticker">${displayText}</div>`
-        : `<div class="holding-ticker"><a href="${safeLink}" target="_blank" rel="noopener noreferrer" title="Research ${safeName} on Perplexity Finance">${displayText}</a></div>`;
+        : `<div class="holding-ticker"><a href="${HtmlUtils.escapeAttr(safeLink)}" target="_blank" rel="noopener noreferrer" title="Research ${safeName} on Perplexity Finance">${displayText}</a></div>`;
 
     return `
-        <li class="holding-item" role="listitem" tabindex="0" data-holding-index="${index}" data-pct="${holding.pct}" data-value="${holding.value || 0}" data-name="${safeName.toLowerCase()}" data-is-etf="${isETF(holding)}" style="--pct-width: ${Math.min(holding.pct * 2, 100)}%; --pct-color: ${getColorByValue(holding.pct)};">
+        <li class="holding-item" role="listitem" data-holding-index="${index}" data-pct="${pctSafe}" data-value="${valueSafe}" data-name="${safeName.toLowerCase()}" data-is-etf="${isETF(holding)}" style="--pct-width: ${Math.min(pctSafe * 2, 100)}%; --pct-color: ${getColorByValue(pctSafe)};">
             ${tickerHtml}
             ${hasSeparateName ? `<div class="holding-name" title="${safeName}">${safeName}</div>` : ''}
             ${changeHtml}
-            <div class="holding-pct" title="${pctTitle}">${holding.pct}%</div>
+            <div class="holding-pct" title="${HtmlUtils.escapeAttr(pctTitle)}">${pctSafe}%</div>
         </li>
     `;
 }
@@ -269,7 +271,7 @@ function createFirmCardHTML(firmIdx, firmName, totalValue, firmHoldings, descrip
             ${periodRow}
             <div style="display: flex; justify-content: space-between; gap: 12px; margin-bottom: 0;">
                 <span style="color: var(--text-secondary); font-size: 0.8rem;">Filed:</span>
-                <span style="color: var(--text-primary); font-weight: 600; font-size: 0.8rem;">${getFilingDate(firmIdx)}</span>
+                <span style="color: var(--text-primary); font-weight: 600; font-size: 0.8rem;">${HtmlUtils.escapeHtml(getFilingDate(firmIdx))}</span>
             </div>
             <div style="display: flex; justify-content: space-between; gap: 12px;">
                 <span style="color: var(--text-secondary); font-size: 0.8rem;">Top 5:</span>
@@ -566,16 +568,8 @@ function initializeFirmCards(container) {
                 }
             });
 
-            holdingsList.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                    if (e.target.closest('a')) return;
-                    const item = e.target.closest('.holding-item');
-                    if (item && document.activeElement === item) {
-                        e.preventDefault();
-                        toggleHoldingHighlight(item);
-                    }
-                }
-            });
+            // Rows are not keyboard-focusable: each row already contains a
+            // real link, and the click highlight is cosmetic only.
         }
 
         // Initialize display with event handlers

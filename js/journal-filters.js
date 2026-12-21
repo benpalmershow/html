@@ -665,6 +665,11 @@
 
             searchInputEl = document.getElementById('journalSearchInput');
             if (searchInputEl) {
+                // Start downloading the full-text index as soon as the
+                // reader focuses the box, not on their first keystroke.
+                ['focus', 'pointerdown'].forEach(evt => {
+                    searchInputEl.addEventListener(evt, () => ensureSearchIndex(), { once: true });
+                });
                 let searchTimer = null;
                 function applySearch() {
                     currentSearch = searchInputEl.value.trim().toLowerCase();

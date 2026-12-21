@@ -4,4 +4,10 @@ logs/
 .vercel
 hint-report/
 lighthouse-report/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+node_modules/
+test-results/
+.venv/
 

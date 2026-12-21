@@ -55,9 +55,9 @@ function createPolymarketBar(race) {
     const polymarket = race.polymarket;
     if (!polymarket) return '';
     if (race.result === 'called') return '';
-    const rProb = polymarket.r || 0;
-    const dProb = polymarket.d || 0;
-    const polymarketUrl = race.polymarket_url || '#';
+    const rProb = Number.isFinite(Number(polymarket.r)) ? Number(polymarket.r) : 0;
+    const dProb = Number.isFinite(Number(polymarket.d)) ? Number(polymarket.d) : 0;
+    const polymarketUrl = HtmlUtils.escapeAttr(HtmlUtils.safeUrl(race.polymarket_url || '#'));
     return `
         <a href="${polymarketUrl}" target="_blank" rel="noopener noreferrer" class="polymarket-bar-link">
             <div class="polymarket-bar-container">
@@ -110,9 +110,10 @@ function createFECCardHTML(race) {
         const winnerMark = leadingParty && c.party === leadingParty
             ? `<span class="fec-winner" title="${markTitle}" aria-label="${markLabel}">&#10003;</span>`
             : '';
+        const safeName = HtmlUtils.escapeHtml(c.name);
         const fecLink = c.source_url
-            ? `<a href="${c.source_url}" target="_blank" rel="noopener noreferrer" class="fec-source-link" title="FEC filing">${c.name}</a>`
-            : `<span>${c.name}</span>`;
+            ? `<a href="${HtmlUtils.escapeAttr(HtmlUtils.safeUrl(c.source_url))}" target="_blank" rel="noopener noreferrer" class="fec-source-link" title="FEC filing">${safeName}</a>`
+            : `<span>${safeName}</span>`;
 
         const raised = c.receipts != null
             ? `<span class="fec-raised" title="Total raised">${fmtMoney(c.receipts)}</span>`
@@ -120,7 +121,7 @@ function createFECCardHTML(race) {
 
         return `
             <div class="data-row fec-candidate-row">
-                <span class="month-label fec-candidate-name"><span class="fec-party-chip" style="background:${partyColor};">${partyLabel}</span>${fecLink}${incumbentMark}${winnerMark}</span>
+                <span class="month-label fec-candidate-name"><span class="fec-party-chip" style="background:${partyColor};">${HtmlUtils.escapeHtml(partyLabel)}</span>${fecLink}${incumbentMark}${winnerMark}</span>
                 <span class="month-value">${raised}</span>
             </div>`;
     }).join('');
@@ -131,7 +132,7 @@ function createFECCardHTML(race) {
         .sort((a, b) => b - a)[0];
     const updatedHtml = latestFetch ? `Updated ${formatFECUpdatedDate(latestFetch.toISOString())}` : '';
 
-    const note = race.note ? `<p style="margin:0 0 6px;">${race.note}</p>` : '';
+    const note = race.note ? `<p style="margin:0 0 6px;">${HtmlUtils.sanitizeHtml(race.note)}</p>` : '';
 
     const polymarketBar = createPolymarketBar(race);
 
@@ -146,11 +147,11 @@ function createFECCardHTML(race) {
             ? `CoH ${coh} (${coverageDate})`
             : coh ? `CoH ${coh}` : '';
         const link = c.source_url
-            ? `<a href="${c.source_url}" target="_blank" rel="noopener noreferrer">${c.name}</a>`
-            : `<span>${c.name}</span>`;
+            ? `<a href="${HtmlUtils.escapeAttr(HtmlUtils.safeUrl(c.source_url))}" target="_blank" rel="noopener noreferrer">${HtmlUtils.escapeHtml(c.name)}</a>`
+            : `<span>${HtmlUtils.escapeHtml(c.name)}</span>`;
         return `<div class="fec-explain-row">
             <span class="fec-explain-name">${link}</span>
-            ${cohLabel ? `<span class="fec-explain-coh">${cohLabel}</span>` : ''}
+            ${cohLabel ? `<span class="fec-explain-coh">${HtmlUtils.escapeHtml(cohLabel)}</span>` : ''}
         </div>`;
     }).join('');
 
@@ -164,9 +165,9 @@ function createFECCardHTML(race) {
 
     return `
         <div class="indicator-header">
-            <div class="indicator-name" title="${stateName(race.state)} Senate">${stateName(race.state)}<span class="week-badge fec-senate-badge" title="U.S. Senate race">Senate</span>${leadingMark}</div>
+            <div class="indicator-name" title="${HtmlUtils.escapeAttr(stateName(race.state))} Senate">${HtmlUtils.escapeHtml(stateName(race.state))}<span class="week-badge fec-senate-badge" title="U.S. Senate race">Senate</span>${leadingMark}</div>
             <div class="indicator-actions">
-                <button class="expand-toggle" aria-label="Toggle race details">
+                <button class="expand-toggle" aria-label="Toggle race details for ${HtmlUtils.escapeAttr(stateName(race.state))}" aria-expanded="false">
                     <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
                 </button>
             </div>
@@ -181,7 +182,7 @@ function createFECCardHTML(race) {
                 ${note}
                 ${candidateLinks}
                 ${polymarketBar}
-                ${race.video_url ? `<a href="${race.video_url}" target="_blank" rel="noopener noreferrer" class="fec-source-link" style="display:inline-block;margin-top:6px;">Video</a>` : ''}
+                ${race.video_url ? `<a href="${HtmlUtils.escapeAttr(HtmlUtils.safeUrl(race.video_url))}" target="_blank" rel="noopener noreferrer" class="fec-source-link" style="display:inline-block;margin-top:6px;">Video</a>` : ''}
             </div>
         </div>`;
 }

@@ -23,17 +23,17 @@
 
   function loadFinancialData() {
     if (!financialDataPromise) {
-      financialDataPromise = Promise.all([
-        fetch('/json/financials-data.json')
-          .then(response => {
+      // Prefer the shared data service (caching/dedup); fall back to raw
+      // fetch on pages that don't load js/services.js (e.g. article.html).
+      const fetchJson = (path) => (window.Services && Services.dataService)
+        ? Services.dataService.fetchJSON(path)
+        : fetch(path).then(response => {
             if (!response.ok) throw new Error(`Financial data request failed: ${response.status}`);
             return response.json();
-          }),
-        fetch('/json/financials-prediction-markets.json')
-          .then(response => {
-            if (!response.ok) throw new Error(`Prediction markets request failed: ${response.status}`);
-            return response.json();
-          })
+          });
+      financialDataPromise = Promise.all([
+        fetchJson('/json/financials-data.json'),
+        fetchJson('/json/financials-prediction-markets.json')
       ]).then(([data, predData]) => {
         if (predData && predData.indices) {
           data.indices = data.indices.concat(predData.indices);
@@ -44,11 +44,14 @@
     return financialDataPromise;
   }
 
-   function loadScript(src) {
+   function loadScript(src, integrity) {
     return new Promise((resolve, reject) => {
       const script = document.createElement('script');
       script.src = src;
       script.crossOrigin = 'anonymous';
+      // SRI fingerprint: if the CDN ever serves different bytes than the
+      // pinned version below, the browser refuses to execute the script.
+      if (integrity) script.integrity = integrity;
       script.onload = () => resolve();
       script.onerror = () => reject(new Error(`Failed to load ${src}`));
       document.head.appendChild(script);
@@ -61,6 +64,8 @@
       chartLibraryPromise = (async () => {
         const chartSrc = 'https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js';
         const treemapSrc = 'https://cdn.jsdelivr.net/npm/chartjs-chart-treemap@2.3.1/dist/chartjs-chart-treemap.min.js';
+        const chartIntegrity = 'sha384-9nhczxUqK87bcKHh20fSQcTGD4qq5GhayNYSYWqwBkINBhOfQLg/P5HG5lF1urn4';
+        const treemapIntegrity = 'sha384-2iT6D7wyb5HstzKoC271/lYvvVhEpI0dyfsa2DVm2Hme4y8BhFIT/HpobnLcCgDf';
 
         if (typeof window.Chart === 'undefined') {
           // Preload treemap while Chart.js downloads; execute treemap only after Chart is ready.
@@ -70,14 +75,14 @@
           preload.href = treemapSrc;
           preload.crossOrigin = 'anonymous';
           document.head.appendChild(preload);
-          await loadScript(chartSrc);
+          await loadScript(chartSrc, chartIntegrity);
         }
 
         if (typeof window.Chart === 'undefined') {
           throw new Error('Chart.js loaded without exposing its Chart constructor');
         }
         if (!window.Chart.controllers || !window.Chart.controllers.treemap) {
-          await loadScript(treemapSrc);
+          await loadScript(treemapSrc, treemapIntegrity);
         }
       })();
     }

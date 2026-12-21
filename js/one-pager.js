@@ -1,9 +1,10 @@
+// Summary page: show only the latest few items, not entire datasets.
 const LIMITS = {
-  journal: Infinity,
-  essays: Infinity,
-  media: Infinity ,
-  financials: Infinity,
-  worldCup: Infinity
+  journal: 25,
+  essays: 25,
+  media: 25,
+  financials: 25,
+  worldCup: 10
 };
 
 // Yield helper to prevent main thread blocking.
@@ -229,7 +230,7 @@ async function loadLatestJournal(limit = LIMITS.journal) {
     entries.forEach(entry => {
       const timeAgo = formatJournalTimeAgo(entry.date, entry.time);
       const entryId = createEntryId(entry.title);
-      const linkUrl = entry.url || entry.sourcePath;
+      const linkUrl = escapeHtml(window.HtmlUtils.safeUrl(entry.url || entry.sourcePath));
       lines.push(`<li class="compact-entry"><span class="time-ago">${timeAgo}</span> <a href="${linkUrl}" target="_blank" rel="noopener noreferrer"><strong>${escapeHtml(entry.title)}</strong></a> ${escapeHtml(entry.content)}</li>`);
     });
   });
@@ -281,7 +282,7 @@ async function loadLatestMedia(limit = LIMITS.media) {
     const rawIcon = item.icon || '';
     const normalizedIcon = rawIcon.includes('fa-') ? legacyIconNames[rawIcon] : rawIcon;
     const iconName = MEDIA_CATEGORY_ICONS[mediaType] || normalizedIcon || 'play-circle';
-    const iconHtml = `<i data-lucide="${iconName}" class="media-bullet-icon"></i>`;
+    const iconHtml = `<i data-lucide="${escapeHtml(iconName)}" class="media-bullet-icon"></i>`;
 
     // Calculate time ago
     const timeAgo = formatTimeAgo(item.dateAdded || item.date);
@@ -465,7 +466,7 @@ async function loadLatestWorldCup(limit = LIMITS.worldCup) {
       li.innerHTML = `
         <span class="time-ago">${timeAgo}</span>
         <span class="wc-team wc-team-a"><span class="wc-team-name">${escapeHtml(match.teamA.name)}</span> <span class="wc-flag" aria-label="${escapeHtml(match.teamA.name)} flag placeholder"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h12l-1.2 3.5L16 12.5H4z"></path><path d="M4 5.5v13"></path><path d="M4 18.5h12"></path></svg></span></span>
-        <span class="wc-score">${scoreText}</span>
+        <span class="wc-score">${escapeHtml(scoreText)}</span>
         <span class="wc-team wc-team-b"><span class="wc-flag" aria-label="${escapeHtml(match.teamB.name)} flag placeholder"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h12l-1.2 3.5L16 12.5H4z"></path><path d="M4 5.5v13"></path><path d="M4 18.5h12"></path></svg></span> <span class="wc-team-name">${escapeHtml(match.teamB.name)}</span></span>
       `;
       container.appendChild(li);

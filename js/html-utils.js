@@ -11,6 +11,28 @@
       .replace(/'/g, '&#39;');
   }
 
+  // escapeHtml also escapes quotes, so it is safe inside double-quoted
+  // attributes. This alias keeps attribute call sites easy to read.
+  function escapeAttr(text) {
+    return escapeHtml(text);
+  }
+
+  // Only http(s) URLs (absolute or site-relative) may become links. Data
+  // from outside sources must never turn into javascript:/data: links.
+  function safeUrl(url) {
+    const raw = String(url ?? '').trim();
+    if (!raw) return '#';
+    if (raw.startsWith('/') && !raw.startsWith('//')) return raw;
+    try {
+      const parsed = new URL(raw, window.location.href);
+      return (parsed.protocol === 'https:' || parsed.protocol === 'http:')
+        ? parsed.href
+        : '#';
+    } catch {
+      return '#';
+    }
+  }
+
   // The template-based fallback sanitizer runs once per rendered card on
   // pages that re-render often (filter switches), so identical explanation
   // strings would be re-parsed every time. Cache results; DOMPurify output
@@ -23,7 +45,7 @@
 
     const config = {
       USE_PROFILES: { html: true },
-      FORBID_TAGS: ['script', 'style', 'iframe', 'object', 'embed', 'form'],
+      FORBID_TAGS: ['script', 'style', 'iframe', 'object', 'embed', 'form', 'link', 'meta', 'base'],
       ...(options.dompurify || {})
     };
 
@@ -40,18 +62,25 @@
     template.innerHTML = html;
     template.content.querySelectorAll(config.FORBID_TAGS.join(',')).forEach(node => node.remove());
 
+    template.content.querySelectorAll('animate, set, mpath').forEach(node => node.remove());
+
+    const urlAttrs = ['href', 'src', 'xlink:href', 'action', 'formaction', 'poster', 'background', 'ping', 'cite'];
     template.content.querySelectorAll('*').forEach(node => {
       Array.from(node.attributes).forEach(attr => {
         const name = attr.name.toLowerCase();
-        const value = attr.value.trim();
 
-        if (name.startsWith('on')) {
+        if (name.startsWith('on') || name === 'srcdoc') {
           node.removeAttribute(attr.name);
           return;
         }
 
-        if ((name === 'href' || name === 'src' || name === 'xlink:href') && /^\s*javascript:/i.test(value)) {
-          node.removeAttribute(attr.name);
+        // Browsers ignore spaces/tabs/control chars inside URL schemes
+        // ("java\tscript:" still runs), so strip them before checking.
+        if (urlAttrs.includes(name)) {
+          const normalized = attr.value.replace(/[\u0000-\u0020\u007f]/g, '').toLowerCase();
+          if (/^(javascript|vbscript):/.test(normalized) || normalized.startsWith('data:text/html')) {
+            node.removeAttribute(attr.name);
+          }
         }
       });
     });
@@ -116,12 +145,14 @@
   async function ensureHtmlSanitizer() {
     if (window.DOMPurify) return;
 
-    await new Promise((resolve) => {
+    await new Promise((resolve, reject) => {
       const script = document.createElement('script');
       script.src = 'https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js';
+      script.integrity = 'sha384-JEyTNhjM6R1ElGoJns4U2Ln4ofPcqzSsynQkmEc/KGy6336qAZl70tDLufbkla+3';
+      script.crossOrigin = 'anonymous';
       script.async = true;
       script.onload = () => resolve();
-      script.onerror = () => resolve();
+      script.onerror = () => reject(new Error('Failed to load HTML sanitizer'));
       document.head.appendChild(script);
     });
   }
@@ -357,6 +388,8 @@
 
   window.HtmlUtils = {
     escapeHtml,
+    escapeAttr,
+    safeUrl,
     sanitizeHtml,
     parseFrontmatter,
     formatRelativeDate,

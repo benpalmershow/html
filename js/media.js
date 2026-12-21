@@ -255,10 +255,11 @@
             mediaContainer.innerHTML = `
                 <div class="error-state">
                     <i data-lucide="alert-triangle"></i>
-                    <p>${errorMessage}</p>
-                    <button onclick="location.reload()" class="retry-button">Try Again</button>
+                    <p>${HtmlUtils.escapeHtml(errorMessage)}</p>
+                    <button class="retry-button" id="mediaRetryBtn">Try Again</button>
                 </div>
             `;
+            document.getElementById('mediaRetryBtn')?.addEventListener('click', () => location.reload());
             // Create Lucide icons for error state
             if (window.lucide) {
                 window.lucide.createIcons();
@@ -431,7 +432,6 @@
         }
         card.setAttribute('role', 'article');
         card.setAttribute('aria-label', `${item.title} - ${item.mediaType}`);
-        card.tabIndex = 0;
 
         const coverContainer = document.createElement('div');
         coverContainer.className = 'media-cover-container';
@@ -532,14 +532,6 @@
 
         const overlay = createOverlay(item);
 
-        card.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                card.classList.add('keyboard-focus');
-                setTimeout(() => card.classList.remove('keyboard-focus'), 200);
-            }
-        }, { passive: true });
-
         if (item.mediaType === 'playlist') {
             renderPlaylistCover(coverContainer, item);
         } else {
@@ -620,7 +612,7 @@
             item.links.forEach(link => {
                 const isXLink = link.name?.toLowerCase() === 'x' || link.label?.toLowerCase() === 'x';
                 const linkEl = document.createElement('a');
-                linkEl.href = link.url;
+                linkEl.href = HtmlUtils.safeUrl(link.url);
                 linkEl.target = '_blank';
                 linkEl.rel = 'noopener noreferrer';
                 linkEl.title = link.label || link.name || '';
@@ -629,7 +621,7 @@
                 if (isXLink) {
                     linkEl.innerHTML = X_LINK_SVG;
                 } else {
-                    linkEl.innerHTML = `<i data-lucide="${getLinkIconName(link.icon)}"></i>`;
+                    linkEl.innerHTML = `<i data-lucide="${HtmlUtils.escapeAttr(getLinkIconName(link.icon))}"></i>`;
                 }
                 
                 addActionToTop(linkEl);
@@ -671,7 +663,7 @@
             highlightsList.className = 'media-highlights';
             item.highlights.forEach(h => {
                 const a = document.createElement('a');
-                a.href = h.url || '#';
+                a.href = HtmlUtils.safeUrl(h.url || '#');
                 if (h.url) {
                     a.target = '_blank';
                     a.rel = 'noopener noreferrer';
@@ -752,12 +744,12 @@
 
     function createRatingLink(ratingData, label) {
         const link = document.createElement('a');
-        link.href = ratingData.url;
+        link.href = HtmlUtils.safeUrl(ratingData.url);
         link.className = `action-btn ${label.toLowerCase()}-btn`;
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
         link.title = `${label} Score: ${ratingData.score}`;
-        link.innerHTML = `<span class="rating-label">${label}</span><span class="rating-text">${ratingData.score}</span>`;
+        link.innerHTML = `<span class="rating-label">${HtmlUtils.escapeHtml(label)}</span><span class="rating-text">${HtmlUtils.escapeHtml(ratingData.score)}</span>`;
         return link;
     }
 

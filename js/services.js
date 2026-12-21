@@ -175,7 +175,7 @@ const Services = (function () {
     // =========================================
     const moduleCache = new Map();
 
-    function loadExternalModule(url) {
+    function loadExternalModule(url, integrity) {
         if (moduleCache.has(url)) {
             return moduleCache.get(url);
         }
@@ -184,6 +184,7 @@ const Services = (function () {
             const script = document.createElement('script');
             script.src = url;
             script.crossOrigin = 'anonymous';
+            if (integrity) script.integrity = integrity;
             script.onload = () => {
                 moduleCache.set(url, promise);
                 resolve();

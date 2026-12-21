@@ -4,6 +4,13 @@
 const EarningsCards = (function () {
     'use strict';
 
+    // Earnings data comes from outside sources, so text is always escaped
+    // and links are restricted to http(s) before they reach the page.
+    const esc = (value) => (window.HtmlUtils ? HtmlUtils.escapeHtml(value) : String(value ?? ''));
+    const escAttr = (value) => (window.HtmlUtils ? HtmlUtils.escapeAttr(value) : String(value ?? ''));
+    const safeHref = (url) => escAttr(window.HtmlUtils ? HtmlUtils.safeUrl(url) : '#');
+    const sanitize = (html) => (window.HtmlUtils ? HtmlUtils.sanitizeHtml(html) : esc(html));
+
     const EARNINGS_TOOLTIP_MAP = {
         marketCap: 'Total market capitalization (share price × shares outstanding). Formula: marketCap = price × sharesOutstanding.',
         enterpriseValue: 'Enterprise value = marketCap + totalDebt – totalCash. Formula: EV = marketCap + totalDebt - totalCash.',
@@ -181,7 +188,7 @@ const EarningsCards = (function () {
 
             const filingStats = [];
             if (rev) {
-                const revTitle = latestIsAnnual ? ` title="Full-year (annual) revenue — ${qLabel}"` : '';
+                const revTitle = latestIsAnnual ? ` title="Full-year (annual) revenue — ${escAttr(qLabel)}"` : '';
                 const revLabel = latestIsAnnual ? 'Revenue (FY)' : 'Revenue';
                 filingStats.push(`<span class="filing-stat"${revTitle}><span class="filing-stat-label">${revLabel}</span><span class="filing-stat-value">${rev}</span></span>`);
             }
@@ -214,8 +221,8 @@ const EarningsCards = (function () {
             if (filingStats.length) {
                 filingStripRendered = true;
                 const filingTag = filingUrl
-                    ? `<a href="${filingUrl}" target="_blank" rel="noopener noreferrer" class="sec-filing-tag earnings-filing-tag" title="View official SEC ${form} filing">${qLabel} · ${form}</a>`
-                    : `<span class="earnings-filing-tag">${qLabel} · ${form}</span>`;
+                    ? `<a href="${safeHref(filingUrl)}" target="_blank" rel="noopener noreferrer" class="sec-filing-tag earnings-filing-tag" title="View official SEC ${escAttr(form)} filing">${esc(qLabel)} · ${esc(form)}</a>`
+                    : `<span class="earnings-filing-tag">${esc(qLabel)} · ${esc(form)}</span>`;
                 latestItems.push(`<div class="latest-data-row earnings-wide earnings-filing-head"><span class="month-label">Latest Filing</span><span class="month-value">${filedHtml}${newFilingBadgeHtml}</span></div>`);
                 latestItems.push(`<div class="latest-data-row earnings-filing-row earnings-wide earnings-filing-data">${filingTag}<span class="filing-stats">${filingStats.join('')}</span></div>`);
             }
@@ -346,7 +353,7 @@ const EarningsCards = (function () {
             const qoqPill = deliveryChangePill(deliveryChangePct(latestDelivery.value, deliveryQuarters[1] && deliveryQuarters[1].value), 'QoQ');
             const yearAgoDelivery = deliveryYearAgo(latestDelivery.quarterEnd);
             const yoyPill = deliveryChangePill(deliveryChangePct(latestDelivery.value, yearAgoDelivery && yearAgoDelivery.value), 'YoY');
-            latestItems.push(`<div class="latest-data-row earnings-wide"><span class="month-label">${metricLabel}:</span><span class="month-value"><span class="earnings-actual">${fmtDeliveries(latestDelivery.value)}</span>${deliveryLabel ? ` <span class="earnings-vs">${deliveryLabel}</span>` : ''} ${qoqPill} ${yoyPill}</span></div>`);
+            latestItems.push(`<div class="latest-data-row earnings-wide"><span class="month-label">${esc(metricLabel)}:</span><span class="month-value"><span class="earnings-actual">${fmtDeliveries(latestDelivery.value)}</span>${deliveryLabel ? ` <span class="earnings-vs">${esc(deliveryLabel)}</span>` : ''} ${qoqPill} ${yoyPill}</span></div>`);
         }
 
         // Battery system deliveries (Electrovaya, etc.) - qualitative notes
@@ -357,7 +364,7 @@ const EarningsCards = (function () {
             const batteryLabel = formatQuarterLabel(latestBattery.quarterEnd);
             const metricLabel = batteryDeliveries.label || 'Battery Deliveries';
             const note = latestBattery.note || latestBattery.value || '';
-            latestItems.push(`<div class="latest-data-row earnings-wide"><span class="month-label">${metricLabel}:</span><span class="month-value">${batteryLabel ? `<span class="earnings-vs">${batteryLabel}</span> ` : ''}${note}</span></div>`);
+            latestItems.push(`<div class="latest-data-row earnings-wide"><span class="month-label">${esc(metricLabel)}:</span><span class="month-value">${batteryLabel ? `<span class="earnings-vs">${esc(batteryLabel)}</span> ` : ''}${esc(note)}</span></div>`);
         }
 
         const reportedRecent = recent.filter(entry => entry.actualEPS != null && entry.surprisePercent != null && !Number.isNaN(parseFloat(entry.surprisePercent)));
@@ -370,7 +377,7 @@ const EarningsCards = (function () {
             const epsQuarter = quarterLabelForReport(latestBeat);
             const epsLabel = epsQuarter ? `${epsQuarter} EPS` : 'EPS';
             const est = latestBeat.estimatedEPS != null ? `$${latestBeat.estimatedEPS.toFixed(2)}` : '\u2014';
-            latestItems.push(`<div class="latest-data-row earnings-eps-row earnings-wide"><span class="month-label">${epsLabel}:</span><span class="month-value"><span class="earnings-actual">$${latestBeat.actualEPS.toFixed(2)}</span> <span class="earnings-vs">vs Est ${est}</span> <span class="earnings-surprise-pill ${surpriseClass}" title="EPS surprise">${beatIcon} ${sign}${surprise.toFixed(1)}%</span></span></div>`);
+            latestItems.push(`<div class="latest-data-row earnings-eps-row earnings-wide"><span class="month-label">${esc(epsLabel)}:</span><span class="month-value"><span class="earnings-actual">$${latestBeat.actualEPS.toFixed(2)}</span> <span class="earnings-vs">vs Est ${est}</span> <span class="earnings-surprise-pill ${surpriseClass}" title="EPS surprise">${beatIcon} ${sign}${surprise.toFixed(1)}%</span></span></div>`);
         } else if (indicator.revenueGrowth != null || indicator.earningsGrowth != null) {
             const growthParts = [];
             if (indicator.revenueGrowth != null) {
@@ -398,10 +405,10 @@ const EarningsCards = (function () {
             if (indicator.sector) pendingParts.push(indicator.sector);
             if (indicator.industry && indicator.industry !== indicator.sector) pendingParts.push(indicator.industry);
             if (pendingParts.length) {
-                latestItems.push(`<div class="latest-data-row long-value earnings-wide"><span class="month-label">Listing:</span><span class="month-value">${pendingParts.join(' · ')}</span></div>`);
+                latestItems.push(`<div class="latest-data-row long-value earnings-wide"><span class="month-label">Listing:</span><span class="month-value">${esc(pendingParts.join(' · '))}</span></div>`);
             }
             if (indicator.notes) {
-                latestItems.push(`<div class="latest-data-row long-value earnings-wide"><span class="month-label">Data:</span><span class="month-value">${indicator.notes}</span></div>`);
+                latestItems.push(`<div class="latest-data-row long-value earnings-wide"><span class="month-label">Data:</span><span class="month-value">${esc(indicator.notes)}</span></div>`);
             } else if (quarterly.length === 0 && reportedRecent.length === 0 && indicator.latestPrice == null) {
                 latestItems.push(`<div class="latest-data-row long-value earnings-wide"><span class="month-label">Data:</span><span class="month-value">Financial figures pending verification.</span></div>`);
             }
@@ -421,9 +428,9 @@ const EarningsCards = (function () {
                 nextStats.push({ label: 'Est. EPS', value: `$${indicator.estimatedNextEPS.toFixed(2)}`, tip: 'Consensus EPS estimate for the next report' });
             }
             const nextStatsHtml = nextStats.map(s => `
-                <div class="stat-item" title="${s.tip}">
-                    <span class="stat-label">${s.label}</span>
-                    <span class="stat-value">${s.value}</span>
+                <div class="stat-item" title="${escAttr(s.tip)}">
+                    <span class="stat-label">${esc(s.label)}</span>
+                    <span class="stat-value">${esc(s.value)}</span>
                 </div>
             `).join('');
             historyDataHtml += `<div class="earnings-subheading">Earnings Schedule</div><div class="earnings-stats-grid">${nextStatsHtml}</div>`;
@@ -473,8 +480,8 @@ const EarningsCards = (function () {
                     : (q.freeCashFlow >= 0 ? 'earnings-positive' : 'earnings-negative');
 
                 const filingLink = filingUrl
-                    ? `<a href="${filingUrl}" target="_blank" rel="noopener noreferrer" class="sec-filing-link" title="${rowTitle}">${dateLabel} <span class="form-badge">${filingForm}</span></a>`
-                    : `${dateLabel} <span class="form-badge">${filingForm}</span>`;
+                    ? `<a href="${safeHref(filingUrl)}" target="_blank" rel="noopener noreferrer" class="sec-filing-link" title="${escAttr(rowTitle)}">${esc(dateLabel)} <span class="form-badge">${esc(filingForm)}</span></a>`
+                    : `${esc(dateLabel)} <span class="form-badge">${esc(filingForm)}</span>`;
 
                 let qoqHtml = '\u2014';
                 if (q.totalRevenue != null && index < quarterly.length - 1
@@ -541,7 +548,7 @@ const EarningsCards = (function () {
                             <th scope="col">Op. Inc.</th>
                             <th scope="col">CapEx</th>
                             <th scope="col">FCF</th>
-                            ${hasDeliveryColumn ? `<th scope="col">${deliveryColumnLabel}</th>` : ''}
+                            ${hasDeliveryColumn ? `<th scope="col">${esc(deliveryColumnLabel)}</th>` : ''}
                         </tr>
                     </thead>
                     <tbody>${quarterRows}</tbody>
@@ -573,9 +580,9 @@ const EarningsCards = (function () {
 
                 if (s1Metrics.length > 0) {
                     const s1StatsHtml = s1Metrics.map(s => `
-                        <div class="stat-item" title="${s.tip}">
-                            <span class="stat-label">${s.label}</span>
-                            <span class="stat-value">${s.value}</span>
+                        <div class="stat-item" title="${escAttr(s.tip)}">
+                            <span class="stat-label">${esc(s.label)}</span>
+                            <span class="stat-value">${esc(s.value)}</span>
                         </div>
                     `).join('');
                     historyDataHtml += `<div class="earnings-subheading">S-1 Metrics</div><div class="earnings-stats-grid s1-metrics-grid">${s1StatsHtml}</div>`;
@@ -587,7 +594,7 @@ const EarningsCards = (function () {
                         const rev = formatAmount(entry.revenue);
                         const label = entry.year ? `${entry.year}` : entry.period;
                         return `<div class="growth-timeline-item">
-                            <span class="growth-timeline-label">${label}</span>
+                            <span class="growth-timeline-label">${esc(label)}</span>
                             <span class="growth-timeline-value">${rev}</span>
                         </div>`;
                     }).join('');
@@ -608,9 +615,9 @@ const EarningsCards = (function () {
 
                     if (ctxMetrics.length > 0) {
                         const ctxStatsHtml = ctxMetrics.map(s => `
-                            <div class="stat-item" title="${s.tip}">
-                                <span class="stat-label">${s.label}</span>
-                                <span class="stat-value">${s.value}</span>
+                            <div class="stat-item" title="${escAttr(s.tip)}">
+                                <span class="stat-label">${esc(s.label)}</span>
+                                <span class="stat-value">${esc(s.value)}</span>
                             </div>
                         `).join('');
                         historyDataHtml += `<div class="earnings-subheading">Valuation & Context</div><div class="earnings-stats-grid s1-metrics-grid">${ctxStatsHtml}</div>`;
@@ -622,8 +629,8 @@ const EarningsCards = (function () {
                             const amount = formatAmount(entry.amount);
                             const valuation = entry.valuation ? formatAmount(entry.valuation) : '—';
                             return `<div class="funding-timeline-item">
-                                <span class="funding-round">${entry.round}</span>
-                                <span class="funding-date">${entry.date}</span>
+                                <span class="funding-round">${esc(entry.round)}</span>
+                                <span class="funding-date">${esc(entry.date)}</span>
                                 <span class="funding-amount">${amount}</span>
                                 <span class="funding-valuation">${valuation}</span>
                             </div>`;
@@ -656,9 +663,9 @@ const EarningsCards = (function () {
 
                     if (ueMetrics.length > 0) {
                         const ueStatsHtml = ueMetrics.map(s => `
-                            <div class="stat-item" title="${s.tip}">
-                                <span class="stat-label">${s.label}</span>
-                                <span class="stat-value">${s.value}</span>
+                            <div class="stat-item" title="${escAttr(s.tip)}">
+                                <span class="stat-label">${esc(s.label)}</span>
+                                <span class="stat-value">${esc(s.value)}</span>
                             </div>
                         `).join('');
                         historyDataHtml += `<div class="earnings-subheading">Unit Economics</div><div class="earnings-stats-grid s1-metrics-grid">${ueStatsHtml}</div>`;
@@ -685,9 +692,9 @@ const EarningsCards = (function () {
 
                     if (ccMetrics.length > 0) {
                         const ccStatsHtml = ccMetrics.map(s => `
-                            <div class="stat-item" title="${s.tip}">
-                                <span class="stat-label">${s.label}</span>
-                                <span class="stat-value">${s.value}</span>
+                            <div class="stat-item" title="${escAttr(s.tip)}">
+                                <span class="stat-label">${esc(s.label)}</span>
+                                <span class="stat-value">${esc(s.value)}</span>
                             </div>
                         `).join('');
                         historyDataHtml += `<div class="earnings-subheading">Compute Commitments</div><div class="earnings-stats-grid s1-metrics-grid">${ccStatsHtml}</div>`;
@@ -713,9 +720,9 @@ const EarningsCards = (function () {
                         const mcStatsHtml = mcMetrics.map(s => {
                             const isFull = s.label === 'Differentiation' || (s.value && String(s.value).length > 30);
                             return `
-                            <div class="stat-item${isFull ? ' stat-item-full' : ''}" title="${s.tip}">
-                                <span class="stat-label">${s.label}</span>
-                                <span class="stat-value">${s.value}</span>
+                            <div class="stat-item${isFull ? ' stat-item-full' : ''}" title="${escAttr(s.tip)}">
+                                <span class="stat-label">${esc(s.label)}</span>
+                                <span class="stat-value">${esc(s.value)}</span>
                             </div>
                         `;
                         }).join('');
@@ -724,7 +731,7 @@ const EarningsCards = (function () {
                         // Add competitors list
                         if (mc.competitors && mc.competitors.length > 0) {
                             const competitorsList = mc.competitors.join(', ');
-                            historyDataHtml += `<div class="competitors-section"><span class="competitors-label">Key Competitors:</span><span class="competitors-list">${competitorsList}</span></div>`;
+                            historyDataHtml += `<div class="competitors-section"><span class="competitors-label">Key Competitors:</span><span class="competitors-list">${esc(competitorsList)}</span></div>`;
                         }
                     }
                 }
@@ -735,16 +742,16 @@ const EarningsCards = (function () {
                     const linkItems = [];
 
                     if (links.business) {
-                        linkItems.push(`<a href="${links.business}" target="_blank" rel="noopener noreferrer" class="s1-link">Business</a>`);
+                        linkItems.push(`<a href="${safeHref(links.business)}" target="_blank" rel="noopener noreferrer" class="s1-link">Business</a>`);
                     }
                     if (links.management) {
-                        linkItems.push(`<a href="${links.management}" target="_blank" rel="noopener noreferrer" class="s1-link">Management</a>`);
+                        linkItems.push(`<a href="${safeHref(links.management)}" target="_blank" rel="noopener noreferrer" class="s1-link">Management</a>`);
                     }
                     if (links.riskFactors) {
-                        linkItems.push(`<a href="${links.riskFactors}" target="_blank" rel="noopener noreferrer" class="s1-link">Risk Factors</a>`);
+                        linkItems.push(`<a href="${safeHref(links.riskFactors)}" target="_blank" rel="noopener noreferrer" class="s1-link">Risk Factors</a>`);
                     }
                     if (links.financials) {
-                        linkItems.push(`<a href="${links.financials}" target="_blank" rel="noopener noreferrer" class="s1-link">Financials</a>`);
+                        linkItems.push(`<a href="${safeHref(links.financials)}" target="_blank" rel="noopener noreferrer" class="s1-link">Financials</a>`);
                     }
 
                     if (linkItems.length > 0) {
@@ -784,7 +791,7 @@ const EarningsCards = (function () {
                     : '\u2014';
 
                 return `<div class="earnings-growth-row">
-                    <span class="growth-quarter">${dateLabel}</span>
+                    <span class="growth-quarter">${esc(dateLabel)}</span>
                     <span class="growth-rev">${computePerDollar}</span>
                     <span class="growth-qoq">${opMargin}</span>
                     <span class="growth-yoy"></span>
@@ -974,9 +981,9 @@ const EarningsCards = (function () {
         const renderStatsGroup = (stats, groupName) => {
             if (stats.length === 0) return '';
             const statsHtml = stats.map(s => `
-                <div class="stat-item" title="${s.tip}">
-                    <span class="stat-label">${s.label}</span>
-                    <span class="stat-value">${s.value}</span>
+                <div class="stat-item" title="${escAttr(s.tip)}">
+                    <span class="stat-label">${esc(s.label)}</span>
+                    <span class="stat-value">${esc(s.value)}</span>
                 </div>
             `).join('');
             return `<div class="earnings-subheading">${groupName}</div><div class="earnings-stats-grid">${statsHtml}</div>`;
@@ -1106,32 +1113,32 @@ const EarningsCards = (function () {
 
     function whyHtml(indicator, explanation) {
         return indicator.company
-            ? `<div class="indicator-explanation-header">About</div><div class="indicator-explanation-body">${explanation}</div>`
+            ? `<div class="indicator-explanation-header">About</div><div class="indicator-explanation-body">${sanitize(explanation)}</div>`
             : '';
     }
 
     function quickLinksHtml(indicator, url, sourceLinks) {
         const quickActions = [];
         if (indicator.ticker) {
-            quickActions.push(`<a href="https://www.perplexity.ai/finance/${indicator.ticker}" target="_blank" rel="noopener noreferrer" class="quick-action-link">Perplexity</a>`);
+            quickActions.push(`<a href="https://www.perplexity.ai/finance/${escAttr(encodeURIComponent(indicator.ticker))}" target="_blank" rel="noopener noreferrer" class="quick-action-link">Perplexity</a>`);
         }
         if (url) {
-            quickActions.push(`<a href="${url}" target="_blank" rel="noopener noreferrer" class="quick-action-link">Yahoo</a>`);
+            quickActions.push(`<a href="${safeHref(url)}" target="_blank" rel="noopener noreferrer" class="quick-action-link">Yahoo</a>`);
         }
         if (indicator.ticker) {
-            const googleUrl = indicator.googleFinanceUrl || `https://www.google.com/finance/quote/${indicator.ticker}`;
-            quickActions.push(`<a href="${googleUrl}" target="_blank" rel="noopener noreferrer" class="quick-action-link">Google</a>`);
+            const googleUrl = indicator.googleFinanceUrl || `https://www.google.com/finance/quote/${encodeURIComponent(indicator.ticker)}`;
+            quickActions.push(`<a href="${safeHref(googleUrl)}" target="_blank" rel="noopener noreferrer" class="quick-action-link">Google</a>`);
         }
         if (indicator.transcriptUrl) {
-            quickActions.push(`<a href="${indicator.transcriptUrl}" target="_blank" rel="noopener noreferrer" class="quick-action-link">Transcript</a>`);
+            quickActions.push(`<a href="${safeHref(indicator.transcriptUrl)}" target="_blank" rel="noopener noreferrer" class="quick-action-link">Transcript</a>`);
         }
         // SEC link: use CIK browse page (shows all filings, including latest) when available,
         // otherwise fall back to the latest quarterly filing URL
         if (indicator.cik) {
-            const secUrl = `https://www.sec.gov/edgar/browse/?CIK=${indicator.cik.padStart(10, '0')}`;
-            quickActions.push(`<a href="${secUrl}" target="_blank" rel="noopener noreferrer" class="quick-action-link">SEC</a>`);
+            const secUrl = `https://www.sec.gov/edgar/browse/?CIK=${encodeURIComponent(String(indicator.cik).padStart(10, '0'))}`;
+            quickActions.push(`<a href="${safeHref(secUrl)}" target="_blank" rel="noopener noreferrer" class="quick-action-link">SEC</a>`);
         } else if (indicator.quarterlyFinancials && indicator.quarterlyFinancials.length > 0 && indicator.quarterlyFinancials[0].filingUrl) {
-            quickActions.push(`<a href="${indicator.quarterlyFinancials[0].filingUrl}" target="_blank" rel="noopener noreferrer" class="quick-action-link">SEC</a>`);
+            quickActions.push(`<a href="${safeHref(indicator.quarterlyFinancials[0].filingUrl)}" target="_blank" rel="noopener noreferrer" class="quick-action-link">SEC</a>`);
         }
 
         const actionsHtml = quickActions.length > 0 ? quickActions.join('<span class="quick-action-sep">·</span>') : sourceLinks;

@@ -106,7 +106,7 @@ const createFilterBtn = (id, icon, text, isLatest = false) => {
           btn.setAttribute('aria-pressed', id === 'all' ? 'true' : 'false');
           btn.setAttribute('aria-label', `Filter by ${text}`);
           btn.title = text;
-          btn.innerHTML = `${icon}<span class="filter-text">${text}</span>`;
+          btn.innerHTML = `${icon}<span class="filter-text">${HtmlUtils.escapeHtml(text)}</span>`;
           return btn;
       };
 
@@ -203,11 +203,11 @@ function setupChartIconHandlers(SELECTORS, DATA_ATTRS) {
         if (typeof toggleChartOverlay !== 'function') {
             try {
                 if (typeof loadScriptOnce === 'function') {
-                    await loadScriptOnce('js/charts.js?v=20260816');
+                    await loadScriptOnce('js/charts.js?v=20261221z');
                 } else {
                     await new Promise((resolve, reject) => {
                         const s = document.createElement('script');
-                        s.src = 'js/charts.js?v=20260816';
+                        s.src = 'js/charts.js?v=20261221z';
                         s.onload = resolve; s.onerror = reject;
                         document.head.appendChild(s);
                     });
@@ -285,6 +285,7 @@ function canTransitionDisplay() {
 }
 
 function showChartModal(modal) {
+    modal._returnFocusTo = document.activeElement;
     modal.showModal();
     document.body.style.overflow = 'hidden';
     const focusable = modal.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
@@ -323,6 +324,9 @@ async function hideChartModal(modal) {
     document.body.style.overflow = '';
     if (modal._trapFocusHandler) {
         modal.removeEventListener('keydown', modal._trapFocusHandler);
+    }
+    if (modal._returnFocusTo && modal._returnFocusTo.isConnected) {
+        modal._returnFocusTo.focus();
     }
 }
 

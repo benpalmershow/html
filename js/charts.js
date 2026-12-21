@@ -77,7 +77,11 @@ const chartObserver = new IntersectionObserver((entries) => {
 
 function showChartOverlay(indicator, indicatorName, overlay) {
     document.querySelectorAll('.chart-overlay.show').forEach(otherOverlay => { if (otherOverlay !== overlay) hideChartOverlay(otherOverlay); });
+    // Remember the chart button so focus can return to it on close.
+    overlay._returnFocusTo = indicator.querySelector('.chart-btn') || document.activeElement;
+    if (!overlay.open) overlay.show();
     overlay.classList.add('show');
+    overlay.querySelector('.chart-overlay-close')?.focus();
     currentChartIndicatorName = indicatorName;
     
     // Use IntersectionObserver for lazy loading
@@ -97,6 +101,9 @@ function showChartOverlay(indicator, indicatorName, overlay) {
 
 function hideChartOverlay(overlay) {
     overlay.classList.remove('show');
+    if (overlay.open) overlay.close();
+    const returnTo = overlay._returnFocusTo;
+    if (returnTo && returnTo.isConnected) returnTo.focus();
     const canvasContainer = overlay.querySelector('.chart-overlay-body');
     if (canvasContainer) {
         chartObserver.unobserve(canvasContainer);
@@ -115,15 +122,26 @@ function toggleChartOverlay(indicator, indicatorName) {
 }
 
 function createChartOverlay(indicator, indicatorName) {
-    const overlay = document.createElement('div');
+    // A real <dialog>, but shown non-modally (show(), not showModal()) so
+    // it stays sized/positioned inside its card as designed. Focus is
+    // moved in on open, trapped while open, and returned on close.
+    const overlay = document.createElement('dialog');
     overlay.className = 'chart-overlay';
-    overlay.setAttribute('role', 'dialog');
-    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-label', 'Chart for ' + indicatorName);
     overlay.innerHTML = `<div class="chart-overlay-range-picker" id="chartRangePicker"><button class="range-btn" data-range="3">3M</button><button class="range-btn" data-range="6">6M</button><button class="range-btn active" data-range="12">1Y</button><button class="range-btn" data-range="60">5Y</button><button class="chart-overlay-close" aria-label="Close chart">&times;</button></div><div class="chart-overlay-body"><div class="chart-overlay-loading"><div class="chart-overlay-loading-spinner"></div><span>Loading chart...</span></div></div>`;
     indicator.appendChild(overlay);
     const closeBtn = overlay.querySelector('.chart-overlay-close');
     closeBtn.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); hideChartOverlay(overlay); });
     overlay.addEventListener('click', (e) => { if (e.target === overlay) hideChartOverlay(overlay); });
+    overlay.addEventListener('keydown', (e) => {
+        if (e.key !== 'Tab') return;
+        const focusable = Array.from(overlay.querySelectorAll('button, [href], input, [tabindex]:not([tabindex="-1"])'))
+            .filter(el => !el.disabled);
+        if (!focusable.length) return;
+        const first = focusable[0], last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
 
     overlay.querySelectorAll('.range-btn').forEach(btn => {
         btn.addEventListener('click', (e) => {
@@ -152,7 +170,7 @@ async function loadChartInOverlay(indicator, indicatorName, overlay) {
     try {
         // Load Chart.js on-demand if not already present
         if (typeof Chart === 'undefined') {
-            await Services.loadExternalModule('https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js');
+            await Services.loadExternalModule('https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js', 'sha384-9nhczxUqK87bcKHh20fSQcTGD4qq5GhayNYSYWqwBkINBhOfQLg/P5HG5lF1urn4');
             // Wait for the script to execute and set up the global
             await new Promise(resolve => {
                 const checkInterval = setInterval(() => {

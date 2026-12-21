@@ -688,6 +688,7 @@
 /* CHART OVERLAY */
 .chart-overlay { position: absolute; inset: 0; background: var(--bg-primary); border-radius: var(--card-radius); display: none; flex-direction: column; z-index: 100; opacity: 0; transform: scale(0.95); transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1), transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), 0 8px 32px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.1); border: 1px solid var(--border-color); overflow: clip; will-change: opacity, transform; }
 .chart-overlay.show { display: flex; opacity: 1; transform: scale(1); }
+dialog.chart-overlay { padding: 0; margin: 0; }
 .chart-overlay-close { padding: 2px 8px; border: 1px solid var(--border-color); border-radius: 6px; background: transparent; color: var(--text-muted); font-size: 0.7rem; font-weight: 500; line-height: 1; cursor: pointer; transition: all 0.15s ease; flex-shrink: 0; }
 .chart-overlay-close:hover { background: var(--logo-teal); color: var(--color-white); border-color: var(--logo-teal); }
 .chart-overlay-range-picker { display: flex; align-items: center; gap: 4px; padding: 8px 8px 4px 8px; justify-content: flex-start; }

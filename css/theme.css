@@ -35,8 +35,8 @@
     /* BRAND COLORS */
     --color-primary: #2c5f5a;               /* Brand Teal */
     --color-primary-rgb: 44, 95, 90;
-    --color-secondary: #d4822a;             /* Brand Orange */
-    --color-secondary-rgb: 212, 130, 42;
+    --color-secondary: #95540d;             /* Brand Orange (darkened for WCAG AA on light surfaces) */
+    --color-secondary-rgb: 149, 84, 13;
     --color-teal-dark: #1e4d48;
     --logo-teal: var(--color-primary);
     --logo-teal-dark: var(--color-teal-dark);

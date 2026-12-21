@@ -708,10 +708,10 @@ function renderCategoryView(financialData, categories, filterCategory, forceLate
 
         const icon = (typeof getCategoryIcon === 'function') ? getCategoryIcon(category) : '';
         html += `
-            <div class="category" data-category="${category}">
+            <div class="category" data-category="${HtmlUtils.escapeAttr(category)}">
                 <h2 class="category-title">
                     <span class="category-icon">${icon}</span>
-                    <button type="button" class="category-name category-sort-btn" data-category="${category}" title="Reset sort for ${category}">${category}</button>
+                    <button type="button" class="category-name category-sort-btn" data-category="${HtmlUtils.escapeAttr(category)}" title="Reset sort for ${HtmlUtils.escapeAttr(category)}">${HtmlUtils.escapeHtml(category)}</button>
                 </h2>
                 <div class="indicators-grid">
                     ${categoryIndicators.map(indicator => createIndicatorCard(indicator, MONTHS, MONTH_LABELS, DATA_ATTRS)).join('')}
@@ -732,8 +732,11 @@ function handleEmptyState(container, filterCategory) {
 }
 
 function makeCardsFocusable(container) {
-    container.querySelectorAll('.indicator').forEach(card => {
-        card.setAttribute('tabindex', '0');
+    // Roving tabindex: only the first card is in the Tab order; arrow
+    // keys move through the grid (see setupKeyboardNavigation). This
+    // keeps one Tab stop for the whole grid instead of one per card.
+    container.querySelectorAll('.indicator').forEach((card, index) => {
+        card.setAttribute('tabindex', index === 0 ? '0' : '-1');
     });
 }
 
@@ -761,7 +764,7 @@ async function mergeEarningsData(data) {
                     css.href = 'css/components/earnings-cards.css?v=20261209o';
                     document.head.appendChild(css);
                 }
-                await loadScriptOnce('js/earnings-cards.js?v=20261215');
+                await loadScriptOnce('js/earnings-cards.js?v=20261221z');
             } catch (err) {
                 console.error('Failed to load earnings cards script:', err);
             }
@@ -805,7 +808,7 @@ async function fetchFinancialData() {
         // Kick off the Elections (FEC) fetch in parallel with the main data
         // fetch so its latency overlaps instead of adding a serial round trip
         // before the dashboard's first render.
-        const fecPromise = loadScriptOnce('js/fec-data.js?v=20261019')
+        const fecPromise = loadScriptOnce('js/fec-data.js?v=20261221z')
             .then(() => Services.dataService.fetchJSON('json/fec-data.json').catch(() => null))
             .catch(() => null);
 
@@ -818,14 +821,12 @@ async function fetchFinancialData() {
         }
         DashboardState.setData(data);
 
-        // Load Elections (FEC) and 13F Holdings data so they render as standard
-        // dashboard categories alongside the rest of the indicators.
-        try {
-            const fec = await fecPromise;
-            if (fec) DashboardState.setFECData(fec);
-        } catch (e) {
-            console.error('Could not load FEC data:', e);
-        }
+        // Elections (FEC) data folds in whenever it arrives instead of
+        // blocking the first render; if the reader opens the Elections
+        // filter before it lands, ensureLoadFEC() loads it on demand.
+        fecPromise
+            .then(fec => { if (fec) DashboardState.setFECData(fec); })
+            .catch(e => console.error('Could not load FEC data:', e));
         // 13F Holdings is lazy-loaded on demand: renderDashboard triggers
         // ensureLoad13F() when its filter/category is selected.
 
@@ -1300,10 +1301,10 @@ async function ensureLoad13F() {
         if (!document.querySelector('link[href*="13f-holdings.css"]')) {
             const css = document.createElement('link');
             css.rel = 'stylesheet';
-            css.href = 'css/components/13f-holdings.css?v=20261208';
+            css.href = 'css/components/13f-holdings.css?v=20261221z';
             document.head.appendChild(css);
         }
-        await loadScriptOnce('js/13f-holdings.js?v=20261217');
+        await loadScriptOnce('js/13f-holdings.js?v=20261221z');
     } catch (err) {
         console.error(err);
         return;
@@ -1343,14 +1344,14 @@ async function ensureLoadFEC() {
     if (_fecLoaded) {
         const fecContainer = document.getElementById('fecCardsContainer');
         if (fecContainer && fecContainer.children.length === 0) {
-            try { await loadScriptOnce('js/fec-data.js?v=20261019'); } catch (err) { console.error(err); return; }
+            try { await loadScriptOnce('js/fec-data.js?v=20261221z'); } catch (err) { console.error(err); return; }
             if (typeof loadFECData === 'function') loadFECData();
         }
         return;
     }
     _fecLoaded = true;
     try {
-        await loadScriptOnce('js/fec-data.js?v=20261019');
+        await loadScriptOnce('js/fec-data.js?v=20261221z');
     } catch (err) {
         console.error(err);
         return;
@@ -1367,7 +1368,7 @@ function setupKeyboardNavigation() {
         const focused = document.activeElement;
         if (!focused || !focused.classList.contains('indicator')) return;
 
-        const cards = Array.from(document.querySelectorAll('.indicator[tabindex="0"]'))
+        const cards = Array.from(document.querySelectorAll('.indicator[tabindex]'))
             .filter(el => (typeof el.checkVisibility === 'function' ? el.checkVisibility() : el.offsetParent !== null));
         const idx = cards.indexOf(focused);
         if (idx === -1) return;
@@ -1386,6 +1387,8 @@ function setupKeyboardNavigation() {
 
         if (next) {
             e.preventDefault();
+            focused.setAttribute('tabindex', '-1');
+            next.setAttribute('tabindex', '0');
             next.focus();
             next.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }

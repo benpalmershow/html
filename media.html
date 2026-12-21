@@ -9,8 +9,9 @@
   <meta name="color-scheme" content="light dark">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <!-- Load services and HtmlUtils first - required for data fetching and component loading -->
-  <script src="/js/services.js?v=20261218" defer></script>
-  <script src="/js/html-utils.js?v=20261218d" defer></script>
+  <script src="/js/services.js?v=20261221z" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js" integrity="sha384-JEyTNhjM6R1ElGoJns4U2Ln4ofPcqzSsynQkmEc/KGy6336qAZl70tDLufbkla+3" crossorigin="anonymous" defer></script>
+  <script src="/js/html-utils.js?v=20261221z" defer></script>
 
   <!-- Common Meta Tags Component -->
   <script>
@@ -70,7 +71,7 @@
    <link href="/css/fonts.css?v=20261013" rel="stylesheet">
 
   <!-- Preload critical scripts -->
-  <link rel="preload" href="/js/media.js?v=20261218b" as="script">
+  <link rel="preload" href="/js/media.js?v=20261221z" as="script">
 
   <!-- Apply theme before first paint to avoid flash -->
   <script>
@@ -91,7 +92,7 @@
   </script>
 
   <!-- Critical CSS -->
-  <link rel="stylesheet" href="/css/theme.css?v=20261208">
+  <link rel="stylesheet" href="/css/theme.css?v=20261221z">
   <link rel="stylesheet" href="/css/body.css?v=20261218b">
   <link rel="stylesheet" href="/css/nav.css?v=20261218">
   <script src="/js/nav-scroll.js?v=20261204a" defer></script>
@@ -112,12 +113,6 @@
   <!-- Analytics -->
   <script src="/js/analytics.js?v=20261218b" defer></script>
 
-
-
-  <!-- Error Handling Component -->
-  <script>
-    window.HtmlUtils?.injectScriptsFromComponent('components/error-handling.html');
-  </script>
 
 
   <!-- Inline critical CSS for LCP -->
@@ -222,6 +217,7 @@
       </header>
 
 <main id="main-content" tabindex="-1">
+  <h1 class="sr-only">Media</h1>
 
       <div class="filter-bar" id="media-filters" role="group" aria-label="Filter media by type">
         <div class="filters" id="filter-buttons"></div>
@@ -265,18 +261,13 @@
        </div>
    </footer>
 
-   <!-- Unified Scripts Component -->
-  <script>
-    window.HtmlUtils?.injectScriptsFromComponent('components/scripts-unified.html');
-  </script>
-
 <!-- Load scripts - nav and socials defer but load quickly for header/footer -->
-   <script src="/js/media.js?v=20261218b" defer></script>
+   <script src="/js/media.js?v=20261221z" defer></script>
    <script src="/js/footer-reveal.js?v=20261218b" defer></script>
    <script src="/js/register-sw.js?v=20261218" defer></script>
 
    <!-- Load Lucide icons on-demand after page load -->
-   <script src="/js/lucide-loader.js?v=20261218" defer></script>
+   <script src="/js/lucide-loader.js?v=20261221z" defer></script>
  
 
    <!-- Back to top button -->

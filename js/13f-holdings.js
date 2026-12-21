@@ -208,6 +208,22 @@ function buildHoldingItem(holding, priorSnapshot, index) {
         ? `<span class="holding-change ${change.className}" title="${HtmlUtils.escapeHtml(change.title)}">${change.label}</span>`
         : '';
 
+    const sourceBadge = holding.form4Update
+        ? `<span class="holding-source" title="${HtmlUtils.escapeHtml(holding.form4Update.note || (holding.form4Update.source + ' ' + holding.form4Update.filingDate))}" style="font-size:0.65rem; color:var(--text-secondary); background:var(--bg-tertiary); border:1px solid var(--border-color); border-radius:4px; padding:1px 6px; margin-left:6px; white-space:nowrap;">${HtmlUtils.escapeHtml(holding.form4Update.source)} ${HtmlUtils.escapeHtml(holding.form4Update.filingDate)}</span>`
+        : '';
+
+    let shareDeltaHtml = '';
+    if (holding.form4Update && priorSnapshot) {
+        const priorKey = holding.cusip || holding.ticker;
+        const prior = priorSnapshot.holdings[priorKey];
+        if (prior && prior.shares && holding.shares) {
+            const gained = holding.shares - prior.shares;
+            if (gained > 0) {
+                shareDeltaHtml = `<span class="holding-source" title="Shares increased from ${formatShares(prior.shares)} in the last 13F period" style="font-size:0.65rem; color:var(--text-secondary); background:var(--bg-tertiary); border:1px solid var(--border-color); border-radius:4px; padding:1px 6px; margin-left:6px; white-space:nowrap;">+${formatShares(gained)} shares vs last 13F</span>`;
+            }
+        }
+    }
+
     const formattedValue = holding.value ? '$' + Number(holding.value).toLocaleString() : '';
     const pctTitle = formattedValue ? `${formattedValue} • ${holding.pct}%` : `${holding.pct}%`;
 
@@ -215,7 +231,7 @@ function buildHoldingItem(holding, priorSnapshot, index) {
         <li class="holding-item" role="listitem" tabindex="0" data-holding-index="${index}" data-pct="${holding.pct}" data-value="${holding.value || 0}" data-name="${safeName.toLowerCase()}" data-is-etf="${isETF(holding)}" style="--pct-width: ${Math.min(holding.pct * 2, 100)}%; --pct-color: ${getColorByValue(holding.pct)};">
             <div class="holding-ticker"><a href="${safeLink}" target="_blank" rel="noopener noreferrer" title="Research ${safeName} on Perplexity Finance">${displayText}</a></div>
             ${hasSeparateName ? `<div class="holding-name" title="${safeName}">${safeName}</div>` : ''}
-            ${changeHtml}
+            ${changeHtml}${sourceBadge}${shareDeltaHtml}
             <div class="holding-pct" title="${pctTitle}">${holding.pct}%</div>
         </li>
     `;
@@ -249,7 +265,7 @@ function createFirmCardHTML(firmIdx, firmName, totalValue, firmHoldings, descrip
         : '';
 
     const ownershipInfoBtn = `<button class="info-btn info-btn-ownership" data-firm="${firmIdx}" title="How institutional ownership is reported" aria-label="Show institutional ownership details" aria-expanded="false"><svg class="info-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg></button>`;
-    const ownershipExplanation = `<div class="explanation-text explanation-text-ownership" data-firm="${firmIdx}" style="display:none;">
+    const ownershipExplanation = firmName === 'BERKSHIRE' ? '' : `<div class="explanation-text explanation-text-ownership" data-firm="${firmIdx}" style="display:none;">
         ${description ? `<div class="explanation-body"><div class="explanation-header">About ${HtmlUtils.escapeHtml(firmName)}</div>${HtmlUtils.sanitizeHtml(description)}</div>` : ''}
         <div class="explanation-header">How institutional ownership is reported</div>
         <div class="explanation-body">Traditional institutional ownership tables generally report shares of <em>common stock</em> held by investment managers. A fund can have substantial bullish exposure to a company without directly owning its common shares: call options provide exposure to the underlying stock but do not represent actual ownership of those shares. Certain options positions are reported separately from common stock positions on SEC Form 13F and should not be added to common-share ownership totals. Databases such as Perplexity Finance may display common-share holders without including funds whose exposure is exclusively through options; their absence from a shareholder list does not necessarily mean they have no economic exposure. For example, Situational Awareness LP's September 30, 2026 SEC Form 13F filing shows 0 shares of NBIS common stock, even though the fund may retain bullish exposure via options.</div>

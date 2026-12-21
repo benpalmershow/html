@@ -86,8 +86,15 @@ function setupFilters(financialData) {
 
      if (!filtersContainer) return;
 
-       // Check if there's a nested .filters element for buttons, otherwise use the container
+      // Check if there's a nested .filters element for buttons, otherwise use the container
       const buttonsContainer = filtersContainer.querySelector('.filters') || filtersContainer;
+
+      // Guard: if filter buttons are already built and bound, don't wipe and
+      // rebuild them. setupFilters can be re-invoked when deferred data merges
+      // in (e.g. loadPredLater after 2s); rebuilding the filter bar HTML causes
+      // visible flicker for no visible change.
+      if (buttonsContainer.dataset.filterBound === 'true') return;
+
       buttonsContainer.innerHTML = '';
 
 const createFilterBtn = (id, icon, text, isLatest = false) => {

@@ -79,10 +79,19 @@
       "cik": 1067983,
       "period": "2026-09-30",
       "previousPeriod": "2026-06-30",
-      "lastUpdated": "2026-11-17",
+      "lastUpdated": "2026-12-21",
       "holdingCount": 30,
       "totalValue": 304196581325,
-      "holdingsFile": "json/13f-holdings/5.json"
+      "holdingsFile": "json/13f-holdings/5.json",
+      "form4Updates": [
+        {
+          "ticker": "DAL",
+          "shares": 69607000,
+          "source": "Form 4",
+          "filingDate": "2026-12-18",
+          "url": "https://www.sec.gov/Archives/edgar/data/27904/000119312526503585/xslF345X06/ownership.xml"
+        }
+      ]
     },
     {
       "name": "EQUITEC PROPRIETARY MARKETS, LLC",

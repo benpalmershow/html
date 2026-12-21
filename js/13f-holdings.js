@@ -30,10 +30,6 @@ async function load13FData() {
     }
 }
 
-function getBgColor() {
-    return getComputedStyle(document.documentElement).getPropertyValue('--bg-primary').trim();
-}
-
 function hexToRgba(hex, alpha = 1) {
     const r = parseInt(hex.slice(1, 3), 16);
     const g = parseInt(hex.slice(3, 5), 16);
@@ -144,15 +140,13 @@ function formatShares(shares) {
     return String(shares);
 }
 
-function linkifyText(text) {
-    if (!text) return text;
-    return text.replace(
-        /(https?:\/\/[^\s<>"'()]+)/g,
-        (url) => `<a href="${HtmlUtils.escapeHtml(url)}" target="_blank" rel="noopener noreferrer" style="color:var(--category-accent); text-decoration:underline;">${HtmlUtils.escapeHtml(url)}</a>`
-    );
-}
-
 function closeAllOwnershipExplanations() {
+    document.querySelectorAll('.indicator-explanation').forEach(el => {
+        el.style.display = 'none';
+    });
+    document.querySelectorAll('.indicator.explanation-open').forEach(el => {
+        el.classList.remove('explanation-open');
+    });
     document.querySelectorAll('.explanation-text-ownership').forEach(el => {
         el.style.display = 'none';
     });
@@ -199,39 +193,32 @@ function buildHoldingItem(holding, priorSnapshot, index) {
 
     // Check if ticker is a CIK number (10 digits) or purely numeric
     const isCIK = /^\d{10}$/.test(holding.ticker) || /^\d+$/.test(holding.ticker);
-    const displayTicker = isCIK ? '' : safeTicker;
-    const displayText = isCIK ? safeName : displayTicker;
-    const hasSeparateName = !isCIK && safeName !== displayTicker;
+    // Unresolved fallback: ticker equals cusip (no real market ticker available,
+    // e.g. a foreign/private issuer reported by its SEC internal id).
+    const isUnresolved = Boolean(holding.ticker) && holding.ticker === holding.cusip;
+    const displayTicker = (isCIK || isUnresolved) ? '' : safeTicker;
+    const displayText = (isCIK || isUnresolved) ? safeName : displayTicker;
+    const hasSeparateName = !(isCIK || isUnresolved) && safeName !== displayTicker;
 
     const change = holdingChange(holding, priorSnapshot);
     const changeHtml = change
         ? `<span class="holding-change ${change.className}" title="${HtmlUtils.escapeHtml(change.title)}">${change.label}</span>`
         : '';
 
-    const sourceBadge = holding.form4Update
-        ? `<span class="holding-source" title="${HtmlUtils.escapeHtml(holding.form4Update.note || (holding.form4Update.source + ' ' + holding.form4Update.filingDate))}" style="font-size:0.65rem; color:var(--text-secondary); background:var(--bg-tertiary); border:1px solid var(--border-color); border-radius:4px; padding:1px 6px; margin-left:6px; white-space:nowrap;">${HtmlUtils.escapeHtml(holding.form4Update.source)} ${HtmlUtils.escapeHtml(holding.form4Update.filingDate)}</span>`
-        : '';
-
-    let shareDeltaHtml = '';
-    if (holding.form4Update && priorSnapshot) {
-        const priorKey = holding.cusip || holding.ticker;
-        const prior = priorSnapshot.holdings[priorKey];
-        if (prior && prior.shares && holding.shares) {
-            const gained = holding.shares - prior.shares;
-            if (gained > 0) {
-                shareDeltaHtml = `<span class="holding-source" title="Shares increased from ${formatShares(prior.shares)} in the last 13F period" style="font-size:0.65rem; color:var(--text-secondary); background:var(--bg-tertiary); border:1px solid var(--border-color); border-radius:4px; padding:1px 6px; margin-left:6px; white-space:nowrap;">+${formatShares(gained)} shares vs last 13F</span>`;
-            }
-        }
-    }
-
     const formattedValue = holding.value ? '$' + Number(holding.value).toLocaleString() : '';
     const pctTitle = formattedValue ? `${formattedValue} • ${holding.pct}%` : `${holding.pct}%`;
 
+    // Unresolved tickers (no real market symbol) render the company name plainly
+    // instead of a misleading Perplexity Finance link to a synthetic id.
+    const tickerHtml = isUnresolved
+        ? `<div class="holding-ticker">${displayText}</div>`
+        : `<div class="holding-ticker"><a href="${safeLink}" target="_blank" rel="noopener noreferrer" title="Research ${safeName} on Perplexity Finance">${displayText}</a></div>`;
+
     return `
         <li class="holding-item" role="listitem" tabindex="0" data-holding-index="${index}" data-pct="${holding.pct}" data-value="${holding.value || 0}" data-name="${safeName.toLowerCase()}" data-is-etf="${isETF(holding)}" style="--pct-width: ${Math.min(holding.pct * 2, 100)}%; --pct-color: ${getColorByValue(holding.pct)};">
-            <div class="holding-ticker"><a href="${safeLink}" target="_blank" rel="noopener noreferrer" title="Research ${safeName} on Perplexity Finance">${displayText}</a></div>
+            ${tickerHtml}
             ${hasSeparateName ? `<div class="holding-name" title="${safeName}">${safeName}</div>` : ''}
-            ${changeHtml}${sourceBadge}${shareDeltaHtml}
+            ${changeHtml}
             <div class="holding-pct" title="${pctTitle}">${holding.pct}%</div>
         </li>
     `;
@@ -265,10 +252,12 @@ function createFirmCardHTML(firmIdx, firmName, totalValue, firmHoldings, descrip
         : '';
 
     const ownershipInfoBtn = `<button class="info-btn info-btn-ownership" data-firm="${firmIdx}" title="How institutional ownership is reported" aria-label="Show institutional ownership details" aria-expanded="false"><svg class="info-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg></button>`;
-    const ownershipExplanation = firmName === 'BERKSHIRE' ? '' : `<div class="explanation-text explanation-text-ownership" data-firm="${firmIdx}" style="display:none;">
-        ${description ? `<div class="explanation-body"><div class="explanation-header">About ${HtmlUtils.escapeHtml(firmName)}</div>${HtmlUtils.sanitizeHtml(description)}</div>` : ''}
-        <div class="explanation-header">How institutional ownership is reported</div>
-        <div class="explanation-body">Traditional institutional ownership tables generally report shares of <em>common stock</em> held by investment managers. A fund can have substantial bullish exposure to a company without directly owning its common shares: call options provide exposure to the underlying stock but do not represent actual ownership of those shares. Certain options positions are reported separately from common stock positions on SEC Form 13F and should not be added to common-share ownership totals. Databases such as Perplexity Finance may display common-share holders without including funds whose exposure is exclusively through options; their absence from a shareholder list does not necessarily mean they have no economic exposure. For example, Situational Awareness LP's September 30, 2026 SEC Form 13F filing shows 0 shares of NBIS common stock, even though the fund may retain bullish exposure via options.</div>
+
+    // Source/share updates (e.g. Form 4 purchases) shown only when the info
+    // button is active, grouped under the ownership panel.
+
+    const ownershipExplanation = `<div class="explanation-text explanation-text-ownership" data-firm="${firmIdx}" style="display:none;">
+        ${description ? `<div class="section-body about-body">${HtmlUtils.sanitizeHtml(description)}</div>` : ''}
     </div>`;
 
     const firmDetails = `
@@ -300,7 +289,6 @@ function createFirmCardHTML(firmIdx, firmName, totalValue, firmHoldings, descrip
         </div>
         ${updatedHtml}
         <div class="indicator-content">
-            ${ownershipExplanation}
             <div class="data-rows-container">
                 <div class="firm-chart-container">
                     <div class="firm-filter-buttons" role="group" aria-label="Filter holdings by asset type">
@@ -309,7 +297,8 @@ function createFirmCardHTML(firmIdx, firmName, totalValue, firmHoldings, descrip
                         <button class="firm-filter-btn" data-filter="stock" data-firm="${firmIdx}" aria-pressed="false">Stocks</button>
                     </div>
                     <ul class="firm-holdings-list" role="list" data-firm-holdings="${firmIdx}">
-                        ${firmHoldings.slice(0, 13).map((h, idx) => buildHoldingItem(h, priorSnapshot, idx)).join('')}
+                        ${firmHoldings.slice(0, 13).map((h, idx) =>
+                            buildHoldingItem(h, priorSnapshot, idx)).join('')}
                     </ul>
                     <div class="firm-empty-state" style="display: none;" role="note">
                         <div class="empty-state-icon" aria-hidden="true">
@@ -333,6 +322,7 @@ function createFirmCardHTML(firmIdx, firmName, totalValue, firmHoldings, descrip
             <div class="indicator-explanation-header">Firm details</div>
             <div class="indicator-explanation-body">
                 ${firmDetails}
+                ${ownershipExplanation}
             </div>
         </div>
     `;
@@ -376,23 +366,6 @@ function initializeFirmCards(container) {
         card.setAttribute('data-indicator-name', firmShortNames[firmIdx]);
         card.innerHTML = createFirmCardHTML(firmIdx, firmShortNames[firmIdx], totalValue, firmHoldings, description, totalHoldingCount);
         container.appendChild(card);
-
-        // Per-card info button toggle for institutional ownership explanation
-        const infoBtn = card.querySelector(`.info-btn-ownership[data-firm="${firmIdx}"]`);
-        const infoExp = card.querySelector(`.explanation-text-ownership[data-firm="${firmIdx}"]`);
-        if (infoBtn && infoExp) {
-            infoBtn.addEventListener('click', (e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                const isVisible = infoExp.style.display === 'block';
-                closeAllOwnershipExplanations();
-                if (!isVisible) {
-                    infoExp.style.display = 'block';
-                    infoBtn.classList.add('active');
-                    infoBtn.setAttribute('aria-expanded', 'true');
-                }
-            });
-        }
 
         // Store state for this firm
         const firmState = {
@@ -557,6 +530,31 @@ function initializeFirmCards(container) {
             });
         }
 
+        // Setup info button handler — toggles ALL explanation sections
+        // (firm details + about + source updates) visible only when active.
+        const infoBtn = card.querySelector('.info-btn-ownership');
+        if (infoBtn) {
+            infoBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                const isOpen = infoBtn.getAttribute('aria-expanded') === 'true';
+                closeAllOwnershipExplanations();
+                if (!isOpen) {
+                    infoBtn.classList.add('active');
+                    infoBtn.setAttribute('aria-expanded', 'true');
+                    card.classList.add('explanation-open');
+                    const infoExp = card.querySelector('.explanation-text-ownership');
+                    if (infoExp) {
+                        infoExp.style.display = 'block';
+                    }
+                    const detailsExp = card.querySelector('.indicator-explanation');
+                    if (detailsExp) {
+                        detailsExp.style.display = 'block';
+                    }
+                }
+            });
+        }
+
         // Setup interactive click and keyboard selection for holding items
         if (holdingsList) {
             holdingsList.addEventListener('click', (e) => {
@@ -586,20 +584,6 @@ function initializeFirmCards(container) {
 
 
 }
-
-// Escape key closes open ownership explanations
-document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-        closeAllOwnershipExplanations();
-    }
-});
-
-// Click outside an open ownership explanation closes it
-document.addEventListener('click', (e) => {
-    if (e.target.closest('.info-btn-ownership') || e.target.closest('.explanation-text-ownership')) return;
-    const open = document.querySelector('.explanation-text-ownership[style*="display: block"]');
-    if (open) closeAllOwnershipExplanations();
-});
 
 // Note: load13FData is triggered lazily by financials.js (ensureLoad13F)
 // when the 13F section scrolls into view. No auto-init needed here.

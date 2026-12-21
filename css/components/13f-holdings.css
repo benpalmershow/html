@@ -140,6 +140,7 @@
   border: 1px solid transparent;
   position: relative;
   outline: none;
+  min-width: 0;
 }
 
 .holding-item:hover {
@@ -237,6 +238,9 @@
 .holding-change.change-positive { color: var(--signal-positive, #15803d); }
 .holding-change.change-negative { color: #ef4444; }
 .holding-change.change-flat { color: var(--text-muted); }
+
+/* Source/update detail rows rendered inline inside the firm ownership
+   explanation panel (toggled by the info button). No per-holding popup button. */
 
 .firm-empty-state {
   text-align: center;

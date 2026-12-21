@@ -1037,7 +1037,14 @@
       "firmIndex": 5,
       "link": "https://www.perplexity.ai/finance/DAL",
       "cusip": "247361702",
-      "shares": 64450000
+      "shares": 69607000,
+      "form4Update": {
+        "source": "Form 4",
+        "filingDate": "2026-12-18",
+        "shares": 69607000,
+        "note": "Berkshire (via National Indemnity Co.) purchased additional DAL shares 12/16-12/18/2026 at ~$79-$82/share. Shares updated from Form 4; value/pct reflect last 13F (9/30/2026).",
+        "url": "https://www.sec.gov/Archives/edgar/data/27904/000119312526503585/xslF345X06/ownership.xml"
+      }
     },
     {
       "ticker": "DVA",

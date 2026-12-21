@@ -17,8 +17,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: "3.12"
       - name: Install dependencies
@@ -26,8 +26,14 @@ jobs:
       - name: Fetch CPI
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
-        run: python3 scripts/fetch_fred.py --indicators "CPI"
+        run: |
+          if python3 scripts/fetch_fred.py --indicators "CPI"; then
+            python3 scripts/update_fetch_status.py --workflow fetch-cpi --status ok --notes "CPI refreshed"
+          else
+            python3 scripts/update_fetch_status.py --workflow fetch-cpi --status failed --notes "CPI fetch failed"
+            exit 1
+          fi
       - uses: ./.github/actions/commit-changes
         with:
           message: "Update CPI"
-          files: json/financials-data.json
+          files: json/financials-data.json json/fetch-status.json

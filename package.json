@@ -13,8 +13,5 @@
     "publish": "node scripts/publish.js",
     "fred-fetch": "python3 scripts/fetch_fred.py",
     "test:deep-links": "node scripts/check-deep-links.cjs"
-  },
-  "dependencies": {
-    "@vercel/analytics": "^2.0.1"
   }
 }

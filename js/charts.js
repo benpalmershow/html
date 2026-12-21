@@ -155,6 +155,7 @@ function createChartOverlay(indicator, indicatorName) {
             body.innerHTML = '';
             const canvas = document.createElement('canvas');
             canvas.className = 'chart-overlay-canvas';
+            canvas.setAttribute('aria-label', 'Chart for ' + indicatorName);
             canvas.id = `overlay-${indicatorName.replace(/\s+/g, '-').toLowerCase()}-chart-${Date.now()}`;
             body.appendChild(canvas);
             const chartInstance = initializeChartInOverlay(slicedConfig, canvas);
@@ -207,6 +208,7 @@ async function loadChartInOverlay(indicator, indicatorName, overlay) {
             const slicedConfig = sliceChartDataByRange(chartConfig, defaultRange);
             const canvas = document.createElement('canvas');
             canvas.className = 'chart-overlay-canvas';
+            canvas.setAttribute('aria-label', 'Chart for ' + indicatorName);
             canvas.id = `overlay-${indicatorName.replace(/\s+/g, '-').toLowerCase()}-chart`;
             body.appendChild(canvas);
             const chartInstance = initializeChartInOverlay(slicedConfig, canvas);

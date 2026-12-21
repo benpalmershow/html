@@ -1,6 +1,15 @@
 (function () {
   'use strict';
 
+  // Surface otherwise-silent async failures in the console on every page
+  // (this script is loaded site-wide). Previously financials-only inline.
+  window.addEventListener('error', (event) => {
+    console.error('Global Error:', event.error);
+  });
+  window.addEventListener('unhandledrejection', (event) => {
+    console.error('Unhandled promise rejection:', event.reason);
+  });
+
   var GA_ID = 'G-DWEVPGLJDP';
 
   window.dataLayer = window.dataLayer || [];

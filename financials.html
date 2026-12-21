@@ -261,15 +261,6 @@
       }
     })();
   </script>
-  <script>
-    window.addEventListener('error', (event) => {
-      console.error('Global Error:', event.error);
-    });
-    window.addEventListener('unhandledrejection', function(event) {
-      console.error('Unhandled promise rejection:', event.reason);
-    });
-  </script>
-
   <!-- Critical Financials Module Scripts (loaded in dependency order) -->
   <script src="/js/services.js?v=20261221z" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js" integrity="sha384-JEyTNhjM6R1ElGoJns4U2Ln4ofPcqzSsynQkmEc/KGy6336qAZl70tDLufbkla+3" crossorigin="anonymous" defer></script>

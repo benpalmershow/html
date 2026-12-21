@@ -77,7 +77,7 @@ function staleWhileRevalidate(event) {
     const cache = await caches.open(ASSET_CACHE);
     const cached = await cache.match(event.request);
     const networkFetch = fetch(event.request).then(response => {
-      if (isCacheable(response)) cache.put(event.request, response.clone());
+      if (isCacheable(response)) cache.put(event.request, response.clone()).catch(() => {});
       return response;
     });
     if (cached) {
@@ -139,7 +139,8 @@ function cacheFirstImage(event) {
     try {
       const response = await fetch(event.request, { credentials: 'omit' });
       if (response && response.status === 200 && response.type !== 'error') {
-        await putImage(cache, event.request, response);
+        // Caching must never break the image itself (e.g. quota errors).
+        try { await putImage(cache, event.request, response); } catch (err) { /* serve uncached */ }
       }
       return response;
     } catch (err) {

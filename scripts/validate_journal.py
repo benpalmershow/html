@@ -202,13 +202,24 @@ def validate_entries(journal_data):
             if '—' in blob:
                 warnings.append(f"{loc}: Em dash found in prose - '{title}'")
 
-            # External link attributes
-            for m in re.finditer(r'<a\s+[^>]*href="(https?://[^"]+)"[^>]*>', content):
+            # External link attributes. File-backed entries keep their links
+            # in the markdown file, so scan that too (once per entry, not
+            # once per link, to keep the warning list readable).
+            scan_content = content
+            if 'file' in entry:
+                try:
+                    scan_content += '\n' + Path(entry['file']).read_text()
+                except Exception:
+                    pass
+            warned_target = warned_rel = False
+            for m in re.finditer(r'<a\s+[^>]*href="(https?://[^"]+)"[^>]*>', scan_content):
                 tag = m.group(0)
-                if "target='_blank'" not in tag and 'target="_blank"' not in tag:
+                if not warned_target and "target='_blank'" not in tag and 'target="_blank"' not in tag:
                     warnings.append(f"{loc}: External link missing target=_blank - '{title}'")
-                if "rel='noopener noreferrer'" not in tag and 'rel="noopener noreferrer"' not in tag:
+                    warned_target = True
+                if not warned_rel and "rel='noopener noreferrer'" not in tag and 'rel="noopener noreferrer"' not in tag:
                     warnings.append(f"{loc}: External link missing rel=noopener - '{title}'")
+                    warned_rel = True
 
             # Previous entry reference for update entries
             # File-backed entries keep their prose in the markdown file, so

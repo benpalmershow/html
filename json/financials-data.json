@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-18T23:12:09Z",
+  "lastUpdated": "2026-12-21T23:29:24Z",
   "indices": [
     {
       "id": "consumer-sentiment",
@@ -2115,7 +2115,7 @@
         "september": "120.9693",
         "october": "121.67",
         "november": "124",
-        "december": "125"
+        "december": "126"
       },
       "2025": {
         "march": "126.4",
@@ -2133,7 +2133,7 @@
       "color": "#1abc9c",
       "agency": "FRED",
       "name": "Dollar Value Index",
-      "lastUpdated": "2026-12-08T01:31:31Z",
+      "lastUpdated": "2026-12-21T23:29:24Z",
       "releaseDay": 0,
       "url": "https://fred.stlouisfed.org/series/DTWEXBGS",
       "change": "",

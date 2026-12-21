@@ -1,7 +1,7 @@
 ---
 date: 2026-02-02T12:00:00Z
 category: 
-tags: []
+tags: ["culture", "society"]
 ---
 
 Waltz referred to American citizens as his citizens. How patronizing.

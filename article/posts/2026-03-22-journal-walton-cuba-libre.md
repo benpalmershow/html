@@ -1,7 +1,7 @@
 ---
 date: 2026-03-22T19:00:00Z
 category: journal
-tags: []
+tags: ["cuba", "politics"]
 ---
 ### <i data-lucide='book-open' class='post-icon'></i> <b>Walton, Musk, and Cuba Libre</b>
 

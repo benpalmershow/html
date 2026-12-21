@@ -1,7 +1,7 @@
 ---
 date: 2026-03-10T18:00:00Z
 category: journal
-tags: []
+tags: ["space", "technology", "energy"]
 ---
 ## <i data-lucide='sun' class='post-icon'></i> **Satellites Beaming Sunlight On Demand**
 

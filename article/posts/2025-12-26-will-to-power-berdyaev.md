@@ -1,7 +1,7 @@
 ---
 date: 2025-12-26T10:00:00
 category: journal
-tags: []
+tags: ["philosophy", "religion"]
 ---
 ### **The Sacred and the Profane**
 

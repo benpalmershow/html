@@ -1,7 +1,7 @@
 ---
 date: 2026-04-05T12:00:00Z
 category: 
-tags: []
+tags: ["economics", "prices"]
 ---
 
 [Source](https://x.com/WallStreetApes/status/2040519741169922488)

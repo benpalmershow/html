@@ -1,6 +1,6 @@
 ---
 category: journal
-tags: []
+tags: ["poetry", "culture"]
 ---
 <i data-lucide="book-open"></i>
 

@@ -1,7 +1,7 @@
 ---
 date: 2026-01-12T00:00:00
 category: journal
-tags: []
+tags: ["food", "culture"]
 ---
 ### <i data-lucide='zap' class='post-icon'></i> **Eating Expertise**
 

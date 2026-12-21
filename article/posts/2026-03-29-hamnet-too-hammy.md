@@ -1,7 +1,7 @@
 ---
 date: 2026-03-29T12:00:00Z
 category: 
-tags: []
+tags: ["film", "culture"]
 ---
 
 Would add Hamnet to Media but found it to be hammy. Tis noble not to see it unless tis nobler in the mind to suffer.

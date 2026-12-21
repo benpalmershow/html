@@ -10,12 +10,11 @@ import os
 import logging
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from dotenv import load_dotenv
 
-from fetch_utils import http_get
+from fetch_utils import load_env, http_get
 
 # Load environment variables from .env file
-load_dotenv()
+load_env()
 
 # Setup logging
 log_dir = Path("logs")

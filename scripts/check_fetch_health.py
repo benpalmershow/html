@@ -29,6 +29,7 @@ EXPECTED = {
     "fetch-fred-daily": 26,
     "fetch-fred-weekly": 200,
     "fetch-fred-monthly": 960,
+    "fetch-cpi": 960,
     "fetch-adp": 960,
     "fetch-bls": 960,
     "fetch-challenger": 960,
@@ -71,6 +72,7 @@ MONTH_INDEX = {
 # means the indicator may lag one full release cycle before it is flagged.
 EXPECTED_DATA = {
     "consumer-confidence": 2,
+    "cpi": 2,
     "used-vehicle-value-index": 2,
     "pending-home-sales-index": 2,
     "housing-market-index": 2,

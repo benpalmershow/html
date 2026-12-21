@@ -17,13 +17,31 @@
     window.dataLayer.push(arguments);
   };
 
-  // Consent Mode v2 defaults
+  // Consent Mode v2 defaults: denied until the reader accepts in the
+  // banner below. A previously stored choice is honored immediately.
+  var consentKey = 'hs-analytics-consent';
+  function storedConsent() {
+    try { return window.localStorage.getItem(consentKey); } catch (e) { return null; }
+  }
+  function storeConsent(value) {
+    try { window.localStorage.setItem(consentKey, value); } catch (e) {}
+  }
+  function grantConsent() {
+    window.gtag('consent', 'update', {
+      ad_storage: 'granted',
+      analytics_storage: 'granted',
+      ad_user_data: 'granted',
+      ad_personalization: 'granted'
+    });
+  }
+
   window.gtag('consent', 'default', {
-    ad_storage: 'granted',
-    analytics_storage: 'granted',
-    ad_user_data: 'granted',
-    ad_personalization: 'granted'
+    ad_storage: 'denied',
+    analytics_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied'
   });
+  if (storedConsent() === 'granted') grantConsent();
 
   window.gtag('js', new Date());
   window.gtag('config', GA_ID, {
@@ -51,12 +69,53 @@
       window.removeEventListener(type, trigger, true);
     });
     if (fallbackTimer) clearTimeout(fallbackTimer);
+    if (storedConsent() !== 'granted') return;
     loadGtagScript();
   }
   events.forEach(function (type) {
     window.addEventListener(type, trigger, { once: true, passive: true, capture: true });
   });
   fallbackTimer = setTimeout(trigger, 10000);
+
+  // Minimal consent banner (self-contained: no external resources).
+  function showConsentBanner() {
+    if (storedConsent() || document.getElementById('hs-consent-banner')) return;
+    var bar = document.createElement('div');
+    bar.id = 'hs-consent-banner';
+    bar.setAttribute('role', 'region');
+    bar.setAttribute('aria-label', 'Analytics consent');
+    bar.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:#141917;color:#f4f6f2;border:1px solid #39443d;border-radius:10px;padding:12px 16px;font:14px/1.45 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.35)';
+    var text = document.createElement('span');
+    text.textContent = 'This site uses Google Analytics cookies to understand readership.';
+    var actions = document.createElement('span');
+    actions.style.cssText = 'display:flex;gap:8px';
+    var accept = document.createElement('button');
+    accept.type = 'button';
+    accept.textContent = 'Accept';
+    accept.style.cssText = 'padding:6px 14px;border-radius:6px;border:1px solid #95540d;background:#95540d;color:#fff;cursor:pointer;font:inherit';
+    var decline = document.createElement('button');
+    decline.type = 'button';
+    decline.textContent = 'Decline';
+    decline.style.cssText = 'padding:6px 14px;border-radius:6px;border:1px solid #666c66;background:transparent;color:#f4f6f2;cursor:pointer;font:inherit';
+    accept.addEventListener('click', function () {
+      storeConsent('granted');
+      grantConsent();
+      loadGtagScript();
+      bar.remove();
+    });
+    decline.addEventListener('click', function () {
+      storeConsent('denied');
+      bar.remove();
+    });
+    actions.append(accept, decline);
+    bar.append(text, actions);
+    document.body.appendChild(bar);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', showConsentBanner, { once: true });
+  } else {
+    showConsentBanner();
+  }
 
   /**
    * Track a GA4 custom event.

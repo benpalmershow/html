@@ -12,14 +12,13 @@ series for the headline PPI).
 """
 
 import json
-from fetch_utils import MONTH_MAP, atomic_write_json, find_indicator, http_post, load_json
+from fetch_utils import load_env, MONTH_MAP, atomic_write_json, find_indicator, http_post, load_json
 import os
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-from dotenv import load_dotenv
-load_dotenv()
+load_env()
 
 ROOT = Path(__file__).resolve().parent.parent
 FINANCIALS_PATH = ROOT / "json" / "financials-data.json"

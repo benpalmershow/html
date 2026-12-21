@@ -18,10 +18,9 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-from dotenv import load_dotenv
-load_dotenv()
+load_env()
 
-from fetch_utils import MONTH_NAMES, atomic_write_json, find_indicator, http_get, load_json
+from fetch_utils import load_env, MONTH_NAMES, atomic_write_json, find_indicator, http_get, load_json
 
 ROOT = Path(__file__).resolve().parent.parent
 FINANCIALS_PATH = ROOT / "json" / "financials-data.json"

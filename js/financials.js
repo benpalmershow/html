@@ -764,7 +764,7 @@ async function mergeEarningsData(data) {
                     css.href = 'css/components/earnings-cards.css?v=20261209o';
                     document.head.appendChild(css);
                 }
-                await loadScriptOnce('js/earnings-cards.js?v=20261221z');
+                await loadScriptOnce('js/earnings-cards.js?v=20261221z2');
             } catch (err) {
                 console.error('Failed to load earnings cards script:', err);
             }

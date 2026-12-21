@@ -19,7 +19,7 @@ import argparse
 import csv
 import io
 import json
-from fetch_utils import MONTH_MAP, atomic_write_json, find_indicator, http_get, load_json
+from fetch_utils import MONTH_MAP, atomic_write_json, find_indicator, http_get, load_env, load_json
 
 def fetch_fred_csv_observations(series_id, limit=100):
     """Fallback: fetch observations from FRED's CSV endpoint."""
@@ -52,12 +52,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-try:
-    from dotenv import load_dotenv
-    load_dotenv()
-except ImportError:
-    # python-dotenv is optional in CI; FRED_API_KEY is provided via env.
-    pass
+load_env()
 
 ROOT = Path(__file__).resolve().parent.parent
 FINANCIALS_PATH = ROOT / "json" / "financials-data.json"

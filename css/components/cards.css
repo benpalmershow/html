@@ -38,7 +38,9 @@
 .card a:hover,
 .card a:focus {
   background: var(--color-secondary);
-  color: var(--color-white);
+  /* bg-primary (near-black in dark mode, near-white in light) passes AA
+     on the orange in both themes; plain white only passed in light. */
+  color: var(--bg-primary);
 }
 
 .media-card {

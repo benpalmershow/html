@@ -8,7 +8,7 @@ Requires: FEC_API_KEY environment variable (get a free key at https://api.open.f
 """
 
 import json
-from fetch_utils import atomic_write_json, http_get
+from fetch_utils import load_env, atomic_write_json, http_get
 from polymarket_utils import fetch_first_event
 import os
 import logging
@@ -16,9 +16,8 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-from dotenv import load_dotenv
 
-load_dotenv()
+load_env()
 
 # ── Config ─────────────────────────────────────────────────────────────────────
 

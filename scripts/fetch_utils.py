@@ -27,6 +27,15 @@ MONTH_MAP_TITLE = {name.title(): name for name in MONTH_NAMES}
 MONTH_MAP_ABBR = {name[:3]: name for name in MONTH_NAMES}
 
 
+def load_env() -> None:
+    """Load .env via python-dotenv when available (optional in CI)."""
+    try:
+        from dotenv import load_dotenv
+    except ImportError:
+        return
+    load_dotenv()
+
+
 RETRYABLE_STATUS_CODES = frozenset({408, 429})
 MAX_RETRY_WAIT_SECONDS = 120.0
 

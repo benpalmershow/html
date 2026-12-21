@@ -428,7 +428,7 @@ const EarningsCards = (function () {
                 nextStats.push({ label: 'Est. EPS', value: `$${indicator.estimatedNextEPS.toFixed(2)}`, tip: 'Consensus EPS estimate for the next report' });
             }
             const nextStatsHtml = nextStats.map(s => `
-                <div class="stat-item" title="${escAttr(s.tip)}">
+                <div class="stat-item" title="${escAttr(s.tip)}" aria-label="${escAttr(s.label + ': ' + s.value)}">
                     <span class="stat-label">${esc(s.label)}</span>
                     <span class="stat-value">${esc(s.value)}</span>
                 </div>
@@ -580,7 +580,7 @@ const EarningsCards = (function () {
 
                 if (s1Metrics.length > 0) {
                     const s1StatsHtml = s1Metrics.map(s => `
-                        <div class="stat-item" title="${escAttr(s.tip)}">
+                        <div class="stat-item" title="${escAttr(s.tip)}" aria-label="${escAttr(s.label + ': ' + s.value)}">
                             <span class="stat-label">${esc(s.label)}</span>
                             <span class="stat-value">${esc(s.value)}</span>
                         </div>
@@ -615,7 +615,7 @@ const EarningsCards = (function () {
 
                     if (ctxMetrics.length > 0) {
                         const ctxStatsHtml = ctxMetrics.map(s => `
-                            <div class="stat-item" title="${escAttr(s.tip)}">
+                            <div class="stat-item" title="${escAttr(s.tip)}" aria-label="${escAttr(s.label + ': ' + s.value)}">
                                 <span class="stat-label">${esc(s.label)}</span>
                                 <span class="stat-value">${esc(s.value)}</span>
                             </div>
@@ -663,7 +663,7 @@ const EarningsCards = (function () {
 
                     if (ueMetrics.length > 0) {
                         const ueStatsHtml = ueMetrics.map(s => `
-                            <div class="stat-item" title="${escAttr(s.tip)}">
+                            <div class="stat-item" title="${escAttr(s.tip)}" aria-label="${escAttr(s.label + ': ' + s.value)}">
                                 <span class="stat-label">${esc(s.label)}</span>
                                 <span class="stat-value">${esc(s.value)}</span>
                             </div>
@@ -692,7 +692,7 @@ const EarningsCards = (function () {
 
                     if (ccMetrics.length > 0) {
                         const ccStatsHtml = ccMetrics.map(s => `
-                            <div class="stat-item" title="${escAttr(s.tip)}">
+                            <div class="stat-item" title="${escAttr(s.tip)}" aria-label="${escAttr(s.label + ': ' + s.value)}">
                                 <span class="stat-label">${esc(s.label)}</span>
                                 <span class="stat-value">${esc(s.value)}</span>
                             </div>
@@ -720,7 +720,7 @@ const EarningsCards = (function () {
                         const mcStatsHtml = mcMetrics.map(s => {
                             const isFull = s.label === 'Differentiation' || (s.value && String(s.value).length > 30);
                             return `
-                            <div class="stat-item${isFull ? ' stat-item-full' : ''}" title="${escAttr(s.tip)}">
+                            <div class="stat-item${isFull ? ' stat-item-full' : ''}" title="${escAttr(s.tip)}" aria-label="${escAttr(s.label + ': ' + s.value)}">
                                 <span class="stat-label">${esc(s.label)}</span>
                                 <span class="stat-value">${esc(s.value)}</span>
                             </div>
@@ -981,7 +981,7 @@ const EarningsCards = (function () {
         const renderStatsGroup = (stats, groupName) => {
             if (stats.length === 0) return '';
             const statsHtml = stats.map(s => `
-                <div class="stat-item" title="${escAttr(s.tip)}">
+                <div class="stat-item" title="${escAttr(s.tip)}" aria-label="${escAttr(s.label + ': ' + s.value)}">
                     <span class="stat-label">${esc(s.label)}</span>
                     <span class="stat-value">${esc(s.value)}</span>
                 </div>

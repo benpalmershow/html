@@ -25,15 +25,14 @@ Usage:
 
 import argparse
 import json
-from fetch_utils import MONTH_MAP, atomic_write_json, http_get, load_json
+from fetch_utils import load_env, MONTH_MAP, atomic_write_json, http_get, load_json
 import logging
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-from dotenv import load_dotenv
 
-load_dotenv()
+load_env()
 
 BASE_URL = "https://api.fiscaldata.treasury.gov/services/api/fiscal_service"
 ROOT = Path(__file__).resolve().parent.parent

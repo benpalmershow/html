@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-21T13:08:12Z",
+  "generated": "2026-12-21T13:37:47Z",
   "note": "Fetch-health registry. Each scheduled fetch workflow records its last run via scripts/update_fetch_status.py so fetches remain observable (timely) and only commit when data changed (relevant). Update this file when adding/removing workflows.",
   "workflows": {
     "fetch-13f": {
@@ -27,7 +27,7 @@
       "notes": "fetch-census"
     },
     "fetch-earnings": {
-      "lastRun": "2026-12-15T00:38:15Z",
+      "lastRun": "2026-12-21T13:37:47Z",
       "status": "ok",
       "changes": 0,
       "notes": "Earnings + SEC quarterly"

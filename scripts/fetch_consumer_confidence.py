@@ -79,26 +79,20 @@ def parse_press_release(html):
     # The press release contains text like:
     # "The Conference Board Consumer Confidence Index® rose by 11.4 points to 103.3 (1985=100) in November, up from 91.9 in October."
     cleaned = clean_html(html)
-    
-    # Pattern: "rose by X points to Y (1985=100) in MONTH" or "fell by X points to Y (1985=100) in MONTH"
-    # Also handles "increased by" / "decreased by"
-    patterns = [
-        r'Consumer Confidence Index[^>]*\s*rose by [\d.]+ points to ([\d.]+) \(1985=100\) in (\w+)',
-        r'Consumer Confidence Index[^>]*\s*fell by [\d.]+ points to ([\d.]+) \(1985=100\) in (\w+)',
-        r'Consumer Confidence Index[^>]*\s*increased by [\d.]+ points to ([\d.]+) \(1985=100\) in (\w+)',
-        r'Consumer Confidence Index[^>]*\s*decreased by [\d.]+ points to ([\d.]+) \(1985=100\) in (\w+)',
-        # More flexible pattern
-        r'Consumer Confidence Index[^>]*\s*(?:rose|fell|increased|decreased) by [\d.]+ points to ([\d.]+) \(1985=100\) in (\w+)',
-    ]
-    
-    for pattern in patterns:
-        match = re.search(pattern, cleaned, re.IGNORECASE | re.DOTALL)
-        if match:
-            value = match.group(1)
-            month_name = match.group(2)
-            month = MONTH_MAP_TITLE.get(month_name)
-            if month:
-                return month, value
+
+    # Verbs vary across releases ("rose/fell/increased/decreased/declined/...").
+    pattern = (
+        r'Consumer Confidence Index.{0,120}?'
+        r'(?:rose|fell|increased|decreased|declined|dropped|slipped|edged|ticked|climbed|jumped|plunged|retreated|improved|worsened)'
+        r'(?:\s+\w+)?\s+by\s+[\d.]+\s+points?\s+to\s+([\d.]+)\s+\(1985=100\)\s+in\s+(\w+)'
+    )
+    match = re.search(pattern, cleaned, re.IGNORECASE | re.DOTALL)
+    if match:
+        value = match.group(1)
+        month_name = match.group(2)
+        month = MONTH_MAP_TITLE.get(month_name)
+        if month:
+            return month, value
 
     return None, None
 
@@ -121,19 +115,66 @@ def parse_prior_month(html):
     return None, None
 
 
+PRESS_URLS = [
+    "https://www.conference-board.org/topics/consumer-confidence/press/us-consumer-confidence",
+    "https://www.conference-board.org/press/us-consumer-confidence",
+]
+
+
+def parse_release_date(html):
+    """Parse the release date from the press page (e.g. 'Tuesday, December 22, 2026')."""
+    cleaned = clean_html(html)
+    m = re.search(
+        r'(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),\s+'
+        r'(January|February|March|April|May|June|July|August|September|October|November|December)'
+        r'\s+(\d{1,2}),\s+(20\d{2})',
+        cleaned,
+    )
+    if not m:
+        return None
+    month_name, day, year = m.group(1), m.group(2), m.group(3)
+    return datetime.strptime(f"{month_name} {day} {year}", "%B %d %Y").replace(tzinfo=timezone.utc)
+
+
 def fetch_latest():
     """Fetch the latest available press release data."""
+    # Prefer the stable press URL (current release) over edition-dated topic pages,
+    # which may no longer contain the release body.
+    for url in PRESS_URLS:
+        try:
+            logger.info("Trying press URL %s", url)
+            html = http_get_text(url)
+        except Exception as e:
+            logger.debug("Failed to fetch %s: %s", url, e)
+            continue
+
+        month, value = parse_press_release(html)
+        if not (month and value):
+            continue
+
+        release_dt = parse_release_date(html)
+        now = datetime.now(timezone.utc)
+        if release_dt is None:
+            release_dt = now
+        year = str(release_dt.year)
+        # If the reported month is ahead of the release month (rare), it's prior year.
+        if MONTH_MAP_TITLE.get(month) and release_dt.month == 1 and month == "december":
+            year = str(release_dt.year - 1)
+        edition = release_dt.strftime("%Y%m%d")
+        prev_month, prev_value = parse_prior_month(html)
+        logger.info("Found data: %s %s = %s (prior: %s = %s)", year, month, value, prev_month, prev_value)
+        return year, month, value, edition, prev_month, prev_value
+
+    # Fallback: legacy edition-dated URLs.
     edition_dates = generate_recent_edition_dates()
-    
     for edition in edition_dates:
         logger.info("Trying edition %s", edition)
         html = fetch_press_release(edition)
         if not html:
             continue
-        
+
         month, value = parse_press_release(html)
         if month and value:
-            # Determine year from edition date
             year = edition[:4]
             prev_month, prev_value = parse_prior_month(html)
             logger.info("Found data: %s %s = %s (prior: %s = %s)", year, month, value, prev_month, prev_value)

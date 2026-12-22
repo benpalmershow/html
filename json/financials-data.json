@@ -1727,7 +1727,8 @@
         "august": "88.6",
         "september": "84.2",
         "october": "91.9",
-        "november": "103.3"
+        "november": "102.4",
+        "december": "92.2"
       },
       "2025": {
         "march": "85.7",
@@ -1745,12 +1746,12 @@
       "color": "#9b59b6",
       "agency": "Conference Board",
       "name": "Consumer Confidence",
-      "lastUpdated": "2026-12-10T20:26:19Z",
+      "lastUpdated": "2026-12-22T23:19:47Z",
       "releaseDay": 28,
       "url": "https://www.conference-board.org/data/consumerdata.cfm",
       "change": "",
       "explanation": "Monthly survey by The Conference Board (3,000+ households) measuring consumers' assessment of current business/labor conditions and their expectations for the next six months. The index is benchmarked to 100 (1985=100). Values above 100 indicate positive consumer sentiment. The expectations component is part of the Leading Economic Index and is closely watched for recession signals when it falls below 80. The Present Situation Index (current conditions) and Expectations Index (future conditions) provide insights into consumer spending and saving intentions. The index is a key indicator of consumer confidence and future economic activity.",
-      "releaseTimeISO": "2026-11-24T15:00:00Z",
+      "releaseTimeISO": "2026-12-22T15:00:00Z",
       "releaseTimeZone": "America/New_York",
       "newMonth": false
     },

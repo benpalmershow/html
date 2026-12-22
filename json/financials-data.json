@@ -4760,7 +4760,7 @@
       "source_url": "https://www.eia.gov/petroleum/gasdiesel/",
       "change": "",
       "explanation": "The U.S. average retail price of a gallon of gasoline across all grades and all formulations, including taxes, published weekly by the U.S. Energy Information Administration (EIA) from a survey of roughly 900 retail outlets. Monthly values shown are averages of the weekly readings for each month. Gasoline prices are driven by crude oil costs, refinery margins, seasonal fuel blends, taxes, and regional supply disruptions, and they feed directly into consumer prices and inflation.",
-      "newMonth": true,
+      "newMonth": false,
       "releaseTimeISO": "2026-12-08T16:00:00Z",
       "releaseTimeZone": "America/New_York",
       "2026": {

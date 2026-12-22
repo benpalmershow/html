@@ -1182,7 +1182,7 @@ function buildIndicatorCardHTML({ indicator, DATA_ATTRS, url, explanation, chang
                 const d = new Date(indicator.game_time_iso);
                 const w = d.toLocaleString('en-US', { timeZone: 'America/New_York', weekday: 'short' });
                 const t = d.toLocaleString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit', hour12: true });
-                return `<span class="game-day-chip"><span>${w} ${t.replace(/:00\b/, '').replace(/\s+/g, '')}</span></span>`;
+                return `<span class="game-day-chip${indicator.winner ? ' game-day-chip--final' : ''}"><span>${w} ${t.replace(/:00\\b/, '').replace(/\\s+/g, '')}</span></span>`;
               })()
             : '';
     const indicatorMetaHtml = updatedHtml ? `<div class="indicator-agency">${updatedHtml}</div>` : '';

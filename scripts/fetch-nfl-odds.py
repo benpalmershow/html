@@ -23,6 +23,7 @@ totals, are ignored.
 """
 
 import argparse
+import json
 import os
 import random
 import re
@@ -63,18 +64,18 @@ def is_live_window(game, now, pre_minutes=15, post_hours=4):
 
 def is_post_game_window(game, now, post_hours=4, immediate_hours=1):
     """Check if we're in the immediate post-game window for aggressive polling.
-    
-    Games typically last ~3 hours. This window starts at game_time + 3 hours
-    and runs for `immediate_hours` (default 1 hour) for ultra-frequent polling
-    to catch settled odds instantly.
+
+    Games typically last ~3 hours, but can end earlier or go to OT. This window
+    starts at game_time + 2h45m and runs for `immediate_hours` for frequent
+    polling to catch settled odds as soon as Polymarket resolves the market.
     """
     gt = parse_game_time_iso(game.get("game_time_iso"))
     if gt is None:
         return False
     if gt.tzinfo is None:
         gt = gt.replace(tzinfo=timezone.utc)
-    # Start 3 hours after kickoff (typical game duration)
-    window_start = gt + timedelta(hours=3)
+    # Start 2h45m after kickoff (typical game duration, with buffer for early finishes)
+    window_start = gt + timedelta(hours=2, minutes=45)
     window_end = window_start + timedelta(hours=immediate_hours)
     return window_start <= now <= window_end
 
@@ -93,6 +94,185 @@ def is_recently_updated(game, now, max_age_min=3):
         return (now - lu_dt) < timedelta(minutes=max_age_min)
     except Exception:
         return False
+
+
+def check_pending_games() -> int:
+    """Print JSON describing actionable/unsettled NFL games."""
+    doc = yaml.safe_load(YAML_PATH.read_text(encoding="utf-8")) or {}
+    now = datetime.now(timezone.utc)
+    pending = []
+    target_ids = []
+    settled_on_source = []
+    stale_unsettled = []
+    for g in doc.get("games", []):
+        iso = g.get("game_time_iso")
+        if not iso:
+            continue
+        try:
+            gt = datetime.fromisoformat(iso.replace("Z", "+00:00"))
+        except ValueError:
+            continue
+        if gt.tzinfo is None:
+            gt = gt.replace(tzinfo=timezone.utc)
+        away = g.get("away")
+        home = g.get("home")
+        away_odds = str(g.get(f"{away}_win_odds", "")).replace("¢", "").strip()
+        home_odds = str(g.get(f"{home}_win_odds", "")).replace("¢", "").strip()
+        settled = {away_odds, home_odds} in ({"100", "0"}, {"100.0", "0.0"})
+        game_id = g.get("id", f"{away}@{home}")
+        if settled:
+            continue
+
+        # Actionable window: 30 min before kickoff through 36h after kickoff.
+        if (gt - timedelta(minutes=30)) <= now <= (gt + timedelta(hours=36)):
+            pending.append(game_id)
+            # Targeted fast path only for post-game unsettled games.
+            if now >= (gt + timedelta(hours=2, minutes=45)):
+                target_ids.append(game_id)
+
+        # Stale warning: >6h after kickoff and still unsettled (bounded to last 72h).
+        if (gt + timedelta(hours=6)) <= now <= (gt + timedelta(hours=72)):
+            stale_unsettled.append(game_id)
+
+        # Only hit Polymarket for games in the actionable window.
+        in_actionable = (gt - timedelta(minutes=30)) <= now <= (gt + timedelta(hours=36))
+        slug = g.get("polymarket_slug")
+        if slug and in_actionable:
+            try:
+                events = fetch_event(slug)
+                if events:
+                    ml = find_moneyline(events[0], g.get("away_pm_name"), g.get("home_pm_name"),
+                                        g.get("away_full"), g.get("home_full"))
+                    if ml:
+                        a, b = ml
+                        def _norm(p):
+                            try:
+                                return str(int(round(float(p) * 100)))
+                            except Exception:
+                                return str(p)
+                        prices = {_norm(a), _norm(b)}
+                        if prices == {"100", "0"}:
+                            settled_on_source.append(game_id)
+                            if game_id not in target_ids:
+                                target_ids.append(game_id)
+            except Exception as e:
+                print(f"  polymarket check failed for {game_id}: {e}", file=sys.stderr)
+
+    targeted_only = len(target_ids) > 0 and len(target_ids) == len(pending)
+    result = {
+        "pending": pending,
+        "pending_count": len(pending),
+        "target_ids": target_ids,
+        "targeted_only": targeted_only,
+        "settled_on_source": settled_on_source,
+        "settled_count": len(settled_on_source),
+        "stale_unsettled": stale_unsettled,
+        "should_run": len(pending) > 0,
+    }
+    print(json.dumps(result))
+    return 0
+
+
+def determine_nfl_week() -> int:
+    """Print the current NFL week number based on game dates in data/nfl-games.yml."""
+    doc = yaml.safe_load(Path(YAML_PATH).read_text()) or {}
+    now = datetime.now(timezone.utc)
+    weeks = []
+    for g in doc.get("games", []):
+        w = g.get("week")
+        iso = g.get("game_time_iso")
+        if w is None or not iso:
+            continue
+        try:
+            dt = datetime.fromisoformat(iso.replace("Z", "+00:00"))
+        except ValueError:
+            continue
+        weeks.append((w, dt))
+    if not weeks:
+        print()
+        return 0
+    upcoming = [w for w, dt in weeks if dt >= now]
+    print(min(upcoming) if upcoming else max(w for w, _ in weeks))
+    return 0
+
+
+def settle_nfl_game(game_id: str, winner: str) -> int:
+    """Manually settle an NFL game in data/nfl-games.yml."""
+    doc = yaml.safe_load(YAML_PATH.read_text(encoding="utf-8")) or {}
+    games = doc.get("games", [])
+    game = next((g for g in games if g.get("id") == game_id), None)
+    if not game:
+        print(f"Game not found: {game_id}")
+        return 1
+    away, home = game.get("away"), game.get("home")
+    if winner not in (away, home):
+        print(f"Winner {winner} must be one of: {away}, {home}")
+        return 1
+    for team in (away, home):
+        game[f"{team}_win_odds"] = "100.0¢" if team == winner else "0.0¢"
+    game["winner"] = winner
+    game["result"] = "Final"
+    game["lastUpdated"] = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+    YAML_PATH.write_text(yaml.safe_dump(doc, sort_keys=False, allow_unicode=True, width=120), encoding="utf-8")
+    print(f"Settled {game_id}: {winner} won ({away} {game.get(away+'_win_odds')} / {home} {game.get(home+'_win_odds')})")
+    return 0
+
+
+def validate_nfl_data() -> int:
+    """Validate NFL YAML and prediction-markets JSON."""
+    errors = []
+    pm_path = ROOT / "json" / "financials-prediction-markets.json"
+    try:
+        data = json.loads(pm_path.read_text(encoding="utf-8"))
+        indices = data.get("indices")
+        if not isinstance(indices, list):
+            errors.append("financials-prediction-markets.json: indices must be a list")
+            indices = []
+        ids = set()
+        for i, ind in enumerate(indices):
+            if not isinstance(ind, dict):
+                errors.append(f"indices[{i}] not an object")
+                continue
+            iid = ind.get("id")
+            if iid:
+                if iid in ids:
+                    errors.append(f"duplicate indicator id: {iid}")
+                ids.add(iid)
+            if ind.get("category") == "Prediction Markets" and ind.get("agency") == "Polymarket" and ind.get("game_time_iso"):
+                for k, v in ind.items():
+                    if k.endswith("_win_odds") and isinstance(v, str) and ("¢" in v or "." in v):
+                        errors.append(f"{iid or ind.get('name')}: {k} must be integer string, got {v!r}")
+    except Exception as e:
+        errors.append(f"financials-prediction-markets.json: {e}")
+
+    try:
+        doc = yaml.safe_load(YAML_PATH.read_text(encoding="utf-8")) or {}
+        games = doc.get("games")
+        if not isinstance(games, list):
+            errors.append("nfl-games.yml: games must be a list")
+        else:
+            seen = set()
+            for g in games:
+                gid = g.get("id")
+                if not gid:
+                    errors.append("nfl game missing id")
+                elif gid in seen:
+                    errors.append(f"duplicate nfl game id: {gid}")
+                else:
+                    seen.add(gid)
+                for req in ("away", "home", "game_time_iso", "polymarket_slug"):
+                    if not g.get(req):
+                        errors.append(f"{gid}: missing {req}")
+    except Exception as e:
+        errors.append(f"nfl-games.yml: {e}")
+
+    if errors:
+        print(f"NFL data validation failed ({len(errors)}):")
+        for e in errors:
+            print(f" - {e}")
+        return 1
+    print("NFL data validation passed.")
+    return 0
 
 
 def run_pipeline(args):
@@ -125,38 +305,50 @@ def run_pipeline(args):
             print(f"NFL step exited {result.returncode}: {display}")
         return result
 
-    # 1. Determine current NFL week (best effort).
-    week_res = step([sys.executable, "scripts/determine_nfl_week.py"])
-    week = week_res.stdout.strip()
-    week_int = int(week) if week.isdigit() else None
-    if week_int is None:
-        print("Could not determine NFL week; proceeding with best-effort discovery.")
-
-    # 2. Discover games for the current week and next week (best effort).
-    if week_int is not None:
-        step([sys.executable, "scripts/discover-nfl-games.py", "--week", str(week_int)])
-        step([sys.executable, "scripts/discover-nfl-games.py", "--week", str(week_int + 1)])
-    else:
-        step([sys.executable, "scripts/discover-nfl-games.py"])
-
-    # 3. Refresh odds: current week plus recent completed weeks so settled
-    #    odds from games that just finished get pulled in too.
-    total_updated = 0
-    weeks_to_fetch = []
-    if week_int is not None:
-        for w in range(week_int - args.recent_weeks + 1, week_int + 1):
-            if w >= 1 and w not in weeks_to_fetch:
-                weeks_to_fetch.append(w)
-    elif args.game_id:
-        weeks_to_fetch = ["game"]
-
+    target_game_ids = []
     if args.game_id:
-        if ok:
-            res = step([sys.executable, "scripts/fetch-nfl-odds.py", "--game-id", args.game_id,
-                        "--mode", "post-game", "--immediate-hours", str(args.immediate_hours)],
+        target_game_ids = [args.game_id]
+    if getattr(args, "game_ids", None):
+        target_game_ids.extend([g.strip() for g in args.game_ids.split(",") if g.strip()])
+    seen = set()
+    target_game_ids = [g for g in target_game_ids if not (g in seen or seen.add(g))]
+
+    # Targeted fast path: refresh only specific games (used for post-game triggers).
+    if target_game_ids:
+        total_updated = 0
+        for gid in target_game_ids:
+            res = step([sys.executable, "scripts/fetch-nfl-odds.py", "--game-id", gid],
                        best_effort=False)
-            ok = res.returncode == 0
+            if res.returncode != 0:
+                ok = False
+            m = re.search(r"Refreshed odds for (\d+) of \d+ selected game", res.stdout or "")
+            if m:
+                total_updated += int(m.group(1))
+        week_int = None
     else:
+        # 1. Determine current NFL week (best effort).
+        week_res = step([sys.executable, "scripts/fetch-nfl-odds.py", "--determine-week"])
+        week = week_res.stdout.strip()
+        week_int = int(week) if week.isdigit() else None
+        if week_int is None:
+            print("Could not determine NFL week; proceeding with best-effort discovery.")
+
+        # 2. Discover games for the current week and next week (best effort).
+        if week_int is not None:
+            step([sys.executable, "scripts/discover-nfl-games.py", "--week", str(week_int)])
+            step([sys.executable, "scripts/discover-nfl-games.py", "--week", str(week_int + 1)])
+        else:
+            step([sys.executable, "scripts/discover-nfl-games.py"])
+
+        # 3. Refresh odds: current week plus recent completed weeks so settled
+        #    odds from games that just finished get pulled in too.
+        total_updated = 0
+        weeks_to_fetch = []
+        if week_int is not None:
+            for w in range(week_int - args.recent_weeks + 1, week_int + 1):
+                if w >= 1 and w not in weeks_to_fetch:
+                    weeks_to_fetch.append(w)
+
         for w in weeks_to_fetch:
             if ok:
                 res = step([sys.executable, "scripts/fetch-nfl-odds.py", "--week", str(w)],
@@ -166,21 +358,15 @@ def run_pipeline(args):
                 m = re.search(r"Refreshed odds for (\d+) of \d+ selected game", res.stdout or "")
                 if m:
                     total_updated += int(m.group(1))
-    # Live pass for the gametime window (best effort).
-    if week_int is not None:
-        step([sys.executable, "scripts/fetch-nfl-odds.py", "--week", str(week_int), "--mode", "live"],
-             best_effort=True)
-    # Post-game immediate polling across all games (best effort).
-    step([sys.executable, "scripts/fetch-nfl-odds.py", "--mode", "post-game",
-          "--immediate-hours", str(args.immediate_hours)], best_effort=True)
-
-    # 4. Validate odds markets exist (best effort).
-    vpath = ROOT / "scripts" / "validate-nfl-odds.py"
-    if vpath.exists():
-        cmd = [sys.executable, str(vpath)]
+        # Live pass for the gametime window (best effort).
         if week_int is not None:
-            cmd += ["--week", str(week_int)]
-        step(cmd)
+            step([sys.executable, "scripts/fetch-nfl-odds.py", "--week", str(week_int), "--mode", "live"],
+                 best_effort=True)
+        # Post-game immediate polling across all games (best effort).
+        step([sys.executable, "scripts/fetch-nfl-odds.py", "--mode", "post-game",
+              "--immediate-hours", str(args.immediate_hours)], best_effort=True)
+
+    # 4. Validate odds markets exist (best effort) - covered by --validate below.
 
     # 5. Apply YAML to prediction markets (hard step).
     if ok:
@@ -194,7 +380,7 @@ def run_pipeline(args):
         ok = step([sys.executable, "-c",
                    "import yaml; yaml.safe_load(open('data/nfl-games.yml', encoding='utf-8'))"]).returncode == 0
     if ok:
-        ok = step([sys.executable, "scripts/validate_nfl_data.py"]).returncode == 0
+        ok = step([sys.executable, "scripts/fetch-nfl-odds.py", "--validate"]).returncode == 0
 
     # Always record fetch health so the watchdog has a fresh lastRun.
     step([sys.executable, "scripts/update_fetch_status.py",
@@ -214,11 +400,32 @@ def main():
     parser.add_argument("--mode", choices=["full", "live", "post-game"], default=os.environ.get("NFL_MODE", "full"), help="full = all selected games; live = only games near/in gametime; post-game = ultra-frequent polling right after games end")
     parser.add_argument("--pre-minutes", type=int, default=int(os.environ.get("NFL_PRE_MINUTES", "15")))
     parser.add_argument("--post-hours", type=int, default=int(os.environ.get("NFL_POST_HOURS", "4")))
-    parser.add_argument("--immediate-hours", type=int, default=int(os.environ.get("NFL_IMMEDIATE_HOURS", "4")), help="hours to poll aggressively after game ends (post-game mode)")
+    parser.add_argument("--immediate-hours", type=int, default=int(os.environ.get("NFL_IMMEDIATE_HOURS", "8")), help="hours to poll aggressively after game ends (post-game mode)")
     parser.add_argument("--max-age-min", type=int, default=int(os.environ.get("NFL_MAX_AGE_MIN", "3")), help="skip polling if recently updated in live mode")
     parser.add_argument("--no-skip-recent", action="store_true", help="do not skip recently updated games in live mode")
     parser.add_argument("--run-all", action="store_true", help="Run the full NFL odds pipeline: determine week, discover games (current + next week), fetch odds (full/live/post-game), apply YAML to prediction markets, and validate.")
+    parser.add_argument("--settle-game-id", help="Manually settle this game id in YAML (use with --settle-winner).")
+    parser.add_argument("--settle-winner", help="Winning team abbreviation for --settle-game-id.")
+    parser.add_argument("--determine-week", action="store_true", help="Print current NFL week number from data/nfl-games.yml.")
+    parser.add_argument("--validate", action="store_true", help="Validate NFL data files (YAML + prediction markets).")
+    parser.add_argument("--apply", action="store_true", help="Apply data/nfl-games.yml to json/financials-prediction-markets.json.")
+    parser.add_argument("--game-ids", help="Comma-separated game ids to refresh (targeted fast path).")
+    parser.add_argument("--check", action="store_true", help="Check for unsettled/actionable NFL games (JSON output).")
     args = parser.parse_args()
+
+    if args.determine_week:
+        return determine_nfl_week()
+    if args.validate:
+        return validate_nfl_data()
+    if args.apply:
+        return subprocess.run([sys.executable, "scripts/apply-nfl-yml.py"], cwd=ROOT).returncode
+    if args.check:
+        return check_pending_games()
+    if args.settle_game_id:
+        if not args.settle_winner:
+            print("--settle-winner is required with --settle-game-id")
+            return 1
+        return settle_nfl_game(args.settle_game_id, args.settle_winner)
 
     if args.run_all:
         return run_pipeline(args)
@@ -238,11 +445,31 @@ def main():
     skipped_recent = 0
     missing_slug = 0
     fetch_failures = 0
+    target_ids = set()
+    if args.game_id:
+        target_ids.add(args.game_id)
+    if getattr(args, "game_ids", None):
+        target_ids.update([g.strip() for g in args.game_ids.split(",") if g.strip()])
+
     for game in games:
         game_id = game.get("id")
-        if args.game_id and game_id != args.game_id:
+        if target_ids and game_id not in target_ids:
             continue
         if args.week is not None and game.get("week") != args.week:
+            continue
+
+        # Skip games already settled to 100/0 (final). Avoids clobbering manual
+        # settles and saves API calls. Use --game-id to force a specific game.
+        away = game.get("away")
+        home = game.get("home")
+        away_odds = str(game.get(f"{away}_win_odds", "")).replace("¢", "").strip()
+        home_odds = str(game.get(f"{home}_win_odds", "")).replace("¢", "").strip()
+        is_settled = {away_odds, home_odds} in ({"100", "0"}, {"100.0", "0.0"})
+        game_dt = parse_game_time_iso(game.get("game_time_iso"))
+        if game_dt and game_dt.tzinfo is None:
+            game_dt = game_dt.replace(tzinfo=timezone.utc)
+        is_past = bool(game_dt and game_dt <= now)
+        if is_settled and is_past and not target_ids:
             continue
         if args.mode == "live":
             if not is_live_window(game, now, pre_minutes=args.pre_minutes, post_hours=args.post_hours):

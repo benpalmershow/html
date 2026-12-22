@@ -1,10 +1,9 @@
 name: Fetch All Financial Indicators
 
-# Single serialized fetcher for every source that writes
-# json/financials-data.json and json/financials-prediction-markets.json.
-# Running them in one job (sequentially, one commit) removes the race condition
-# the old per-source workflows had, where several workflows could write/commit
-# the same file at once.
+# Serialized updater for all non-NFL financial sources that write
+# json/financials-data.json. NFL odds are handled by fetch-nfl.yml.
+# Both workflows share concurrency.group=financials-data (no cancel-in-progress)
+# so they never write/commit shared files at once.
 on:
   schedule:
     # Run every 5 minutes (GitHub Actions minimum) so every fetcher picks up a
@@ -12,20 +11,16 @@ on:
     # Every fetcher is idempotent and no-ops when data is unchanged, so only
     # sources with actual updates commit.
     - cron: '*/5 * * * *'
-    # (The every-5-minutes entry above already covers the old daily/live/
-    # post-game NFL odds slots, which were redundant subsets of it.)
   workflow_dispatch:
   repository_dispatch:
-    types: [release-published-fetch-all, release-published-nfl-odds, nfl-game-complete]
+    types: [release-published-fetch-all]
 
 permissions:
   contents: write
 
 concurrency:
-  # Serialize with any other financials-data writer so multiple fetch-all runs
-  # don't commit to the same files at once. Do not cancel in-progress runs:
-  # the NFL odds pipeline rate-limits between Polymarket calls and needs to
-  # complete so week odds (and prior-week settled odds) are fully written.
+  # Serialize with the NFL odds workflow so the two fetchers don't commit to
+  # the same shared files at once. Do not cancel in-progress runs.
   group: financials-data
 
 jobs:
@@ -97,7 +92,6 @@ jobs:
           run fetch-wasde python3 scripts/fetch_wasde.py
           run fetch-shipping python3 scripts/fetch_shipping.py
           run fetch-port-teu python3 scripts/fetch_port_teu.py
-          run fetch-nfl-odds-all python3 scripts/fetch-nfl-odds.py --run-all
 
           echo "failed=$FAILED" >> "$GITHUB_OUTPUT"
 
@@ -116,8 +110,8 @@ jobs:
       - name: Commit changes
         uses: ./.github/actions/commit-changes
         with:
-          message: "chore: update financial indicators + NFL odds [skip ci]"
-          files: json/financials-data.json json/financials-prediction-markets.json data/nfl-games.yml json/fetch-status.json
+          message: "chore: update financial indicators [skip ci]"
+          files: json/financials-data.json json/financials-prediction-markets.json json/fetch-status.json
 
       - name: Fail the run if any source failed
         if: steps.fetch.outputs.failed == '1'

@@ -236,9 +236,16 @@
     transition: color var(--transition-fast), border-color var(--transition-fast);
 }
 
-.indicator:hover .game-day-chip {
+.indicator:hover .game-day-chip:not(.game-day-chip--final) {
     color: var(--text-secondary);
     border-color: color-mix(in srgb, var(--category-accent, var(--logo-teal)) 40%, var(--border-color));
+}
+
+.game-day-chip--final {
+    background: var(--category-accent, var(--logo-teal));
+    border-color: var(--category-accent, var(--logo-teal));
+    color: var(--accent-foreground, #141917);
+    font-weight: 700;
 }
 
 /* Earnings cards get special hover treatment */

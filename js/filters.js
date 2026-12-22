@@ -204,11 +204,11 @@ function setupChartIconHandlers(SELECTORS, DATA_ATTRS) {
             try {
                 const loadOnce = window.HtmlUtils?.loadScriptOnce || window.loadScriptOnce;
                 if (typeof loadOnce === 'function') {
-                    await loadOnce('js/charts.js?v=20261221z');
+                    await loadOnce('js/charts.js?v=20261222a');
                 } else {
                     await new Promise((resolve, reject) => {
                         const s = document.createElement('script');
-                        s.src = 'js/charts.js?v=20261221z';
+                        s.src = 'js/charts.js?v=20261222a';
                         s.onload = resolve; s.onerror = reject;
                         document.head.appendChild(s);
                     });

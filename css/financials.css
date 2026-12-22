@@ -316,8 +316,8 @@
 .latest-data-row { display: flex; justify-content: space-between; align-items: center; padding: 5px 8px; margin: 3px 0; min-inline-size: 0; overflow: visible; gap: 8px; background: rgba(var(--border-color-rgb), 0.28); border-radius: 4px; }
 
 .latest-data-row .month-label { color: var(--text-secondary); font-weight: 600; font-size: 0.72rem; flex-shrink: 0; }
-.latest-data-row .month-value { color: var(--text-primary); font-weight: 700; font-size: 1rem; letter-spacing: -0.01em; }
-.latest-data-row.long-value .month-value { font-size: 0.85rem; letter-spacing: 0; }
+#categories .indicator .latest-data-row .month-value { color: var(--text-primary); font-weight: 800; font-size: clamp(0.82rem, 4.8cqi, 1.05rem); line-height: 1.1; letter-spacing: -0.015em; font-variant-numeric: tabular-nums; }
+#categories .indicator .latest-data-row.long-value .month-value { font-size: clamp(0.74rem, 4.2cqi, 0.9rem); letter-spacing: 0; }
 
 .latest-data-row:has(.commodity-part), .data-row:has(.commodity-part) { display: grid; grid-template-columns: 4.5em 1fr; align-items: start; column-gap: 8px; }
 .latest-data-row:has(.commodity-part) .month-label, .data-row:has(.commodity-part) .month-label { width: auto; }
@@ -848,7 +848,7 @@ dialog.chart-overlay { padding: 0; margin: 0; }
 
 @container category (inline-size >= 300px) and (inline-size < 560px) {
   .indicators-grid {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr));
     gap: 0.7rem;
   }
 }
@@ -856,10 +856,8 @@ dialog.chart-overlay { padding: 0; margin: 0; }
 @container indicator (inline-size < 260px) {
   .month-value .mv-full { display: none; }
   .month-value .mv-compact { display: inline; }
-  .month-value { flex-wrap: wrap; row-gap: 0; white-space: normal; overflow-wrap: anywhere; }
-  .month-value .month-change-inline { margin-inline-start: 4px; }
-  .latest-data-row .month-value { font-size: 0.85rem; }
-  .latest-data-row.long-value .month-value { font-size: 0.75rem; }
+  .month-value { flex-wrap: nowrap; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .month-value .month-change-inline { margin-inline-start: 4px; flex-shrink: 0; }
 }
 
 @container category (inline-size >= 560px) {

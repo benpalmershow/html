@@ -5,6 +5,22 @@ const ChartStrategies = (function () {
 
     const registry = new Services.Registry('ChartStrategies');
 
+    function isPackedSeriesValue(value) {
+        return typeof value === 'string' && /[A-Za-z][A-Za-z\s]+:\s*[\d,.]+/.test(value) && value.includes('/');
+    }
+
+    function hasPackedSeriesData(indicator) {
+        const yearKeys = Object.keys(indicator).filter(k => /^\d{4}$/.test(k));
+        for (const year of yearKeys) {
+            const yearData = indicator[year];
+            if (!yearData || typeof yearData !== 'object') continue;
+            for (const v of Object.values(yearData)) {
+                if (isPackedSeriesValue(v)) return true;
+            }
+        }
+        return false;
+    }
+
     function detectChartType(indicator) {
         if (indicator.name === 'Trade Deficit' && indicator.imports && indicator.exports) return 'trade-deficit';
         if (indicator.name === 'Monthly Budget Deficit' && indicator.receipts && indicator.outlays) return 'budget-deficit';
@@ -13,6 +29,7 @@ const ChartStrategies = (function () {
         if (indicator.category === 'Prediction Markets' || indicator.bps_probabilities || indicator.yes_probability || indicator.candidates) return 'prediction-market';
         if (indicator.probabilities && typeof indicator.probabilities === 'object' && Object.keys(indicator.probabilities).length > 1) return 'prediction-market';
         if (indicator.category === 'Earnings' && indicator.recentEarnings && indicator.recentEarnings.length > 0) return 'earnings';
+        if (hasPackedSeriesData(indicator)) return 'packed-series';
         return 'line';
     }
 
@@ -251,7 +268,7 @@ function initializeChartInOverlay(chartConfig, canvas) {
     const isMixedChart = chartConfig.type === 'chartjs-mixed';
     const chartType = isBar ? 'bar' : isMixedChart ? 'bar' : 'line';
     const scales = isBar ? buildBarScales() : buildOverlayScales(isMixedChart);
-    const plugins = isBar ? buildBarPlugins(chartConfig) : buildOverlayPlugins(isMixedChart);
+    const plugins = isBar ? buildBarPlugins(chartConfig) : buildOverlayPlugins(isMixedChart, chartConfig);
 
     const chartInstance = new Chart(ctx, {
         type: chartType,
@@ -300,11 +317,13 @@ function buildOverlayScales(isMixedChart) {
     return scales;
 }
 
-function buildOverlayPlugins(isMixedChart) {
+function buildOverlayPlugins(isMixedChart, chartConfig) {
+    const datasetCount = chartConfig?.data?.datasets?.length || 0;
+    const showLegend = isMixedChart || datasetCount > 1;
     return {
-        legend: { display: isMixedChart, position: 'bottom', align: 'center', labels: { font: { size: isMixedChart ? 9 : 10 }, padding: isMixedChart ? 6 : 12, boxWidth: isMixedChart ? 10 : 14, useBorderRadius: true, borderRadius: 4 } },
+        legend: { display: showLegend, position: 'bottom', align: 'center', labels: { font: { size: isMixedChart ? 9 : 10 }, padding: isMixedChart ? 6 : 12, boxWidth: isMixedChart ? 10 : 14, useBorderRadius: true, borderRadius: 4 } },
         title: { display: false },
-        tooltip: { mode: 'index', intersect: false, backgroundColor: 'rgba(0, 0, 0, 0.8)', titleColor: '#fff', bodyColor: '#fff', borderColor: '#2C5F5A', borderWidth: 1, padding: 10, titleFont: { size: 11 }, bodyFont: { size: 11 }, boxPadding: 5, callbacks: { title: function (context) { return context.length > 0 ? context[0].label : ''; }, label: function (context) { if (context.parsed.y !== null) { const formatted = new Intl.NumberFormat('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(context.parsed.y); return isMixedChart ? `${context.dataset.label}: ${formatted}` : formatted; } return ''; } } },
+        tooltip: { mode: 'index', intersect: false, backgroundColor: 'rgba(0, 0, 0, 0.8)', titleColor: '#fff', bodyColor: '#fff', borderColor: '#2C5F5A', borderWidth: 1, padding: 10, titleFont: { size: 11 }, bodyFont: { size: 11 }, boxPadding: 5, callbacks: { title: function (context) { return context.length > 0 ? context[0].label : ''; }, label: function (context) { if (context.parsed.y !== null) { const formatted = new Intl.NumberFormat('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(context.parsed.y); return showLegend ? `${context.dataset.label}: ${formatted}` : formatted; } return ''; } } },
         crosshair: false
     };
 }
@@ -766,6 +785,67 @@ function buildHormuzChartConfig(indicatorName, indicatorData) {
     };
 }
 
+function parsePackedSeriesValue(value) {
+    if (typeof value !== 'string') return null;
+    const parts = value.split('/').map(s => s.trim()).filter(Boolean);
+    if (parts.length < 2) return null;
+    const entries = [];
+    for (const part of parts) {
+        const m = part.match(/^([^:]+):\s*([+-]?[\d,.]+)/);
+        if (!m) return null;
+        const num = parseFloat(m[2].replace(/,/g, ''));
+        if (!Number.isFinite(num)) return null;
+        entries.push({ label: m[1].trim(), value: num });
+    }
+    return entries.length >= 2 ? entries : null;
+}
+
+function buildPackedSeriesChartConfig(indicatorName, indicatorData) {
+    const yearKeys = Object.keys(indicatorData).filter(key => /^\d{4}$/.test(key)).map(Number).sort((a, b) => b - a);
+    const points = [];
+    const seriesNames = [];
+
+    for (const year of yearKeys) {
+        const yearData = indicatorData[year];
+        if (!yearData || typeof yearData !== 'object') continue;
+        MONTHS.forEach((month, index) => {
+            const parsed = parsePackedSeriesValue(yearData[month]);
+            if (!parsed) return;
+            parsed.forEach(p => { if (!seriesNames.includes(p.label)) seriesNames.push(p.label); });
+            points.push({
+                year,
+                monthIndex: index,
+                label: `${MONTH_LABELS[index]} '${String(year).slice(-2)}`,
+                values: Object.fromEntries(parsed.map(p => [p.label, p.value]))
+            });
+        });
+    }
+
+    points.sort((a, b) => a.year !== b.year ? a.year - b.year : a.monthIndex - b.monthIndex);
+    const labels = points.map(p => p.label);
+    const dateLabels = points.map(p => `${p.year}-${String(p.monthIndex + 1).padStart(2, '0')}-01`);
+    const colors = ['#2C5F5A', '#D97706', '#2563EB', '#DC2626', '#7C3AED', '#059669'];
+    const datasets = seriesNames.map((name, i) => {
+        const color = colors[i % colors.length];
+        return {
+            label: name,
+            data: points.map(p => (Number.isFinite(p.values[name]) ? p.values[name] : null)),
+            borderColor: color,
+            backgroundColor: color + '1A',
+            tension: 0.4,
+            fill: false,
+            pointBackgroundColor: color,
+            pointBorderColor: '#fff',
+            pointBorderWidth: 1.5,
+            pointRadius: 3,
+            pointHoverRadius: 5,
+            spanGaps: true
+        };
+    });
+
+    return { type: 'chartjs', data: { labels, datasets }, _dateLabels: dateLabels };
+}
+
 ChartStrategies.registry
     .register('line', buildStandardLineChartConfig)
     .register('trade-deficit', buildTradeDeficitChartConfig)
@@ -774,4 +854,5 @@ ChartStrategies.registry
     .register('political-poll', buildPoliticalPollChartConfig)
     .register('chartjs-bar', buildPredictionMarketChartConfig)
     .register('earnings', buildEarningsChartConfig)
-    .register('hormuz', buildHormuzChartConfig);
+    .register('hormuz', buildHormuzChartConfig)
+    .register('packed-series', buildPackedSeriesChartConfig);

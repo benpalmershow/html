@@ -576,13 +576,7 @@ latestDataHtml = `
         const mult = { K: 1e3, M: 1e6, B: 1e9, T: 1e12 }[(match[4] || '').toUpperCase()] || 1;
         const num = parseFloat(match[3].replace(/,/g, '')) * mult;
         const abs = Math.abs(num);
-        const fullPrecisionNames = new Set([
-            '20ft Equivalents (TEUs)',
-            'Building Permits',
-            'Monthly Retail Sales',
-            'Private Employment',
-        ]);
-        if (!Number.isFinite(num) || abs < 1_000_000 || fullPrecisionNames.has(indicatorName)) return text;
+        if (!Number.isFinite(num) || abs < 1_000_000) return text;
         const [div, suffix] = abs >= 1e12 ? [1e12, 'T'] : abs >= 1e9 ? [1e9, 'B'] : [1e6, 'M'];
         const compact = truncateFixed(num / div, 1).replace(/\.0$/, '');
         const compactText = `${match[1]}${match[2]}${compact}${suffix}${match[5] || ''}`;

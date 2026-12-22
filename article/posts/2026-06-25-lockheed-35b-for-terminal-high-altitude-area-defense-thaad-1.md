@@ -4,4 +4,7 @@ category:
 tags: ["financials"]
 ---
 
+### Companies to watch:
+- [LMT](https://www.perplexity.ai/finance/LMT) - Lockheed Martin
+
 [Source](https://www.perplexity.ai/finance/LMT/analysis)

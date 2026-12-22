@@ -21,3 +21,8 @@ Notably, Berkshire reduced its position in Apple by 15% during the quarter, refl
 In other moves, Berkshire exited its stake in Wells Fargo completely, ending a long-held investment that dates back to the 1980s. The sale aligns with Buffett's recent comments about the challenges facing traditional banks in a low-interest-rate environment.
 
 Overall, the 13F filing underscores Berkshire's shift toward tangible assets and cash-generative businesses, while maintaining a substantial cash reserve of $189B for future opportunities.
+
+### Companies to watch:
+- [BRK.B](https://www.perplexity.ai/finance/BRK.B) - Berkshire Hathaway
+- [AAPL](https://www.perplexity.ai/finance/AAPL) - Apple
+- [CVX](https://www.perplexity.ai/finance/CVX) - Chevron

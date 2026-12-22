@@ -17,7 +17,11 @@ Tesla Roadster with small rockets that release gas to propel the vehicle to do b
 - 800 volts, 1,341 HP ([Tesla Roadster](https://www.tesla.com/roadster))
 - Motor smaller than Plaid ([Tesla Roadster](https://www.tesla.com/roadster))
 
-*Sources linked above.*
 
 <blockquote class="twitter-tweet"><a href="https://x.com/i/broadcasts/1yKAPwNggRaxb">Tesla Roadster reveal broadcast</a></blockquote>
 <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+
+### Companies to watch:
+- [TSLA](https://www.perplexity.ai/finance/TSLA) - Tesla
+
+*Sources linked above.*

@@ -13,4 +13,7 @@ This is a significant step in implementing what appears to be a universal saving
 
 [Read the press release](https://home.treasury.gov/news/press-releases/sb0433)
 
+### Companies to watch:
+- [HOOD](https://www.perplexity.ai/finance/HOOD) - Robinhood
+
 [Previous: Latest on Big Beautiful Bill](article.html?slug=big-beautiful-bill)

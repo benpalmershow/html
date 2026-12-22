@@ -172,3 +172,39 @@ input:focus:not(:focus-visible) {
     color: white;
   }
 }
+
+/* Companies to watch (journal entry section) */
+.companies-to-watch-heading {
+  margin-top: 1.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-color, #d6d8d6);
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+}
+.companies-to-watch-heading + ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 0.5rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+}
+.companies-to-watch-heading + ul li {
+  margin: 0;
+}
+.companies-to-watch-heading + ul a {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--border-color, #d6d8d6);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--color-secondary, #2f5f58);
+  background: var(--bg-secondary, #f4f6f2);
+}
+.companies-to-watch-heading + ul a:hover,
+.companies-to-watch-heading + ul a:focus-visible {
+  background: var(--color-secondary, #2f5f58);
+  color: var(--bg-primary, #fff);
+}

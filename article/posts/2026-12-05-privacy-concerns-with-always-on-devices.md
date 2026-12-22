@@ -15,3 +15,7 @@ Links:
 - [Amazon: Bee Frontier and Bee Eclipse announcement](https://www.aboutamazon.com/news/devices/amazon-personal-ai-bee-frontier-bee-eclipse)
 - [Bee Frontier on Amazon ($74.99)](https://www.amazon.com/Bee-Frontier-Wearable-Personal-AI-that-grows-with-you-confidential-by-design-transforms-conversations-into-actionable-summaries-/dp/B0GPS3YMYL)
 - [The Verge: Amazon's always-listening Bee wearable](https://www.theverge.com/tech/1011475/amazon-bee-frontier-eclipse-price-specs)
+
+### Companies to watch:
+- [AAPL](https://www.perplexity.ai/finance/AAPL) - Apple
+- [AMZN](https://www.perplexity.ai/finance/AMZN) - Amazon

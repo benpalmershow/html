@@ -74,6 +74,7 @@ This file is the main guidance for any prompt working with code in this reposito
 ### Content and automation flows
 - Journal entries live as `.md` files in `article/posts/`; `json/journal.json` is the generated feed index.
 - Journal entries should include a YouTube video embed (`<iframe ... src="https://www.youtube.com/embed/...">`) when a relevant video exists — prefer the primary/official upload, recent and informative. Short dispatches and link roundups are exempt; a forced embed is worse than none.
+- End journal entries with a `### Companies to watch:` section (below `### Numbers to watch:` when present). Link each ticker to its Perplexity finance page: `[NVDA](https://www.perplexity.ai/finance/NVDA) - short note`.
 - Tags are canonical in the markdown frontmatter. `npm run generate:content` embeds them in `json/journal.json` for file-backed entries.
 - For bulk tag renames/merges use `python3 scripts/retag.py --dry-run` to preview, then `python3 scripts/retag.py` to apply (covers all `SOURCE_DIRS`), then `npm run generate:content`. `TAG_ALIASES` in `js/journal-filters.js` canonicalizes variants for filtering and `?tag=` deep links.
 

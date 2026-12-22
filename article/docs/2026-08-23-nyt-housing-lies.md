@@ -16,5 +16,3 @@ On one side: a **hard-edged critique** that sees Housing First as a failed, enab
 **One side** sees Housing First as **moral hazard** - a policy that rewards dysfunction and empowers a bureaucratic class that profits from perpetual crisis.
 
 **One side** sees Housing First as **pragmatic mercy** - the cheapest, most humane way to stabilize lives and reduce the staggering hidden costs of street homelessness.
-
-

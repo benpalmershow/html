@@ -39,4 +39,7 @@ tags: ["corporate"]
 
 ---
 
+### Companies to watch:
+- [HOOD](https://www.perplexity.ai/finance/HOOD) - Robinhood
+
 *Source: [Robinhood Q2 2025 Earnings Report](https://investors.robinhood.com/static-files/96125635-9736-40ed-a873-eb0cf735b079)*

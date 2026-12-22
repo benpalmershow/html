@@ -4,4 +4,7 @@ category:
 tags: ["financials"]
 ---
 
+### Companies to watch:
+- [TSLA](https://www.perplexity.ai/finance/TSLA) - Tesla
+
 [Source](https://teslatracker.com)

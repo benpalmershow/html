@@ -16,5 +16,8 @@ In its response, Waymo apologized to residents, noted that earlier service for t
 - [Waymo Trips per Week](financials.html?indicator=Waymo%20Trips%20per%20Week)
 - [U.S. Autonomous Rides (Robotaxi)](financials.html?indicator=U.S.%20Autonomous%20Rides%20%28Robotaxi%29)
 
+### Companies to watch:
+- [UBER](https://www.perplexity.ai/finance/UBER) - Uber
+
 [Source](https://www.tampabay.com/news/florida/2026/12/10/waymo-cars-swarm-miami-home-art-basel/)
 [Source](https://www.techspot.com/news/114906-dozens-waymos-swarmed-miami-street-2-after-app.html)

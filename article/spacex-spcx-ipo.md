@@ -410,4 +410,7 @@ SpaceX represents a **unique convergence of space, connectivity, and AI** at unp
 
 ---
 
+### Companies to watch:
+- [GS](https://www.perplexity.ai/finance/GS) - Goldman Sachs
+
 *This analysis is based on the preliminary Form S-1 filed May 20, 2026. Key terms (offering size, price range, valuation) are placeholders. The prospectus is subject to change. This is for informational purposes only and does not constitute investment advice.*

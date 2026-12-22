@@ -31,3 +31,5 @@ RVI is a **closed-end fund**, which means shareholders cannot redeem shares on d
 
 This is a speculative investment with substantial risk of loss. Private companies may never have a liquidity event or go public.
 
+### Companies to watch:
+- [HOOD](https://www.perplexity.ai/finance/HOOD) - Robinhood

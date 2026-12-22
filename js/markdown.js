@@ -336,6 +336,8 @@
           return;
         }
         const level = Math.min(heading[1].length, 3);
+        const headingText = String(heading[2]).replace(/<[^>]+>/g, '').trim().toLowerCase();
+        const isCompaniesToWatch = headingText === 'companies to watch:' || headingText === 'companies to watch';
         let slug = slugify(heading[2]);
         if (usedSlugs[slug]) {
           let n = 2;
@@ -343,7 +345,8 @@
           slug = slug + '-' + n;
         }
         usedSlugs[slug] = true;
-        html += '<h' + level + ' id="' + escapeAttr(slug) + '">' + parseInline(heading[2], true) + '</h' + level + '>';
+        const headingClass = isCompaniesToWatch ? ' class="companies-to-watch-heading"' : '';
+        html += '<h' + level + ' id="' + escapeAttr(slug) + '"' + headingClass + '>' + parseInline(heading[2], true) + '</h' + level + '>';
         return;
       }
       const detailsTag = line.match(/^(<details>|<\/details>|<summary>.*<\/summary>)$/);

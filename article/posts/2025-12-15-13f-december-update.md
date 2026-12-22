@@ -16,3 +16,7 @@ Evelyn Partners takes a broader approach, holding 246 positions anchored by
 - Amazon ($14.0M)
 
 [View all 13F holdings](financials.html#latest-13f-filings-anchor)
+
+### Companies to watch:
+- [AMZN](https://www.perplexity.ai/finance/AMZN) - Amazon
+- [AAPL](https://www.perplexity.ai/finance/AAPL) - Apple

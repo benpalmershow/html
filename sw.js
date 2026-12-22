@@ -1,15 +1,15 @@
 // Service worker: two cache "boxes".
-// - site-assets-v4: same-origin JS/JSON/markdown (stale-while-revalidate)
+// - site-assets-v5: same-origin JS/JSON/markdown (stale-while-revalidate)
 //   and HTML pages (network-first, cache only as offline fallback).
-// - media-cache-v4: cover images from a fixed list of external hosts,
+// - media-cache-v5: cover images from a fixed list of external hosts,
 //   cache-first with a 7-day TTL and a size cap.
 // Financial data JSON is never cached here: it changes daily and must
 // never be served stale. CSS/fonts/images from our own origin are also
 // left to normal HTTP caching (they are immutable + versioned already).
 // Bump both cache names whenever the strategy below changes so old
 // entries are discarded on activate.
-const ASSET_CACHE = 'site-assets-v4';
-const IMAGE_CACHE = 'media-cache-v4';
+const ASSET_CACHE = 'site-assets-v5';
+const IMAGE_CACHE = 'media-cache-v5';
 const IMAGE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 const IMAGE_CACHE_MAX = 250;
 
@@ -93,7 +93,9 @@ function staleWhileRevalidate(event) {
 }
 
 // Pages: always try the network first so deploys show up immediately;
-// the cache is only an offline fallback.
+// the cache is only an offline fallback. On a first-ever offline visit
+// (nothing cached for this URL) fall back to a cached app shell so the
+// reader sees the site chrome instead of a browser error page.
 function networkFirst(event) {
   event.respondWith((async () => {
     const cache = await caches.open(ASSET_CACHE);
@@ -104,7 +106,9 @@ function networkFirst(event) {
     } catch (err) {
       const cached = await cache.match(event.request);
       if (cached) return cached;
-      throw err;
+      const fallback = await cache.match('/index.html') || await cache.match('/');
+      if (fallback) return fallback;
+      return new Response('Offline', { status: 503, statusText: 'Offline', headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
     }
   })());
 }

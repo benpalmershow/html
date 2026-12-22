@@ -1,5 +1,5 @@
 ---
-title: "DHS v. League of Women Voters — Stay Granted (26A308)"
+title: "DHS v. League of Women Voters - Stay Granted (26A308)"
 date: 2026-09-25
 category: "scotus"
 tags: ["scotus", "immigration", "voting-rights", "dhs"]

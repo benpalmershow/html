@@ -11,7 +11,7 @@ tags: ["cuba", "banking", "foreign-policy", "trade", "regulation"]
 
 The U.S. Department of State designated 11 entities and five individuals on December 18, 2026 under Executive Order 14404, targeting the Cuban regime's financial facilitation network, domestic manufacturing capability, and energy sector.
 
-This is the latest in a monthly escalation under E.O. 14404 (signed May 1, 2026) — following CUPET in June, nickel and steel firms in August, and maritime oil networks in November — now widening to state-backed banks, financial consultancies, and Chinese solar panel importers.
+This is the latest in a monthly escalation under E.O. 14404 (signed May 1, 2026) - following CUPET in June, nickel and steel firms in August, and maritime oil networks in November - now widening to state-backed banks, financial consultancies, and Chinese solar panel importers.
 
 The designations include:
 

@@ -272,6 +272,45 @@ function validateDataFileShapes() {
       fail('json/journal-search.json: all values must be strings');
     }
   }
+
+  const media = readJson('json/media.json');
+  if (media && !Array.isArray(media)) {
+    fail('json/media.json: expected top-level array');
+  }
+
+  ['json/financials-data.json', 'json/financials-prediction-markets.json'].forEach((relativePath) => {
+    const data = readJson(relativePath);
+    if (!data) return;
+    if (typeof data !== 'object' || Array.isArray(data)) {
+      fail(`${relativePath}: expected top-level object`);
+      return;
+    }
+    if (!Array.isArray(data.indices)) {
+      fail(`${relativePath}: expected top-level "indices" array`);
+      return;
+    }
+
+    const seenNames = new Set();
+    data.indices.forEach((indicator, index) => {
+      const label = `${relativePath} indices[${index}]`;
+      if (!indicator || typeof indicator !== 'object' || Array.isArray(indicator)) {
+        fail(`${label}: expected object`);
+        return;
+      }
+      if (!indicator.name || typeof indicator.name !== 'string') {
+        fail(`${label}: missing string "name"`);
+        return;
+      }
+      if (!indicator.category || typeof indicator.category !== 'string') {
+        warn(`${label} (${indicator.name}): missing string "category"`);
+      }
+      const normalizedName = indicator.name.trim().toLowerCase();
+      if (seenNames.has(normalizedName)) {
+        fail(`${relativePath}: duplicate indicator name "${indicator.name}"`);
+      }
+      seenNames.add(normalizedName);
+    });
+  });
 }
 
 function validateArticleIndex() {
@@ -426,6 +465,60 @@ function validateSitemaps() {
   if (!exists('news-feed.xml')) fail('news-feed.xml is missing');
 }
 
+function validatePageShells() {
+  const requiredScripts = [
+    { pattern: /\/js\/register-sw\.js(?:\?[^"']*)?/, label: 'register-sw.js' },
+  ];
+  const requiredSnippets = [
+    { pattern: /class="skip-to-content"/, label: 'skip-to-content link' },
+    { pattern: /id="main-content"/, label: 'main-content landmark' },
+  ];
+
+  ['index.html', 'financials.html', 'media.html', 'article.html', 'one-pager.html'].forEach((relativePath) => {
+    const filePath = path.join(ROOT, relativePath);
+    if (!fs.existsSync(filePath)) return;
+    const text = read(filePath);
+    requiredScripts.forEach(({ pattern, label }) => {
+      if (!pattern.test(text)) fail(`${relativePath} is missing required script: ${label}`);
+    });
+    requiredSnippets.forEach(({ pattern, label }) => {
+      if (!pattern.test(text)) fail(`${relativePath} is missing required shell element: ${label}`);
+    });
+
+    if (text.includes('id="darkModeToggle"') && !/\/js\/dark-mode-toggle\.js(?:\?[^"']*)?/.test(text)) {
+      fail(`${relativePath} has dark mode toggle button but is missing dark-mode-toggle.js`);
+    }
+  });
+}
+
+function validateAssetVersionConsistency() {
+  const htmlFiles = ['index.html', 'financials.html', 'media.html', 'article.html', 'one-pager.html'];
+  const versionsByAsset = new Map();
+
+  htmlFiles.forEach((relativePath) => {
+    const filePath = path.join(ROOT, relativePath);
+    if (!fs.existsSync(filePath)) return;
+    const text = read(filePath);
+    const pattern = /\b(?:src|href)=["']([^"']+\.(?:js|css))(?:\?([^"']*))?["']/g;
+    let match;
+    while ((match = pattern.exec(text))) {
+      const asset = match[1];
+      const query = match[2] || '';
+      const versionMatch = query.match(/(?:^|&)v=([^&]+)/);
+      if (!versionMatch) continue;
+      if (!versionsByAsset.has(asset)) versionsByAsset.set(asset, new Map());
+      versionsByAsset.get(asset).set(relativePath, versionMatch[1]);
+    }
+  });
+
+  versionsByAsset.forEach((byPage, asset) => {
+    const uniqueVersions = [...new Set(byPage.values())];
+    if (uniqueVersions.length <= 1) return;
+    const details = [...byPage.entries()].map(([page, version]) => `${page}=${version}`).join(', ');
+    warn(`Inconsistent version for ${asset}: ${details}`);
+  });
+}
+
 function main() {
   const watchMode = process.argv.includes('--watch');
   
@@ -461,6 +554,8 @@ function runValidation() {
   validateChartEmbeds();
   validateLocalReferences();
   validateSitemaps();
+  validatePageShells();
+  validateAssetVersionConsistency();
   
   warnings.forEach(message => console.warn(`Warning: ${message}`));
   

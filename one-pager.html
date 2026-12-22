@@ -47,8 +47,8 @@
   <script src="/js/nav-scroll.js?v=20261204a" defer></script>
   <link rel="stylesheet" href="/css/one-pager.css?v=20261218b">
   <link rel="stylesheet" href="/css/components/cards.css?v=20261221z">
-  <link rel="stylesheet" href="/css/components/tables.css?v=20260614">
-  <link rel="stylesheet" href="/css/components/alerts.css?v=20260614">
+  <link rel="stylesheet" href="/css/components/tables.css?v=20260816">
+  <link rel="stylesheet" href="/css/components/alerts.css?v=20260816">
   <link rel="stylesheet" href="/css/components/utilities.css?v=20260614">
   <link rel="stylesheet" href="/css/components/search.css?v=20260614">
   <link rel="stylesheet" href="/css/components/footer.css?v=20261218">
@@ -81,30 +81,7 @@
     </div>
   </div>
   </nav>
-  <script>
-    (function () {
-      const toggle = document.getElementById('darkModeToggle');
-      function updateToggle() {
-        if (!toggle) return;
-        const isDark = document.documentElement.classList.contains('dark-mode');
-        toggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
-        toggle.setAttribute('title', isDark ? 'Switch to light mode' : 'Switch to dark mode');
-        toggle.setAttribute('aria-pressed', isDark ? 'true' : 'false');
-      }
-      if (toggle) {
-        toggle.addEventListener('click', (event) => {
-          document.documentElement.classList.toggle('dark-mode');
-          var isDark = document.documentElement.classList.contains('dark-mode');
-          try { localStorage.setItem('darkMode', isDark ? '1' : '0'); } catch (e) {}
-          var meta = document.querySelector('meta[name="color-scheme"]');
-          if (meta) meta.content = isDark ? 'dark' : 'light';
-          updateToggle();
-          if (event.detail > 0) toggle.blur();
-        });
-      }
-      updateToggle();
-    })();
-  </script>
+  <script src="/js/dark-mode-toggle.js?v=20261218" defer></script>
 
   <main class="one-pager-container" id="main-content" tabindex="-1">
     <header class="one-pager-header">
@@ -206,9 +183,8 @@
     </footer>
 
     <script src="/js/services.js?v=20261221z" defer></script>
-    <script src="/js/html-utils.js?v=20261221z" defer></script>
-    <script src="/js/utils.js?v=20261012" defer></script>
-    <script src="/js/lucide-loader.js?v=20261221z" defer></script>
+    <script src="/js/html-utils.js?v=20261222c" defer></script>
+      <script src="/js/lucide-loader.js?v=20261221z" defer></script>
     <script src="/js/one-pager.js?v=20261221z" defer></script>
     <script src="/js/search.js?v=20261114" defer></script>
     <script src="/js/footer-reveal.js?v=20261218b" defer></script>

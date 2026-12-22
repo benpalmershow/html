@@ -6,8 +6,8 @@
     'july', 'august', 'september', 'october', 'november', 'december'
   ];
   const QUARTERS = ['q1', 'q2', 'q3', 'q4'];
-  // Mirrors DataUtils.TEAM_COLORS in js/utils.js (not loaded on journal
-  // pages) so NFL embeds use the same team colors as the Numbers cards.
+  // Mirrors DataUtils.TEAM_COLORS in js/html-utils.js (merged from utils.js;
+  // not loaded on journal pages) so NFL embeds use the same team colors as the Numbers cards.
   const TEAM_COLORS = {
     'ARI': '#97233F', 'ATL': '#A71930', 'BAL': '#241773', 'BUF': '#00338D',
     'CAR': '#0085CA', 'CHI': '#0B162A', 'CIN': '#FB4F14', 'CLE': '#311D00',

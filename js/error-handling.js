@@ -1,5 +1,7 @@
-<!-- Error Handling Component -->
-<script>
+// Global error toast for uncaught errors / failed fetches.
+(function () {
+  'use strict';
+
   window.addEventListener('error', (event) => {
     console.error('Global Error:', event.error);
     if (event.message && event.message.includes('Failed to fetch')) {
@@ -7,7 +9,7 @@
     }
   });
 
-  window.addEventListener('unhandledrejection', function(event) {
+  window.addEventListener('unhandledrejection', function (event) {
     console.error('Unhandled promise rejection:', event.reason);
   });
 
@@ -25,4 +27,4 @@
     document.body.appendChild(errorEl);
     setTimeout(() => errorEl.remove(), 5000);
   }
-</script>
+})();

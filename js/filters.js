@@ -202,8 +202,9 @@ function setupChartIconHandlers(SELECTORS, DATA_ATTRS) {
         const indicatorName = indicator.getAttribute(DATA_ATTRS.INDICATOR_NAME);
         if (typeof toggleChartOverlay !== 'function') {
             try {
-                if (typeof loadScriptOnce === 'function') {
-                    await loadScriptOnce('js/charts.js?v=20261221z');
+                const loadOnce = window.HtmlUtils?.loadScriptOnce || window.loadScriptOnce;
+                if (typeof loadOnce === 'function') {
+                    await loadOnce('js/charts.js?v=20261221z');
                 } else {
                     await new Promise((resolve, reject) => {
                         const s = document.createElement('script');

@@ -1249,27 +1249,15 @@ function setActiveFilter(category, preserveIndicator = false) {
     when they scroll into view.
     ========================================= */
 
-const _scriptLoads = {};
-function loadScriptOnce(src) {
-    const absoluteSrc = new URL(src, document.baseURI).href;
-    if (_scriptLoads[absoluteSrc]) return _scriptLoads[absoluteSrc];
-    const alreadyLoaded = Array.from(document.scripts).some(
-        script => script.src && new URL(script.src, document.baseURI).href === absoluteSrc
-    );
-    if (alreadyLoaded) {
-        _scriptLoads[absoluteSrc] = Promise.resolve();
-        return _scriptLoads[absoluteSrc];
-    }
-    _scriptLoads[absoluteSrc] = new Promise((resolve, reject) => {
-        const script = document.createElement('script');
-        script.src = src;
-        script.defer = true;
-        script.onload = () => resolve();
-        script.onerror = () => reject(new Error(`Failed to load ${src}`));
-        document.head.appendChild(script);
-    });
-    return _scriptLoads[absoluteSrc];
-}
+// Shared loader (defined in js/html-utils.js); keep local name for readability.
+const loadScriptOnce = window.HtmlUtils?.loadScriptOnce || window.loadScriptOnce || ((src) => new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = src;
+    script.defer = true;
+    script.onload = () => resolve();
+    script.onerror = () => reject(new Error(`Failed to load ${src}`));
+    document.head.appendChild(script);
+}));
 
 function setupLazySectionLoad(sectionId, loader) {
     const section = document.getElementById(sectionId);

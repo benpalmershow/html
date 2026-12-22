@@ -4,7 +4,8 @@
     "generate:rss": "node scripts/generate-rss.js",
     "generate:content": "node scripts/build-article-index.js && node scripts/build-journal-search-index.js && node scripts/generate-rss.js",
     "watch:content": "node scripts/watch-content.js",
-    "validate": "node scripts/validate-site.js",
+    "check:js": "bash -lc 'set -euo pipefail; shopt -s nullglob; for f in js/*.js scripts/*.js scripts/*.cjs; do node --check \"$f\"; done'",
+    "validate": "node scripts/validate-site.js && npm run check:js",
     "validate:journal": "python3 scripts/validate_journal.py",
     "validate:watch": "node scripts/validate-site.js --watch",
     "add-movie": "node scripts/add-movie.js",
@@ -12,6 +13,7 @@
     "add-podcast": "node scripts/add-podcast.js",
     "publish": "node scripts/publish.js",
     "fred-fetch": "python3 scripts/fetch_fred.py",
+    "test": "python3 -m pytest tests/",
     "test:deep-links": "node scripts/check-deep-links.cjs"
   }
 }

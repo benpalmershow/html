@@ -10555,7 +10555,7 @@ games:
   polymarket_slug: nfl-ne-kc-2026-12-22
   NE_win_odds: 100.0¢
   KC_win_odds: 0.0¢
-  lastUpdated: '2026-12-22T10:31:42.884358Z'
+  lastUpdated: '2026-12-22T11:27:43.436332Z'
   odds_history:
   - timestamp: '2026-12-11T19:28:01.478959Z'
     NE_win_odds: 20.5¢
@@ -10801,6 +10801,9 @@ games:
     NE_win_odds: 16.0¢
     KC_win_odds: 84.0¢
   - timestamp: '2026-12-22T10:31:42.884358Z'
+    NE_win_odds: 100.0¢
+    KC_win_odds: 0.0¢
+  - timestamp: '2026-12-22T11:27:43.436332Z'
     NE_win_odds: 100.0¢
     KC_win_odds: 0.0¢
 - id: no-tb-2026-12-20
@@ -11330,7 +11333,7 @@ games:
   home_color: '#E04000'
   BUF_win_odds: 61.5¢
   DEN_win_odds: 38.5¢
-  lastUpdated: '2026-12-22T10:31:37.449885Z'
+  lastUpdated: '2026-12-22T11:29:39.148717Z'
   odds_history:
   - timestamp: '2026-12-11T19:34:01.668391Z'
     BUF_win_odds: 54.0¢
@@ -11339,6 +11342,9 @@ games:
     BUF_win_odds: 61.5¢
     DEN_win_odds: 38.5¢
   - timestamp: '2026-12-22T10:31:37.449885Z'
+    BUF_win_odds: 61.5¢
+    DEN_win_odds: 38.5¢
+  - timestamp: '2026-12-22T11:29:39.148717Z'
     BUF_win_odds: 61.5¢
     DEN_win_odds: 38.5¢
 - id: gb-chi-2026-12-25
@@ -11359,7 +11365,7 @@ games:
   home_color: '#2144A3'
   GB_win_odds: 35.5¢
   CHI_win_odds: 64.5¢
-  lastUpdated: '2026-12-22T10:29:40.273532Z'
+  lastUpdated: '2026-12-22T11:25:35.108639Z'
   odds_history:
   - timestamp: '2026-12-11T19:34:01.668391Z'
     GB_win_odds: 37.0¢
@@ -11368,6 +11374,9 @@ games:
     GB_win_odds: 34.5¢
     CHI_win_odds: 65.5¢
   - timestamp: '2026-12-22T10:29:40.273532Z'
+    GB_win_odds: 35.5¢
+    CHI_win_odds: 64.5¢
+  - timestamp: '2026-12-22T11:25:35.108639Z'
     GB_win_odds: 35.5¢
     CHI_win_odds: 64.5¢
 - id: hou-phi-2026-12-25
@@ -11388,7 +11397,7 @@ games:
   home_color: '#008282'
   HOU_win_odds: 74.5¢
   PHI_win_odds: 25.5¢
-  lastUpdated: '2026-12-22T10:33:15.560674Z'
+  lastUpdated: '2026-12-22T11:29:39.148717Z'
   odds_history:
   - timestamp: '2026-12-11T19:34:01.668391Z'
     HOU_win_odds: 59.0¢
@@ -11397,6 +11406,9 @@ games:
     HOU_win_odds: 74.5¢
     PHI_win_odds: 25.5¢
   - timestamp: '2026-12-22T10:33:15.560674Z'
+    HOU_win_odds: 74.5¢
+    PHI_win_odds: 25.5¢
+  - timestamp: '2026-12-22T11:29:39.148717Z'
     HOU_win_odds: 74.5¢
     PHI_win_odds: 25.5¢
 - id: la-sea-2026-12-26
@@ -11417,7 +11429,7 @@ games:
   home_color: '#69be28'
   LAR_win_odds: 34.5¢
   SEA_win_odds: 65.5¢
-  lastUpdated: '2026-12-22T10:29:40.273532Z'
+  lastUpdated: '2026-12-22T11:29:39.148717Z'
   odds_history:
   - timestamp: '2026-12-11T19:34:01.668391Z'
     LAR_win_odds: 44.5¢
@@ -11426,6 +11438,9 @@ games:
     LAR_win_odds: 35.5¢
     SEA_win_odds: 64.5¢
   - timestamp: '2026-12-22T10:29:40.273532Z'
+    LAR_win_odds: 34.5¢
+    SEA_win_odds: 65.5¢
+  - timestamp: '2026-12-22T11:29:39.148717Z'
     LAR_win_odds: 34.5¢
     SEA_win_odds: 65.5¢
 - id: ari-no-2026-12-27
@@ -11446,12 +11461,15 @@ games:
   home_color: '#C0A080'
   ARI_win_odds: 28.5¢
   NO_win_odds: 71.5¢
-  lastUpdated: '2026-12-22T10:31:37.449885Z'
+  lastUpdated: '2026-12-22T11:31:44.899271Z'
   odds_history:
   - timestamp: '2026-12-22T04:06:46.811129Z'
     ARI_win_odds: 29.5¢
     NO_win_odds: 70.5¢
   - timestamp: '2026-12-22T10:31:37.449885Z'
+    ARI_win_odds: 28.5¢
+    NO_win_odds: 71.5¢
+  - timestamp: '2026-12-22T11:31:44.899271Z'
     ARI_win_odds: 28.5¢
     NO_win_odds: 71.5¢
 - id: car-pit-2026-12-27
@@ -11472,12 +11490,15 @@ games:
   home_color: '#E0A000'
   CAR_win_odds: 60.5¢
   PIT_win_odds: 39.5¢
-  lastUpdated: '2026-12-22T10:31:37.449885Z'
+  lastUpdated: '2026-12-22T11:29:39.148717Z'
   odds_history:
   - timestamp: '2026-12-22T04:06:46.811129Z'
     CAR_win_odds: 60.5¢
     PIT_win_odds: 39.5¢
   - timestamp: '2026-12-22T10:31:37.449885Z'
+    CAR_win_odds: 60.5¢
+    PIT_win_odds: 39.5¢
+  - timestamp: '2026-12-22T11:29:39.148717Z'
     CAR_win_odds: 60.5¢
     PIT_win_odds: 39.5¢
 - id: cin-ind-2026-12-27
@@ -11498,12 +11519,15 @@ games:
   home_color: '#0044AA'
   CIN_win_odds: 75.5¢
   IND_win_odds: 24.5¢
-  lastUpdated: '2026-12-22T10:33:38.818234Z'
+  lastUpdated: '2026-12-22T11:27:37.973386Z'
   odds_history:
   - timestamp: '2026-12-22T04:06:46.811129Z'
     CIN_win_odds: 75.5¢
     IND_win_odds: 24.5¢
   - timestamp: '2026-12-22T10:33:38.818234Z'
+    CIN_win_odds: 75.5¢
+    IND_win_odds: 24.5¢
+  - timestamp: '2026-12-22T11:27:37.973386Z'
     CIN_win_odds: 75.5¢
     IND_win_odds: 24.5¢
 - id: cle-bal-2026-12-27
@@ -11524,12 +11548,15 @@ games:
   home_color: '#4040A0'
   CLE_win_odds: 42.5¢
   BAL_win_odds: 57.5¢
-  lastUpdated: '2026-12-22T10:31:37.449885Z'
+  lastUpdated: '2026-12-22T11:29:39.148717Z'
   odds_history:
   - timestamp: '2026-12-22T04:06:46.811129Z'
     CLE_win_odds: 42.5¢
     BAL_win_odds: 57.5¢
   - timestamp: '2026-12-22T10:31:37.449885Z'
+    CLE_win_odds: 42.5¢
+    BAL_win_odds: 57.5¢
+  - timestamp: '2026-12-22T11:29:39.148717Z'
     CLE_win_odds: 42.5¢
     BAL_win_odds: 57.5¢
 - id: jax-dal-2026-12-28
@@ -11550,12 +11577,15 @@ games:
   home_color: '#004A93'
   JAX_win_odds: 65.5¢
   DAL_win_odds: 34.5¢
-  lastUpdated: '2026-12-22T10:33:38.818234Z'
+  lastUpdated: '2026-12-22T11:27:37.973386Z'
   odds_history:
   - timestamp: '2026-12-22T04:10:49.120507Z'
     JAX_win_odds: 65.0¢
     DAL_win_odds: 35.0¢
   - timestamp: '2026-12-22T10:33:38.818234Z'
+    JAX_win_odds: 65.5¢
+    DAL_win_odds: 34.5¢
+  - timestamp: '2026-12-22T11:27:37.973386Z'
     JAX_win_odds: 65.5¢
     DAL_win_odds: 34.5¢
 - id: lac-mia-2026-12-27
@@ -11576,12 +11606,15 @@ games:
   home_color: '#008080'
   LAC_win_odds: 66.5¢
   MIA_win_odds: 33.5¢
-  lastUpdated: '2026-12-22T10:31:37.449885Z'
+  lastUpdated: '2026-12-22T11:31:44.899271Z'
   odds_history:
   - timestamp: '2026-12-22T04:06:46.811129Z'
     LAC_win_odds: 66.5¢
     MIA_win_odds: 33.5¢
   - timestamp: '2026-12-22T10:31:37.449885Z'
+    LAC_win_odds: 66.5¢
+    MIA_win_odds: 33.5¢
+  - timestamp: '2026-12-22T11:31:44.899271Z'
     LAC_win_odds: 66.5¢
     MIA_win_odds: 33.5¢
 - id: ne-nyj-2026-12-27
@@ -11602,12 +11635,15 @@ games:
   home_color: '#008257'
   NE_win_odds: 48.5¢
   NYJ_win_odds: 51.5¢
-  lastUpdated: '2026-12-22T10:33:38.818234Z'
+  lastUpdated: '2026-12-22T11:27:37.973386Z'
   odds_history:
   - timestamp: '2026-12-22T04:06:46.811129Z'
     NE_win_odds: 41.5¢
     NYJ_win_odds: 58.5¢
   - timestamp: '2026-12-22T10:33:38.818234Z'
+    NE_win_odds: 48.5¢
+    NYJ_win_odds: 51.5¢
+  - timestamp: '2026-12-22T11:27:37.973386Z'
     NE_win_odds: 48.5¢
     NYJ_win_odds: 51.5¢
 - id: nyg-det-2026-12-29
@@ -11628,12 +11664,15 @@ games:
   home_color: '#0080C0'
   NYG_win_odds: 28.5¢
   DET_win_odds: 71.5¢
-  lastUpdated: '2026-12-22T10:33:15.359812Z'
+  lastUpdated: '2026-12-22T11:29:39.148717Z'
   odds_history:
   - timestamp: '2026-12-22T04:10:49.120507Z'
     NYG_win_odds: 28.5¢
     DET_win_odds: 71.5¢
   - timestamp: '2026-12-22T10:33:15.359812Z'
+    NYG_win_odds: 28.5¢
+    DET_win_odds: 71.5¢
+  - timestamp: '2026-12-22T11:29:39.148717Z'
     NYG_win_odds: 28.5¢
     DET_win_odds: 71.5¢
 - id: sf-kc-2026-12-27
@@ -11654,12 +11693,15 @@ games:
   home_color: '#C00000'
   SF_win_odds: 62.5¢
   KC_win_odds: 37.5¢
-  lastUpdated: '2026-12-22T10:31:37.449885Z'
+  lastUpdated: '2026-12-22T11:29:39.148717Z'
   odds_history:
   - timestamp: '2026-12-22T04:06:46.811129Z'
     SF_win_odds: 61.5¢
     KC_win_odds: 38.5¢
   - timestamp: '2026-12-22T10:31:37.449885Z'
+    SF_win_odds: 62.5¢
+    KC_win_odds: 37.5¢
+  - timestamp: '2026-12-22T11:29:39.148717Z'
     SF_win_odds: 62.5¢
     KC_win_odds: 37.5¢
 - id: tb-atl-2026-12-27
@@ -11680,12 +11722,15 @@ games:
   home_color: '#A00020'
   TB_win_odds: 59.5¢
   ATL_win_odds: 40.5¢
-  lastUpdated: '2026-12-22T10:31:37.449885Z'
+  lastUpdated: '2026-12-22T11:29:39.148717Z'
   odds_history:
   - timestamp: '2026-12-22T04:06:46.811129Z'
     TB_win_odds: 60.0¢
     ATL_win_odds: 40.0¢
   - timestamp: '2026-12-22T10:31:37.449885Z'
+    TB_win_odds: 59.5¢
+    ATL_win_odds: 40.5¢
+  - timestamp: '2026-12-22T11:29:39.148717Z'
     TB_win_odds: 59.5¢
     ATL_win_odds: 40.5¢
 - id: ten-lv-2026-12-27
@@ -11706,12 +11751,15 @@ games:
   home_color: '#989393'
   TEN_win_odds: 41.5¢
   LV_win_odds: 58.5¢
-  lastUpdated: '2026-12-22T10:31:37.449885Z'
+  lastUpdated: '2026-12-22T11:29:39.148717Z'
   odds_history:
   - timestamp: '2026-12-22T04:06:46.811129Z'
     TEN_win_odds: 41.5¢
     LV_win_odds: 58.5¢
   - timestamp: '2026-12-22T10:31:37.449885Z'
+    TEN_win_odds: 41.5¢
+    LV_win_odds: 58.5¢
+  - timestamp: '2026-12-22T11:29:39.148717Z'
     TEN_win_odds: 41.5¢
     LV_win_odds: 58.5¢
 - id: was-min-2026-12-27
@@ -11732,12 +11780,15 @@ games:
   home_color: '#623599'
   WAS_win_odds: 25.0¢
   MIN_win_odds: 75.0¢
-  lastUpdated: '2026-12-22T10:31:37.449885Z'
+  lastUpdated: '2026-12-22T11:31:44.899271Z'
   odds_history:
   - timestamp: '2026-12-22T04:08:44.052314Z'
     WAS_win_odds: 25.5¢
     MIN_win_odds: 74.5¢
   - timestamp: '2026-12-22T10:31:37.449885Z'
+    WAS_win_odds: 25.0¢
+    MIN_win_odds: 75.0¢
+  - timestamp: '2026-12-22T11:31:44.899271Z'
     WAS_win_odds: 25.0¢
     MIN_win_odds: 75.0¢
 - id: bal-cin-2027-01-01

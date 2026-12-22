@@ -5,8 +5,9 @@ Fetch indicators from sources without a dedicated workflow.
 Uses a per-source registry (SOURCE_REGISTRY) keyed by indicator id. Each entry
 declares the source type (polymarket or kalshi), the API identifier (slug or
 ticker), and a mapping from API outcome names to the indicator's JSON field
-names. Fetchers write into json/financials-data.json following the same
-conventions as the other fetch scripts:
+names. Fetchers write into json/financials-data.json or
+json/financials-prediction-markets.json (depending on where the indicator
+lives) following the same conventions as the other fetch scripts:
 
   - probabilities[YYYY-MM-DD] = {outcome_field: "XX\u00a2", ...}
     Binary yes/no markets use the canonical keys "yes"/"no"; other market
@@ -39,6 +40,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 FINANCIALS_PATH = ROOT / "json" / "financials-data.json"
+PREDICTION_MARKETS_PATH = ROOT / "json" / "financials-prediction-markets.json"
 
 # Kalshi public trade API (public, no key required for market quotes).
 KALSHI_API_BASE = "https://www.kalshi.com/trade/api/v2/markets"
@@ -426,12 +428,13 @@ def update_indicator(indicator, outcomes, updated_at, outcome_map, top_level_map
 
 def main(dry_run=False):
     data = load_json(FINANCIALS_PATH)
+    pred_data = load_json(PREDICTION_MARKETS_PATH)
 
-    indices = data.setdefault("indices", [])
     now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
     changes = []
     skipped = []
+    changed_files = set()
 
     for indicator_id, cfg in SOURCE_REGISTRY.items():
         if not cfg.get("implemented"):
@@ -446,6 +449,12 @@ def main(dry_run=False):
         agency = cfg.get("agency")
 
         indicator = find_indicator(data, indicator_id, agency)
+        target_data = data
+        target_path = FINANCIALS_PATH
+        if not indicator:
+            indicator = find_indicator(pred_data, indicator_id, agency)
+            target_data = pred_data
+            target_path = PREDICTION_MARKETS_PATH
         if not indicator:
             print(f"  Indicator '{indicator_id}' (agency={agency}) not found in JSON; skipping")
             continue
@@ -478,6 +487,7 @@ def main(dry_run=False):
                 indicator["lastUpdated"] = f"{release_date}T15:00:00Z"
                 indicator["releaseTimeISO"] = f"{release_date}T15:00:00Z"
                 changes.append(f"{indicator_id}: {year} {month} = {actual}")
+                changed_files.add(target_path)
                 continue
             else:
                 print(f"  Unknown source type '{source}' for {indicator_id}")
@@ -494,6 +504,7 @@ def main(dry_run=False):
         if changed:
             label = ", ".join(f"{k}={v}" for k, v in snapshot.items())
             changes.append(f"{indicator_id}: {label}")
+            changed_files.add(target_path)
 
     if skipped:
         print("\n--- Skipped (not implemented) ---")
@@ -515,10 +526,15 @@ def main(dry_run=False):
         print("\nNo other-indicator data changes; skipping write")
         return
 
-    data["lastUpdated"] = now_iso
-    atomic_write_json(FINANCIALS_PATH, data)
+    if FINANCIALS_PATH in changed_files:
+        data["lastUpdated"] = now_iso
+        atomic_write_json(FINANCIALS_PATH, data)
+        print(f"\nSaved to {FINANCIALS_PATH}")
 
-    print(f"\nSaved to {FINANCIALS_PATH}")
+    if PREDICTION_MARKETS_PATH in changed_files:
+        pred_data["lastUpdated"] = now_iso
+        atomic_write_json(PREDICTION_MARKETS_PATH, pred_data)
+        print(f"Saved to {PREDICTION_MARKETS_PATH}")
 
 
 if __name__ == "__main__":

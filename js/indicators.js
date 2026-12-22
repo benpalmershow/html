@@ -31,13 +31,10 @@ const IndicatorRenderers = (function () {
         const hasTime = dateKey.includes('T');
         // Parse date-only keys as local midnight so the label doesn't shift a day.
         const d = new Date(hasTime ? dateKey : dateKey + 'T00:00:00');
-        // Date-only keys have no recorded time; fall back to the indicator's lastUpdated.
-        const timeSource = hasTime ? d : (indicator.lastUpdated ? new Date(indicator.lastUpdated) : null);
-        const cacheKey = dateKey + '|' + (timeSource ? timeSource.getTime() : '');
+        const cacheKey = dateKey + '|date-only';
         const cached = snapshotLabelCache.get(cacheKey);
         if (cached !== undefined) return cached;
-        const label = d.toLocaleDateString('en-US', { month: 'long', day: 'numeric' }) +
-            (timeSource ? ', ' + timeSource.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) : '');
+        const label = d.toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
         if (snapshotLabelCache.size >= SNAPSHOT_LABEL_CACHE_MAX) snapshotLabelCache.clear();
         snapshotLabelCache.set(cacheKey, label);
         return label;

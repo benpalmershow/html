@@ -102,9 +102,10 @@ jobs:
       # (scripts/validate-site.js, incl. journal tags/index and journal.html
       # local references) is a publish-time gate (scripts/publish.js); a
       # content/journal-tags mismatch must not block financial data updates.
-      - name: Validate financials-data.json
+      - name: Validate financials JSON
         run: |
           python3 -m json.tool json/financials-data.json > /dev/null
+          python3 -m json.tool json/financials-prediction-markets.json > /dev/null
           python3 -m json.tool json/fetch-status.json > /dev/null
 
       - name: Commit changes

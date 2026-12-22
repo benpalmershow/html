@@ -325,7 +325,10 @@
         const az = currentTagSort === 'az';
         btn.setAttribute('aria-pressed', az ? 'true' : 'false');
         btn.textContent = az ? 'A–Z' : 'Freq';
-        const label = az ? 'Sort tags by frequency' : 'Sort tags alphabetically';
+        const visible = az ? 'A–Z' : 'Freq';
+        const action = az ? 'sort tags by frequency' : 'sort tags alphabetically';
+        // Accessible name must contain the visible label text (WCAG 2.5.3).
+        const label = visible + ', ' + action;
         btn.setAttribute('aria-label', label);
         btn.title = label;
     }
@@ -580,13 +583,17 @@
                     pill.setAttribute('aria-pressed', 'false');
                     pill.tabIndex = -1;
                     const entryLabel = pair[1] === 1 ? 'entry' : 'entries';
-                    pill.setAttribute('aria-label', '#' + pair[0] + ' (' + pair[1] + ' ' + entryLabel + ')');
                     const name = document.createElement('span');
                     name.textContent = '#' + pair[0];
                     const count = document.createElement('span');
                     count.className = 'tag-pill-count';
-                    count.setAttribute('aria-hidden', 'true');
                     count.textContent = String(pair[1]);
+                    // Keep visible label ("#tagN") as a substring of the accessible name
+                    // (WCAG 2.5.3 label-in-name) while exposing the unit to AT.
+                    const sr = document.createElement('span');
+                    sr.className = 'sr-only';
+                    sr.textContent = ' ' + entryLabel;
+                    count.appendChild(sr);
                     pill.append(name, count);
                     pillRow.appendChild(pill);
                     tagPillEls.push(pill);

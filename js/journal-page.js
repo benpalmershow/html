@@ -399,7 +399,6 @@ footer.classList.add('has-source');
         if (ago) {
           const agoEl = document.createElement('time');
           agoEl.className = 'entry-time-ago';
-          agoEl.setAttribute('aria-label', ago);
           const exact = formatExactTime(dayDate, entry.time);
           if (exact.label) agoEl.title = exact.label;
           if (exact.iso) agoEl.dateTime = exact.iso;

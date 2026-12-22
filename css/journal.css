@@ -9,7 +9,7 @@
   --target-size: 24px;
   --journal-gap: 14px;
   --journal-accent: var(--accent-primary);
-  --journal-sticky-space: 4.25rem;
+  --journal-sticky-space: 5.5rem;
 }
 
 @media (pointer: coarse) {
@@ -177,12 +177,13 @@ main {
   display: block;
   min-width: 0;
   min-inline-size: 0;
-  min-block-size: 0;
+  min-block-size: 28px;
   white-space: nowrap;
   /* Long titles fade out at the right edge (same treatment as tags) instead
      of ending in an ellipsis. The 20px padding keeps fitting titles clear of
      the fade zone. */
   padding-inline-end: 20px;
+  padding-block: 4px;
   overflow: hidden;
   text-overflow: clip;
   -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 20px), transparent);
@@ -1028,7 +1029,7 @@ html {
 
 @media (max-width: 640px) {
   :root {
-    --journal-sticky-space: 3.75rem;
+    --journal-sticky-space: 5.25rem;
   }
 }
 

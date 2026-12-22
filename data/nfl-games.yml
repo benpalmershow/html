@@ -9275,7 +9275,7 @@ games:
   polymarket_slug: nfl-dal-la-2026-12-20
   DAL_win_odds: 0.0¢
   LAR_win_odds: 100.0¢
-  lastUpdated: '2026-12-22T00:24:53.522268Z'
+  lastUpdated: '2026-12-22T00:40:52.428075Z'
   odds_history:
   - timestamp: '2026-12-11T19:28:01.478959Z'
     DAL_win_odds: 27.0¢
@@ -9511,6 +9511,9 @@ games:
   - timestamp: '2026-12-22T00:24:53.522268Z'
     DAL_win_odds: 0.0¢
     LAR_win_odds: 100.0¢
+  - timestamp: '2026-12-22T00:40:52.428075Z'
+    DAL_win_odds: 0.0¢
+    LAR_win_odds: 100.0¢
 - id: den-lv-2026-12-20
   week: 15
   away: DEN
@@ -9525,7 +9528,7 @@ games:
   polymarket_slug: nfl-den-lv-2026-12-20
   DEN_win_odds: 100.0¢
   LV_win_odds: 0.0¢
-  lastUpdated: '2026-12-22T00:24:53.522268Z'
+  lastUpdated: '2026-12-22T00:48:54.809128Z'
   odds_history:
   - timestamp: '2026-12-11T19:28:01.478959Z'
     DEN_win_odds: 64.5¢
@@ -9767,6 +9770,9 @@ games:
   - timestamp: '2026-12-22T00:24:53.522268Z'
     DEN_win_odds: 100.0¢
     LV_win_odds: 0.0¢
+  - timestamp: '2026-12-22T00:48:54.809128Z'
+    DEN_win_odds: 100.0¢
+    LV_win_odds: 0.0¢
 - id: det-min-2026-12-21
   week: 15
   away: DET
@@ -9781,7 +9787,7 @@ games:
   polymarket_slug: nfl-det-min-2026-12-21
   DET_win_odds: 100.0¢
   MIN_win_odds: 0.0¢
-  lastUpdated: '2026-12-22T00:24:53.522268Z'
+  lastUpdated: '2026-12-22T04:06:52.201979Z'
   odds_history:
   - timestamp: '2026-12-11T19:26:00.640917Z'
     DET_win_odds: 45.5¢
@@ -10021,6 +10027,9 @@ games:
     DET_win_odds: 100.0¢
     MIN_win_odds: 0.0¢
   - timestamp: '2026-12-22T00:24:53.522268Z'
+    DET_win_odds: 100.0¢
+    MIN_win_odds: 0.0¢
+  - timestamp: '2026-12-22T04:06:52.201979Z'
     DET_win_odds: 100.0¢
     MIN_win_odds: 0.0¢
 - id: ind-ten-2026-12-20
@@ -10541,9 +10550,9 @@ games:
   game_time_iso: '2026-12-22T01:15:00Z'
   url: https://polymarket.com/sports/nfl/nfl-ne-kc-2026-12-22
   polymarket_slug: nfl-ne-kc-2026-12-22
-  NE_win_odds: 16.5¢
-  KC_win_odds: 83.5¢
-  lastUpdated: '2026-12-22T00:24:49.282044Z'
+  NE_win_odds: 16.0¢
+  KC_win_odds: 84.0¢
+  lastUpdated: '2026-12-22T04:08:59.219236Z'
   odds_history:
   - timestamp: '2026-12-11T19:28:01.478959Z'
     NE_win_odds: 20.5¢
@@ -10785,6 +10794,9 @@ games:
   - timestamp: '2026-12-22T00:24:49.282044Z'
     NE_win_odds: 16.5¢
     KC_win_odds: 83.5¢
+  - timestamp: '2026-12-22T04:08:59.219236Z'
+    NE_win_odds: 16.0¢
+    KC_win_odds: 84.0¢
 - id: no-tb-2026-12-20
   week: 15
   away: 'NO'
@@ -11049,7 +11061,7 @@ games:
   polymarket_slug: nfl-nyj-ari-2026-12-20
   NYJ_win_odds: 100.0¢
   ARI_win_odds: 0.0¢
-  lastUpdated: '2026-12-22T00:20:51.786603Z'
+  lastUpdated: '2026-12-22T00:34:47.385282Z'
   odds_history:
   - timestamp: '2026-12-11T19:28:01.478959Z'
     NYJ_win_odds: 60.5¢
@@ -11291,6 +11303,9 @@ games:
   - timestamp: '2026-12-22T00:20:51.786603Z'
     NYJ_win_odds: 100.0¢
     ARI_win_odds: 0.0¢
+  - timestamp: '2026-12-22T00:34:47.385282Z'
+    NYJ_win_odds: 100.0¢
+    ARI_win_odds: 0.0¢
 - id: buf-den-2026-12-25
   week: 16
   away: BUF
@@ -11307,13 +11322,16 @@ games:
   away_color: '#0040C0'
   home_record: 9-3
   home_color: '#E04000'
-  BUF_win_odds: 54.0¢
-  DEN_win_odds: 46.0¢
-  lastUpdated: '2026-12-11T19:34:01.668391Z'
+  BUF_win_odds: 61.5¢
+  DEN_win_odds: 38.5¢
+  lastUpdated: '2026-12-22T04:06:46.811129Z'
   odds_history:
   - timestamp: '2026-12-11T19:34:01.668391Z'
     BUF_win_odds: 54.0¢
     DEN_win_odds: 46.0¢
+  - timestamp: '2026-12-22T04:06:46.811129Z'
+    BUF_win_odds: 61.5¢
+    DEN_win_odds: 38.5¢
 - id: gb-chi-2026-12-25
   week: 16
   away: GB
@@ -11330,13 +11348,16 @@ games:
   away_color: '#206040'
   home_record: 10-2
   home_color: '#2144A3'
-  GB_win_odds: 37.0¢
-  CHI_win_odds: 63.0¢
-  lastUpdated: '2026-12-11T19:34:01.668391Z'
+  GB_win_odds: 34.5¢
+  CHI_win_odds: 65.5¢
+  lastUpdated: '2026-12-22T04:08:44.052314Z'
   odds_history:
   - timestamp: '2026-12-11T19:34:01.668391Z'
     GB_win_odds: 37.0¢
     CHI_win_odds: 63.0¢
+  - timestamp: '2026-12-22T04:08:44.052314Z'
+    GB_win_odds: 34.5¢
+    CHI_win_odds: 65.5¢
 - id: hou-phi-2026-12-25
   week: 16
   away: HOU
@@ -11353,13 +11374,16 @@ games:
   away_color: '#2144A2'
   home_record: 4-8
   home_color: '#008282'
-  HOU_win_odds: 59.0¢
-  PHI_win_odds: 41.0¢
-  lastUpdated: '2026-12-11T19:34:01.668391Z'
+  HOU_win_odds: 74.5¢
+  PHI_win_odds: 25.5¢
+  lastUpdated: '2026-12-22T04:08:44.052314Z'
   odds_history:
   - timestamp: '2026-12-11T19:34:01.668391Z'
     HOU_win_odds: 59.0¢
     PHI_win_odds: 41.0¢
+  - timestamp: '2026-12-22T04:08:44.052314Z'
+    HOU_win_odds: 74.5¢
+    PHI_win_odds: 25.5¢
 - id: la-sea-2026-12-26
   week: 16
   away: LAR
@@ -11376,13 +11400,16 @@ games:
   away_color: '#0060A0'
   home_record: 7-5
   home_color: '#69be28'
-  LAR_win_odds: 44.5¢
-  SEA_win_odds: 55.5¢
-  lastUpdated: '2026-12-11T19:34:01.668391Z'
+  LAR_win_odds: 35.5¢
+  SEA_win_odds: 64.5¢
+  lastUpdated: '2026-12-22T04:10:49.120507Z'
   odds_history:
   - timestamp: '2026-12-11T19:34:01.668391Z'
     LAR_win_odds: 44.5¢
     SEA_win_odds: 55.5¢
+  - timestamp: '2026-12-22T04:10:49.120507Z'
+    LAR_win_odds: 35.5¢
+    SEA_win_odds: 64.5¢
 - id: ari-no-2026-12-27
   week: 16
   away: ARI
@@ -11399,6 +11426,13 @@ games:
   away_color: '#A02040'
   home_record: 3-10
   home_color: '#C0A080'
+  ARI_win_odds: 29.5¢
+  NO_win_odds: 70.5¢
+  lastUpdated: '2026-12-22T04:06:46.811129Z'
+  odds_history:
+  - timestamp: '2026-12-22T04:06:46.811129Z'
+    ARI_win_odds: 29.5¢
+    NO_win_odds: 70.5¢
 - id: car-pit-2026-12-27
   week: 16
   away: CAR
@@ -11415,6 +11449,13 @@ games:
   away_color: '#0080C0'
   home_record: 8-5
   home_color: '#E0A000'
+  CAR_win_odds: 60.5¢
+  PIT_win_odds: 39.5¢
+  lastUpdated: '2026-12-22T04:06:46.811129Z'
+  odds_history:
+  - timestamp: '2026-12-22T04:06:46.811129Z'
+    CAR_win_odds: 60.5¢
+    PIT_win_odds: 39.5¢
 - id: cin-ind-2026-12-27
   week: 16
   away: CIN
@@ -11431,6 +11472,13 @@ games:
   away_color: '#E04000'
   home_record: 4-9
   home_color: '#0044AA'
+  CIN_win_odds: 75.5¢
+  IND_win_odds: 24.5¢
+  lastUpdated: '2026-12-22T04:06:46.811129Z'
+  odds_history:
+  - timestamp: '2026-12-22T04:06:46.811129Z'
+    CIN_win_odds: 75.5¢
+    IND_win_odds: 24.5¢
 - id: cle-bal-2026-12-27
   week: 16
   away: CLE
@@ -11447,6 +11495,13 @@ games:
   away_color: '#E02000'
   home_record: 4-9
   home_color: '#4040A0'
+  CLE_win_odds: 42.5¢
+  BAL_win_odds: 57.5¢
+  lastUpdated: '2026-12-22T04:06:46.811129Z'
+  odds_history:
+  - timestamp: '2026-12-22T04:06:46.811129Z'
+    CLE_win_odds: 42.5¢
+    BAL_win_odds: 57.5¢
 - id: jax-dal-2026-12-28
   week: 16
   away: JAX
@@ -11463,6 +11518,13 @@ games:
   away_color: '#00A0C0'
   home_record: 5-8
   home_color: '#004A93'
+  JAX_win_odds: 65.0¢
+  DAL_win_odds: 35.0¢
+  lastUpdated: '2026-12-22T04:10:49.120507Z'
+  odds_history:
+  - timestamp: '2026-12-22T04:10:49.120507Z'
+    JAX_win_odds: 65.0¢
+    DAL_win_odds: 35.0¢
 - id: lac-mia-2026-12-27
   week: 16
   away: LAC
@@ -11479,6 +11541,13 @@ games:
   away_color: '#0060C0'
   home_record: 1-12
   home_color: '#008080'
+  LAC_win_odds: 66.5¢
+  MIA_win_odds: 33.5¢
+  lastUpdated: '2026-12-22T04:06:46.811129Z'
+  odds_history:
+  - timestamp: '2026-12-22T04:06:46.811129Z'
+    LAC_win_odds: 66.5¢
+    MIA_win_odds: 33.5¢
 - id: ne-nyj-2026-12-27
   week: 16
   away: NE
@@ -11495,6 +11564,13 @@ games:
   away_color: '#1A4B98'
   home_record: 4-9
   home_color: '#008257'
+  NE_win_odds: 41.5¢
+  NYJ_win_odds: 58.5¢
+  lastUpdated: '2026-12-22T04:06:46.811129Z'
+  odds_history:
+  - timestamp: '2026-12-22T04:06:46.811129Z'
+    NE_win_odds: 41.5¢
+    NYJ_win_odds: 58.5¢
 - id: nyg-det-2026-12-29
   week: 16
   away: NYG
@@ -11511,6 +11587,13 @@ games:
   away_color: '#2244AC'
   home_record: 10-3
   home_color: '#0080C0'
+  NYG_win_odds: 28.5¢
+  DET_win_odds: 71.5¢
+  lastUpdated: '2026-12-22T04:10:49.120507Z'
+  odds_history:
+  - timestamp: '2026-12-22T04:10:49.120507Z'
+    NYG_win_odds: 28.5¢
+    DET_win_odds: 71.5¢
 - id: sf-kc-2026-12-27
   week: 16
   away: SF
@@ -11527,6 +11610,13 @@ games:
   away_color: '#C00000'
   home_record: 9-4
   home_color: '#C00000'
+  SF_win_odds: 61.5¢
+  KC_win_odds: 38.5¢
+  lastUpdated: '2026-12-22T04:06:46.811129Z'
+  odds_history:
+  - timestamp: '2026-12-22T04:06:46.811129Z'
+    SF_win_odds: 61.5¢
+    KC_win_odds: 38.5¢
 - id: tb-atl-2026-12-27
   week: 16
   away: TB
@@ -11543,6 +11633,13 @@ games:
   away_color: '#C02020'
   home_record: 3-10
   home_color: '#A00020'
+  TB_win_odds: 60.0¢
+  ATL_win_odds: 40.0¢
+  lastUpdated: '2026-12-22T04:06:46.811129Z'
+  odds_history:
+  - timestamp: '2026-12-22T04:06:46.811129Z'
+    TB_win_odds: 60.0¢
+    ATL_win_odds: 40.0¢
 - id: ten-lv-2026-12-27
   week: 16
   away: TEN
@@ -11559,6 +11656,13 @@ games:
   away_color: '#244890'
   home_record: 5-8
   home_color: '#989393'
+  TEN_win_odds: 41.5¢
+  LV_win_odds: 58.5¢
+  lastUpdated: '2026-12-22T04:06:46.811129Z'
+  odds_history:
+  - timestamp: '2026-12-22T04:06:46.811129Z'
+    TEN_win_odds: 41.5¢
+    LV_win_odds: 58.5¢
 - id: was-min-2026-12-27
   week: 16
   away: WAS
@@ -11575,3 +11679,266 @@ games:
   away_color: '#9C0000'
   home_record: 10-3
   home_color: '#623599'
+  WAS_win_odds: 25.5¢
+  MIN_win_odds: 74.5¢
+  lastUpdated: '2026-12-22T04:08:44.052314Z'
+  odds_history:
+  - timestamp: '2026-12-22T04:08:44.052314Z'
+    WAS_win_odds: 25.5¢
+    MIN_win_odds: 74.5¢
+- id: bal-cin-2027-01-01
+  week: 17
+  away: BAL
+  home: CIN
+  away_full: Baltimore Ravens
+  home_full: Cincinnati Bengals
+  away_pm_name: BAL
+  home_pm_name: CIN
+  game_time: Dec 31, 2026 8:15 PM ET
+  game_time_iso: '2027-01-01T01:15:00Z'
+  url: https://polymarket.com/sports/nfl/nfl-bal-cin-2027-01-01
+  polymarket_slug: nfl-bal-cin-2027-01-01
+  away_record: 4-9-1
+  away_color: '#4040A0'
+  home_record: 9-5
+  home_color: '#E04000'
+- id: buf-mia-2027-01-03
+  week: 17
+  away: BUF
+  home: MIA
+  away_full: Buffalo Bills
+  home_full: Miami Dolphins
+  away_pm_name: BUF
+  home_pm_name: MIA
+  game_time: Jan 03, 2027 1:00 PM ET
+  game_time_iso: '2027-01-03T18:00:00Z'
+  url: https://polymarket.com/sports/nfl/nfl-buf-mia-2027-01-03
+  polymarket_slug: nfl-buf-mia-2027-01-03
+  away_record: 12-2
+  away_color: '#0040C0'
+  home_record: 1-13
+  home_color: '#008080'
+- id: den-ne-2027-01-03
+  week: 17
+  away: DEN
+  home: NE
+  away_full: Denver Broncos
+  home_full: New England Patriots
+  away_pm_name: DEN
+  home_pm_name: NE
+  game_time: Jan 03, 2027 12:00 AM ET
+  game_time_iso: '2027-01-03T05:00:00Z'
+  url: https://polymarket.com/sports/nfl/nfl-den-ne-2027-01-03
+  polymarket_slug: nfl-den-ne-2027-01-03
+  away_record: 11-3
+  away_color: '#E04000'
+  home_record: 7-6
+  home_color: '#1A4B98'
+- id: det-chi-2027-01-03
+  week: 17
+  away: DET
+  home: CHI
+  away_full: Detroit Lions
+  home_full: Chicago Bears
+  away_pm_name: DET
+  home_pm_name: CHI
+  game_time: Jan 03, 2027 4:25 PM ET
+  game_time_iso: '2027-01-03T21:25:00Z'
+  url: https://polymarket.com/sports/nfl/nfl-det-chi-2027-01-03
+  polymarket_slug: nfl-det-chi-2027-01-03
+  away_record: 11-3
+  away_color: '#0080C0'
+  home_record: 11-3
+  home_color: '#2144A3'
+- id: hou-gb-2027-01-05
+  week: 17
+  away: HOU
+  home: GB
+  away_full: Houston Texans
+  home_full: Green Bay Packers
+  away_pm_name: HOU
+  home_pm_name: GB
+  game_time: Jan 04, 2027 8:15 PM ET
+  game_time_iso: '2027-01-05T01:15:00Z'
+  url: https://polymarket.com/sports/nfl/nfl-hou-gb-2027-01-05
+  polymarket_slug: nfl-hou-gb-2027-01-05
+  away_record: 5-9
+  away_color: '#2144A2'
+  home_record: 8-6
+  home_color: '#206040'
+- id: ind-cle-2027-01-03
+  week: 17
+  away: IND
+  home: CLE
+  away_full: Indianapolis Colts
+  home_full: Cleveland Browns
+  away_pm_name: IND
+  home_pm_name: CLE
+  game_time: Jan 03, 2027 1:00 PM ET
+  game_time_iso: '2027-01-03T18:00:00Z'
+  url: https://polymarket.com/sports/nfl/nfl-ind-cle-2027-01-03
+  polymarket_slug: nfl-ind-cle-2027-01-03
+  away_record: 4-10
+  away_color: '#0044AA'
+  home_record: 8-6
+  home_color: '#E02000'
+- id: kc-lac-2027-01-03
+  week: 17
+  away: KC
+  home: LAC
+  away_full: Kansas City Chiefs
+  home_full: Los Angeles Chargers
+  away_pm_name: KC
+  home_pm_name: LAC
+  game_time: Jan 03, 2027 12:00 AM ET
+  game_time_iso: '2027-01-03T05:00:00Z'
+  url: https://polymarket.com/sports/nfl/nfl-kc-lac-2027-01-03
+  polymarket_slug: nfl-kc-lac-2027-01-03
+  away_record: 9-4
+  away_color: '#C00000'
+  home_record: 2-12
+  home_color: '#0060C0'
+- id: la-tb-2027-01-03
+  week: 17
+  away: LAR
+  home: TB
+  away_full: Los Angeles Rams
+  home_full: Tampa Bay Buccaneers
+  away_pm_name: LAR
+  home_pm_name: TB
+  game_time: Jan 03, 2027 12:00 AM ET
+  game_time_iso: '2027-01-03T05:00:00Z'
+  url: https://polymarket.com/sports/nfl/nfl-la-tb-2027-01-03
+  polymarket_slug: nfl-la-tb-2027-01-03
+  away_record: 8-6
+  away_color: '#0060A0'
+  home_record: 5-9
+  home_color: '#C02020'
+- id: lv-ari-2027-01-03
+  week: 17
+  away: LV
+  home: ARI
+  away_full: Las Vegas Raiders
+  home_full: Arizona Cardinals
+  away_pm_name: LV
+  home_pm_name: ARI
+  game_time: Jan 03, 2027 4:05 PM ET
+  game_time_iso: '2027-01-03T21:05:00Z'
+  url: https://polymarket.com/sports/nfl/nfl-lv-ari-2027-01-03
+  polymarket_slug: nfl-lv-ari-2027-01-03
+  away_record: 5-9
+  away_color: '#989393'
+  home_record: 4-10
+  home_color: '#A02040'
+- id: min-nyj-2027-01-03
+  week: 17
+  away: MIN
+  home: NYJ
+  away_full: Minnesota Vikings
+  home_full: New York Jets
+  away_pm_name: MIN
+  home_pm_name: NYJ
+  game_time: Jan 03, 2027 1:00 PM ET
+  game_time_iso: '2027-01-03T18:00:00Z'
+  url: https://polymarket.com/sports/nfl/nfl-min-nyj-2027-01-03
+  polymarket_slug: nfl-min-nyj-2027-01-03
+  away_record: 10-4
+  away_color: '#623599'
+  home_record: 5-9
+  home_color: '#008257'
+- id: no-atl-2027-01-03
+  week: 17
+  away: 'NO'
+  home: ATL
+  away_full: New Orleans Saints
+  home_full: Atlanta Falcons
+  away_pm_name: 'NO'
+  home_pm_name: ATL
+  game_time: Jan 03, 2027 1:00 PM ET
+  game_time_iso: '2027-01-03T18:00:00Z'
+  url: https://polymarket.com/sports/nfl/nfl-no-atl-2027-01-03
+  polymarket_slug: nfl-no-atl-2027-01-03
+  away_record: 4-10
+  away_color: '#C0A080'
+  home_record: 4-10
+  home_color: '#A00020'
+- id: nyg-dal-2027-01-03
+  week: 17
+  away: NYG
+  home: DAL
+  away_full: New York Giants
+  home_full: Dallas Cowboys
+  away_pm_name: NYG
+  home_pm_name: DAL
+  game_time: Jan 03, 2027 1:00 PM ET
+  game_time_iso: '2027-01-03T18:00:00Z'
+  url: https://polymarket.com/sports/nfl/nfl-nyg-dal-2027-01-03
+  polymarket_slug: nfl-nyg-dal-2027-01-03
+  away_record: 8-5-1
+  away_color: '#2244AC'
+  home_record: 5-9
+  home_color: '#004A93'
+- id: phi-sf-2027-01-04
+  week: 17
+  away: PHI
+  home: SF
+  away_full: Philadelphia Eagles
+  home_full: San Francisco 49ers
+  away_pm_name: PHI
+  home_pm_name: SF
+  game_time: Jan 03, 2027 8:20 PM ET
+  game_time_iso: '2027-01-04T01:20:00Z'
+  url: https://polymarket.com/sports/nfl/nfl-phi-sf-2027-01-04
+  polymarket_slug: nfl-phi-sf-2027-01-04
+  away_record: 4-10
+  away_color: '#008282'
+  home_record: 13-1
+  home_color: '#C00000'
+- id: pit-ten-2027-01-03
+  week: 17
+  away: PIT
+  home: TEN
+  away_full: Pittsburgh Steelers
+  home_full: Tennessee Titans
+  away_pm_name: PIT
+  home_pm_name: TEN
+  game_time: Jan 03, 2027 1:00 PM ET
+  game_time_iso: '2027-01-03T18:00:00Z'
+  url: https://polymarket.com/sports/nfl/nfl-pit-ten-2027-01-03
+  polymarket_slug: nfl-pit-ten-2027-01-03
+  away_record: 8-5-1
+  away_color: '#E0A000'
+  home_record: 3-11
+  home_color: '#244890'
+- id: sea-car-2027-01-03
+  week: 17
+  away: SEA
+  home: CAR
+  away_full: Seattle Seahawks
+  home_full: Carolina Panthers
+  away_pm_name: SEA
+  home_pm_name: CAR
+  game_time: Jan 03, 2027 1:00 PM ET
+  game_time_iso: '2027-01-03T18:00:00Z'
+  url: https://polymarket.com/sports/nfl/nfl-sea-car-2027-01-03
+  polymarket_slug: nfl-sea-car-2027-01-03
+  away_record: 9-5
+  away_color: '#69be28'
+  home_record: 8-6
+  home_color: '#0080C0'
+- id: was-jax-2027-01-03
+  week: 17
+  away: WAS
+  home: JAX
+  away_full: Washington Commanders
+  home_full: Jacksonville Jaguars
+  away_pm_name: WAS
+  home_pm_name: JAX
+  game_time: Jan 03, 2027 12:00 AM ET
+  game_time_iso: '2027-01-03T05:00:00Z'
+  url: https://polymarket.com/sports/nfl/nfl-was-jax-2027-01-03
+  polymarket_slug: nfl-was-jax-2027-01-03
+  away_record: 6-7-1
+  away_color: '#9C0000'
+  home_record: 10-4
+  home_color: '#00A0C0'

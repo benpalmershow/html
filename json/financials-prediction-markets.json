@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-22T11:32:27.199627Z",
+  "lastUpdated": "2026-12-22T23:00:06Z",
   "indices": [
     {
       "id": "fomc-rate-decision-january-2027",
@@ -7,16 +7,16 @@
       "color": "#e74c3c",
       "agency": "Polymarket",
       "name": "FOMC Rate Decision - January",
-      "lastUpdated": "2026-12-15T18:37:41.666903Z",
+      "lastUpdated": "2026-12-22T22:59:34.787379Z",
       "meeting_date": "Jan 26-27, 2027",
       "announcement_time": "2:00 PM ET",
       "announcement_time_iso": "2027-01-27T14:00:00-05:00",
       "url": "https://polymarket.com/event/fed-decision-in-january-20260729233815502",
       "kalshi_url": "https://kalshi.com/markets/kxfeddecision/fed-meeting/kxfeddecision-27jan",
       "polymarket_url": "https://polymarket.com/event/fed-decision-in-january-20260729233815502",
-      "rate_hold_odds": "18¢",
-      "rate_cut_odds": "1¢",
-      "rate_hike_odds": "80¢",
+      "rate_hold_odds": "14¢",
+      "rate_cut_odds": "0¢",
+      "rate_hike_odds": "84¢",
       "change": "",
       "probabilities": {
         "2026-12-10": {
@@ -60,6 +60,13 @@
           "rate_hold_odds": "18¢",
           "rate_hike_odds": "80¢",
           "rate_hike_50_bps_odds": "2¢"
+        },
+        "2026-12-22": {
+          "rate_cut_50_bps_odds": "1¢",
+          "rate_cut_odds": "0¢",
+          "rate_hold_odds": "14¢",
+          "rate_hike_odds": "84¢",
+          "rate_hike_50_bps_odds": "1¢"
         }
       },
       "explanation": "Polymarket prediction on the January 26-27, 2027 FOMC rate decision. Market-implied odds assign 68% to a 25 bps increase, 30% to no change, and ~2% to 25 bps decrease / 50+ bps moves. Current federal funds target range 4.00%-4.25%. Volume: $10.8M.",
@@ -67,7 +74,7 @@
       "releaseTimeZone": "America/New_York",
       "newMonth": true,
       "rate_cut_50_bps_odds": "1¢",
-      "rate_hike_50_bps_odds": "2¢"
+      "rate_hike_50_bps_odds": "1¢"
     },
     {
       "id": "trump-impeachment",

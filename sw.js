@@ -1,60 +1,25 @@
-// Service worker: two cache "boxes".
-// - site-assets-v6: same-origin JS/JSON/markdown (stale-while-revalidate)
+// Service worker: one cache box.
+// - site-assets-v7: same-origin JS/JSON/markdown (stale-while-revalidate)
 //   and HTML pages (network-first, cache only as offline fallback).
-// - media-cache-v5: cover images from a fixed list of external hosts,
-//   cache-first with a 7-day TTL and a size cap.
 // Financial data JSON is never cached here: it changes daily and must
 // never be served stale. CSS/fonts/images from our own origin are also
 // left to normal HTTP caching (they are immutable + versioned already).
-// Bump both cache names whenever the strategy below changes so old
+// Cross-origin cover images are NOT intercepted: the worker's fetch()
+// is blocked by the CSP served on sw.js (connect-src 'self' + Google),
+// and no-cors <img> responses are opaque (status 0), so the old
+// cache-first image path could never populate its cache and answered
+// every such cover with a synthetic 404. The browser HTTP cache
+// handles those hosts fine on its own.
+// Bump the cache name whenever the strategy below changes so old
 // entries are discarded on activate.
-const ASSET_CACHE = 'site-assets-v6';
-const IMAGE_CACHE = 'media-cache-v5';
-const IMAGE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
-const IMAGE_CACHE_MAX = 250;
-
-const EXTERNAL_DOMAINS = [
-  'upload.wikimedia.org',
-  'photos.airmail.news',
-  'cdn2.wwnorton.com',
-  'ia600100.us.archive.org',
-  'ia800505.us.archive.org',
-  'ia801909.us.archive.org',
-  'ia804605.us.archive.org',
-  'ia600404.us.archive.org',
-  'ia600505.us.archive.org',
-  'ia801705.us.archive.org',
-  'ia600202.us.archive.org',
-  'ia600603.us.archive.org',
-  'ia601705.us.archive.org',
-  'ia800202.us.archive.org',
-  'ia801405.us.archive.org',
-  'ia800100.us.archive.org',
-  'ia902800.us.archive.org',
-  'ia902902.us.archive.org',
-  'ia803405.us.archive.org',
-  'ia804602.us.archive.org',
-  'ia801404.us.archive.org',
-  'ia801406.us.archive.org',
-  'ia802301.us.archive.org',
-  'ia902301.us.archive.org',
-  'ia600604.us.archive.org',
-  'covers.openlibrary.org',
-  'yt3.googleusercontent.com',
-  'i.ytimg.com',
-  'img.youtube.com',
-  'pics.filmaffinity.com',
-  'assets.tuckercarlson.com',
-  'hardlystrictlybluegrass.com',
-  'hachettebookgroup.com'
-];
+const ASSET_CACHE = 'site-assets-v7';
 
 self.addEventListener('install', event => {
   self.skipWaiting();
 });
 
 self.addEventListener('activate', event => {
-  const keep = [ASSET_CACHE, IMAGE_CACHE];
+  const keep = [ASSET_CACHE];
   event.waitUntil(
     caches.keys()
       .then(names => Promise.all(
@@ -113,46 +78,6 @@ function networkFirst(event) {
   })());
 }
 
-async function putImage(cache, request, response) {
-  const headers = new Headers(response.headers);
-  headers.set('x-sw-cached-at', String(Date.now()));
-  const body = await response.clone().arrayBuffer();
-  await cache.put(request, new Response(body, {
-    status: response.status,
-    statusText: response.statusText,
-    headers
-  }));
-  const keys = await cache.keys();
-  if (keys.length > IMAGE_CACHE_MAX) {
-    // Cache Storage keeps insertion order, so the first keys are oldest.
-    await Promise.all(keys.slice(0, keys.length - IMAGE_CACHE_MAX).map(key => cache.delete(key)));
-  }
-}
-
-// Cover images rarely change, but "cache forever" meant stale covers
-// never refreshed. Reuse for up to a week, then fetch a fresh copy.
-function cacheFirstImage(event) {
-  event.respondWith((async () => {
-    const cache = await caches.open(IMAGE_CACHE);
-    const cached = await cache.match(event.request);
-    if (cached) {
-      const cachedAt = Number(cached.headers.get('x-sw-cached-at') || 0);
-      if (Date.now() - cachedAt < IMAGE_TTL_MS) return cached;
-      await cache.delete(event.request);
-    }
-    try {
-      const response = await fetch(event.request, { credentials: 'omit' });
-      if (response && response.status === 200 && response.type !== 'error') {
-        // Caching must never break the image itself (e.g. quota errors).
-        try { await putImage(cache, event.request, response); } catch (err) { /* serve uncached */ }
-      }
-      return response;
-    } catch (err) {
-      return new Response('Image fetch failed', { status: 404, statusText: 'Not Found' });
-    }
-  })());
-}
-
 if (self.location.hostname === 'localhost' || self.location.hostname === '127.0.0.1') {
   // No caching during local development: always fetch fresh.
   self.addEventListener('fetch', event => {
@@ -180,14 +105,8 @@ if (self.location.hostname === 'localhost' || self.location.hostname === '127.0.
       return;
     }
 
-    // Cross-origin: only cache images from the known cover hosts.
-    // Exact-domain or true-subdomain match only (no suffix spoofing).
-    const isKnownImageHost = EXTERNAL_DOMAINS.some(
-      domain => url.hostname === domain || url.hostname.endsWith('.' + domain)
-    );
-    if (isKnownImageHost && /\.(jpe?g|png|gif|webp|svg)$/i.test(url.pathname)) {
-      cacheFirstImage(event);
-    }
-    // Everything else (CDN scripts etc.) is left to the browser's HTTP cache.
+    // Cross-origin requests (cover images, CDN scripts, etc.) are not
+    // intercepted: they are left to the browser's HTTP cache. See the
+    // header comment for why the old image-cache path was removed.
   });
 }

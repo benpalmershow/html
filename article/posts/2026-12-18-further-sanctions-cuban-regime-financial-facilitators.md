@@ -2,7 +2,7 @@
 date: 2026-12-18T14:00:00Z
 category: policy
 summary: The U.S. designated 11 entities and five individuals tied to Cuba's financial facilitation network, manufacturing, and energy sector under E.O. 14404.
-tags: ["cuba", "banking", "foreign-policy", "trade", "regulation"]
+tags: ["cuba", "banking", "foreign-policy", "trade", "regulation", "monroe-doctrine"]
 ---
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/_9zK1vR57z8" title="Just because you reported it, it must be true! Marco's sarcastic Cuba comeback cracks up Trump" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>

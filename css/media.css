@@ -255,12 +255,12 @@
         border-radius: 0.25rem;
     }
 
-    /* Podcast/album covers: contain with padding to show full logo */
+    /* Podcast/album covers: fill the square card */
     [data-media-type="podcast"] & .media-cover,
     [data-media-type="album"] & .media-cover {
-        object-fit: contain;
+        object-fit: cover;
         background-color: var(--bg-secondary);
-        padding: 15%;
+        padding: 0;
     }
 
     /* Song covers: YouTube thumbnails, treat like video */
@@ -396,14 +396,29 @@
 
     .media-type {
         position: absolute;
-        top: 0.7em;
-        left: 0.7em;
+        top: 0.55rem;
+        left: 0.55rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 1.75rem;
+        height: 1.75rem;
         color: white;
-        font-size: 1.2em;
-        z-index: var(--z-overlay);
-        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8),
-            0 0 5px rgba(0, 0, 0, 0.5);
+        background: rgba(0, 0, 0, 0.55);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 999px;
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+        z-index: calc(var(--z-overlay) + 1);
+        pointer-events: none;
         transition: all var(--transition-medium);
+
+        svg {
+            display: block;
+            width: 1rem;
+            height: 1rem;
+        }
     }
 
     [data-media-type="movie"] &,
@@ -458,6 +473,33 @@
 .media-card:hover {
     border-color: var(--accent-primary);
     box-shadow: var(--shadow-card-hover);
+}
+
+/* Audio/music cards: rounded square covers instead of portrait book-cover frames */
+.media-card[data-media-type="podcast"],
+.media-card[data-media-type="album"],
+.media-card[data-media-type="playlist"] {
+    aspect-ratio: 1 / 1;
+    border-radius: 1.25rem;
+    overflow: hidden;
+}
+
+.media-card[data-media-type="podcast"] .media-cover-container,
+.media-card[data-media-type="album"] .media-cover-container,
+.media-card[data-media-type="playlist"] .media-cover-container {
+    border-radius: 1.25rem;
+    overflow: hidden;
+}
+
+.media-card[data-media-type="podcast"] .media-overlay,
+.media-card[data-media-type="album"] .media-overlay,
+.media-card[data-media-type="playlist"] .media-overlay {
+    border-radius: 1.25rem;
+}
+
+/* Song cards: landscape thumbnails instead of portrait book-cover frames */
+.media-card[data-media-type="song"] {
+    aspect-ratio: 16 / 9;
 }
 
 /* ==========================================================================

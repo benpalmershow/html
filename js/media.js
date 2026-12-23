@@ -95,7 +95,15 @@
         'art': 'image'
     };
 
+    const BRAND_SVG = (path) => `<svg viewBox="0 0 24 24" width="1.1em" height="1.1em" fill="currentColor" xmlns="http://www.w3.org/2000/svg" style="display:block;width:1.1em;height:1.1em;" aria-hidden="true"><path d="${path}"/></svg>`;
     const X_LINK_SVG = `<svg viewBox="0 0 120 120" width="1.1em" height="1.1em" fill="currentColor" xmlns="http://www.w3.org/2000/svg" style="display:flex;align-items:center;justify-content:center;width:1.1em;height:1.1em;"><path d="M85.5 34H99L74.5 62.5L102 99H80.5L62.5 76.5L41.5 99H28L54.5 68.5L28 34H50L66 54.5L85.5 34ZM81.5 92H87.5L49 41H42.5L81.5 92Z" fill="white"/></svg>`;
+    const SOURCE_ICONS = {
+        spotify: BRAND_SVG('M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z'),
+        youtube: BRAND_SVG('M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z'),
+        apple: BRAND_SVG('M5.34 0A5.328 5.328 0 000 5.34v13.32A5.328 5.328 0 005.34 24h13.32A5.328 5.328 0 0024 18.66V5.34A5.328 5.328 0 0018.66 0zm6.525 2.568c2.336 0 4.448.902 6.056 2.587 1.224 1.272 1.912 2.619 2.264 4.392.12.59.12 2.2.007 2.864a8.506 8.506 0 01-3.24 5.296c-.608.46-2.096 1.261-2.336 1.261-.088 0-.096-.091-.056-.46.072-.592.144-.715.48-.856.536-.224 1.448-.874 2.008-1.435a7.644 7.644 0 002.008-3.536c.208-.824.184-2.656-.048-3.504-.728-2.696-2.928-4.792-5.624-5.352-.784-.16-2.208-.16-3 0-2.728.56-4.984 2.76-5.672 5.528-.184.752-.184 2.584 0 3.336.456 1.832 1.64 3.512 3.192 4.512.304.2.672.408.824.472.336.144.408.264.472.856.04.36.03.464-.056.464-.056 0-.464-.176-.896-.384l-.04-.03c-2.472-1.216-4.056-3.274-4.632-6.012-.144-.706-.168-2.392-.03-3.04.36-1.74 1.048-3.1 2.192-4.304 1.648-1.737 3.768-2.656 6.128-2.656zm.134 2.81c.409.004.803.04 1.106.106 2.784.62 4.76 3.408 4.376 6.174-.152 1.114-.536 2.03-1.216 2.88-.336.43-1.152 1.15-1.296 1.15-.023 0-.048-.272-.048-.603v-.605l.416-.496c1.568-1.878 1.456-4.502-.256-6.224-.664-.67-1.432-1.064-2.424-1.246-.64-.118-.776-.118-1.448-.008-1.02.167-1.81.562-2.512 1.256-1.72 1.704-1.832 4.342-.264 6.222l.413.496v.608c0 .336-.027.608-.06.608-.03 0-.264-.16-.512-.36l-.034-.011c-.832-.664-1.568-1.842-1.872-2.997-.184-.698-.184-2.024.008-2.72.504-1.878 1.888-3.335 3.808-4.019.41-.145 1.133-.22 1.814-.211zm-.13 2.99c.31 0 .62.06.844.178.488.253.888.745 1.04 1.259.464 1.578-1.208 2.96-2.72 2.254h-.015c-.712-.331-1.096-.956-1.104-1.77 0-.733.408-1.371 1.112-1.745.224-.117.534-.176.844-.176zm-.011 4.728c.988-.004 1.706.349 1.97.97.198.464.124 1.932-.218 4.302-.232 1.656-.36 2.074-.68 2.356-.44.39-1.064.498-1.656.288h-.003c-.716-.257-.87-.605-1.164-2.644-.341-2.37-.416-3.838-.218-4.302.262-.616.974-.966 1.97-.97z'),
+        amazon: BRAND_SVG('M13.958 10.09c0 1.232.029 2.256-.591 3.351-.502.891-1.301 1.438-2.186 1.438-1.214 0-1.922-.925-1.922-2.292 0-2.692 2.415-3.182 4.7-3.182v.685zm3.186 7.705c-.209.189-.512.201-.745.074-1.052-.872-1.238-1.276-1.814-2.106-1.734 1.767-2.962 2.297-5.209 2.297-2.66 0-4.731-1.641-4.731-4.925 0-2.565 1.39-4.309 3.37-5.164 1.715-.754 4.11-.891 5.942-1.095v-.41c0-.753.06-1.642-.383-2.294-.385-.579-1.124-.82-1.775-.82-1.205 0-2.277.618-2.54 1.897-.054.285-.261.567-.549.582l-3.061-.333c-.259-.056-.548-.266-.472-.66C5.882 1.211 9.007 0 11.832 0c1.426 0 3.289.381 4.412 1.462 1.426 1.33 1.289 3.104 1.289 5.034v4.561c0 1.372.569 1.974 1.105 2.714.188.265.229.582-.01.776-.597.499-1.659 1.424-2.244 1.942l-.24.006zM21.68 19.498c-1.547 1.139-3.79 1.744-5.724 1.744-2.709 0-5.148-.999-6.995-2.663-.145-.129-.025-.306.159-.205 1.991 1.157 4.455 1.854 6.999 1.854 1.716 0 3.602-.356 5.337-1.09.262-.112.481.173.224.36zm.644-.731c-.197-.253-1.307-.119-1.804-.06-.152.018-.175-.114-.038-.21.884-.62 2.333-.441 2.502-.233.17.21-.045 1.658-.873 2.351-.127.106-.248.049-.192-.091.187-.464.604-1.505.405-1.757z'),
+        substack: BRAND_SVG('M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z')
+    };
 
     const PLACEHOLDER_SVG = 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22%3E%3Crect width=%22300%22 height=%22300%22 fill=%222a2a2a%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 font-family=%22Arial%22 font-size=%2224%22 fill=%22FFFFFF%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22%3ECover Unavailable%3C/text%3E%3C/svg%3E';
 
@@ -618,8 +626,11 @@
                 linkEl.title = link.label || link.name || '';
                 linkEl.className = 'action-btn link-btn ' + (isXLink ? 'x-btn' : getPlatformClass(link) + '-btn');
 
+                const brandSvg = !isXLink ? getSourceBrandIcon(link) : null;
                 if (isXLink) {
                     linkEl.innerHTML = X_LINK_SVG;
+                } else if (brandSvg) {
+                    linkEl.innerHTML = brandSvg;
                 } else {
                     linkEl.innerHTML = `<i data-lucide="${HtmlUtils.escapeAttr(getLinkIconName(link.icon))}"></i>`;
                 }
@@ -772,6 +783,18 @@
         stageInfo.appendChild(stageName);
         container.appendChild(stageInfo);
     }
+    function getSourceBrandIcon(link) {
+        if (!link) return null;
+        const url = String(link.url || '').toLowerCase();
+        const name = String(link.name || link.label || '').toLowerCase();
+        if (url.includes('open.spotify.com') || url.includes('spotify.com') || name.includes('spotify')) return SOURCE_ICONS.spotify;
+        if (url.includes('youtube.com') || url.includes('youtu.be') || name.includes('youtube')) return SOURCE_ICONS.youtube;
+        if (url.includes('music.apple.com') || url.includes('podcasts.apple.com') || url.includes('itunes.apple.com') || name.includes('apple')) return SOURCE_ICONS.apple;
+        if (url.includes('music.amazon.com') || url.includes('amazon.com/music') || name.includes('amazon')) return SOURCE_ICONS.amazon;
+        if (url.includes('substack.com') || name.includes('substack')) return SOURCE_ICONS.substack;
+        return null;
+    }
+
     function getPlatformClass(link) {
         if (!link) return 'media-link';
         const icon = String(link.icon || '').toLowerCase();
@@ -780,14 +803,14 @@
             if (platform) return PLATFORM_ICONS[platform];
         }
         const url = String(link.url || '').toLowerCase();
-        const name = String(link.name || '').toLowerCase();
-        if (url.includes('spotify.com') || name === 'spotify' || icon === 'music-2') return 'spotify-link';
-        if (url.includes('apple.com') || name === 'apple' || icon === 'apple') return 'apple-link';
-        if (url.includes('youtube.com') || url.includes('youtu.be') || name === 'youtube' || icon === 'youtube') return 'youtube-link';
-        if (url.includes('soundcloud.com') || name === 'soundcloud') return 'soundcloud-link';
-        if (url.includes('amazon.com') || name === 'amazon' || icon === 'shopping-cart') return 'amazon-link';
-        if (url.includes('google.com') || name === 'google') return 'google-link';
-        if (url.includes('rss') || name === 'rss') return 'rss-link';
+        const name = String(link.name || link.label || '').toLowerCase();
+        if (url.includes('spotify.com') || name.includes('spotify') || icon === 'music-2') return 'spotify-link';
+        if (url.includes('apple.com') || name.includes('apple') || icon === 'apple') return 'apple-link';
+        if (url.includes('youtube.com') || url.includes('youtu.be') || name.includes('youtube') || icon === 'youtube') return 'youtube-link';
+        if (url.includes('soundcloud.com') || name.includes('soundcloud')) return 'soundcloud-link';
+        if (url.includes('amazon.com') || name.includes('amazon') || icon === 'shopping-cart') return 'amazon-link';
+        if (url.includes('google.com') || name.includes('google')) return 'google-link';
+        if (url.includes('rss') || name.includes('rss')) return 'rss-link';
         return 'media-link';
     }
 

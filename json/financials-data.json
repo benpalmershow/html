@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-23T17:13:56Z",
+  "lastUpdated": "2026-12-23T21:57:44Z",
   "indices": [
     {
       "id": "consumer-sentiment",
@@ -512,7 +512,7 @@
         "september": "97.18",
         "october": "107.56",
         "november": "83",
-        "december": "78"
+        "december": "87"
       },
       "2025": {
         "january": "75.74",
@@ -532,7 +532,7 @@
       "color": "#f39c12",
       "agency": "FRED",
       "name": "Oil (WTI)",
-      "lastUpdated": "2026-12-16T22:19:36Z",
+      "lastUpdated": "2026-12-23T21:57:44Z",
       "releaseDay": 0,
       "url": "https://fred.stlouisfed.org/series/DCOILWTICO",
       "source_url": "https://www.eia.gov/dnav/pet/pet_pri_spt_s1_m.htm",
@@ -556,13 +556,13 @@
         "september": "115.91",
         "october": "120.15",
         "november": "99",
-        "december": "83"
+        "december": "93"
       },
       "category": "Commodities",
       "color": "#f39c12",
       "agency": "FRED",
       "name": "Oil (Brent)",
-      "lastUpdated": "2026-12-16T22:19:36Z",
+      "lastUpdated": "2026-12-23T21:57:44Z",
       "releaseDay": 0,
       "url": "https://fred.stlouisfed.org/series/DCOILBRENTEU",
       "source_url": "https://www.eia.gov/dnav/pet/pet_pri_spt_s1_m.htm",
@@ -3802,7 +3802,7 @@
       "explanation": "The ISM Manufacturing PMI (Purchasing Managers' Index) is a monthly economic indicator based on a survey of purchasing managers at more than 300 manufacturing firms. A reading above 50 indicates expansion in the manufacturing sector, while below 50 indicates contraction. The index is calculated from five major survey components: new orders, inventory levels, production, supplier deliveries, and employment. The manufacturing sector is often seen as a leading indicator of overall economic health, as it responds quickly to changes in demand and business conditions. The report also includes price pressure indicators and order backlogs, providing insights into supply chain conditions and future production activity.",
       "releaseTimeISO": "2026-10-01T15:00:00Z",
       "releaseTimeZone": "America/New_York",
-      "newMonth": true
+      "newMonth": false
     },
     {
       "id": "composite-pmi-flash",
@@ -4736,7 +4736,7 @@
         "september": "3.02",
         "october": "2.42",
         "november": "3.1",
-        "december": "3.3"
+        "december": "2.7"
       },
       "category": "Commodities",
       "color": "#f39c12",

@@ -1,5 +1,5 @@
 // Service worker: two cache "boxes".
-// - site-assets-v5: same-origin JS/JSON/markdown (stale-while-revalidate)
+// - site-assets-v6: same-origin JS/JSON/markdown (stale-while-revalidate)
 //   and HTML pages (network-first, cache only as offline fallback).
 // - media-cache-v5: cover images from a fixed list of external hosts,
 //   cache-first with a 7-day TTL and a size cap.
@@ -8,7 +8,7 @@
 // left to normal HTTP caching (they are immutable + versioned already).
 // Bump both cache names whenever the strategy below changes so old
 // entries are discarded on activate.
-const ASSET_CACHE = 'site-assets-v5';
+const ASSET_CACHE = 'site-assets-v6';
 const IMAGE_CACHE = 'media-cache-v5';
 const IMAGE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 const IMAGE_CACHE_MAX = 250;

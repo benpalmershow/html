@@ -33,7 +33,7 @@
     const DB_NAME = 'media-cache-db';
     const DB_VERSION = 1;
     const STORE_NAME = 'media-data';
-    const CACHE_KEY = 'media-data-v5';
+    const CACHE_KEY = 'media-data-v6';
     const CACHE_DURATION = 5 * 60 * 1000;
     const BATCH_SIZE = 12;
     const VALID_MEDIA_TYPES = ['movie', 'book', 'podcast', 'playlist', 'album', 'song', 'video', 'art'];

@@ -1,0 +1,78 @@
+name: Fetch Playlist Songs
+
+# Auto-sync YouTube Music playlist tracks into json/media.json entries.
+# Runs on a schedule plus manual dispatch. Idempotent: only commits when
+# songs change. Shares concurrency.group=financials-data with other fetch
+# workflows so media.json and financials-data.json are never committed at once.
+
+on:
+  schedule:
+    # Twice daily: once in the morning and once in the evening.
+    - cron: '0 8 * * *'
+    - cron: '0 20 * * *'
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "YouTube Music playlist URL (defaults to the xmas playlist)"
+        required: false
+        default: "https://music.youtube.com/playlist?list=PLJzHo08oXQBegRRZAc9zoXst-B6-Xqq3M"
+      slug:
+        description: "media.json playlist slug to sync"
+        required: false
+        default: "xmas"
+  repository_dispatch:
+    types: [release-published-fetch-playlist-songs]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: financials-data
+  cancel-in-progress: false
+
+jobs:
+  fetch-playlist-songs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install yt-dlp
+        run: python3 -m pip install yt-dlp==2026.12.12
+
+      - name: Sync playlist songs
+        id: sync
+        run: |
+          python3 scripts/fetch_playlist_songs.py \
+            --url "${{ github.event.inputs.url }}" \
+            --slug "${{ github.event.inputs.slug }}" \
+            --yt-dlp "$(python3 -c 'import shutil; print(shutil.which(\"yt-dlp\"))')"
+
+      - name: Validate media.json
+        run: python3 -m json.tool json/media.json > /dev/null
+
+      - name: Record fetch status
+        if: always()
+        run: |
+          if [ "${{ job.status }}" = "success" ]; then st=ok; else st=failed; fi
+          python3 scripts/update_fetch_status.py --workflow fetch-playlist-songs --status "$st" --notes "Playlist song sync" || true
+
+      - name: Commit and push changes
+        if: success()
+        uses: ./.github/actions/commit-changes
+        with:
+          message: "chore: sync playlist songs for ${{ github.event.inputs.slug || 'xmas' }} [skip ci]"
+          files: json/media.json js/media.js media.html json/fetch-status.json
+
+      - name: Upload logs on failure
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: workflow-logs
+          path: logs/
+          retention-days: 7

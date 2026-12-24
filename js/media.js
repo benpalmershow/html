@@ -30,7 +30,7 @@
     let currentMediaType = 'all';
 
     // Use IndexedDB instead of localStorage for non-blocking storage
-    const MEDIA_DATA_VERSION = '20261224b';
+    const MEDIA_DATA_VERSION = '20261224f';
     const DB_NAME = 'media-cache-db';
     const DB_VERSION = 1;
     const STORE_NAME = 'media-data';

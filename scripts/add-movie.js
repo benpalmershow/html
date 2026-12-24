@@ -281,7 +281,7 @@ async function addMovie(imdbInput) {
       },
       links: [{
         label: 'Trailer',
-        icon: 'fab fa-youtube',
+        icon: 'youtube',
         url: ytId ? `https://www.youtube.com/watch?v=${ytId}` : ''
       }],
       dateAdded: getTodayDate()

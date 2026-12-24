@@ -4810,5 +4810,33 @@
       }
     ],
     "dateAdded": "2026-12-09"
+  },
+  {
+    "title": "Underland",
+    "author": "Rob Petit",
+    "mediaType": "movie",
+    "description": "Adapted from Robert Macfarlane's bestselling book, this mesmerising documentary journeys into worlds seldom seen by human eyes.",
+    "date": "2026",
+    "genre": "Documentary",
+    "titleColor": "#ffffff",
+    "tag": "",
+    "thumbs": "",
+    "cover": "https://image.tmdb.org/t/p/w500/5vUYv6b4NWggG6stIJFRz3AmUCP.jpg",
+    "imdb": "https://www.imdb.com/title/tt36590141/",
+    "embedUrl": "https://www.youtube.com/embed/2dP2FIJ0p_k",
+    "ratings": {
+      "imdb": {
+        "score": "5.8",
+        "url": "https://www.imdb.com/title/tt36590141/"
+      }
+    },
+    "links": [
+      {
+        "label": "Trailer",
+        "icon": "youtube",
+        "url": "https://www.youtube.com/watch?v=2dP2FIJ0p_k"
+      }
+    ],
+    "dateAdded": "2026-12-24"
   }
 ]

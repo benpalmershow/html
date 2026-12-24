@@ -196,15 +196,35 @@
         try { localStorage.setItem('journal-last-seen', String(Date.now())); } catch (e) {}
       }
 
+      function actionIcon(body, className) {
+        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"' + (className ? ' class="' + className + '"' : '') + ' aria-hidden="true">' + body + '</svg>';
+      }
+      const COPY_ICON = actionIcon('<rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>');
+      const COPIED_ICON = actionIcon('<polyline points="20 6 9 17 4 12"></polyline>');
+      const COFFEE_ICON = actionIcon('<path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z"></path><path d="M17 9h2a2.5 2.5 0 0 1 0 5h-2"></path><path d="M7 3v2M11 3v2M15 3v2"></path>');
+      const SOURCE_ICON = actionIcon('<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line>');
+
       async function copyText(text, btn) {
         try {
           await navigator.clipboard.writeText(text);
           setStatus('Copied to clipboard');
           if (btn) {
-            const original = btn.dataset.label || btn.textContent;
-            btn.dataset.label = original;
-            btn.textContent = 'Copied';
-            setTimeout(() => { if (btn) btn.textContent = original; }, 1200);
+            if (btn.classList.contains('entry-copy-btn')) {
+              const original = btn.innerHTML;
+              btn.innerHTML = COPIED_ICON;
+              btn.classList.add('is-copied');
+              btn.setAttribute('aria-label', 'Copied');
+              setTimeout(() => {
+                btn.innerHTML = original;
+                btn.classList.remove('is-copied');
+                btn.setAttribute('aria-label', 'Copy link');
+              }, 1200);
+            } else {
+              const original = btn.dataset.label || btn.textContent;
+              btn.dataset.label = original;
+              btn.textContent = 'Copied';
+              setTimeout(() => { if (btn) btn.textContent = original; }, 1200);
+            }
           }
         } catch (e) {
           setStatus('Copy failed');
@@ -268,28 +288,17 @@
         const link = document.createElement('a');
         link.className = 'entry-permalink entry-permalink-bottom';
         link.href = href;
-        const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-        icon.setAttribute('class', 'permalink-icon');
-        icon.setAttribute('viewBox', '0 0 24 24');
-        icon.setAttribute('fill', 'none');
-        icon.setAttribute('stroke', 'currentColor');
-        icon.setAttribute('stroke-width', '1.8');
-        icon.setAttribute('stroke-linecap', 'round');
-        icon.setAttribute('stroke-linejoin', 'round');
-        icon.setAttribute('aria-hidden', 'true');
-        const linkPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-        linkPath.setAttribute('d', 'M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71');
-        const linkPathTwo = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-        linkPathTwo.setAttribute('d', 'M14 11a5 5 0 0 0-7.07 0l-3 3A5 5 0 0 0 11 21.07l1.71-1.71');
-        icon.append(linkPath, linkPathTwo);
-        link.append(icon);
+        link.innerHTML = actionIcon(
+          '<path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.07 0l-3 3A5 5 0 0 0 11 21.07l1.71-1.71"></path>',
+          'permalink-icon'
+        );
         link.setAttribute('aria-label', 'Link to this entry');
         link.title = 'Permalink';
         actions.appendChild(link);
         const copyBtn = document.createElement('button');
         copyBtn.type = 'button';
         copyBtn.className = 'entry-copy-btn';
-        copyBtn.textContent = '📋';
+        copyBtn.innerHTML = COPY_ICON;
         copyBtn.setAttribute('aria-label', 'Copy link');
         copyBtn.title = 'Copy link';
         copyBtn.addEventListener('click', () => copyText(new URL(href, window.location.href).href, copyBtn));
@@ -300,7 +309,8 @@
         coffee.target = '_blank';
         coffee.rel = 'noopener noreferrer';
         coffee.title = 'Buy me a coffee';
-        coffee.textContent = '☕';
+        coffee.setAttribute('aria-label', 'Buy me a coffee');
+        coffee.innerHTML = COFFEE_ICON;
         actions.appendChild(coffee);
         footer.appendChild(actions);
         footer.appendChild(disclosure);
@@ -314,7 +324,6 @@
       // trailing <br>/whitespace follows it), so "Source | Additional" style
       // lines and mid-content source links are left untouched.
       function promoteSourceToFooter(contentEl, footer) {
-        return;
         if (!contentEl || !footer || footer.classList.contains('has-source')) return;
         const anchors = contentEl.querySelectorAll('a');
         let source = null;
@@ -334,16 +343,21 @@
           prev = prev.previousSibling;
           stale.remove();
         }
-source.classList.add('entry-source-link');
-const sourceHost = source.href ? new URL(source.href).hostname : '';
-source.innerHTML = '<span class="entry-source-icon">📎</span><span class="entry-source-text">' + escapeHtml(sourceHost) + '</span>';
-source.title = 'Source';
-source.setAttribute('aria-label', 'Source: ' + sourceHost);
-const anchor = footer.querySelector('.entry-permalink');
-const parent = anchor ? anchor.parentNode : footer;
-if (anchor && parent) parent.insertBefore(source, anchor);
-else (parent || footer).appendChild(source);
-footer.classList.add('has-source');
+        const sourceParent = source.parentElement;
+        const sourceHost = source.href ? new URL(source.href).hostname : '';
+        source.remove();
+        if (sourceParent && sourceParent !== contentEl && !sourceParent.textContent.trim() && !sourceParent.querySelector('img, svg, iframe')) {
+          sourceParent.remove();
+        }
+        source.classList.add('entry-source-link');
+        source.innerHTML = '<span class="entry-source-icon">' + SOURCE_ICON + '</span><span class="entry-source-text">' + escapeHtml(sourceHost) + '</span>';
+        source.title = 'Source';
+        source.setAttribute('aria-label', 'Source: ' + sourceHost);
+        const actions = footer.querySelector('.entry-footer-actions') || footer;
+        const anchor = actions.querySelector('.entry-permalink');
+        if (anchor) actions.insertBefore(source, anchor);
+        else actions.appendChild(source);
+        footer.classList.add('has-source');
       }
 
       function getEntryTags(entry) {
@@ -606,7 +620,7 @@ footer.classList.add('has-source');
               }
             }
             previewEl.setAttribute('aria-label', 'Source: ' + sourceHost);
-            previewEl.innerHTML = '<span class="entry-source-icon">📎</span><span class="entry-source-text">' + escapeHtml(sourceHost) + '</span>';
+            previewEl.innerHTML = '<span class="entry-source-icon">' + SOURCE_ICON + '</span><span class="entry-source-text">' + escapeHtml(sourceHost) + '</span>';
           } else {
             previewEl.textContent = entry.preview;
             if (toggleEntry) {

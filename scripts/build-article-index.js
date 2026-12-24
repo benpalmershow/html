@@ -299,12 +299,12 @@ function syncJournalPreviews() {
 
       try {
         const { meta, body } = parseFrontmatter(raw);
-        if (!entry.preview) {
-          const preview = buildSummary(meta, body);
-          if (preview) {
-            entry.preview = preview;
-            updated++;
-          }
+        // A frontmatter summary is canonical and overrides a stale embedded
+        // preview; otherwise keep an existing preview or fall back to the body.
+        const preview = buildSummary(meta, body);
+        if (preview && (meta.summary ? entry.preview !== preview : !entry.preview)) {
+          entry.preview = preview;
+          updated++;
         }
         if (entry.preview === 'Source' && !entry.link) {
           const url = sourceUrlFromBody(body);

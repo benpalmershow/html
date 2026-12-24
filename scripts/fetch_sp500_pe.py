@@ -103,6 +103,27 @@ def main():
     now = datetime.now(timezone.utc)
     current_year = now.year
 
+    # Load current financials data
+    financials = load_json(FINANCIALS_PATH)
+
+    indicator = find_indicator(financials, "sp500-pe-ratio")
+
+    if indicator is None:
+        logger.error("sp500-pe-ratio indicator not found in financials-data.json")
+        sys.exit(1)
+
+    # Monthly cadence: S&P 500 P/E is a monthly series. Only refresh when a new
+    # month has started since the last update so it doesn't rewrite on every run.
+    last_updated = indicator.get("lastUpdated")
+    if last_updated:
+        try:
+            last_dt = datetime.fromisoformat(last_updated.replace("Z", "+00:00"))
+            if (last_dt.year, last_dt.month) == (now.year, now.month):
+                logger.info("Already updated %s this month (%s); skipping fetch", indicator["id"], last_updated)
+                return
+        except (ValueError, TypeError):
+            pass
+
     logger.info("Fetching S&P 500 P/E ratio from %s", API_URL)
     data = fetch_pe_data()
     if not data:
@@ -120,15 +141,6 @@ def main():
     target_years = {str(current_year), str(current_year - 1)}
     yearly = {y: m for y, m in yearly.items() if y in target_years}
     logger.info("Updating years: %s", ", ".join(sorted(yearly.keys())))
-
-    # Load current financials data
-    financials = load_json(FINANCIALS_PATH)
-
-    indicator = find_indicator(financials, "sp500-pe-ratio")
-
-    if indicator is None:
-        logger.error("sp500-pe-ratio indicator not found in financials-data.json")
-        sys.exit(1)
 
     changed = False
     for year_str, months in yearly.items():

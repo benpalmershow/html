@@ -19,11 +19,15 @@
 
       /* ── Persistence: expanded entries + scroll position ── */
       let expandedIds = new Set();
+      let collapsedIds = new Set();
       let scrollPos = 0;
       let scrollTicking = false;
 
       function saveExpanded() {
         try { localStorage.setItem('journal-expanded', JSON.stringify([...expandedIds])); } catch (e) {}
+      }
+      function saveCollapsed() {
+        try { localStorage.setItem('journal-collapsed', JSON.stringify([...collapsedIds])); } catch (e) {}
       }
       function restoreExpandedEntries() {
         if (expandedIds.size === 0) return;
@@ -78,6 +82,7 @@
       /* Restore persisted scroll + expanded state from localStorage. */
       try { scrollPos = Number(localStorage.getItem('journal-scroll') || 0); } catch (e) {}
       try { expandedIds = new Set(JSON.parse(localStorage.getItem('journal-expanded') || '[]')); } catch (e) {}
+      try { collapsedIds = new Set(JSON.parse(localStorage.getItem('journal-collapsed') || '[]')); } catch (e) {}
 
       function entryKey(entry) {
         return entry.file || ((entry.title || '') + '|' + (entry.time || ''));
@@ -504,9 +509,15 @@ footer.classList.add('has-source');
             headEl.setAttribute('data-expanded', nextState);
             if (previewEl) previewEl.hidden = nextState === 'true';
             if (panelId) {
-              if (nextState === 'true') expandedIds.add(panelId);
-              else expandedIds.delete(panelId);
+              if (nextState === 'true') {
+                expandedIds.add(panelId);
+                collapsedIds.delete(panelId);
+              } else {
+                expandedIds.delete(panelId);
+                collapsedIds.add(panelId);
+              }
               saveExpanded();
+              saveCollapsed();
             }
             if (!open) {
               accordionEl.removeAttribute('hidden');
@@ -540,6 +551,7 @@ footer.classList.add('has-source');
             }
           });
           toggleEntry = toggle;
+          if (entry.collapsed === false && !collapsedIds.has(panelId)) toggle();
         }
         if (tags.length > 0) {
           const tagsEl = document.createElement('span');

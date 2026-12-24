@@ -30,7 +30,7 @@
     let currentMediaType = 'all';
 
     // Use IndexedDB instead of localStorage for non-blocking storage
-    const MEDIA_DATA_VERSION = '20261224a';
+    const MEDIA_DATA_VERSION = '20261224b';
     const DB_NAME = 'media-cache-db';
     const DB_VERSION = 1;
     const STORE_NAME = 'media-data';
@@ -301,10 +301,24 @@
         }
 
         filterAndSortMedia(false); // Pass false to avoid redundant URL update on load
+        scrollToHashTarget(30);
     }
 
     function validateMediaItem(item) {
         return item?.title && item?.mediaType && VALID_MEDIA_TYPES.includes(item.mediaType);
+    }
+
+    function scrollToHashTarget(retries) {
+        if (!window.location.hash) return;
+        const id = decodeURIComponent(window.location.hash.slice(1));
+        const target = document.getElementById(id);
+        if (target) {
+            target.scrollIntoView({ block: 'center' });
+            return;
+        }
+        if (retries > 0) {
+            setTimeout(() => scrollToHashTarget(retries - 1), 100);
+        }
     }
 
     // Use requestIdleCallback for non-critical rendering
@@ -991,6 +1005,8 @@
 // Use passive event listeners for better scroll performance
 
 // Back to top functionality is handled by back-to-top.js
+
+    window.addEventListener('hashchange', () => scrollToHashTarget(30));
 
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {

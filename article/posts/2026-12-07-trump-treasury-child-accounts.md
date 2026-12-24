@@ -14,6 +14,7 @@ A Trump Account is a superior engine for wealth distribution. Update the charity
 
 There are millions of unqualified adults who failed to elect to receive $1000 from Treasury for their children because it had the wrong name. They deserve their own ruination. 
 
+[Dissenting Opinion](https://x.com/matthewstoller/status/2135145540581245306?P7=PgLIUqeTvAjBleGyuuI&s=61)
 
 [Source](https://home.treasury.gov)
 

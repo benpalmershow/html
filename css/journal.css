@@ -890,30 +890,36 @@ main {
 
 .entry-accordion-footer {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.35rem;
   margin: 0.6rem 0 0;
   padding: 0.6rem 0 0;
   border-top: 1px solid var(--border, #ddd);
   font-size: 0.75rem;
 }
 
+.entry-footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.4rem;
+}
+
 .entry-disclosure {
-  flex: 1 1 auto;
-  min-width: 200px;
+  width: 100%;
   text-align: left;
   font-size: 0.72rem;
   line-height: 1.4;
   color: var(--text-muted, #888);
-  margin: 0.4rem 0 0;
+  margin: 0;
 }
 
-.entry-disclosure .entry-permalink-bottom,
-.entry-disclosure .entry-source-link,
-.entry-disclosure .entry-copy-btn,
-.entry-disclosure .entry-coffee-btn {
+.entry-footer-actions .entry-permalink-bottom,
+.entry-footer-actions .entry-source-link,
+.entry-footer-actions .entry-copy-btn,
+.entry-footer-actions .entry-coffee-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;

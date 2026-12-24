@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-23T21:57:44Z",
+  "lastUpdated": "2026-12-24T16:19:53Z",
   "indices": [
     {
       "id": "consumer-sentiment",
@@ -2667,7 +2667,7 @@
       "url": "https://www.nar.realtor/research-and-statistics/housing-statistics/pending-home-sales",
       "change": "",
       "explanation": "The Pending Home Sales Index (PHS), a leading indicator of housing activity, measures housing contract activity, and is based on signed real estate contracts for existing single-family homes, condos, and co-ops. Because a home goes under contract a month or two before it is sold, the Pending Home Sales Index generally leads Existing-Home Sales by a month or two.",
-      "newMonth": true,
+      "newMonth": false,
       "releaseTimeISO": "2026-12-17T15:30:36Z",
       "releaseTimeZone": "America/New_York"
     },
@@ -3290,7 +3290,7 @@
         "september": "200,500",
         "october": "195,800",
         "november": "194,000",
-        "december": "188,000"
+        "december": "185,667"
       },
       "2025": {
         "march": "223,000",
@@ -3304,13 +3304,13 @@
         "november": "222,400",
         "december": "219,250",
         "february": "225,000",
-        "january": "217,500"
+        "january": "212,000"
       },
       "category": "Employment Indicators",
       "color": "#34495e",
       "agency": "FRED",
       "name": "Jobless Claims",
-      "lastUpdated": "2026-12-17T15:25:03Z",
+      "lastUpdated": "2026-12-24T16:19:53Z",
       "releaseDay": 0,
       "url": "https://fred.stlouisfed.org/series/ICSA",
       "change": "",

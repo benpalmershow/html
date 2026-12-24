@@ -11395,9 +11395,9 @@ games:
   away_color: '#2144A2'
   home_record: 4-8
   home_color: '#008282'
-  HOU_win_odds: 74.5¢
-  PHI_win_odds: 25.5¢
-  lastUpdated: '2026-12-22T11:29:39.148717Z'
+  HOU_win_odds: 72.5¢
+  PHI_win_odds: 27.5¢
+  lastUpdated: '2026-12-24T16:50:14.285974Z'
   odds_history:
   - timestamp: '2026-12-11T19:34:01.668391Z'
     HOU_win_odds: 59.0¢
@@ -11411,6 +11411,9 @@ games:
   - timestamp: '2026-12-22T11:29:39.148717Z'
     HOU_win_odds: 74.5¢
     PHI_win_odds: 25.5¢
+  - timestamp: '2026-12-24T16:50:14.285974Z'
+    HOU_win_odds: 72.5¢
+    PHI_win_odds: 27.5¢
 - id: la-sea-2026-12-26
   week: 16
   away: LAR

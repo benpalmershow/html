@@ -5,8 +5,8 @@ name: NFL Odds Refresh
 # so the two workflows never write/commit shared files at once.
 on:
   schedule:
-    # Every 5 minutes during NFL season months.
-    - cron: '*/5 * * 1,2,9-12 *'
+    # Every 5 minutes on NFL game days (Mon, Thu, Fri, Sat, Sun) during season months.
+    - cron: '*/5 * * 9-12 0,1,4-6'
   workflow_dispatch:
     inputs:
       settle_game_id:

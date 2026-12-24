@@ -28,15 +28,41 @@ MONTH_MAP_ABBR = {name[:3]: name for name in MONTH_NAMES}
 
 
 def load_env() -> None:
-    """Load .env via python-dotenv when available (optional in CI)."""
-    try:
+    """Load .env via python-dotenv when available, with a manual fallback.
+
+    Optional in CI (env vars are injected directly). Locally this makes
+    ``EIA_API_KEY`` and other secrets available without exporting them first.
+    Never overwrites an already-set environment variable.
+    """
+    try:  # python-dotenv is optional; CI injects env vars directly.
         from dotenv import load_dotenv
-    except ImportError:
+
+        load_dotenv()
         return
-    load_dotenv()
+    except ImportError:
+        pass
+
+    # Manual fallback: parse <root>/.env without external deps.
+    env_path = Path(__file__).resolve().parent.parent / ".env"
+    if not env_path.exists():
+        return
+    try:
+        for raw in env_path.read_text(encoding="utf-8").splitlines():
+            line = raw.strip()
+            if not line or line.startswith("#"):
+                continue
+            if "=" not in line:
+                continue
+            key, _, value = line.partition("=")
+            key = key.strip()
+            value = value.strip().strip('"').strip("'")
+            if key and key not in os.environ:
+                os.environ[key] = value
+    except OSError:
+        pass
 
 
-RETRYABLE_STATUS_CODES = frozenset({408, 429})
+RETRYABLE_STATUS_CODES = frozenset({403, 408, 429})
 MAX_RETRY_WAIT_SECONDS = 120.0
 
 

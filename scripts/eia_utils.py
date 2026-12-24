@@ -14,7 +14,14 @@ __all__ = ["MONTH_NAMES", "EIA_API_BASE", "require_api_key", "fetch_eia_series",
 
 
 def require_api_key() -> str | None:
-    """Return the EIA_API_KEY env var, or None when unset/empty."""
+    """Return the EIA_API_KEY env var, loading .env first when present.
+
+    Calling fetchers locally (outside CI) often forgets to export the key.
+    Auto-loading .env here keeps local runs consistent with scheduled runs.
+    """
+    from fetch_utils import load_env
+
+    load_env()
     return os.environ.get("EIA_API_KEY") or None
 
 

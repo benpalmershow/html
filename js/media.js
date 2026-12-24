@@ -11,7 +11,7 @@
  * 
  * Caching strategy:
  * - IndexedDB storage (non-blocking, survives page reloads)
- * - 5-minute TTL with cache busting via last-commit meta tag
+ * - 5-minute TTL; bump MEDIA_DATA_VERSION when json/media.json changes
  * - Async cache operations (doesn't block render)
  * 
  * Rendering optimization:
@@ -30,10 +30,11 @@
     let currentMediaType = 'all';
 
     // Use IndexedDB instead of localStorage for non-blocking storage
+    const MEDIA_DATA_VERSION = '20261224a';
     const DB_NAME = 'media-cache-db';
     const DB_VERSION = 1;
     const STORE_NAME = 'media-data';
-    const CACHE_KEY = 'media-data-v6';
+    const CACHE_KEY = 'media-data-' + MEDIA_DATA_VERSION;
     const CACHE_DURATION = 5 * 60 * 1000;
     const BATCH_SIZE = 12;
     const VALID_MEDIA_TYPES = ['movie', 'book', 'podcast', 'playlist', 'album', 'song', 'video', 'art'];
@@ -247,7 +248,7 @@
                 return;
             }
 
-            mediaItems = await Services.dataService.fetchJSON('json/media.json');
+            mediaItems = await Services.dataService.fetchJSON(`json/media.json?v=${MEDIA_DATA_VERSION}`);
             mediaItems = mediaItems.filter(validateMediaItem);
 
             // Save to cache asynchronously without blocking

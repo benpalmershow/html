@@ -1,5 +1,25 @@
 [
   {
+    "title": "xmas",
+    "slug": "xmas",
+    "author": "Doc Riter",
+    "mediaType": "playlist",
+    "description": "",
+    "date": "December 2026",
+    "icon": "mic",
+    "links": [
+      {
+        "label": "YouTube Music",
+        "icon": "youtube",
+        "url": "https://music.youtube.com/playlist?list=PLJzHo08oXQBegRRZAc9zoXst-B6-Xqq3M"
+      }
+    ],
+    "cover": "images/listen.webp",
+    "dateAdded": "2026-12-24",
+    "coverSrcset": "images/listen-240.webp 240w, images/listen-360.webp 360w, images/listen-480.webp 480w",
+    "coverSizes": "240px"
+  },
+  {
     "title": "Joe Rogan Experience #2590 - Helen Andrews",
     "author": "Joe Rogan",
     "category": "Politics",

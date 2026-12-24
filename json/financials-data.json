@@ -681,7 +681,7 @@
       "2021": {
         "december": "7,550"
       },
-      "newMonth": true
+      "newMonth": false
     },
     {
       "id": "wheat-price",
@@ -3957,7 +3957,7 @@
       "explanation": "The ISM Services PMI (Purchasing Managers' Index) is a monthly economic indicator based on a survey of purchasing managers in the services sector. A reading above 50 indicates expansion in the services sector, while below 50 indicates contraction. The index is calculated from several components including business activity, new orders, employment, and supplier deliveries. The services sector accounts for a large portion of the U.S. economy and is closely watched as a gauge of overall economic health and consumer spending trends. The report provides insights into service industry conditions, pricing pressures, and future business expectations.",
       "releaseTimeISO": "2026-10-05T15:00:00Z",
       "releaseTimeZone": "America/New_York",
-      "newMonth": true
+      "newMonth": false
     },
     {
       "id": "industrial-production-index",
@@ -4551,13 +4551,13 @@
       "color": "#9b59b6",
       "agency": "S&P / Multpl",
       "name": "S&P 500 P/E Ratio",
-      "lastUpdated": "2026-12-23T03:18:20Z",
+      "lastUpdated": "2026-12-24T02:23:01Z",
       "releaseDay": 0,
       "url": "https://historyofmarket.com/sp500/pe-by-year",
       "change": "",
       "explanation": "The S&P 500 Price-to-Earnings (P/E) ratio measures the index price divided by the aggregate earnings of its constituent companies. It is a key valuation metric for U.S. equities. Historical extremes: 1973 peak of 18.0x before the bear market, 1975 trough of 8.0x during the recession. The long-term average is approximately 16x. Current level of 24x suggests elevated valuations relative to history.",
       "newMonth": true,
-      "releaseTimeISO": "2026-12-23T03:18:20Z",
+      "releaseTimeISO": "2026-12-24T02:23:01Z",
       "releaseTimeZone": "America/New_York",
       "2026": {
         "january": "29.65",
@@ -4570,7 +4570,7 @@
         "september": "27.76",
         "october": "24.90",
         "november": "24.13",
-        "december": "23.41"
+        "december": "23.70"
       },
       "2025": {
         "january": "28.16",

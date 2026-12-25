@@ -30,9 +30,7 @@ They really believe Christmas is just a secular celebration for community fundra
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/1trHHXvEfL8" title="MAGA’s ‘War on Christmas’ Backfires" frameborder="0" allowfullscreen></iframe>
 
-To any company or person who can just say it:
-
-> Send me $1 in USDG and I will reciprocate. This will be our Merry Christmas!
+To any company or person who can just say it, send me $1 in USDG and I will reciprocate with $2 to your wallet of choice. This will be our Merry Christmas!
 
 ```
 0xB86e073Fc0709dDaC12553D2DD2Df57643d51A97

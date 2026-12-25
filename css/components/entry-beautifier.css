@@ -107,3 +107,26 @@
 :is(.article-body, .accordion-inner):has(#issues-at-hand) #key-data-points + ul > li:nth-child(5)::after { background: conic-gradient(var(--ig-c1) 0 24%, var(--ig-c2) 24% 100%); }
 
 @media (prefers-reduced-motion: reduce) { :is(.article-body, .accordion-inner):has(#issues-at-hand) blockquote, :is(.article-body, .accordion-inner):has(#issues-at-hand) :is(#key-data-points, #popularity-common-use, #dangerousness) + ul > li { transition: none; } }
+
+:is(.article-body, .accordion-inner):has(h3#the-scorecard) blockquote {
+  position: relative;
+  margin: 1.5rem 0;
+  padding: 1.1rem 1.25rem 1.1rem 3rem;
+  border-inline-start: 4px solid var(--logo-orange);
+  border-radius: var(--card-radius);
+  background: var(--bg-secondary);
+  box-shadow: var(--shadow-card);
+  color: var(--text-primary);
+  font-style: italic;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+:is(.article-body, .accordion-inner):has(h3#the-scorecard) blockquote::before {
+  content: "\201C";
+  position: absolute;
+  inset-block-start: 0.15rem;
+  inset-inline-start: 0.85rem;
+  font: 3.25rem/1 Georgia, 'Times New Roman', serif;
+  color: var(--logo-orange);
+  opacity: 0.55;
+}

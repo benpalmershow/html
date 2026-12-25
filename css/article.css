@@ -73,10 +73,14 @@
 .article-body h2 { font-size: 1.15rem; }
 .article-body h3 { font-size: 1rem; }
 
+.article-body {
+  padding-inline: 1rem;
+}
+
 .article-body p,
 .article-body li { line-height: 1.65; overflow-wrap: anywhere; }
 
-.article-body p { margin-block: 0 1rem; text-indent: 1.5em; }
+.article-body p { margin-block: 0 1rem; }
 
 .article-body blockquote p,
 .article-body li p { text-indent: 0; }

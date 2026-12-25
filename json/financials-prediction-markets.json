@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-25T09:14:16.619366Z",
+  "lastUpdated": "2026-12-25T15:42:23Z",
   "indices": [
     {
       "id": "fomc-rate-decision-january-2027",
@@ -7,14 +7,14 @@
       "color": "#e74c3c",
       "agency": "Polymarket",
       "name": "FOMC Rate Decision - January",
-      "lastUpdated": "2026-12-25T01:28:23.660082Z",
+      "lastUpdated": "2026-12-25T15:40:16.100417Z",
       "meeting_date": "Jan 26-27, 2027",
       "announcement_time": "2:00 PM ET",
       "announcement_time_iso": "2027-01-27T14:00:00-05:00",
       "url": "https://polymarket.com/event/fed-decision-in-january-20260729233815502",
       "kalshi_url": "https://kalshi.com/markets/kxfeddecision/fed-meeting/kxfeddecision-27jan",
       "polymarket_url": "https://polymarket.com/event/fed-decision-in-january-20260729233815502",
-      "rate_hold_odds": "12¢",
+      "rate_hold_odds": "10¢",
       "rate_cut_odds": "0¢",
       "rate_hike_odds": "88¢",
       "change": "",
@@ -83,9 +83,9 @@
           "rate_hike_50_bps_odds": "1¢"
         },
         "2026-12-25": {
-          "rate_cut_50_bps_odds": "0¢",
+          "rate_cut_50_bps_odds": "1¢",
           "rate_cut_odds": "0¢",
-          "rate_hold_odds": "12¢",
+          "rate_hold_odds": "10¢",
           "rate_hike_odds": "88¢",
           "rate_hike_50_bps_odds": "1¢"
         }
@@ -94,7 +94,7 @@
       "releaseTimeISO": "2027-01-27T19:00:00Z",
       "releaseTimeZone": "America/New_York",
       "newMonth": true,
-      "rate_cut_50_bps_odds": "0¢",
+      "rate_cut_50_bps_odds": "1¢",
       "rate_hike_50_bps_odds": "1¢"
     },
     {

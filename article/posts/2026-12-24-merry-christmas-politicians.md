@@ -25,10 +25,9 @@ Just say Merry Christmas and don’t tell me who to give to.
 
 They really believe Christmas is just a secular celebration for community fundraising.
 
-![The War on Christmas enters its 21st Year](https://img.youtube.com/vi/0sdS33SYfZ4/maxresdefault.jpg)
+
 <iframe width="560" height="315" src="https://www.youtube.com/embed/0sdS33SYfZ4" title="The War on Christmas enters its 21st Year" frameborder="0" allowfullscreen></iframe>
 
-![MAGA’s ‘War on Christmas’ Backfires](https://img.youtube.com/vi/1trHHXvEfL8/maxresdefault.jpg)
 <iframe width="560" height="315" src="https://www.youtube.com/embed/1trHHXvEfL8" title="MAGA’s ‘War on Christmas’ Backfires" frameborder="0" allowfullscreen></iframe>
 
 To any company or person who can just say it:

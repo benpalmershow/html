@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-25T08:05:25Z",
+  "generated": "2026-12-25T09:14:18Z",
   "note": "Fetch-health registry. Each scheduled fetch workflow records its last run via scripts/update_fetch_status.py so fetches remain observable (timely) and only commit when data changed (relevant). Update this file when adding/removing workflows.",
   "workflows": {
     "fetch-13f": {
@@ -81,9 +81,9 @@
       "notes": "World Cup scores; every 10 min during June-July tournament window"
     },
     "update-nfl-odds": {
-      "lastRun": "2026-12-25T02:18:41Z",
+      "lastRun": "2026-12-25T09:14:18Z",
       "status": "ok",
-      "changes": 16,
+      "changes": 1,
       "notes": "NFL odds refresh"
     },
     "update-modern-web-guidance": {

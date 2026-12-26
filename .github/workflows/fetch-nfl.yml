@@ -64,6 +64,7 @@ jobs:
         env:
           SETTLE_GAME_ID: ${{ inputs.settle_game_id }}
           INPUT_GAME_ID: ${{ inputs.game_id }}
+          PAYLOAD_GAME_IDS: ${{ github.event.client_payload.game_ids && join(github.event.client_payload.game_ids, ',') || '' }}
           EVENT_NAME: ${{ github.event_name }}
         run: |
           RESULT=$(python3 scripts/fetch-nfl-odds.py --check)
@@ -76,6 +77,12 @@ jobs:
           should_run = manual or is_dispatch or r.get('should_run', False)
           targeted_only = r.get('targeted_only', False)
           target_ids = r.get('target_ids', [])
+          payload_ids = [g.strip() for g in os.environ.get('PAYLOAD_GAME_IDS', '').split(',') if g.strip()]
+          if payload_ids:
+            # Completion dispatch names the exact settled games; refresh only those.
+            should_run = True
+            targeted_only = True
+            target_ids = payload_ids
           stale = r.get('stale_unsettled', [])
           with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
             f.write(f"pending_count={r.get('pending_count',0)}\n")
@@ -107,11 +114,12 @@ jobs:
         id: fetch
         env:
           INPUT_GAME_ID: ${{ inputs.game_id }}
+          PAYLOAD_GAME_IDS: ${{ github.event.client_payload.game_ids && join(github.event.client_payload.game_ids, ',') || '' }}
           PENDING_GAME_IDS: ${{ steps.check.outputs.game_ids }}
         run: |
           set -uo pipefail
           GAME_IDS="${INPUT_GAME_ID:-}"
-          if [ -z "$GAME_IDS" ] && [ "${{ github.event_name }}" = "schedule" ]; then
+          if [ -z "$GAME_IDS" ] && { [ "${{ github.event_name }}" = "schedule" ] || [ -n "${PAYLOAD_GAME_IDS:-}" ]; }; then
             GAME_IDS="${PENDING_GAME_IDS:-}"
           fi
 

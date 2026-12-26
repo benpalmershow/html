@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-25T15:28:26.455242Z",
+  "lastUpdated": "2026-12-26T20:14:30.495897Z",
   "source": "OpenFEC API",
   "source_url": "https://api.open.fec.gov/developers/",
   "cycle": 2026,
@@ -9,8 +9,8 @@
       "label": "Georgia Senate",
       "note": "Safe D. Ossoff (D) incumbent vs. Collins (R).",
       "polymarket": {
-        "r": 8,
-        "d": 92
+        "r": 0,
+        "d": 100
       },
       "polymarket_url": "https://polymarket.com/event/georgia-senate-election-winner",
       "kalshi_ticker": "SENATEGA-26",
@@ -40,7 +40,9 @@
           "cash_on_hand_end_period": "301964.64",
           "coverage_end_date": "2026-11-23"
         }
-      ]
+      ],
+      "result": "called",
+      "winner_party": "DEM"
     },
     {
       "state": "TX",
@@ -87,8 +89,8 @@
       "label": "Ohio Senate",
       "note": "Toss-up. Husted (R) incumbent vs. Brown (D). Special election for JD Vance's vacated seat.",
       "polymarket": {
-        "r": 48,
-        "d": 52
+        "r": 0,
+        "d": 100
       },
       "polymarket_url": "https://polymarket.com/event/ohio-senate-election-winner",
       "kalshi_ticker": "SENATEOHS-26",
@@ -118,15 +120,17 @@
           "cash_on_hand_end_period": "2418421.12",
           "coverage_end_date": "2026-11-23"
         }
-      ]
+      ],
+      "result": "called",
+      "winner_party": "DEM"
     },
     {
       "state": "NC",
       "label": "North Carolina Senate",
       "note": "Safe D. Open seat - Tillis retiring. Cooper (D) vs. Whatley (R).",
       "polymarket": {
-        "r": 8,
-        "d": 92
+        "r": 0,
+        "d": 100
       },
       "polymarket_url": "https://polymarket.com/event/north-carolina-senate-election-winner",
       "kalshi_ticker": "SENATENC-26",
@@ -156,7 +160,9 @@
           "cash_on_hand_end_period": "529231.02",
           "coverage_end_date": "2026-11-23"
         }
-      ]
+      ],
+      "result": "called",
+      "winner_party": "DEM"
     },
     {
       "state": "KS",
@@ -234,15 +240,17 @@
           "cash_on_hand_end_period": "673206.23",
           "coverage_end_date": "2026-12-02"
         }
-      ]
+      ],
+      "result": "called",
+      "winner_party": "DEM"
     },
     {
       "state": "MI",
       "label": "Michigan Senate",
       "note": "Safe D. Open seat - Peters retiring. El-Sayed (D) vs. Rogers (R).",
       "polymarket": {
-        "r": 30,
-        "d": 70
+        "r": 0,
+        "d": 100
       },
       "polymarket_url": "https://polymarket.com/event/michigan-senate-election-winner",
       "kalshi_ticker": "SENATEMI-26",
@@ -272,7 +280,9 @@
           "cash_on_hand_end_period": "1358481.50",
           "coverage_end_date": "2026-12-03"
         }
-      ]
+      ],
+      "result": "called",
+      "winner_party": "DEM"
     },
     {
       "state": "IA",
@@ -319,8 +329,8 @@
       "label": "New Hampshire Senate",
       "note": "Safe D. Open seat - Shaheen retiring. Pappas (D) vs. Sununu (R).",
       "polymarket": {
-        "r": 11,
-        "d": 89
+        "r": 0,
+        "d": 100
       },
       "polymarket_url": "https://polymarket.com/event/new-hampshire-senate-election-winner",
       "kalshi_ticker": "SENATENH-26",
@@ -350,7 +360,9 @@
           "cash_on_hand_end_period": "290687.94",
           "coverage_end_date": "2026-12-23"
         }
-      ]
+      ],
+      "result": "called",
+      "winner_party": "DEM"
     }
   ]
 }

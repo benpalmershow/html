@@ -9,7 +9,7 @@ Requires: FEC_API_KEY environment variable (get a free key at https://api.open.f
 
 import json
 from fetch_utils import load_env, atomic_write_json, http_get
-from polymarket_utils import fetch_first_event
+from polymarket_utils import fetch_first_event, _parse_json_list
 import os
 import logging
 import time
@@ -420,9 +420,9 @@ def fetch_polymarket_race(slug, max_retries=3):
 
     for market in event.get("markets") or []:
         question = (market.get("question") or "").lower()
-        outcomes = market.get("outcomes") or []
-        prices = market.get("outcomePrices") or []
-        if len(outcomes) != len(prices):
+        outcomes = _parse_json_list(market.get("outcomes"))
+        prices = _parse_json_list(market.get("outcomePrices"))
+        if len(outcomes) != len(prices) or not outcomes:
             continue
         try:
             yes_price = float(prices[0]) if outcomes[0] == "Yes" else None

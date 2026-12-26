@@ -3,6 +3,12 @@ name: NFL Odds Refresh
 # NFL-only updater. Runs the NFL odds pipeline and commits NFL data files.
 # Shares concurrency.group=financials-data with fetch-all.yml (no cancel-in-progress)
 # so the two workflows never write/commit shared files at once.
+# The watch job (formerly nfl-completion-watch.yml) detects games Polymarket
+# has settled at 100/0 and dispatches targeted refreshes (nfl-game-complete);
+# each tick chains the next (nfl-watch-tick) while a game is in its completion
+# window, and the */5 schedule only bootstraps/restarts that chain. Watch and
+# odds use separate job-level concurrency groups so a sleeping watch tick
+# never blocks the financials-data commit queue (or vice versa).
 on:
   schedule:
     # Every 5 minutes on NFL game days (Mon, Thu, Fri, Sat, Sun) during season months.
@@ -33,18 +39,21 @@ on:
           - "false"
           - "true"
   repository_dispatch:
-    types: [nfl-game-complete, release-published-nfl-odds]
+    types: [nfl-game-complete, nfl-watch-tick, release-published-nfl-odds]
 
 permissions:
+  actions: write
   contents: write
-
-concurrency:
-  group: financials-data
 
 jobs:
   nfl-odds:
+    # Watch ticks only drive the watch job; every other event runs the pipeline.
+    if: github.event.action != 'nfl-watch-tick'
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    concurrency:
+      group: financials-data
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
@@ -150,3 +159,54 @@ jobs:
         with:
           message: "chore: update NFL odds [skip ci]"
           files: json/financials-prediction-markets.json data/nfl-games.yml json/fetch-status.json
+
+  watch:
+    # Schedule ticks bootstrap the chain; nfl-watch-tick runs are the chain.
+    # Manual runs (workflow_dispatch) stay odds-only, as fetch-nfl.yml was before.
+    if: github.event_name == 'schedule' || github.event.action == 'nfl-watch-tick'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    concurrency:
+      group: nfl-completion-watch
+      cancel-in-progress: false
+    steps:
+      - name: Skip bootstrap if a watch tick is already alive
+        id: guard
+        if: github.event_name != 'repository_dispatch'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # repository_dispatch on this file also covers nfl-game-complete and
+          # release-published-nfl-odds; counting one as a live tick only defers
+          # bootstrap to the next schedule tick, which is the safe direction.
+          cutoff=$(date -u -d '-6 minutes' +%Y-%m-%dT%H:%M:%SZ)
+          recent=$(gh run list --repo "${{ github.repository }}" --workflow fetch-nfl.yml --event repository_dispatch --limit 5 --json createdAt --jq "[.[] | select(.createdAt > \"$cutoff\")] | length")
+          inflight=$(gh run list --repo "${{ github.repository }}" --workflow fetch-nfl.yml --event repository_dispatch --status in_progress --limit 1 --json databaseId --jq 'length')
+          queued=$(gh run list --repo "${{ github.repository }}" --workflow fetch-nfl.yml --event repository_dispatch --status queued --limit 1 --json databaseId --jq 'length')
+          if [ "$recent" != "0" ] || [ "$inflight" != "0" ] || [ "$queued" != "0" ]; then
+            echo "Watch tick already alive (recent=$recent in_flight=$inflight queued=$queued); skipping bootstrap"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        if: github.event_name == 'repository_dispatch' || steps.guard.outputs.skip != 'true'
+
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        if: github.event_name == 'repository_dispatch' || steps.guard.outputs.skip != 'true'
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        if: github.event_name == 'repository_dispatch' || steps.guard.outputs.skip != 'true'
+        run: pip install -r requirements.txt
+
+      - name: Dispatch settled games and chain next tick
+        if: github.event_name == 'repository_dispatch' || steps.guard.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NFL_WATCH_INTERVAL: "150"
+        run: python3 scripts/dispatch_nfl_complete.py

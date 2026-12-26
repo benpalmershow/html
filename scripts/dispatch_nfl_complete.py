@@ -138,7 +138,7 @@ def main():
     elif settled and token:
         try:
             post_dispatch(token, args.repo, "nfl-game-complete",
-                          {"game_ids": settled, "source": "nfl-completion-watch"})
+                          {"game_ids": settled, "source": "fetch-nfl-watch"})
             summary["dispatched"] = settled
             print(f"dispatched nfl-game-complete for {settled}")
         except Exception as e:  # noqa: BLE001
@@ -152,7 +152,7 @@ def main():
         print(f"watch active for {summary['active_games']}; next tick in {args.interval}s")
         time.sleep(args.interval)
         try:
-            post_dispatch(token, args.repo, "nfl-watch-tick", {"source": "nfl-completion-watch"})
+            post_dispatch(token, args.repo, "nfl-watch-tick", {"source": "fetch-nfl-watch"})
             summary["chained"] = True
         except Exception as e:  # noqa: BLE001
             summary["errors"].append(str(e))

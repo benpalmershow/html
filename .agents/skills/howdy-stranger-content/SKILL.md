@@ -89,7 +89,7 @@ The entry it writes (inside the `MM/DD/YY` date block for today, newest first):
 - `tags` / `preview` - synced in by `npm run generate:content` from frontmatter/body; do not hand-maintain
 
 **Key rules:**
-- Entries are displayed in reverse chronological order (newest first); `publish.js` normalizes/sorts date blocks
+- Entries are displayed in reverse chronological order (newest first); within a day, latest time first. `publish.js` normalizes/sorts date blocks and unshifts new entries to the top of today’s block. Apply ordering to new entries only — do not reorder historical blocks (most older entries have no recorded time; a few within-day inversions and one duplicate “Site Update” title exist in history and are intentionally left alone)
 - Multiple entries can share the same date block
 - Each entry in `entries[]` renders as a collapsible item within its date group
 - Inline entries (without `file`, via `--type inline`) use `content` field for short text instead
@@ -115,11 +115,20 @@ The entry it writes (inside the `MM/DD/YY` date block for today, newest first):
 - Renders entries as collapsible items grouped by date, newest first
 - Supports inline entries (no `file`) with `content` field
 - Sanitizes HTML via DOMPurify
-- Missing tags, duplicate titles, bad category/type, em dashes, and external links without `target="_blank" rel="noopener noreferrer"` are caught by `npm run validate:journal`; site-wide JSON/asset/index checks run under `npm run validate`
+- Missing tags, duplicate titles, bad category, em dashes, and external links without `target="_blank" rel="noopener noreferrer"` are caught by `npm run validate:journal`; site-wide JSON/asset/index checks run under `npm run validate`
 
 **Journal embeds:** include a YouTube iframe when a relevant video exists — prefer the primary/official upload, recent and informative. Short dispatches and link roundups are exempt; a forced embed is worse than none.
 
 **Note:** `posts-loader.js` and `posts.json` are legacy. Do not add entries to `posts.json` unless specifically requested.
+
+### 5. Evaluation Loop (required before publish)
+
+Before a draft is reported ready — and again before committing on publish approval — score it against the rubric in `.opencode/command/new-journal.md` (step 9), citing evidence per criterion (unsupported scores count as 0):
+
+- **Critical (double-weighted, must be full marks):** source fidelity (every fact traces to the fetched source, nothing invented); numbers/charts (exact indicator names, verified MoM/YoY, resolving deep links); gates & ordering (all validators run, new entry clean, latest at top of its block).
+- **Also scored:** video (primary/official embed, or justified absence for dispatches/roundups); structure/style (short lede, Numbers/Companies sections when relevant, no em dashes, external-link attributes, source last); metadata (unique emoji title, canonical category, 1–6 kebab tags, accurate summary, icon).
+
+Score 0/1/2 per criterion, normalize to /100. Publish-ready = ≥90 with all critical criteria full. Below threshold: fix the lowest-scoring defects, re-run affected gates, re-score — max 3 iterations, then return score + remaining defects instead of claiming ready.
 
 ## Financial Data Management
 

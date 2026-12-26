@@ -21,7 +21,6 @@ ARTICLE_SOURCE_DIRS = [
 EXCLUDED_DIRS = {Path("article/draft")}
 
 CATEGORIES = {"economy", "policy", "trade", "society", "dispatches"}
-TYPES = {"note", "essay", "data", "curation", "dispatch", "verse"}
 DATE_RE = re.compile(r"^\d{2}/\d{2}/\d{2}$")
 TIME_RE = re.compile(r"^(\d{1,2}:\d{2} (AM|PM)|\d{1,2}:\d{2})$")
 TAG_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
@@ -163,21 +162,17 @@ def validate_entries(journal_data):
             if not tags:
                 errors.append(f"{loc}: Missing tags - '{title}'")
             else:
-                # Dispatches may carry up to six tags; narrative entries stay capped at five.
-                max_tags = 6 if entry.get('type') == 'dispatch' else 5
-                if len(tags) > max_tags:
+                # Tags are the classification (entries no longer carry a type); cap at six.
+                if len(tags) > 6:
                     errors.append(f"{loc}: Too many tags ({len(tags)}) - '{title}'")
                 for t in tags:
                     if not TAG_RE.match(str(t)):
                         warnings.append(f"{loc}: Invalid tag '{t}' - '{title}'")
 
-            # Category/subcategory/type
+            # Category/subcategory
             cat = entry.get('category')
             if cat is not None and cat not in CATEGORIES:
                 errors.append(f"{loc}: Invalid category '{cat}' - '{title}'")
-            typ = entry.get('type')
-            if typ is not None and typ not in TYPES:
-                errors.append(f"{loc}: Invalid type '{typ}' - '{title}'")
 
             # Time format
             time = entry.get('time')

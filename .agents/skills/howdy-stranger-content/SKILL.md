@@ -18,7 +18,9 @@ Skill for managing all content updates and data maintenance on the static HTML s
 
 ## Post Creation Workflow
 
-Posts are stored as markdown files in `article/posts/` and rendered on `journal.html` via entries in `json/journal.json`. The `json/posts.json` file and `js/posts-loader.js` are legacy and not wired to any active page.
+Posts are stored as markdown files in `article/posts/` and rendered on `index.html` (which IS the journal feed; `journal.html` 301-redirects to `/`) via entries in `json/journal.json`. `json/journal.json` is a generated feed index: tags and `preview` are synced from the markdown frontmatter/body by `npm run generate:content`. The `json/posts.json` file and `js/posts-loader.js` are legacy and not wired to any active page.
+
+**Fast path — “new journal <link>”:** when the user types `new journal` plus a link (or runs the `/new-journal` OpenCode command), follow `.opencode/command/new-journal.md`: fetch the source, derive metadata, find/embed the video, match charts, scaffold with `scripts/publish.js` (see §2), fill in the prose, validate, and stop in draft for the user’s “publish”.
 
 ### 1. Create Markdown Post File
 
@@ -26,13 +28,17 @@ Create a new file in `article/posts/` following the naming convention:
 - Format: `YYYY-MM-DD-slug-title.md`
 - Example: `2026-01-08-jancara-playlist.md`
 
-Structure the markdown with optional YAML frontmatter:
+Structure the markdown with YAML frontmatter. `category` must be canonical: `economy`, `policy`, `trade`, `society`, `dispatches`. Tags are canonical here (max 6), kebab-case; `summary` becomes the feed preview basis:
 
 ```markdown
 ---
-date: 2026-01-08T14:00:00Z
-category: government
+date: 2026-03-28T12:00:00Z
+category: economy
+summary: "One-line summary of the post."
+tags: ["economy", "gdp"]
 ---
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/VIDEO_ID" title="Video title" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ### <i data-lucide='trending-down' class='post-icon'></i> **Post Title**
 
@@ -40,44 +46,60 @@ Content paragraph. Keep first paragraph short as it becomes the snippet.
 
 {{chart:Consumer Sentiment}}
 
-[View indicators](financials.html?filter=Category)
+[View Consumer Sentiment indicator](financials.html?indicator=Consumer%20Sentiment)
 ```
 
-### 2. Add Entry to journal.json
+End entries with `### Numbers to watch:` (when relevant) and `### Companies to watch:` sections; link tickers to `https://www.perplexity.ai/finance/<TICKER>`. External source links use `<a href="..." target="_blank" rel="noopener noreferrer">Source</a>` (markdown `[Source](url)` also appears in older posts).
 
-Posts render on `journal.html` via `js/journal-feed.js`, which reads from `json/journal.json`. Add a new entry object at the **top** of the array:
+### 2. Add Entry to journal.json (via `scripts/publish.js`)
+
+Do not hand-edit `journal.json` for new posts. Scaffold the `.md` and the journal entry with the publisher, which also syncs frontmatter tags into `journal.json`, runs validation, and regenerates the article index/RSS/sitemaps:
+
+```bash
+node scripts/publish.js "📉 Post Title Here" \
+  --category economy --tags economy,gdp \
+  --summary "One-line summary." --icon trending-down \
+  --link "https://source.example/article" \
+  --video "https://www.youtube.com/watch?v=VIDEO_ID" --video-title "Video title" \
+  --chart "GDP"
+```
+
+`publish.js` flags: `--type post|docs|inline` (scaffold kind), `--category` (aliases like `finance`/`government` canonicalize), `--tags a,b,c`, `--summary`, `--icon` (lucide, default `book-open`), `--link` (or 2nd positional URL), `--video` (watch/embed/shorts/youtu.be URL, bare 11-char ID, or any embed URL), `--video-title`, repeatable `--chart "<Exact Indicator Name>"`, `--no-collapse`, `--no-validate`, `--no-rss`. Entries carry no `type` field — tags are the classification.
+
+The entry it writes (inside the `MM/DD/YY` date block for today, newest first):
 
 ```json
 {
-  "date": "03/28/26",
-  "entries": [
-    {
-      "title": "📉 Post Title Here",
-      "file": "article/posts/2026-03-28-slug-title.md",
-      "collapsed": true
-    }
-  ]
+  "title": "📉 Post Title Here",
+  "file": "article/posts/2026-03-28-slug-title.md",
+  "collapsed": true,
+  "category": "economy",
+  "subcategory": "indicators",
+  "time": "2:00 PM"
 }
 ```
 
 **Date format:** `MM/DD/YY` (e.g., `03/28/26`)
 
 **Entry fields:**
-- `title` - Display title with optional emoji prefix
+- `title` - Display title; **emoji prefix required** (`scripts/validate_journal.py` warns without one)
 - `file` - Path to markdown file relative to site root
-- `collapsed` (optional) - Set `true` to start collapsed (click to expand)
+- `collapsed` - `true` to start collapsed (default via `publish.js`)
+- `category` / `subcategory` / `time` - set by `publish.js`
+- `tags` / `preview` - synced in by `npm run generate:content` from frontmatter/body; do not hand-maintain
 
 **Key rules:**
-- Entries are displayed in reverse chronological order (newest first)
+- Entries are displayed in reverse chronological order (newest first); `publish.js` normalizes/sorts date blocks
 - Multiple entries can share the same date block
 - Each entry in `entries[]` renders as a collapsible item within its date group
-- Inline entries (without `file`) use `content` field for short text instead
+- Inline entries (without `file`, via `--type inline`) use `content` field for short text instead
+- After any content change always run `npm run generate:content`, then `npm run validate` and `npm run validate:journal`
 
 ### 3. Content Guidelines
 
 **Avoid AI Red Flags** (from AGENTS.md):
-- Avoid em dashes (—) and hyphens (-) in prose
-  - Don't: "The tariff isn't the objective—it's the deterrent"
+- Avoid em dashes (—) in prose; use a spaced hyphen instead (validator warns on `—`)
+  - Don't: "The tariff isn't the objective — it's the deterrent"
   - Do: "The tariff functions as a deterrent"
 - Avoid the "It's not X, it's Y" inversion pattern
 
@@ -89,12 +111,13 @@ Posts render on `journal.html` via `js/journal-feed.js`, which reads from `json/
 
 ### 4. Post Rendering
 
-The `journal-feed.js` script on `journal.html`:
-- Loads entries from `json/journal.json`
-- Fetches and parses referenced markdown files via `marked.js`
-- Renders entries as collapsible items grouped by date
+`index.html` (the journal feed) renders entries from `json/journal.json`, fetching each `file` markdown and rendering it with the shared renderer in `js/markdown.js` (also used by `article.html?slug=<slug>` and `scripts/build-article-index.js`, so feed and article pages match):
+- Renders entries as collapsible items grouped by date, newest first
 - Supports inline entries (no `file`) with `content` field
 - Sanitizes HTML via DOMPurify
+- Missing tags, duplicate titles, bad category/type, em dashes, and external links without `target="_blank" rel="noopener noreferrer"` are caught by `npm run validate:journal`; site-wide JSON/asset/index checks run under `npm run validate`
+
+**Journal embeds:** include a YouTube iframe when a relevant video exists — prefer the primary/official upload, recent and informative. Short dispatches and link roundups are exempt; a forced embed is worse than none.
 
 **Note:** `posts-loader.js` and `posts.json` are legacy. Do not add entries to `posts.json` unless specifically requested.
 
@@ -201,7 +224,7 @@ When publishing posts with financial data, calculate and verify MoM changes:
 
 ### Embedding Charts in Posts
 
-Use the chart syntax in markdown. Charts render via `js/chart-renderer.js` on both `journal.html` and the standalone `article.html` page:
+Use the chart syntax in markdown. The name must exactly match an indicator `name` in `json/financials-data.json` (the same names used by `financials.html?indicator=<Exact Name>` deep links; URL-encode spaces). Charts render on both `index.html` (journal feed) and the standalone `article.html?slug=<slug>` page:
 
 ```markdown
 {{chart:Consumer Sentiment}}
@@ -298,11 +321,11 @@ Posts can link to media items: `<a href="media.html#slug">link text</a>`
 
 ## Journal/Feed Management
 
-Journal entries and posts are stored in `json/journal.json` and rendered on `journal.html`.
+Journal entries and posts are stored in `json/journal.json` and rendered on `index.html` (the journal feed). Create file-based entries with `scripts/publish.js` (§2), not by hand; `tags` and `preview` are synced into entries by `npm run generate:content`.
 
 ### Entry Types
 
-**File-based entries** (markdown posts):
+**File-based entries** (markdown posts; shape written by `publish.js`, tags/preview synced later):
 ```json
 {
   "date": "03/28/26",
@@ -310,7 +333,12 @@ Journal entries and posts are stored in `json/journal.json` and rendered on `jou
     {
       "title": "📉 Post Title",
       "file": "article/posts/2026-03-28-slug.md",
-      "collapsed": true
+      "collapsed": true,
+      "category": "economy",
+      "subcategory": "indicators",
+      "time": "2:00 PM",
+      "tags": ["economy"],
+      "preview": "Synced from frontmatter summary / first paragraph."
     }
   ]
 }
@@ -348,16 +376,13 @@ When publishing a data update (e.g., monthly economic indicators):
    - Check whether the indicator is automated (see `fetch-all.yml` / `SOURCE_REGISTRY`); if so, do not hand-edit the value - CI updates it on release day.
    - Otherwise: find indicator by name, update `lastUpdated`, add the new month value (match existing format), and update root-level `lastUpdated`.
 
-2. **Create post referencing the data:**
-   - File: `article/posts/YYYY-MM-DD-indicator-update.md`
-   - Include context and analysis
-   - Embed chart with `{{chart:Indicator Name}}`
-   - Link to `financials.html` if applicable
+2. **Create the post and journal entry together** with `scripts/publish.js` (see §2), passing `--chart "<Exact Indicator Name>"` for each chart (repeatable) and `--link`/`--video` as applicable; then replace the `Content here.` placeholder with context and analysis.
+   - Embed chart with `{{chart:Indicator Name}}` (exact `name` from `financials-data.json`)
+   - Link to `financials.html?indicator=<Exact Name>` (URL-encoded) if applicable
 
-3. **Add to journal.json:**
-   - Use `MM/DD/YY` date format
-   - Set `collapsed: true` for longer posts
-   - Place at top of array for latest posts
+3. **Validate and regenerate:**
+   - `publish.js` already runs `npm run validate`, `npm run validate:journal`, and `npm run generate:content`; also run `npm run test:deep-links`
+   - Date blocks (`MM/DD/YY`), sorting, `collapsed`, tags/preview sync are handled by `publish.js` / `generate:content`
 
 4. **Example:**
    ```markdown
@@ -423,14 +448,13 @@ Before deploying changes:
 
 ## Technical Notes
 
-### Journal Feed Loader (`js/journal-feed.js`)
+### Journal Feed (`index.html`)
 
-- Loads entries from `json/journal.json`
+- Loads entries from `json/journal.json` (generated feed index; tags canonical in markdown frontmatter, embedded by `npm run generate:content`)
 - Groups entries by date, sorted newest first
-- Fetches and parses markdown files via `marked.js`
-- Supports collapsible entries (`collapsed: true`)
-- Inline entries render `content` field as HTML
-- DOMPurify sanitization for user-facing HTML
+- Fetches markdown files and renders via shared `js/markdown.js` (same renderer as `article.html`), sanitized with DOMPurify
+- Supports collapsible entries (`collapsed: true`) and inline entries (`content`)
+- Entry ids are the source file basename; `data-slug` holds the title slug so `/#<title-slug>` anchors resolve
 
 ### Legacy Posts Loader (`js/posts-loader.js`)
 
@@ -457,14 +481,15 @@ Before deploying changes:
 ## File Locations
 
 - **Posts (markdown):** `article/posts/*.md`
-- **Journal index (active):** `json/journal.json` - renders on `journal.html`
+- **Journal index (generated):** `json/journal.json` - renders on `index.html` (the journal feed); write entries via `scripts/publish.js`, regenerate with `npm run generate:content`
 - **Posts index (legacy):** `json/posts.json` - not wired to any page
 - **Financial data:** `json/financials-data.json`
 - **Media:** `json/media.json` + `images/`
-- **Journal loader:** `js/journal-feed.js` - active script on `journal.html`
-- **Chart renderer:** `js/chart-renderer.js` - handles `{{chart:...}}` syntax
+- **Markdown renderer:** `js/markdown.js` - shared by `index.html`, `article.html`, and `scripts/build-article-index.js`; handles `{{chart:...}}` syntax
+- **Article manifest:** `json/article-index.json` - generated by `npm run generate:content`; powers `article.html?slug=<slug>`
 - **Posts loader (legacy):** `js/posts-loader.js` - not loaded by any page
-- **HTML pages:** `journal.html`, `financials.html`, `media.html`, etc.
+- **HTML pages:** `index.html` (journal feed), `article.html`, `financials.html`, `media.html`, `one-pager.html`, etc.
+- **Validation:** `npm run validate` (site/JSON/assets), `npm run validate:journal` (tags/videos/duplicate titles), `npm run test:deep-links`
 
 ## When to Use This Skill
 

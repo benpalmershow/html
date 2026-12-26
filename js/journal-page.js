@@ -397,10 +397,6 @@
         if (tags.length > 0) {
           div.dataset.tags = tags.join(',');
         }
-        if (entry.type) {
-          div.dataset.type = entry.type;
-        }
-
         const headEl = document.createElement('div');
         headEl.className = 'entry-head' + (hasToggle ? ' has-toggle' : '');
         // Title and relative time share one row; tags hang beneath it.

@@ -10,7 +10,6 @@ const warnings = [];
 const JOURNAL_DATE_RE = /^\d{2}\/\d{2}\/\d{2}$/;
 const JOURNAL_TIME_RE = /^\d{1,2}:\d{2}(?:\s*[AP]M)?$/;
 const JOURNAL_CATEGORIES = ['economy', 'policy', 'trade', 'society', 'dispatches'];
-const JOURNAL_TYPES = ['note', 'essay', 'data', 'curation', 'dispatch', 'verse'];
 
 function parseJournalDate(value) {
   const match = JOURNAL_DATE_RE.exec(String(value || ''));
@@ -193,9 +192,6 @@ function validateContentIndexes() {
           }
           if (entry.category && !JOURNAL_CATEGORIES.includes(entry.category)) {
             fail(`json/journal.json ${entryLabel} has non-canonical category "${entry.category}"`);
-          }
-          if (entry.type && !JOURNAL_TYPES.includes(entry.type)) {
-            fail(`json/journal.json ${entryLabel} has unknown type "${entry.type}"`);
           }
           if (entry.time && !JOURNAL_TIME_RE.test(entry.time)) {
             fail(`json/journal.json ${entryLabel} has invalid time "${entry.time}"`);

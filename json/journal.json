@@ -1,5 +1,69 @@
 [
   {
+    "date": "12/26/26",
+    "entries": [
+      {
+        "title": "🌉 Leonardo da Vinci's Bridge Is GENIUS!",
+        "file": "article/posts/2026-12-26-leonardo-da-vincis-bridge-is-genius.md",
+        "collapsed": true,
+        "category": "dispatches",
+        "subcategory": "dispatch",
+        "time": "10:15 AM",
+        "tags": [
+          "video",
+          "media-rec",
+          "technology"
+        ],
+        "preview": "Leonardo da Vinci's self-supporting bridge design, built without fasteners."
+      },
+      {
+        "title": "🚗 I'll take Chinese EV for $20,000",
+        "file": "article/posts/2026-12-26-w221-s-class-salvage.md",
+        "collapsed": true,
+        "category": "society",
+        "subcategory": "society",
+        "time": "12:00 PM",
+        "tags": [
+          "mercedes",
+          "cars",
+          "salvage"
+        ],
+        "preview": "Waldo's World buys a rare-spec 2013 Mercedes S550 at salvage auction for $3,600."
+      },
+      {
+        "title": "🇨🇺 In Cuba, People Own Their Homes and Pay No Property Tax",
+        "file": "article/posts/2026-12-26-in-cuba-people-own-their-homes-and-pay-no-propert.md",
+        "collapsed": true,
+        "category": "policy",
+        "subcategory": "politics",
+        "time": "10:21 AM",
+        "tags": [
+          "cuba",
+          "housing",
+          "property-rights",
+          "tax"
+        ],
+        "preview": "In Cuba, people own their homes and do not have to pay property tax."
+      },
+      {
+        "title": "🚕 CPUC Proposes $2.5M Penalty Against Waymo for Transporting Minors",
+        "file": "article/posts/2026-12-26-cpuc-waymo-penalty-proposal.md",
+        "collapsed": true,
+        "category": "policy",
+        "subcategory": "regulation",
+        "time": "09:00 AM",
+        "tags": [
+          "waymo",
+          "robotaxi",
+          "california",
+          "regulation"
+        ],
+        "link": "https://www.cpuc.ca.gov/news-and-updates/all-news/cpuc-staff-issue-proposal-penalizing-waymo-millions-for-violations",
+        "preview": "CPUC staff propose a $2.5 million penalty against Waymo for 387 alleged violations of rules barring unaccompanied minors in autonomous vehicles, spanning Aug. 1, 2023 to July 31, 2025."
+      }
+    ]
+  },
+  {
     "date": "12/24/26",
     "entries": [
       {
@@ -8,13 +72,12 @@
         "collapsed": true,
         "category": "society",
         "subcategory": "society",
-        "type": "note",
         "time": "2:00 PM",
         "tags": [
           "politics",
           "funny"
         ],
-        "preview": "Merry fucking Christmas to all the politicians who can't say it. New xmas playlist."
+        "preview": "New xmas playlist."
       },
       {
         "title": "🏡 New Home Sales down 11.1% MoM, 26% YoY",
@@ -22,7 +85,6 @@
         "collapsed": true,
         "category": "economy",
         "subcategory": "markets",
-        "type": "data",
         "time": "8:36 AM",
         "tags": [
           "economy",
@@ -37,7 +99,6 @@
         "collapsed": true,
         "category": "policy",
         "subcategory": "politics",
-        "type": "dispatch",
         "time": "5:00 AM",
         "tags": [
           "seattle",
@@ -69,7 +130,6 @@
         "collapsed": true,
         "category": "society",
         "subcategory": "technology",
-        "type": "essay",
         "time": "8:16 AM",
         "tags": [
           "ai",
@@ -83,7 +143,6 @@
         "collapsed": true,
         "category": "society",
         "subcategory": "society",
-        "type": "dispatch",
         "time": "8:15 AM",
         "tags": [
           "reviews",
@@ -98,7 +157,6 @@
         "collapsed": true,
         "category": "policy",
         "subcategory": "politics",
-        "type": "essay",
         "time": "8:44 AM",
         "tags": [
           "politics",
@@ -115,7 +173,6 @@
         "collapsed": true,
         "category": "policy",
         "subcategory": "politics",
-        "type": "essay",
         "time": "8:13 AM",
         "tags": [
           "cuba",
@@ -132,7 +189,6 @@
         "collapsed": true,
         "category": "society",
         "subcategory": "technology",
-        "type": "curation",
         "time": "8:16 AM",
         "tags": [
           "ai",
@@ -153,7 +209,6 @@
         "collapsed": true,
         "category": "society",
         "subcategory": "conservation",
-        "type": "dispatch",
         "time": "6:20 AM",
         "tags": [
           "tahoe",
@@ -170,7 +225,6 @@
         "collapsed": true,
         "category": "policy",
         "subcategory": "politics",
-        "type": "dispatch",
         "time": "6:10 AM",
         "tags": [
           "newsom",
@@ -187,7 +241,6 @@
         "collapsed": true,
         "category": "policy",
         "subcategory": "politics",
-        "type": "dispatch",
         "time": "6:00 AM",
         "tags": [
           "dhs",
@@ -203,7 +256,6 @@
         "collapsed": true,
         "category": "policy",
         "subcategory": "transportation",
-        "type": "dispatch",
         "time": "6:00 AM",
         "tags": [
           "california",
@@ -219,7 +271,6 @@
         "file": "article/posts/2026-12-20-opaqueness.md",
         "collapsed": true,
         "category": "society",
-        "type": "essay",
         "time": "6:00 AM",
         "tags": [
           "communication",
@@ -239,7 +290,6 @@
         "collapsed": true,
         "category": "policy",
         "subcategory": "transportation",
-        "type": "essay",
         "time": "4:00 PM",
         "tags": [
           "california",
@@ -256,7 +306,6 @@
         "collapsed": true,
         "category": "economy",
         "subcategory": "markets",
-        "type": "data",
         "time": "3:55 PM",
         "tags": [
           "economy",
@@ -271,7 +320,6 @@
         "collapsed": true,
         "category": "policy",
         "subcategory": "politics",
-        "type": "dispatch",
         "time": "3:40 PM",
         "tags": [
           "crime",
@@ -288,7 +336,6 @@
         "collapsed": true,
         "category": "policy",
         "subcategory": "politics",
-        "type": "essay",
         "time": "3:30 PM",
         "tags": [
           "legal",
@@ -304,7 +351,6 @@
         "collapsed": true,
         "category": "policy",
         "subcategory": "politics",
-        "type": "dispatch",
         "time": "3:26 PM",
         "tags": [
           "dhs",
@@ -331,7 +377,6 @@
         "collapsed": true,
         "category": "policy",
         "subcategory": "foreign-policy",
-        "type": "dispatch",
         "time": "12:00 PM",
         "tags": [
           "cuba",
@@ -351,7 +396,6 @@
         "collapsed": true,
         "category": "economy",
         "subcategory": "markets",
-        "type": "data",
         "time": "7:18 PM",
         "tags": [
           "prediction-markets",
@@ -365,7 +409,6 @@
         "collapsed": true,
         "category": "policy",
         "subcategory": "politics",
-        "type": "essay",
         "time": "2:00 PM",
         "tags": [
           "cuba",
@@ -383,7 +426,6 @@
         "collapsed": true,
         "category": "policy",
         "subcategory": "regulation",
-        "type": "dispatch",
         "time": "12:00 PM",
         "tags": [
           "eu",
@@ -406,7 +448,6 @@
         "collapsed": true,
         "category": "economy",
         "subcategory": "markets",
-        "type": "data",
         "time": "12:00 PM",
         "tags": [
           "economy",
@@ -439,7 +480,6 @@
         "collapsed": true,
         "category": "society",
         "subcategory": "technology",
-        "type": "essay",
         "time": "12:00 PM",
         "tags": [
           "robotics",
@@ -460,7 +500,6 @@
         "collapsed": true,
         "category": "society",
         "subcategory": "technology",
-        "type": "curation",
         "time": "12:00 PM",
         "tags": [
           "manufacturing",
@@ -475,7 +514,6 @@
         "collapsed": true,
         "category": "society",
         "subcategory": "technology",
-        "type": "curation",
         "time": "12:30 PM",
         "tags": [
           "3d-printing",
@@ -494,7 +532,6 @@
         "collapsed": true,
         "category": "society",
         "subcategory": "society",
-        "type": "essay",
         "time": "12:00 PM",
         "tags": [
           "cities",
@@ -508,7 +545,6 @@
         "collapsed": true,
         "category": "society",
         "subcategory": "society",
-        "type": "essay",
         "time": "12:30 PM",
         "tags": [
           "massachusetts",
@@ -522,7 +558,6 @@
         "collapsed": true,
         "category": "society",
         "subcategory": "society",
-        "type": "essay",
         "time": "1:00 PM",
         "tags": [
           "second-amendment",
@@ -743,7 +778,6 @@
         "collapsed": true,
         "category": "economy",
         "subcategory": "markets",
-        "type": "curation",
         "time": "1:40 PM",
         "tags": [
           "economy",
@@ -829,7 +863,6 @@
         "title": "👀 Privacy Concerns with Always-On Devices",
         "category": "society",
         "subcategory": "privacy",
-        "type": "curation",
         "file": "article/posts/2026-12-05-privacy-concerns-with-always-on-devices.md",
         "collapsed": true,
         "tags": [
@@ -845,7 +878,6 @@
         "title": "🔬 Assault weapon use was associated with 55% more fatalities",
         "category": "society",
         "subcategory": "research",
-        "type": "curation",
         "file": "article/posts/2026-12-05-nature-study.md",
         "collapsed": true,
         "tags": [
@@ -902,7 +934,6 @@
         "title": "💰 1009 Billionaires",
         "category": "economy",
         "subcategory": "markets",
-        "type": "curation",
         "link": "https://www.ubs.com/us/en/wealth-management/our-solutions/private-wealth-management/insights/billionaires-ambition-report.html",
         "file": "article/posts/2026-12-04-1009-billionaires.md",
         "collapsed": true,
@@ -9797,7 +9828,6 @@
         "time": "18:00",
         "category": "economy",
         "subcategory": "labor",
-        "type": "essay",
         "tags": [
           "labor"
         ],
@@ -10400,7 +10430,6 @@
         "collapsed": true,
         "category": "economy",
         "subcategory": "indicators",
-        "type": "essay",
         "tags": [
           "sentiment",
           "financials"
@@ -10509,7 +10538,6 @@
         "collapsed": true,
         "category": "economy",
         "subcategory": "indicators",
-        "type": "essay",
         "tags": [
           "chicago-fed",
           "financials"
@@ -10662,7 +10690,6 @@
         "file": "article/posts/2025-10-14-urban-crime-analysis.md",
         "collapsed": true,
         "category": "policy",
-        "type": "essay",
         "tags": [
           "crime"
         ]
@@ -11362,7 +11389,6 @@
         "collapsed": true,
         "category": "dispatches",
         "subcategory": "personal",
-        "type": "essay",
         "tags": [
           "site",
           "personal"

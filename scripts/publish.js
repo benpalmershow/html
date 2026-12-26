@@ -107,27 +107,65 @@ function slugify(title) {
     .replace(/[^a-z0-9\s-]/g, '')
     .replace(/\s+/g, '-')
     .replace(/-+/g, '-')
-    .substring(0, 50);
+    .substring(0, 50)
+    .replace(/^-+|-+$/g, '');
 }
 
-function createMarkdownPost(title, category, tags) {
+function escapeAttr(value) {
+  return String(value || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+}
+
+// Accepts a YouTube watch/shorts/youtu.be URL, a bare 11-char video ID, or
+// any other http(s) embed URL (returned unchanged).
+function embedUrl(input) {
+  const value = String(input || '').trim();
+  if (!value) return null;
+  const match = value.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/)
+    || value.match(/^([A-Za-z0-9_-]{11})$/);
+  if (match) return `https://www.youtube.com/embed/${match[1]}`;
+  return /^https?:\/\//i.test(value) ? value : null;
+}
+
+function createMarkdownPost(title, category, tags, options = {}) {
+  const { summary = '', link = '', video = '', videoTitle = '', charts = [], icon = 'book-open' } = options;
   const today = getTodayDate();
   const slug = slugify(title);
   const filename = `${today}-${slug}.md`;
-  
+
   const dir = category === 'docs' ? DOCS_DIR : POSTS_DIR;
   const filePath = path.join(dir, filename);
-  
+
   if (fs.existsSync(filePath)) {
     console.error(`File already exists: ${filePath}`);
     process.exit(1);
   }
-  
-  const summaryText = summary ? `summary: ${JSON.stringify(summary)}\n` : 'summary: \n';
-  const frontmatter = `---\ndate: ${today}T12:00:00Z\ncategory: ${canonicalCategory(category)}\n${summaryText}tags: ${JSON.stringify(tags || [])}\n---\n\n`;
-  const content = `### <i data-lucide='book-open' class='post-icon'></i> 💭 **${title}**\n\n<!-- Video embed goes here (YouTube iframe, or any embed source) -->\n\nContent here.\n\n{{chart:INDICATOR_NAME}}\n\n[INDICATOR_NAME indicator card](financials.html?indicator=INDICATOR_NAME)\n\n[Source](URL)\n`;
-  
-  fs.writeFileSync(filePath, content, 'utf8');
+
+  const lines = [
+    '---',
+    `date: ${today}T12:00:00Z`,
+    `category: ${canonicalCategory(category)}`
+  ];
+  if (summary) lines.push(`summary: ${JSON.stringify(summary)}`);
+  lines.push(`tags: ${JSON.stringify(tags || [])}`, '---', '');
+
+  const embed = embedUrl(video);
+  if (embed) {
+    lines.push(`<iframe width="560" height="315" src="${embed}" title="${escapeAttr(videoTitle || 'YouTube video')}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`, '');
+  }
+
+  lines.push(`### <i data-lucide='${icon}' class='post-icon'></i> **${title}**`, '', 'Content here.', '');
+
+  for (const chart of charts) {
+    const name = String(chart).trim();
+    if (!name) continue;
+    lines.push(`{{chart:${name}}}`, '', `[View ${name} indicator](financials.html?indicator=${encodeURIComponent(name)})`, '');
+  }
+
+  if (link) {
+    lines.push(`<a href="${escapeAttr(link)}" target="_blank" rel="noopener noreferrer">Source</a>`, '');
+  }
+
+  fs.writeFileSync(filePath, lines.join('\n'), 'utf8');
   console.log(`Created: ${path.relative(ROOT, filePath)}`);
   return path.relative(ROOT, filePath);
 }
@@ -142,7 +180,6 @@ function updateJournal(filePath, title, collapsed, category, tags) {
     collapsed: collapsed !== false,
     category: canonical,
     subcategory: defaultSubcategory(canonical),
-    type: 'essay',
     time: getJournalTime()
   };
 
@@ -171,6 +208,11 @@ function main() {
     console.log('  --category <name>          Category for markdown frontmatter');
     console.log('  --tags <a,b,c>             Comma-separated tags (max 5)');
   console.log('  --summary <text>           One-line summary for the entry');
+    console.log('  --icon <name>              Lucide icon for the post heading (default: book-open)');
+    console.log('  --link <url>               Source URL appended to the post (or pass it as the 2nd positional arg)');
+    console.log('  --video <url|id>           YouTube watch/embed/shorts URL, bare 11-char ID, or any embed URL');
+    console.log('  --video-title <text>       Title attribute for the video iframe');
+    console.log('  --chart <name>             Exact indicator name from json/financials-data.json; repeatable');
     console.log('  --no-collapse              Do not collapse the entry');
     console.log('  --no-rss                   Skip RSS generation');
     console.log('  --no-validate              Skip validation');
@@ -193,6 +235,18 @@ function main() {
   const tags = tagsIndex !== -1 ? parseTags(args[tagsIndex + 1]) : [];
   const summaryIndex = args.indexOf('--summary');
   const summary = summaryIndex !== -1 ? args[summaryIndex + 1] : '';
+  const optValue = (flag) => {
+    const idx = args.indexOf(flag);
+    return idx !== -1 && args[idx + 1] ? args[idx + 1] : '';
+  };
+  const link = optValue('--link') || (/^https?:\/\//.test(args[1] || '') ? args[1] : '');
+  const video = optValue('--video');
+  const videoTitle = optValue('--video-title');
+  const icon = optValue('--icon') || 'book-open';
+  const charts = [];
+  args.forEach((arg, i) => {
+    if (arg === '--chart' && args[i + 1]) charts.push(args[i + 1]);
+  });
   const noCollapse = args.includes('--no-collapse');
   const noRss = args.includes('--no-rss');
   const noValidate = args.includes('--no-validate');
@@ -213,14 +267,13 @@ function main() {
       category: canonical,
       subcategory: defaultSubcategory(canonical),
       tags: tags,
-      type: 'note',
       time: getJournalTime()
     };
     const normalized = addJournalEntry(journal, entry);
     fs.writeFileSync(JOURNAL_PATH, JSON.stringify(normalized, null, 2) + '\n', 'utf8');
     console.log(`Added inline entry to journal.json for ${getJournalDate()}`);
   } else {
-    filePath = createMarkdownPost(title, type === 'docs' ? 'docs' : canonical, tags);
+    filePath = createMarkdownPost(title, type === 'docs' ? 'docs' : canonical, tags, { summary, link, video, videoTitle, charts, icon });
     updateJournal(filePath, title, noCollapse ? false : true, canonical, tags);
   }
   

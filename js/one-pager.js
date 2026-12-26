@@ -128,31 +128,6 @@ function createEntryId(title) {
     .replace(/^-|-$/g, '');
 }
 
-function pageLabelFromPath(path) {
-  const clean = String(path || '').split('?')[0].split('#')[0].toLowerCase();
-  if (clean.endsWith('media.html')) return 'Media';
-  if (clean.endsWith('financials.html')) return 'Financials';
-  if (clean.endsWith('index.html') || clean === '/' || clean.endsWith('/index')) return 'Docs';
-  return 'Page';
-}
-
-function isInternalHtmlPath(path) {
-  const value = String(path || '').trim();
-  if (!value) return false;
-  if (/^https?:\/\//i.test(value)) {
-    return /https?:\/\/(www\.)?howdystranger\.net\//i.test(value) && /\.html([?#].*)?$/i.test(value);
-  }
-  return /\.html([?#].*)?$/i.test(value);
-}
-
-function extractMarkdownBody(markdown) {
-   const parts = markdown.split(/^---$/m);
-   if (parts.length >= 3) {
-     return parts.slice(2).join('---').trim();
-   }
-   return markdown.trim();
- }
-
  function parseNumericValue(raw) {
    return window.HtmlUtils.parseNumericValue(raw);
  }

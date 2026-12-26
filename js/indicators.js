@@ -763,12 +763,6 @@ function earningsCards() {
 
 // --- Type Detection ---
 
-function hasYesNoProbabilities(indicator) {
-    const probs = indicator.probabilities || indicator.propabilities;
-    if (!probs || typeof probs !== 'object') return false;
-    return Object.values(probs).some(entry => entry && entry.yes !== undefined && entry.no !== undefined);
-}
-
 function detectIndicatorType(indicator) {
     if (indicator.name.includes('FOMC') || (indicator.rate_cut_odds || indicator.rate_hold_odds || indicator.rate_hike_odds)) return 'fomc';
     if (indicator.name.includes('Recession')) return 'recession';

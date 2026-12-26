@@ -12,8 +12,6 @@
     root.SearchUtils = searchModule;
     // Expose helpers globally for backward compatibility
     root.setupLatestItemsSearch = searchModule.setupLatestItemsSearch;
-    root.setupIndicatorSearch = searchModule.setupIndicatorSearch;
-    root.setupFilterBarSearchToggle = searchModule.setupFilterBarSearchToggle;
     root.initSearch = searchModule.initSearch;
   }
 })(typeof globalThis !== 'undefined' ? globalThis : typeof window !== 'undefined' ? window : this, function () {
@@ -193,136 +191,9 @@
     }
   }
 
-  /**
-   * Search for financials.html indicator dashboard
-   * Filters .indicator cards and their parent .category blocks
-   */
-  function setupIndicatorSearch() {
-    if (typeof document === 'undefined') return;
-
-    var searchInput = document.getElementById('indicatorSearch');
-    if (!searchInput) return;
-
-    var clearBtn = document.getElementById('clearSearchBtn');
-    var emptyState = document.getElementById('searchEmptyState');
-
-    function updateEmptyState(visibleCategoriesCount, query) {
-      if (!emptyState) return;
-      if (visibleCategoriesCount === 0 && query) {
-        emptyState.textContent = 'No indicators found matching "' + query + '".';
-        emptyState.hidden = false;
-      } else {
-        emptyState.hidden = true;
-      }
-    }
-
-    function filterIndicators() {
-      var rawQuery = searchInput.value || '';
-      var query = rawQuery.trim().toLowerCase();
-      var terms = query.split(/\s+/).filter(Boolean);
-
-      if (clearBtn) {
-        clearBtn.classList.toggle('is-visible', terms.length > 0);
-        clearBtn.hidden = terms.length === 0;
-      }
-
-      syncSearchQueryToURL(query);
-
-      var indicators = document.querySelectorAll('.indicator');
-      var categories = document.querySelectorAll('.category');
-
-      if (terms.length === 0) {
-        indicators.forEach(function (el) { el.style.display = ''; });
-        categories.forEach(function (cat) { cat.style.display = ''; });
-        updateEmptyState(categories.length, '');
-        return;
-      }
-
-      indicators.forEach(function (indicator) {
-        var name = (indicator.getAttribute('data-indicator-name') || '').toLowerCase();
-        var agency = (indicator.querySelector('.indicator-agency')?.textContent || '').toLowerCase();
-        var text = (indicator.textContent || '').toLowerCase();
-
-        var matchesAll = terms.every(function (term) {
-          return name.indexOf(term) !== -1 || agency.indexOf(term) !== -1 || text.indexOf(term) !== -1;
-        });
-
-        indicator.style.display = matchesAll ? '' : 'none';
-      });
-
-      var visibleCategories = 0;
-      categories.forEach(function (cat) {
-        var visibleIndicators = cat.querySelectorAll('.indicator:not([style*="display: none"])');
-        var isVisible = visibleIndicators.length > 0;
-        cat.style.display = isVisible ? '' : 'none';
-        if (isVisible) visibleCategories++;
-      });
-
-      updateEmptyState(visibleCategories, rawQuery.trim());
-    }
-
-    var debouncedFilter = debounce(filterIndicators, DEBOUNCE_MS);
-
-    searchInput.addEventListener('input', debouncedFilter);
-
-    searchInput.addEventListener('keydown', function (e) {
-      if (e.isComposing) return;
-      if (e.key === 'Escape') {
-        searchInput.value = '';
-        filterIndicators();
-      }
-    });
-
-    if (clearBtn) {
-      clearBtn.addEventListener('click', function () {
-        searchInput.value = '';
-        searchInput.focus();
-        filterIndicators();
-      });
-    }
-
-    var initialQuery = getSearchQueryFromURL();
-    if (initialQuery) {
-      searchInput.value = initialQuery;
-      setTimeout(filterIndicators, 100);
-    }
-  }
-
-  function setupFilterBarSearchToggle() {
-    if (typeof document === 'undefined') return;
-
-    var toggle = document.getElementById('searchToggle');
-    if (!toggle) return;
-
-    var filterBar = toggle.closest('.filter-bar');
-    var searchInput = document.getElementById('indicatorSearch');
-    if (!filterBar || !searchInput) return;
-
-    toggle.addEventListener('click', function () {
-      filterBar.classList.add('search-open');
-      setTimeout(function () { searchInput.focus(); }, 80);
-    });
-
-    searchInput.addEventListener('blur', function () {
-      if (!searchInput.value.trim()) {
-        filterBar.classList.remove('search-open');
-      }
-    });
-  }
-
   function initSearch() {
     if (typeof document === 'undefined') return;
-
-    var hasIndicatorSearch = document.getElementById('indicatorSearch');
-    if (hasIndicatorSearch) {
-      var isFinancials = document.getElementById('indicator-categories') || document.querySelector('.indicators-grid');
-      if (isFinancials) {
-        setupIndicatorSearch();
-      } else {
-        setupLatestItemsSearch();
-      }
-    }
-    setupFilterBarSearchToggle();
+    if (document.getElementById('indicatorSearch')) setupLatestItemsSearch();
   }
 
   // Auto-initialize on load if document is present
@@ -336,8 +207,6 @@
 
   return {
     initSearch: initSearch,
-    setupLatestItemsSearch: setupLatestItemsSearch,
-    setupIndicatorSearch: setupIndicatorSearch,
-    setupFilterBarSearchToggle: setupFilterBarSearchToggle
+    setupLatestItemsSearch: setupLatestItemsSearch
   };
 });

@@ -11331,9 +11331,9 @@ games:
   away_color: '#0040C0'
   home_record: 9-3
   home_color: '#E04000'
-  BUF_win_odds: 61.5¢
-  DEN_win_odds: 38.5¢
-  lastUpdated: '2026-12-25T21:36:17.686674Z'
+  BUF_win_odds: 100.0¢
+  DEN_win_odds: 0.0¢
+  lastUpdated: '2026-12-26T01:34:21.693855Z'
   odds_history:
   - timestamp: '2026-12-11T19:34:01.668391Z'
     BUF_win_odds: 54.0¢
@@ -11353,6 +11353,9 @@ games:
   - timestamp: '2026-12-25T21:36:17.686674Z'
     BUF_win_odds: 61.5¢
     DEN_win_odds: 38.5¢
+  - timestamp: '2026-12-26T01:34:21.693855Z'
+    BUF_win_odds: 100.0¢
+    DEN_win_odds: 0.0¢
 - id: gb-chi-2026-12-25
   week: 16
   away: GB

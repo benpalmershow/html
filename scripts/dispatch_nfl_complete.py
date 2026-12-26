@@ -90,6 +90,13 @@ def post_dispatch(token, repo, event_type, payload):
             with urllib.request.urlopen(req, timeout=30) as resp:
                 resp.read()
             return True
+        except urllib.error.HTTPError as e:
+            detail = ""
+            try:
+                detail = e.read().decode(errors="replace")[:300]
+            except Exception:  # noqa: BLE001
+                pass
+            last_error = f"HTTP {e.code} {e.reason}: {detail}"
         except Exception as e:  # noqa: BLE001 - logged and retried
             last_error = e
             if attempt < 2:

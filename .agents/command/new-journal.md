@@ -10,6 +10,10 @@ If no URL is given, ask for one and stop.
 
 **Execution mode:** You run as a background subagent (`subagent: true`); this session persists across resumes. Keep partial work resumable (files on disk, no half-edited JSON) and end any stopped run with a clear report of what is done vs pending, so the parent session can resume you (`sessionID` follow-up) instead of restarting.
 
+**Outputs:** creates `article/posts/<slug>.md` and a `journal.json` entry (today's date block, newest-first within the day), then regenerates `json/article-index.json`, RSS, and sitemaps via `npm run generate:content`.
+
+**Pre-flight:** confirm the source URL is reachable, the working title is not a duplicate (step 2), and any chart indicator names exist verbatim in `json/financials-data.json` (`indices[].name`) before scaffolding.
+
 ## Workflow
 
 1. **Fetch the source.** Read the link and base every fact on it (no invented figures, quotes, or dates). Follow `AGENTS.md` (Content and automation flows) and the `howdy-stranger-content` skill — this command only adds the steps below.
@@ -39,4 +43,3 @@ If no URL is given, ask for one and stop.
 
    Score each criterion 0/1/2 (fail/partial/pass), critical criteria count double, normalize to /100. **Publish-ready = ≥90/100 with every critical criterion at full marks.** If below: fix the lowest-scoring defects, re-run the affected gates, and re-score — up to 3 iterations. If still below, stop and return the score with remaining defects (step 10 format); never report ready below threshold. On a resumed “publish approved”, re-run this evaluation first and loop again if the score dropped.
 10. **Stop for review (draft mode) and return a structured report:** created `.md` path; journal entry (date block, time, tags); embedded video (title + URL, or “none — short dispatch/link roundup”); charts embedded (exact indicator names); validation results per gate (exit codes, pre-existing failures called out separately, never claimed as passed); ordering check result; **final evaluation score + iterations used**; assumptions made. Do not commit, push, or deploy. The parent session relays your report and may resume this session with confirmed picks (step 5), corrections, or “publish approved” — then re-run step 9 and, only if still publish-ready, commit the draft’s files and generated outputs (still no push/deploy unless asked).
-EOF

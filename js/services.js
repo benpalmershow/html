@@ -53,79 +53,6 @@ const Services = (function () {
             this._inflight.set(cacheKey, fetchPromise);
             return fetchPromise;
         }
-
-        async fetchAnyJSON(paths, options = {}) {
-            const fetchPromises = paths.map(async path => {
-                let fetchPath = path;
-                if (options.bustCache) {
-                    const separator = path.includes('?') ? '&' : '?';
-                    const params = new URLSearchParams({ _t: Date.now() });
-                    fetchPath = `${path}${separator}${params.toString()}`;
-                }
-                const response = await fetch(fetchPath, {
-                    headers: { 'Accept': 'application/json' }
-                });
-                if (!response.ok) throw new Error(`Failed to fetch from ${path}`);
-                return response.json();
-            });
-
-            return Promise.any(fetchPromises);
-        }
-
-        async fetchText(path, options = {}) {
-            if (this._cache.has(path) && !options.bustCache) {
-                return this._cache.get(path);
-            }
-
-            const response = await fetch(path, options);
-            if (!response.ok) throw new Error(`HTTP ${response.status}`);
-            const text = await response.text();
-            this._cache.set(path, text);
-            return text;
-        }
-
-        clearCache() {
-            this._cache.clear();
-        }
-    }
-
-    // =========================================
-    // EventBus: Dependency Inversion - decoupled communication
-    // =========================================
-    class EventBus {
-        constructor() {
-            this._listeners = new Map();
-        }
-
-        on(event, callback) {
-            if (!this._listeners.has(event)) {
-                this._listeners.set(event, new Set());
-            }
-            this._listeners.get(event).add(callback);
-            return () => this.off(event, callback);
-        }
-
-        off(event, callback) {
-            const listeners = this._listeners.get(event);
-            if (listeners) listeners.delete(callback);
-        }
-
-        emit(event, data) {
-            const listeners = this._listeners.get(event);
-            if (listeners) {
-                listeners.forEach(callback => {
-                    try { callback(data); } catch (e) { console.error(`EventBus error [${event}]:`, e); }
-                });
-            }
-        }
-
-        once(event, callback) {
-            const wrapper = (data) => {
-                this.off(event, wrapper);
-                callback(data);
-            };
-            return this.on(event, wrapper);
-        }
     }
 
     // =========================================
@@ -201,12 +128,10 @@ const Services = (function () {
 
     return {
         DataService,
-        EventBus,
         Registry,
         loadExternalModule,
 
         // Singleton instances
-        dataService: new DataService(),
-        events: new EventBus()
+        dataService: new DataService()
     };
 })();

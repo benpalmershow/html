@@ -285,29 +285,6 @@ function canTransitionDisplay() {
     return result;
 }
 
-function showChartModal(modal) {
-    modal._returnFocusTo = document.activeElement;
-    modal.showModal();
-    document.body.style.overflow = 'hidden';
-    const focusable = modal.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
-    const firstFocusable = focusable[0];
-    const lastFocusable = focusable[focusable.length - 1];
-    setTimeout(() => firstFocusable?.focus(), 0);
-
-    const trapFocus = (e) => {
-        if (e.key !== 'Tab') return;
-        if (e.shiftKey && document.activeElement === firstFocusable) {
-            e.preventDefault();
-            lastFocusable?.focus();
-        } else if (!e.shiftKey && document.activeElement === lastFocusable) {
-            e.preventDefault();
-            firstFocusable?.focus();
-        }
-    };
-    modal._trapFocusHandler = trapFocus;
-    modal.addEventListener('keydown', trapFocus);
-}
-
 async function hideChartModal(modal) {
     if (!supportsTopLayerExit()) {
         modal.setAttribute('data-closing', '');

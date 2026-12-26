@@ -571,14 +571,6 @@ function yieldToMain() {
     });
 }
 
-/* Badge state lives in indicators.js; fall back to the raw flags so a stale
-   cached copy of that file cannot break the Latest Updates view. */
-function isNewBadgeCard(indicator) {
-    if (typeof showsNewBadge === 'function') return showsNewBadge(indicator);
-    if (!indicator || indicator.game_time_iso) return false;
-    if (typeof indicator.newMonth === 'boolean') return indicator.newMonth;
-    return indicator.isNew === true;
-}
 
 function renderLatestUpdatesView(financialData) {
     // Exclude NFL prediction-market games (they live under the dedicated
@@ -764,7 +756,7 @@ async function mergeEarningsData(data) {
                     css.href = 'css/components/earnings-cards.css?v=20261209o';
                     document.head.appendChild(css);
                 }
-                await loadScriptOnce('js/earnings-cards.js?v=20261221z2');
+                await loadScriptOnce('js/earnings-cards.js?v=20261226a');
             } catch (err) {
                 console.error('Failed to load earnings cards script:', err);
             }
@@ -1173,7 +1165,6 @@ function initializeDashboard() {
     const lastUpdatedEl = document.getElementById('lastUpdated');
     if (lastUpdatedEl) lastUpdatedEl.textContent = `Last Updated: ${HtmlUtils.formatDate(getLatestFinancialUpdate(financialData), 'full')}`;
     if (typeof setupFilters === 'function') setupFilters(financialData);
-    if (typeof setupFilterBarSearchToggle === 'function') setupFilterBarSearchToggle();
 
     const urlParams = new URLSearchParams(window.location.search);
     let initialFilter = urlParams.get('filter') || 'all';
@@ -1266,23 +1257,6 @@ const loadScriptOnce = window.HtmlUtils?.loadScriptOnce || window.loadScriptOnce
     document.head.appendChild(script);
 }));
 
-function setupLazySectionLoad(sectionId, loader) {
-    const section = document.getElementById(sectionId);
-    if (!section) return;
-
-    const loaded = { value: false };
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting && !loaded.value) {
-                loaded.value = true;
-                observer.unobserve(section);
-                Promise.resolve(loader()).catch(err => console.error('Lazy section load failed:', err));
-            }
-        });
-    }, { rootMargin: '200px', threshold: 0.01 });
-
-    observer.observe(section);
-}
 
 async function ensureLoad13F() {
     if (DashboardState.is13FLoaded()) {
@@ -1299,7 +1273,7 @@ async function ensureLoad13F() {
             css.href = 'css/components/13f-holdings.css?v=20261221z';
             document.head.appendChild(css);
         }
-        await loadScriptOnce('js/13f-holdings.js?v=20261221z');
+        await loadScriptOnce('js/13f-holdings.js?v=20261226a');
     } catch (err) {
         console.error(err);
         return;

@@ -42,31 +42,6 @@ const EarningsCards = (function () {
         floatShares: 'Shares available for public trading.',
         impliedSharesOutstanding: 'Calculated shares based on market cap. Formula: impliedShares = marketCap / price.'
     };
-    function getEarningsTooltip(key, info) {
-        switch (key) {
-            case 'marketCap':
-                if (info.sharesOutstanding) {
-                    const price = (info.marketCap / info.sharesOutstanding).toFixed(2);
-                    return `Market cap = price × sharesOutstanding = $${price} × ${info.sharesOutstanding.toLocaleString()} = $${info.marketCap.toLocaleString()}`;
-                }
-                return 'Total market capitalization (share price × shares outstanding).';
-            case 'enterpriseValue':
-                if (info.marketCap && info.totalDebt && info.totalCash) {
-                    const ev = info.marketCap + info.totalDebt - info.totalCash;
-                    return `Enterprise value = marketCap + totalDebt – totalCash = $${info.marketCap.toLocaleString()} + $${info.totalDebt.toLocaleString()} – $${info.totalCash.toLocaleString()} = $${ev.toLocaleString()}`;
-                }
-                return 'Enterprise value = marketCap + totalDebt – totalCash.';
-            case 'debtToEquity':
-                if (info.totalDebt && info.bookValue && info.sharesOutstanding) {
-                    const equity = info.bookValue * info.sharesOutstanding;
-                    const ratio = (info.totalDebt / equity).toFixed(2);
-                    return `Debt‑to‑equity = totalDebt / (bookValue × sharesOutstanding) = $${info.totalDebt.toLocaleString()} / (${info.bookValue} × ${info.sharesOutstanding.toLocaleString()}) = ${ratio}`;
-                }
-                return 'Debt ÷ shareholder equity.';
-            default:
-                return EARNINGS_TOOLTIP_MAP[key] || '';
-        }
-    }
 
     // A quarterlyFinancials entry is a discrete quarter unless marked otherwise.
     // Annual entries (e.g. ELVA's fiscal-year 6-K) carry full-year amounts, so

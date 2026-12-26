@@ -33,9 +33,9 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           cutoff=$(date -u -d '-6 minutes' +%Y-%m-%dT%H:%M:%SZ)
-          recent=$(gh run list --workflow nfl-completion-watch.yml --event repository_dispatch --limit 5 --json createdAt --jq "[.[] | select(.createdAt > \"$cutoff\")] | length")
-          inflight=$(gh run list --workflow nfl-completion-watch.yml --event repository_dispatch --status in_progress --limit 1 --json databaseId --jq 'length')
-          queued=$(gh run list --workflow nfl-completion-watch.yml --event repository_dispatch --status queued --limit 1 --json databaseId --jq 'length')
+          recent=$(gh run list --repo "${{ github.repository }}" --workflow nfl-completion-watch.yml --event repository_dispatch --limit 5 --json createdAt --jq "[.[] | select(.createdAt > \"$cutoff\")] | length")
+          inflight=$(gh run list --repo "${{ github.repository }}" --workflow nfl-completion-watch.yml --event repository_dispatch --status in_progress --limit 1 --json databaseId --jq 'length')
+          queued=$(gh run list --repo "${{ github.repository }}" --workflow nfl-completion-watch.yml --event repository_dispatch --status queued --limit 1 --json databaseId --jq 'length')
           if [ "$recent" != "0" ] || [ "$inflight" != "0" ] || [ "$queued" != "0" ]; then
             echo "Watch tick already alive (recent=$recent in_flight=$inflight queued=$queued); skipping bootstrap"
             echo "skip=true" >> "$GITHUB_OUTPUT"

@@ -11451,9 +11451,9 @@ games:
   away_color: '#0060A0'
   home_record: 7-5
   home_color: '#69be28'
-  LAR_win_odds: 48.5¢
-  SEA_win_odds: 51.5¢
-  lastUpdated: '2026-12-26T01:43:09.489184Z'
+  LAR_win_odds: 0.4¢
+  SEA_win_odds: 99.6¢
+  lastUpdated: '2026-12-26T04:10:27.558254Z'
   odds_history:
   - timestamp: '2026-12-11T19:34:01.668391Z'
     LAR_win_odds: 44.5¢
@@ -11476,6 +11476,9 @@ games:
   - timestamp: '2026-12-26T01:43:09.489184Z'
     LAR_win_odds: 48.5¢
     SEA_win_odds: 51.5¢
+  - timestamp: '2026-12-26T04:10:27.558254Z'
+    LAR_win_odds: 0.4¢
+    SEA_win_odds: 99.6¢
 - id: ari-no-2026-12-27
   week: 16
   away: ARI

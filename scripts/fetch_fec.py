@@ -96,7 +96,7 @@ RACES = [
     {
         "state": "OH",
         "label": "Ohio Senate",
-        "note": "Toss-up. Husted (R) incumbent vs. Brown (D). Special election for JD Vance's vacated seat.",
+        "note": "Called: Brown (D) won the special election for JD Vance's vacated seat.",
         "polymarket": {"r": 48, "d": 52},
         "polymarket_url": "https://kalshi.com/markets/senateohs/m/senateohs-26",
         "kalshi_ticker": "SENATEOHS-26",
@@ -343,7 +343,7 @@ def fetch_kalshi_race(ticker, max_retries=3):
     Returns None when the API is unreachable (Cloudflare/404) so callers fall
     back to the static kalshi values in the race definition.
     """
-    url = f"{BASE_URL.replace('/v1', '')}/trade/api/v2/markets/{ticker}"
+    url = f"https://api.elections.kalshi.com/trade/api/v2/markets/{ticker}"
     try:
         resp = http_get(url, timeout=30, retries=max_retries)
         resp.raise_for_status()

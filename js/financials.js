@@ -825,7 +825,14 @@ async function fetchFinancialData() {
         // blocking the first render; if the reader opens the Elections
         // filter before it lands, ensureLoadFEC() loads it on demand.
         fecPromise
-            .then(fec => { if (fec) DashboardState.setFECData(fec); })
+            .then(fec => {
+                if (fec) {
+                    DashboardState.setFECData(fec);
+                    if (currentCategory === 'Elections') {
+                        renderDashboard('Elections', false);
+                    }
+                }
+            })
             .catch(e => console.error('Could not load FEC data:', e));
         // 13F Holdings is lazy-loaded on demand: renderDashboard triggers
         // ensureLoad13F() when its filter/category is selected.
@@ -1345,6 +1352,7 @@ async function ensureLoadFEC() {
         return;
     }
     if (typeof loadFECData === 'function') loadFECData();
+    if (currentCategory === 'Elections') renderDashboard('Elections', false);
 }
 
 /* =========================================

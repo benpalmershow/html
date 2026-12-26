@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-26T20:14:30.495897Z",
+  "lastUpdated": "2026-12-26T20:22:11.995002Z",
   "source": "OpenFEC API",
   "source_url": "https://api.open.fec.gov/developers/",
   "cycle": 2026,
@@ -87,7 +87,7 @@
     {
       "state": "OH",
       "label": "Ohio Senate",
-      "note": "Toss-up. Husted (R) incumbent vs. Brown (D). Special election for JD Vance's vacated seat.",
+      "note": "Called: Brown (D) won the special election for JD Vance's vacated seat.",
       "polymarket": {
         "r": 0,
         "d": 100

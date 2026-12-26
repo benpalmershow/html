@@ -123,6 +123,11 @@ EXPECTED_DATA = {
 
 FINANCIALS_PATH = ROOT / "json" / "financials-data.json"
 PRED_MARKETS_PATH = ROOT / "json" / "financials-prediction-markets.json"
+FEC_PATH = ROOT / "json" / "fec-data.json"
+
+# Maximum age (days) for polymarket odds on an uncalled FEC race before it is
+# flagged as stale. Called races are excluded since their odds are historical.
+FEC_ODDS_MAX_AGE_DAYS = 7
 
 
 def parse_iso(value):
@@ -200,6 +205,30 @@ def main():
                     f"data:{indicator_id}: latest data month is {behind} months old "
                     f"(> {max_behind})"
                 )
+
+    # FEC odds freshness: flag uncalled races whose polymarket odds are stale.
+    if FEC_PATH.exists():
+        try:
+            fec = load_json(FEC_PATH)
+        except Exception:
+            fec = None
+        if fec:
+            now = datetime.now(timezone.utc)
+            for race in fec.get("races", []):
+                label = race.get("label") or race.get("state") or "?"
+                if race.get("result") == "called":
+                    continue
+                pm = race.get("polymarket") or {}
+                updated_at = parse_iso(pm.get("updated_at") or "")
+                if updated_at is None:
+                    stale.append(f"fec:{label}: no polymarket updated_at")
+                    continue
+                age_days = (now - updated_at).total_seconds() / 86400.0
+                if age_days > FEC_ODDS_MAX_AGE_DAYS:
+                    stale.append(
+                        f"fec:{label}: polymarket odds {age_days:.1f} days old "
+                        f"(> {FEC_ODDS_MAX_AGE_DAYS}d)"
+                    )
 
     if stale:
         print("Fetch health: STALE")

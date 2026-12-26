@@ -11453,7 +11453,7 @@ games:
   home_color: '#69be28'
   LAR_win_odds: 0.4¢
   SEA_win_odds: 99.6¢
-  lastUpdated: '2026-12-26T04:10:27.558254Z'
+  lastUpdated: '2026-12-26T04:15:01.880284Z'
   odds_history:
   - timestamp: '2026-12-11T19:34:01.668391Z'
     LAR_win_odds: 44.5¢
@@ -11477,6 +11477,9 @@ games:
     LAR_win_odds: 48.5¢
     SEA_win_odds: 51.5¢
   - timestamp: '2026-12-26T04:10:27.558254Z'
+    LAR_win_odds: 0.4¢
+    SEA_win_odds: 99.6¢
+  - timestamp: '2026-12-26T04:15:01.880284Z'
     LAR_win_odds: 0.4¢
     SEA_win_odds: 99.6¢
 - id: ari-no-2026-12-27

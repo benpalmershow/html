@@ -2,7 +2,7 @@
 date: 2026-11-12
 category: policy
 title: Restarted Democrats
-tags: ["politics", "democrats", "economy", "media"]
+tags: ["politics", "democrats", "economy", "media-rec"]
 ---
 > "This country can overcome smallness and cruelty if leaders include everyone." - Ruben Gallego
 

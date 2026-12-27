@@ -2,7 +2,7 @@
 date: 2026-12-27T12:00:00Z
 category: dispatches
 summary: "Luis Vale, founder of Dreamstate, publishes a public scoreboard comparing his personal net worth, life span, global reach, and health against Elon Musk, Russia, and China."
-tags: ["founder","self-tracking","net-worth","dreamstate","ai-agents"]
+tags: ["dystopia","ai"]
 ---
 
 Luis Vale, founder of Dreamstate, built a public scoreboard of his own life called "Road to #1," comparing his net worth, life span, global reach, and health against Elon Musk, Russia, and China.

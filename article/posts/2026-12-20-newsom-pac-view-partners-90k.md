@@ -1,7 +1,7 @@
 ---
 date: 2026-12-20T15:00:00Z
 category: policy
-tags: ["newsom", "campaign-finance", "california", "politics", "fec"]
+tags: ["newsom", "politics", "california", "fec"]
 ---
 
 Gavin Newsom's political action committee, Campaign for Democracy, paid $90,000 in September to View Partners LLC for organizational and strategic consulting, according to FEC campaign finance records first reported by the Sacramento Bee.

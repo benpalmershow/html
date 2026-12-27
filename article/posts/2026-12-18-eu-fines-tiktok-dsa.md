@@ -1,7 +1,7 @@
 ---
 date: 2026-12-18T14:00:00Z
 category: policy
-tags: ["eu", "tiktok", "screentime", "digital-life","regulation", "tech"]
+tags: ["eu", "social-media", "screentime", "digital-life", "regulation", "technology"]
 ---
 
 

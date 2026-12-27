@@ -1,7 +1,7 @@
 ---
 date: 2026-11-14T20:00:00Z
 category: media
-tags: ["books", "technology", "digital-life", "media"]
+tags: ["books", "technology", "digital-life", "media-rec"]
 ---
 You Don't Need a Smartphone by August Lamm - Notes on living without a smartphone. A short, practical look at stepping back from constant connectivity and reclaiming attention.
 

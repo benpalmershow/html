@@ -1,7 +1,7 @@
 ---
 date: 2026-11-16T16:08:50Z
 category: journal
-tags: ["router", "fiber", "infrastructure", "aviation", "faa"]
+tags: ["fiber", "infrastructure", "aviation", "faa"]
 ---
 11/16/26 UPDATE:
 

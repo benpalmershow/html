@@ -2,7 +2,7 @@
 date: 2026-12-26T12:00:00Z
 category: society
 subcategory: cars
-tags: ["mercedes", "cars", "salvage"]
+tags: ["mercedes", "cars"]
 summary: "Waldo's World buys a rare-spec 2013 Mercedes S550 at salvage auction for $3,600."
 ---
 

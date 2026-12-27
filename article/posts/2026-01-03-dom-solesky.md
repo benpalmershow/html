@@ -1,7 +1,7 @@
 ---
 date: 2026-01-03T12:00:00Z
 category: 
-tags: ["parenting", "screentime", "video", "digital-life", "media"]
+tags: ["parenting", "screentime", "video", "digital-life"]
 ---
 
 ⚠️ Explicit Language Warning

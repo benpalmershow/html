@@ -1,7 +1,7 @@
 ---
 date: 2026-01-16T18:00:00Z
 category: government
-tags: ["fiscal", "nyc", "media"]
+tags: ["fiscal", "nyc", "media-rec"]
 ---
 ### <i data-lucide='alert-triangle' class='post-icon'></i> **NYC $10.4B Short**
 

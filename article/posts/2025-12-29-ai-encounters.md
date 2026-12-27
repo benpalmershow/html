@@ -1,7 +1,7 @@
 ---
 date: 2025-12-29T12:00:00Z
 category: 
-tags: ["labor", "video", "waymo", "privacy", "media"]
+tags: ["labor", "video", "waymo", "privacy"]
 ---
 
 - Waymo: Got stuck during ride home. Made it safely but very delayed. I wasn't able to dispute the charge, only able to offer "feedback". No dispute mechanism, no refund negotiation, just corporate goodwill.

@@ -335,7 +335,6 @@
         btnGroup.appendChild(coffee);
 
         actions.appendChild(btnGroup);
-        actions.appendChild(createEntryFooterNumbers());
 
         const hrBottom = document.createElement('hr');
         hrBottom.className = 'entry-footer-hr entry-footer-hr-bottom';

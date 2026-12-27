@@ -1,7 +1,7 @@
 ---
 date: 2026-01-22T12:00:00Z
 category: 
-tags: ["wealth", "ai", "culture", "media", "politics"]
+tags: ["wealth", "ai", "culture", "media-rec", "politics"]
 ---
 
 The actual attack on democracy (one citizen one vote) are billionaires funding activism that influences the popular vote while simultaneously unraveling civic society and self determination.

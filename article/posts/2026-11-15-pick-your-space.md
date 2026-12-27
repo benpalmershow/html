@@ -1,7 +1,7 @@
 ---
 date: 2026-11-15T15:42:30Z
 category: journal
-tags: ["media", "space", "spacex"]
+tags: ["media-rec", "space", "spacex"]
 ---
 ## Chopstick Picking
 

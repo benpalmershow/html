@@ -2,7 +2,7 @@
 date: 2026-12-27T12:00:00Z
 category: policy
 summary: "Los Angeles speed cameras began issuing $50 to $500 fines on Dec. 26 after a 60-day warning period that generated more than 216,000 notices, while a new app maps the cameras and alerts drivers ahead."
-tags: ["speed-cameras","los-angeles","traffic","app","dystopia"]
+tags: ["speed-cameras","los-angeles","privacy","dystopia"]
 ---
 
 Los Angeles speed cameras began issuing $50 to $500 civil fines on Dec. 26, ending a 60-day warning period that generated more than 216,000 notices across 26 locations.

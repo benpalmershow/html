@@ -1,7 +1,7 @@
 ---
 date: 2026-11-15T15:43:12Z
 category: economy
-tags: ["media"]
+tags: ["media-rec"]
 ---
 ### Oil Me Up 
 

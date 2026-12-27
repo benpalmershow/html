@@ -928,7 +928,6 @@ main {
   gap: 0.4rem;
   padding: 0.35rem 0.6rem;
   background: var(--bg-secondary);
-  border-radius: 0;
 }
 
 .entry-footer-actions .entry-permalink-bottom,

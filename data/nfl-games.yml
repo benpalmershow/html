@@ -12042,9 +12042,9 @@ games:
   away_color: '#9C0000'
   home_record: 10-3
   home_color: '#623599'
-  WAS_win_odds: 54.5¢
-  MIN_win_odds: 45.5¢
-  lastUpdated: '2026-12-27T04:01:02.173838Z'
+  WAS_win_odds: 100.0¢
+  MIN_win_odds: 0.1¢
+  lastUpdated: '2026-12-27T04:04:28.173363Z'
   odds_history:
   - timestamp: '2026-12-22T04:08:44.052314Z'
     WAS_win_odds: 25.5¢
@@ -12073,6 +12073,9 @@ games:
   - timestamp: '2026-12-27T04:01:02.173838Z'
     WAS_win_odds: 54.5¢
     MIN_win_odds: 45.5¢
+  - timestamp: '2026-12-27T04:04:28.173363Z'
+    WAS_win_odds: 100.0¢
+    MIN_win_odds: 0.1¢
 - id: bal-cin-2027-01-01
   week: 17
   away: BAL

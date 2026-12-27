@@ -11603,7 +11603,7 @@ games:
   home_color: '#0044AA'
   CIN_win_odds: 100.0¢
   IND_win_odds: 0.1¢
-  lastUpdated: '2026-12-27T00:31:05.700422Z'
+  lastUpdated: '2026-12-27T00:34:29.362556Z'
   odds_history:
   - timestamp: '2026-12-22T04:06:46.811129Z'
     CIN_win_odds: 75.5¢
@@ -11642,6 +11642,9 @@ games:
     CIN_win_odds: 100.0¢
     IND_win_odds: 0.1¢
   - timestamp: '2026-12-27T00:31:05.700422Z'
+    CIN_win_odds: 100.0¢
+    IND_win_odds: 0.1¢
+  - timestamp: '2026-12-27T00:34:29.362556Z'
     CIN_win_odds: 100.0¢
     IND_win_odds: 0.1¢
 - id: cle-bal-2026-12-27

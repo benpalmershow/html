@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-27T21:58:20Z",
+  "generated": "2026-12-27T23:20:55Z",
   "note": "Fetch-health registry. Each scheduled fetch workflow records its last run via scripts/update_fetch_status.py so fetches remain observable (timely) and only commit when data changed (relevant). Update this file when adding/removing workflows.",
   "workflows": {
     "fetch-13f": {
@@ -9,19 +9,19 @@
       "notes": "13F holdings from SEC EDGAR"
     },
     "fetch-adp": {
-      "lastRun": "2026-12-27T19:20:20Z",
+      "lastRun": "2026-12-27T23:01:21Z",
       "status": "failed",
       "changes": 0,
       "notes": "fetch-adp"
     },
     "fetch-bls": {
-      "lastRun": "2026-12-27T19:20:23Z",
+      "lastRun": "2026-12-27T23:01:25Z",
       "status": "ok",
       "changes": 0,
       "notes": "fetch-bls"
     },
     "fetch-census": {
-      "lastRun": "2026-12-27T19:20:47Z",
+      "lastRun": "2026-12-27T23:01:57Z",
       "status": "ok",
       "changes": 0,
       "notes": "fetch-census"
@@ -39,37 +39,37 @@
       "notes": "FEC candidate totals"
     },
     "fetch-fred-daily": {
-      "lastRun": "2026-12-27T19:15:51Z",
+      "lastRun": "2026-12-27T22:56:54Z",
       "status": "ok",
       "changes": 0,
       "notes": "fetch-fred-daily"
     },
     "fetch-fred-monthly": {
-      "lastRun": "2026-12-27T19:18:07Z",
+      "lastRun": "2026-12-27T22:59:09Z",
       "status": "ok",
       "changes": 0,
       "notes": "fetch-fred-monthly"
     },
     "fetch-fred-weekly": {
-      "lastRun": "2026-12-27T19:15:52Z",
+      "lastRun": "2026-12-27T22:56:55Z",
       "status": "ok",
       "changes": 0,
       "notes": "fetch-fred-weekly"
     },
     "fetch-other-indicators": {
-      "lastRun": "2026-12-27T19:20:51Z",
+      "lastRun": "2026-12-27T23:02:04Z",
       "status": "ok",
       "changes": 0,
       "notes": "fetch-other-indicators"
     },
     "fetch-treasury": {
-      "lastRun": "2026-12-27T19:20:50Z",
+      "lastRun": "2026-12-27T23:02:00Z",
       "status": "ok",
       "changes": 0,
       "notes": "fetch-treasury"
     },
     "fetch-usda": {
-      "lastRun": "2026-12-27T19:20:51Z",
+      "lastRun": "2026-12-27T23:02:03Z",
       "status": "ok",
       "changes": 0,
       "notes": "fetch-usda"
@@ -93,79 +93,79 @@
       "notes": "modern-web-guidance skill update; weekly Mondays"
     },
     "fetch-manheim": {
-      "lastRun": "2026-12-27T19:21:31Z",
+      "lastRun": "2026-12-27T23:20:44Z",
       "status": "ok",
       "changes": 0,
       "notes": "fetch-manheim"
     },
     "fetch-housing-sentiment": {
-      "lastRun": "2026-12-27T19:21:32Z",
+      "lastRun": "2026-12-27T23:20:45Z",
       "status": "ok",
       "changes": 0,
       "notes": "fetch-housing-sentiment"
     },
     "fetch-challenger": {
-      "lastRun": "2026-12-27T19:20:22Z",
+      "lastRun": "2026-12-27T23:01:23Z",
       "status": "ok",
       "changes": 0,
       "notes": "fetch-challenger"
     },
     "fetch-cbp-encounters": {
-      "lastRun": "2026-12-27T19:21:30Z",
+      "lastRun": "2026-12-27T23:20:43Z",
       "status": "ok",
       "changes": 0,
       "notes": "fetch-cbp-encounters"
     },
     "fetch-crack-spread": {
-      "lastRun": "2026-12-27T19:21:05Z",
+      "lastRun": "2026-12-27T23:20:19Z",
       "status": "failed",
       "changes": 0,
       "notes": "fetch-crack-spread"
     },
     "fetch-sp500-pe": {
-      "lastRun": "2026-12-27T19:21:33Z",
+      "lastRun": "2026-12-27T23:20:46Z",
       "status": "ok",
       "changes": 0,
       "notes": "fetch-sp500-pe"
     },
     "fetch-sce": {
-      "lastRun": "2026-12-27T19:21:34Z",
+      "lastRun": "2026-12-27T23:20:48Z",
       "status": "ok",
       "changes": 0,
       "notes": "fetch-sce"
     },
     "fetch-petroleum-exports": {
-      "lastRun": "2026-12-27T19:21:16Z",
+      "lastRun": "2026-12-27T23:20:33Z",
       "status": "failed",
       "changes": 0,
       "notes": "fetch-petroleum-exports"
     },
     "fetch-zillow-days-on-market": {
-      "lastRun": "2026-12-27T19:21:33Z",
+      "lastRun": "2026-12-27T23:20:46Z",
       "status": "ok",
       "changes": 0,
       "notes": "fetch-zillow-days-on-market"
     },
     "fetch-consumer-confidence": {
-      "lastRun": "2026-12-27T19:21:35Z",
+      "lastRun": "2026-12-27T23:20:49Z",
       "status": "ok",
       "changes": 0,
       "notes": "fetch-consumer-confidence"
     },
     "fetch-transunion-ciir": {
-      "lastRun": "2026-12-27T19:20:21Z",
+      "lastRun": "2026-12-27T23:01:23Z",
       "status": "ok",
       "changes": 0,
       "notes": "fetch-transunion-ciir"
     },
     "fetch-gas-prices": {
-      "lastRun": "2026-12-27T19:21:30Z",
+      "lastRun": "2026-12-27T23:20:43Z",
       "status": "failed",
       "changes": 0,
       "notes": "fetch-gas-prices"
     },
     "fetch-workers-pay": {
-      "lastRun": "2026-12-27T19:18:07Z",
+      "lastRun": "2026-12-27T22:59:11Z",
       "status": "ok",
       "changes": 0,
       "notes": "fetch-workers-pay"
@@ -177,50 +177,50 @@
       "notes": "fetch-nfl-odds-all"
     },
     "fetch-sp-global-pmi": {
-      "lastRun": "2026-12-27T19:20:52Z",
-      "status": "ok",
+      "lastRun": "2026-12-27T23:08:05Z",
+      "status": "failed",
       "changes": 0,
       "notes": "fetch-sp-global-pmi"
     },
     "fetch-ism-manufacturing-pmi": {
-      "lastRun": "2026-12-27T19:20:53Z",
-      "status": "ok",
+      "lastRun": "2026-12-27T23:14:07Z",
+      "status": "failed",
       "changes": 0,
       "notes": "fetch-ism-manufacturing-pmi"
     },
     "fetch-tps": {
-      "lastRun": "2026-12-27T19:21:36Z",
+      "lastRun": "2026-12-27T23:20:50Z",
       "status": "ok",
       "changes": 0,
       "notes": "fetch-tps"
     },
     "fetch-household-debt": {
-      "lastRun": "2026-12-27T19:21:38Z",
+      "lastRun": "2026-12-27T23:20:52Z",
       "status": "ok",
       "changes": 0,
       "notes": "fetch-household-debt"
     },
     "fetch-wasde": {
-      "lastRun": "2026-12-27T19:21:39Z",
+      "lastRun": "2026-12-27T23:20:54Z",
       "status": "ok",
       "changes": 0,
       "notes": "fetch-wasde"
     },
     "fetch-shipping": {
-      "lastRun": "2026-12-27T19:21:40Z",
+      "lastRun": "2026-12-27T23:20:54Z",
       "status": "ok",
       "changes": 0,
       "notes": "fetch-shipping"
     },
     "fetch-port-teu": {
-      "lastRun": "2026-12-27T19:21:40Z",
+      "lastRun": "2026-12-27T23:20:55Z",
       "status": "ok",
       "changes": 0,
       "notes": "fetch-port-teu"
     },
     "fetch-ism-services-pmi": {
-      "lastRun": "2026-12-27T19:20:53Z",
-      "status": "ok",
+      "lastRun": "2026-12-27T23:20:09Z",
+      "status": "failed",
       "changes": 0,
       "notes": "fetch-ism-services-pmi"
     },

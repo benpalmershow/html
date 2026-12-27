@@ -11519,9 +11519,9 @@ games:
   away_color: '#A02040'
   home_record: 3-10
   home_color: '#C0A080'
-  ARI_win_odds: 0.1¢
+  ARI_win_odds: 0.0¢
   NO_win_odds: 100.0¢
-  lastUpdated: '2026-12-27T21:22:18.647338Z'
+  lastUpdated: '2026-12-27T21:30:38.111453Z'
   odds_history:
   - timestamp: '2026-12-22T04:06:46.811129Z'
     ARI_win_odds: 29.5¢
@@ -11589,6 +11589,9 @@ games:
   - timestamp: '2026-12-27T21:22:18.647338Z'
     ARI_win_odds: 0.1¢
     NO_win_odds: 100.0¢
+  - timestamp: '2026-12-27T21:30:38.111453Z'
+    ARI_win_odds: 0.0¢
+    NO_win_odds: 100.0¢
 - id: car-pit-2026-12-27
   week: 16
   away: CAR
@@ -11607,7 +11610,7 @@ games:
   home_color: '#E0A000'
   CAR_win_odds: 100.0¢
   PIT_win_odds: 0.1¢
-  lastUpdated: '2026-12-27T21:22:18.647338Z'
+  lastUpdated: '2026-12-27T21:28:20.708663Z'
   odds_history:
   - timestamp: '2026-12-22T04:06:46.811129Z'
     CAR_win_odds: 60.5¢
@@ -11655,6 +11658,9 @@ games:
     CAR_win_odds: 100.0¢
     PIT_win_odds: 0.1¢
   - timestamp: '2026-12-27T21:22:18.647338Z'
+    CAR_win_odds: 100.0¢
+    PIT_win_odds: 0.1¢
+  - timestamp: '2026-12-27T21:28:20.708663Z'
     CAR_win_odds: 100.0¢
     PIT_win_odds: 0.1¢
 - id: cin-ind-2026-12-27
@@ -11852,7 +11858,7 @@ games:
   home_color: '#008080'
   LAC_win_odds: 100.0¢
   MIA_win_odds: 0.1¢
-  lastUpdated: '2026-12-27T21:26:20.157439Z'
+  lastUpdated: '2026-12-27T21:28:20.708663Z'
   odds_history:
   - timestamp: '2026-12-22T04:06:46.811129Z'
     LAC_win_odds: 66.5¢
@@ -11894,6 +11900,9 @@ games:
     LAC_win_odds: 100.0¢
     MIA_win_odds: 0.1¢
   - timestamp: '2026-12-27T21:26:20.157439Z'
+    LAC_win_odds: 100.0¢
+    MIA_win_odds: 0.1¢
+  - timestamp: '2026-12-27T21:28:20.708663Z'
     LAC_win_odds: 100.0¢
     MIA_win_odds: 0.1¢
 - id: ne-nyj-2026-12-27
@@ -12108,8 +12117,8 @@ games:
   home_record: 3-10
   home_color: '#A00020'
   TB_win_odds: 100.0¢
-  ATL_win_odds: 0.1¢
-  lastUpdated: '2026-12-27T21:26:20.157439Z'
+  ATL_win_odds: 0.0¢
+  lastUpdated: '2026-12-27T21:30:38.111453Z'
   odds_history:
   - timestamp: '2026-12-22T04:06:46.811129Z'
     TB_win_odds: 60.0¢
@@ -12165,6 +12174,9 @@ games:
   - timestamp: '2026-12-27T21:26:20.157439Z'
     TB_win_odds: 100.0¢
     ATL_win_odds: 0.1¢
+  - timestamp: '2026-12-27T21:30:38.111453Z'
+    TB_win_odds: 100.0¢
+    ATL_win_odds: 0.0¢
 - id: ten-lv-2026-12-27
   week: 16
   away: TEN

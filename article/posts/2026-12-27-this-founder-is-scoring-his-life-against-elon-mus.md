@@ -11,4 +11,4 @@ The wealth panel puts his gap to Musk at $968,969,852,920, or 0.0000152% of the 
 
 On Christmas Day he posted from an empty office: "Merry Christmas from the office!" and "no day better to work than when your competitors are being lazy with their loved ones." The post drew about 471,000 views, 196 replies, and 134 likes, and he answered the backlash with "Yes I am insecure about not being the best so that's why I work hard every day to be it" and "My loved one is my company!"
 
-<a href="https://x.com/luis_vale/status/2136539805551112470" target="_blank" rel="noopener noreferrer">Source (X)</a> · <a href="https://luisvale.me/" target="_blank" rel="noopener noreferrer">Source</a>
+- <a href="https://x.com/luis_vale/status/2136539805551112470" target="_blank" rel="noopener noreferrer">Source (X)</a><a href="https://luisvale.me/" target="_blank" rel="noopener noreferrer">Source</a>

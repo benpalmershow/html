@@ -921,6 +921,7 @@
           const loadingEl = document.getElementById('feed-loading');
           if (loadingEl) loadingEl.style.display = 'none';
           feed.setAttribute('aria-busy', 'false');
+          feed.removeAttribute('inert');
 
            showDefaultView();
            setTimeout(updateToggleAllLabel, 0);
@@ -947,6 +948,7 @@
           const loadingEl = document.getElementById('feed-loading');
           if (loadingEl) loadingEl.style.display = 'none';
           feed.setAttribute('aria-busy', 'false');
+          feed.removeAttribute('inert');
           feed.innerHTML = '<p class="journal-load-error">Failed to load journal.json</p>';
           emptyEl.style.display = 'none';
           loadMore.style.display = 'none';

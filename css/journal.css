@@ -1173,6 +1173,13 @@ html {
   max-width: none;
   margin-left: calc(50% - 50vw);
   margin-right: calc(50% - 50vw);
+  /* Direction-aware edge shadows: scroll shadows only show where more pills exist. */
+  background:
+    linear-gradient(to right, var(--bg-primary), var(--bg-primary)) left top / 44px 100% no-repeat local,
+    linear-gradient(to left, var(--bg-primary), var(--bg-primary)) right top / 44px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0)) left center / 16px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0)) right center / 16px 100% no-repeat scroll,
+    var(--bg-primary);
 }
 
 .journal-filter-bar .filters {
@@ -1203,6 +1210,7 @@ html {
   justify-content: center;
   gap: 0.35rem;
   flex-shrink: 0;
+  scroll-snap-align: start;
   min-height: 30px;
   padding: 0.28rem 0.65rem;
   color: var(--text-muted);

@@ -50,10 +50,14 @@ jobs:
         env:
           PLAYLIST_URL: ${{ github.event.inputs.url || 'https://music.youtube.com/playlist?list=PLJzHo08oXQBegRRZAc9zoXst-B6-Xqq3M' }}
           PLAYLIST_SLUG: ${{ github.event.inputs.slug || 'xmas' }}
+          YOUTUBE_COOKIES: ${{ secrets.YOUTUBE_COOKIES }}
         run: |
+          cookie_file="$(mktemp)"
+          printf '%s' "$YOUTUBE_COOKIES" > "$cookie_file"
           python3 scripts/fetch_playlist_songs.py \
             --url "$PLAYLIST_URL" \
-            --slug "$PLAYLIST_SLUG"
+            --slug "$PLAYLIST_SLUG" \
+            --cookies "$cookie_file"
 
       - name: Validate media.json
         run: python3 -m json.tool json/media.json > /dev/null

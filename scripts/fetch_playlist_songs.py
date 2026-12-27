@@ -182,6 +182,7 @@ def main():
     parser.add_argument("--root", type=Path, default=ROOT, help="repository root (default: auto-detected)")
     parser.add_argument("--dry-run", action="store_true", help="report changes without writing")
     parser.add_argument("--yt-dlp", default="yt-dlp", help="path to the yt-dlp executable")
+    parser.add_argument("--cookies", help="path to a Netscape-format cookies file for yt-dlp")
     args = parser.parse_args()
 
     root = args.root.resolve()
@@ -197,15 +198,18 @@ def main():
         return 1
 
     logger.info("Fetching playlist: %s", args.url)
+    yt_dlp_args = [
+        yt_dlp,
+        "--ignore-errors",
+        "--no-warnings",
+        "--skip-download",
+        "--dump-json",
+    ]
+    if args.cookies:
+        yt_dlp_args += ["--cookies", args.cookies]
+    yt_dlp_args.append(args.url)
     result = subprocess.run(
-        [
-            yt_dlp,
-            "--ignore-errors",
-            "--no-warnings",
-            "--skip-download",
-            "--dump-json",
-            args.url,
-        ],
+        yt_dlp_args,
         capture_output=True,
         text=True,
     )

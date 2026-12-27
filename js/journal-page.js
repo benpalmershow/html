@@ -280,11 +280,13 @@
       function appendPermalink(container, href, label) {
         const footer = document.createElement('div');
         footer.className = 'entry-accordion-footer entry-footer';
-        const actions = document.createElement('div');
+
+        const hrTop = document.createElement('hr');
+        hrTop.className = 'entry-footer-hr entry-footer-hr-top';
+
+        const actions = document.createElement('span');
         actions.className = 'entry-footer-actions';
-        const disclosure = document.createElement('p');
-        disclosure.className = 'entry-disclosure';
-        disclosure.textContent = 'Disclosure: The content on this site is for informational and commentary purposes only. Opinions expressed are solely those of the author and do not constitute legal, financial, or professional advice. All factual claims are cited with source links; errors should be reported for correction. This site does not endorse or recommend any political candidates, policies, or actions discussed in articles.';
+
         const link = document.createElement('a');
         link.className = 'entry-permalink entry-permalink-bottom';
         link.href = href;
@@ -295,6 +297,7 @@
         link.setAttribute('aria-label', 'Link to this entry');
         link.title = 'Permalink';
         actions.appendChild(link);
+
         const copyBtn = document.createElement('button');
         copyBtn.type = 'button';
         copyBtn.className = 'entry-copy-btn';
@@ -303,6 +306,7 @@
         copyBtn.title = 'Copy link';
         copyBtn.addEventListener('click', () => copyText(new URL(href, window.location.href).href, copyBtn));
         actions.appendChild(copyBtn);
+
         const coffee = document.createElement('a');
         coffee.className = 'entry-coffee-btn';
         coffee.href = 'https://www.buymeacoffee.com/howdystranger';
@@ -312,7 +316,17 @@
         coffee.setAttribute('aria-label', 'Buy me a coffee');
         coffee.innerHTML = COFFEE_ICON;
         actions.appendChild(coffee);
+
+        const hrBottom = document.createElement('hr');
+        hrBottom.className = 'entry-footer-hr entry-footer-hr-bottom';
+
+        const disclosure = document.createElement('p');
+        disclosure.className = 'entry-disclosure';
+        disclosure.textContent = 'Disclosure: The content on this site is for informational and commentary purposes only. Opinions expressed are solely those of the author and do not constitute legal, financial, or professional advice. All factual claims are cited with source links; errors should be reported for correction. This site does not endorse or recommend any political candidates, policies, or actions discussed in articles.';
+
+        footer.appendChild(hrTop);
         footer.appendChild(actions);
+        footer.appendChild(hrBottom);
         footer.appendChild(disclosure);
         container.appendChild(footer);
         return footer;
@@ -353,10 +367,14 @@
         source.innerHTML = '<span class="entry-source-icon">' + SOURCE_ICON + '</span><span class="entry-source-text">' + escapeHtml(sourceHost) + '</span>';
         source.title = 'Source';
         source.setAttribute('aria-label', 'Source: ' + sourceHost);
-        const actions = footer.querySelector('.entry-footer-actions') || footer;
-        const anchor = actions.querySelector('.entry-permalink');
-        if (anchor) actions.insertBefore(source, anchor);
-        else actions.appendChild(source);
+        const actions = footer.querySelector('.entry-footer-actions');
+        if (actions) {
+          const anchor = actions.querySelector('.entry-permalink');
+          if (anchor) actions.insertBefore(source, anchor);
+          else actions.appendChild(source);
+        } else {
+          footer.appendChild(source);
+        }
         footer.classList.add('has-source');
       }
 

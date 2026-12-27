@@ -11852,7 +11852,7 @@ games:
   home_color: '#008080'
   LAC_win_odds: 100.0¢
   MIA_win_odds: 0.1¢
-  lastUpdated: '2026-12-27T21:20:21.668395Z'
+  lastUpdated: '2026-12-27T21:26:20.157439Z'
   odds_history:
   - timestamp: '2026-12-22T04:06:46.811129Z'
     LAC_win_odds: 66.5¢
@@ -11891,6 +11891,9 @@ games:
     LAC_win_odds: 100.0¢
     MIA_win_odds: 0.1¢
   - timestamp: '2026-12-27T21:20:21.668395Z'
+    LAC_win_odds: 100.0¢
+    MIA_win_odds: 0.1¢
+  - timestamp: '2026-12-27T21:26:20.157439Z'
     LAC_win_odds: 100.0¢
     MIA_win_odds: 0.1¢
 - id: ne-nyj-2026-12-27
@@ -12106,7 +12109,7 @@ games:
   home_color: '#A00020'
   TB_win_odds: 100.0¢
   ATL_win_odds: 0.1¢
-  lastUpdated: '2026-12-27T21:20:21.668395Z'
+  lastUpdated: '2026-12-27T21:26:20.157439Z'
   odds_history:
   - timestamp: '2026-12-22T04:06:46.811129Z'
     TB_win_odds: 60.0¢
@@ -12157,6 +12160,9 @@ games:
     TB_win_odds: 100.0¢
     ATL_win_odds: 0.1¢
   - timestamp: '2026-12-27T21:20:21.668395Z'
+    TB_win_odds: 100.0¢
+    ATL_win_odds: 0.1¢
+  - timestamp: '2026-12-27T21:26:20.157439Z'
     TB_win_odds: 100.0¢
     ATL_win_odds: 0.1¢
 - id: ten-lv-2026-12-27

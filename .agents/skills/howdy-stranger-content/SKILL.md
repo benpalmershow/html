@@ -20,7 +20,7 @@ Skill for managing all content updates and data maintenance on the static HTML s
 
 Posts are stored as markdown files in `article/posts/` and rendered on `index.html` (which IS the journal feed; `journal.html` 301-redirects to `/`) via entries in `json/journal.json`. `json/journal.json` is a generated feed index: tags and `preview` are synced from the markdown frontmatter/body by `npm run generate:content`. The `json/posts.json` file and `js/posts-loader.js` are legacy and not wired to any active page.
 
-**Fast path — “new journal <link>”:** when the user types `new journal` plus a link (or runs the `/new-journal` OpenCode command), follow `.opencode/command/new-journal.md`: fetch the source, derive metadata, find/embed the video, match charts, scaffold with `scripts/publish.js` (see §2), fill in the prose, validate, and stop in draft for the user’s “publish”.
+**Fast path — “new journal <link>”:** when the user types `new journal` plus a link (or runs the `/new-journal` command), follow `.agents/command/new-journal.md`: fetch the source, derive metadata, find/embed the video, match charts, scaffold per step 6, fill in the prose, validate, and stop in draft for the user’s “publish”.
 
 ### 1. Create Markdown Post File
 
@@ -28,7 +28,7 @@ Create a new file in `article/posts/` following the naming convention:
 - Format: `YYYY-MM-DD-slug-title.md`
 - Example: `2026-01-08-jancara-playlist.md`
 
-Structure the markdown with YAML frontmatter. `category` must be canonical: `economy`, `policy`, `trade`, `society`, `dispatches`. Tags are canonical here (1-5, kebab-case; `publish.js` truncates beyond 5); `summary` becomes the feed preview basis:
+Structure the markdown with YAML frontmatter. `category` must be canonical: `economy`, `policy`, `trade`, `society`, `dispatches`. Tags are canonical here (1-5, kebab-case; cap at 5); `summary` becomes the feed preview basis:
 
 ```markdown
 ---
@@ -40,34 +40,27 @@ tags: ["economy", "gdp"]
 
 Content paragraph. Keep first paragraph short as it becomes the snippet.
 
-{{chart:Consumer Sentiment}}
+<iframe width="560" height="315" src="https://www.youtube.com/embed/VIDEO_ID" title="Video title" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ### Numbers to watch:
 - [Consumer Sentiment](financials.html?indicator=Consumer%20Sentiment)
 
-<a href="https://source.example/article" target="_blank" rel="noopener noreferrer">Source</a>
+{{chart:Consumer Sentiment}}
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/VIDEO_ID" title="Video title" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+### Companies to watch:
+- [NVDA](https://www.perplexity.ai/finance/NVDA)
+- [MSFT](https://www.perplexity.ai/finance/MSFT)
+
+[Source](https://source.example/article)
 ```
 
-Do not repeat the post title as a heading in the `.md` body: the journal feed and article page already render it from `journal.json` / `article-index.json`. `publish.js` scaffolds a title heading (with `--icon`), a `Content here.` placeholder, and `[View <Name> indicator](...)` lines; delete all of those and write the body with the optional video iframe last and the source link as the last link.
+Do not repeat the post title as a heading in the `.md` body: the journal feed and article page already render it from `journal.json` / `article-index.json`. The scaffold has no title heading, only frontmatter, a `Content here.` placeholder, the optional video iframe, `### Numbers to watch:`, chart embeds, `### Companies to watch:`, and the `[Source](url)` link last. Replace the placeholder with prose and move each chart embed next to the claim it supports.
 
-End entries with `### Numbers to watch:` (when relevant) and `### Companies to watch:` sections. `### Numbers to watch:` lists only indicators tracked on `financials.html` (exact `indices[].name` from `json/financials-data.json`, linked to `financials.html?indicator=<URL-encoded name>`), never one-off figures from the source; omit if none match. Each indicator gets one chart embed and one deep link, never both a scaffold `[View ...]` line and a `Numbers to watch` bullet. `### Companies to watch:` is just 2 or more bare tickers linked to `https://www.perplexity.ai/finance/<TICKER>`, with no descriptions; omit if fewer than 2 apply. External source links use `<a href="..." target="_blank" rel="noopener noreferrer">Source</a>` (markdown `[Source](url)` also appears in older posts). Follow the Length target, title guidance, and rubric in `.opencode/command/new-journal.md`.
+Sections run iframe, `### Numbers to watch:` (then its chart embeds), `### Companies to watch:`, and finally the `[Source](url)` link last. `### Numbers to watch:` lists only indicators tracked on `financials.html` (exact `indices[].name` from `json/financials-data.json`, linked to `financials.html?indicator=<URL-encoded name>`), never one-off figures from the source; omit if none match. Each indicator gets one chart embed and one deep link. `### Companies to watch:` is just 2 or more bare tickers linked to `https://www.perplexity.ai/finance/<TICKER>`, with no descriptions; omit if fewer than 2 apply. All links use Markdown `[label](url)` syntax, never HTML `<a>` tags or `target`/`rel` attributes; `js/markdown.js` adds those attributes at render time. Follow the Length target, title guidance, and rubric in `.agents/command/new-journal.md`.
 
-### 2. Add Entry to journal.json (via `scripts/publish.js`)
+### 2. Add Entry to journal.json (scaffold per new-journal)
 
-Do not hand-edit `journal.json` for new posts. Scaffold the `.md` and the journal entry with the publisher, which also syncs frontmatter tags into `journal.json`, runs validation, and regenerates the article index/RSS/sitemaps:
-
-```bash
-node scripts/publish.js "📉 Post Title Here" \
-  --category economy --tags economy,gdp \
-  --summary "One-line summary." \
-  --link "https://source.example/article" \
-  --video "https://www.youtube.com/watch?v=VIDEO_ID" --video-title "Video title" \
-  --chart "GDP"
-```
-
-`publish.js` flags: `--type post|docs|inline` (scaffold kind), `--category` (aliases like `finance`/`government` canonicalize), `--tags a,b,c`, `--summary`, `--icon` (lucide, default `book-open`), `--link` (or 2nd positional URL), `--video` (watch/embed/shorts/youtu.be URL, bare 11-char ID, or any embed URL), `--video-title`, repeatable `--chart "<Exact Indicator Name>"`, `--no-collapse`, `--no-validate`, `--no-rss`. Entries carry no `type` field — tags are the classification.
+Do not hand-edit `journal.json` for new posts. Follow step 6 of `.agents/command/new-journal.md`: it creates the `.md` scaffold and inserts the `journal.json` entry, then `npm run generate:content` syncs tags/previews and regenerates the article index/RSS/sitemaps.
 
 The entry it writes (inside the `MM/DD/YY` date block for today, newest first):
 
@@ -87,15 +80,15 @@ The entry it writes (inside the `MM/DD/YY` date block for today, newest first):
 **Entry fields:**
 - `title` - Display title; **emoji prefix required** (`scripts/validate_journal.py` warns without one)
 - `file` - Path to markdown file relative to site root
-- `collapsed` - `true` to start collapsed (default via `publish.js`)
-- `category` / `subcategory` / `time` - set by `publish.js`
+- `collapsed` - `true` to start collapsed (default in the scaffold)
+- `category` / `subcategory` / `time` - set by the scaffold
 - `tags` / `preview` - synced in by `npm run generate:content` from frontmatter/body; do not hand-maintain
 
 **Key rules:**
-- Entries are displayed in reverse chronological order (newest first); within a day, latest time first. `publish.js` normalizes/sorts date blocks and unshifts new entries to the top of today’s block. Apply ordering to new entries only — do not reorder historical blocks (most older entries have no recorded time; a few within-day inversions and one duplicate “Site Update” title exist in history and are intentionally left alone)
+- Entries are displayed in reverse chronological order (newest first); within a day, latest time first. The scaffold unshifts new entries to the top of today’s block and prepends today’s block when it does not exist. Apply ordering to new entries only — do not reorder historical blocks (most older entries have no recorded time; a few within-day inversions and one duplicate “Site Update” title exist in history and are intentionally left alone)
 - Multiple entries can share the same date block
 - Each entry in `entries[]` renders as a collapsible item within its date group
-- Inline entries (without `file`, via `--type inline`) use `content` field for short text instead
+- Inline entries (without `file`, with `content`) use `content` for short text instead
 - After any content change always run `npm run generate:content`, then `npm run validate` and `npm run validate:journal`
 
 ### 3. Content Guidelines
@@ -109,7 +102,7 @@ The entry it writes (inside the `MM/DD/YY` date block for today, newest first):
 - Avoid contrast-inversion phrasing (denying one thing to assert another)
 
 **Best Practices:**
-- Keep the body in order: short lede, at most two supporting paragraphs with chart embeds, optional watch sections, source link, optional video iframe last
+- Keep the body in order: short lede, video iframe, `### Numbers to watch:`, chart embeds, `### Companies to watch:`, `[Source]` last
 - First paragraph becomes the entry snippet (keep it short)
 - Include financial data references when relevant (check `financials-data.json` for latest data)
 - Use `{{chart:Indicator Name}}` to embed charts in journal entries; no duplicate indicator links
@@ -128,7 +121,7 @@ The entry it writes (inside the `MM/DD/YY` date block for today, newest first):
 
 ### 5. Evaluation Loop (required before publish)
 
-Before a draft is reported ready — and again before committing on publish approval — score it against the rubric in `.opencode/command/new-journal.md` (step 9), citing evidence per criterion (unsupported scores count as 0):
+Before a draft is reported ready — and again before committing on publish approval — score it against the rubric in `.agents/command/new-journal.md` (step 9), citing evidence per criterion (unsupported scores count as 0):
 
 - **Critical (double-weighted, must be full marks):** source fidelity (title, summary, and every fact trace to the fetched source, nothing invented); numbers/charts (exact indicator names, verified MoM/YoY, resolving deep links, no duplicate indicator links, Numbers = financials.html indicators only); brevity (≤200 words of prose, short lede, no padded watch lists, per the Length target in the command); gates & ordering (all validators run, new entry clean, pre-existing failures reported separately, latest at top of its block).
 - **Also scored:** video (primary/official embed in the final position, or justified absence); structure/style (canonical body order, no repeated title heading in `.md`, no ABC/NBC/CBS/Fox references, Numbers = financials.html indicators only, Companies = 2+ bare tickers, no em dashes, external-link attributes, source link last); metadata (unique short punchy title with a non-reused, story-specific emoji prefix, canonical category, 1–5 kebab tags, accurate summary).
@@ -335,11 +328,11 @@ Posts can link to media items: `<a href="media.html#slug">link text</a>`
 
 ## Journal/Feed Management
 
-Journal entries and posts are stored in `json/journal.json` and rendered on `index.html` (the journal feed). Create file-based entries with `scripts/publish.js` (§2), not by hand; `tags` and `preview` are synced into entries by `npm run generate:content`.
+Journal entries and posts are stored in `json/journal.json` and rendered on `index.html` (the journal feed). Create file-based entries with the new-journal command (step 6), not by hand; `tags` and `preview` are synced into entries by `npm run generate:content`.
 
 ### Entry Types
 
-**File-based entries** (markdown posts; shape written by `publish.js`, tags/preview synced later):
+**File-based entries** (markdown posts; shape created by the new-journal scaffold, tags/preview synced later):
 ```json
 {
   "date": "03/28/26",
@@ -390,13 +383,13 @@ When publishing a data update (e.g., monthly economic indicators):
    - Check whether the indicator is automated (see `fetch-all.yml` / `SOURCE_REGISTRY`); if so, do not hand-edit the value - CI updates it on release day.
    - Otherwise: find indicator by name, update `lastUpdated`, add the new month value (match existing format), and update root-level `lastUpdated`.
 
-2. **Create the post and journal entry together** with `scripts/publish.js` (see §2), passing `--chart "<Exact Indicator Name>"` for each chart (repeatable) and `--link`/`--video` as applicable; then replace the `Content here.` placeholder with context and analysis.
+2. **Create the post and journal entry together** per step 6 of `.agents/command/new-journal.md`, passing each exact indicator `name` for a chart (repeatable) and the `--link`/`--video` values; then replace the `Content here.` placeholder with context and analysis.
    - Embed chart with `{{chart:Indicator Name}}` (exact `name` from `financials-data.json`)
    - Link to `financials.html?indicator=<Exact Name>` (URL-encoded) if applicable
 
 3. **Validate and regenerate:**
-   - `publish.js` already runs `npm run validate`, `npm run validate:journal`, and `npm run generate:content`; also run `npm run test:deep-links`
-   - Date blocks (`MM/DD/YY`), sorting, `collapsed`, tags/preview sync are handled by `publish.js` / `generate:content`
+   - Run `npm run generate:content`, then `npm run validate`, `npm run validate:journal`, and `npm run test:deep-links`
+   - Date blocks (`MM/DD/YY`), sorting, `collapsed`, tags/preview sync are handled by the scaffold and `generate:content`
 
 4. **Example:**
    ```markdown
@@ -495,7 +488,7 @@ Before deploying changes:
 ## File Locations
 
 - **Posts (markdown):** `article/posts/*.md`
-- **Journal index (generated):** `json/journal.json` - renders on `index.html` (the journal feed); write entries via `scripts/publish.js`, regenerate with `npm run generate:content`
+- **Journal index (generated):** `json/journal.json` - renders on `index.html` (the journal feed); write entries via the new-journal scaffold (step 6), regenerate with `npm run generate:content`
 - **Posts index (legacy):** `json/posts.json` - not wired to any page
 - **Financial data:** `json/financials-data.json`
 - **Media:** `json/media.json` + `images/`

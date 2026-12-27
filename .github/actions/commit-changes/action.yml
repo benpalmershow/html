@@ -3,7 +3,7 @@ description: >-
   Commit/push changed data files with push retry.
   Centralizes the boilerplate that every fetch workflow used to duplicate.
   Intentionally does no site validation: callers validate only the JSON they
-  write; full-site/journal validation is a publish-time gate (publish.js).
+  write; full-site/journal validation is a publish-time gate (run via the new-journal command or the validation scripts).
 
 inputs:
   message:

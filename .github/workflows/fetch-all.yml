@@ -100,7 +100,7 @@ jobs:
 
       # Validate only the JSON this workflow writes. Full-site validation
       # (scripts/validate-site.js, incl. journal tags/index and journal.html
-      # local references) is a publish-time gate (scripts/publish.js); a
+      # local references) is a publish-time gate (new-journal command or validation scripts); a
       # content/journal-tags mismatch must not block financial data updates.
       - name: Validate financials JSON
         run: |

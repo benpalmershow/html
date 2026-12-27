@@ -11519,9 +11519,9 @@ games:
   away_color: '#A02040'
   home_record: 3-10
   home_color: '#C0A080'
-  ARI_win_odds: 0.2¢
-  NO_win_odds: 99.8¢
-  lastUpdated: '2026-12-27T20:53:16.8544Z'
+  ARI_win_odds: 0.1¢
+  NO_win_odds: 100.0¢
+  lastUpdated: '2026-12-27T20:58:18.795162Z'
   odds_history:
   - timestamp: '2026-12-22T04:06:46.811129Z'
     ARI_win_odds: 29.5¢
@@ -11568,6 +11568,9 @@ games:
   - timestamp: '2026-12-27T20:53:16.8544Z'
     ARI_win_odds: 0.2¢
     NO_win_odds: 99.8¢
+  - timestamp: '2026-12-27T20:58:18.795162Z'
+    ARI_win_odds: 0.1¢
+    NO_win_odds: 100.0¢
 - id: car-pit-2026-12-27
   week: 16
   away: CAR

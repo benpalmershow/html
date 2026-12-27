@@ -11837,9 +11837,9 @@ games:
   away_color: '#1A4B98'
   home_record: 4-9
   home_color: '#008257'
-  NE_win_odds: 2.5¢
-  NYJ_win_odds: 97.5¢
-  lastUpdated: '2026-12-27T19:59:16.1227Z'
+  NE_win_odds: 0.2¢
+  NYJ_win_odds: 99.8¢
+  lastUpdated: '2026-12-27T20:17:46.356924Z'
   odds_history:
   - timestamp: '2026-12-22T04:06:46.811129Z'
     NE_win_odds: 41.5¢
@@ -11868,6 +11868,9 @@ games:
   - timestamp: '2026-12-27T19:59:16.1227Z'
     NE_win_odds: 2.5¢
     NYJ_win_odds: 97.5¢
+  - timestamp: '2026-12-27T20:17:46.356924Z'
+    NE_win_odds: 0.2¢
+    NYJ_win_odds: 99.8¢
 - id: nyg-det-2026-12-29
   week: 16
   away: NYG

@@ -11839,7 +11839,7 @@ games:
   home_color: '#008257'
   NE_win_odds: 0.1¢
   NYJ_win_odds: 100.0¢
-  lastUpdated: '2026-12-27T20:33:20.651403Z'
+  lastUpdated: '2026-12-27T20:39:26.649057Z'
   odds_history:
   - timestamp: '2026-12-22T04:06:46.811129Z'
     NE_win_odds: 41.5¢
@@ -11884,6 +11884,9 @@ games:
     NE_win_odds: 0.1¢
     NYJ_win_odds: 100.0¢
   - timestamp: '2026-12-27T20:33:20.651403Z'
+    NE_win_odds: 0.1¢
+    NYJ_win_odds: 100.0¢
+  - timestamp: '2026-12-27T20:39:26.649057Z'
     NE_win_odds: 0.1¢
     NYJ_win_odds: 100.0¢
 - id: nyg-det-2026-12-29

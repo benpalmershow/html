@@ -11521,7 +11521,7 @@ games:
   home_color: '#C0A080'
   ARI_win_odds: 0.2¢
   NO_win_odds: 99.8¢
-  lastUpdated: '2026-12-27T20:50:56.812347Z'
+  lastUpdated: '2026-12-27T20:53:16.8544Z'
   odds_history:
   - timestamp: '2026-12-22T04:06:46.811129Z'
     ARI_win_odds: 29.5¢
@@ -11563,6 +11563,9 @@ games:
     ARI_win_odds: 0.2¢
     NO_win_odds: 99.8¢
   - timestamp: '2026-12-27T20:50:56.812347Z'
+    ARI_win_odds: 0.2¢
+    NO_win_odds: 99.8¢
+  - timestamp: '2026-12-27T20:53:16.8544Z'
     ARI_win_odds: 0.2¢
     NO_win_odds: 99.8¢
 - id: car-pit-2026-12-27
@@ -11860,7 +11863,7 @@ games:
   home_color: '#008257'
   NE_win_odds: 0.1¢
   NYJ_win_odds: 100.0¢
-  lastUpdated: '2026-12-27T20:54:18.999248Z'
+  lastUpdated: '2026-12-27T20:56:36.879999Z'
   odds_history:
   - timestamp: '2026-12-22T04:06:46.811129Z'
     NE_win_odds: 41.5¢
@@ -11920,6 +11923,9 @@ games:
     NE_win_odds: 0.1¢
     NYJ_win_odds: 100.0¢
   - timestamp: '2026-12-27T20:54:18.999248Z'
+    NE_win_odds: 0.1¢
+    NYJ_win_odds: 100.0¢
+  - timestamp: '2026-12-27T20:56:36.879999Z'
     NE_win_odds: 0.1¢
     NYJ_win_odds: 100.0¢
 - id: nyg-det-2026-12-29
@@ -12034,7 +12040,7 @@ games:
   home_color: '#A00020'
   TB_win_odds: 100.0¢
   ATL_win_odds: 0.1¢
-  lastUpdated: '2026-12-27T20:54:26.853506Z'
+  lastUpdated: '2026-12-27T20:55:36.890195Z'
   odds_history:
   - timestamp: '2026-12-22T04:06:46.811129Z'
     TB_win_odds: 60.0¢
@@ -12067,6 +12073,9 @@ games:
     TB_win_odds: 99.5¢
     ATL_win_odds: 0.5¢
   - timestamp: '2026-12-27T20:54:26.853506Z'
+    TB_win_odds: 100.0¢
+    ATL_win_odds: 0.1¢
+  - timestamp: '2026-12-27T20:55:36.890195Z'
     TB_win_odds: 100.0¢
     ATL_win_odds: 0.1¢
 - id: ten-lv-2026-12-27

@@ -11521,7 +11521,7 @@ games:
   home_color: '#C0A080'
   ARI_win_odds: 0.2¢
   NO_win_odds: 99.8¢
-  lastUpdated: '2026-12-27T20:48:20.122424Z'
+  lastUpdated: '2026-12-27T20:50:26.803729Z'
   odds_history:
   - timestamp: '2026-12-22T04:06:46.811129Z'
     ARI_win_odds: 29.5¢
@@ -11557,6 +11557,9 @@ games:
     ARI_win_odds: 0.3¢
     NO_win_odds: 99.7¢
   - timestamp: '2026-12-27T20:48:20.122424Z'
+    ARI_win_odds: 0.2¢
+    NO_win_odds: 99.8¢
+  - timestamp: '2026-12-27T20:50:26.803729Z'
     ARI_win_odds: 0.2¢
     NO_win_odds: 99.8¢
 - id: car-pit-2026-12-27

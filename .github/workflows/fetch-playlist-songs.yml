@@ -47,11 +47,13 @@ jobs:
 
       - name: Sync playlist songs
         id: sync
+        env:
+          PLAYLIST_URL: ${{ github.event.inputs.url || 'https://music.youtube.com/playlist?list=PLJzHo08oXQBegRRZAc9zoXst-B6-Xqq3M' }}
+          PLAYLIST_SLUG: ${{ github.event.inputs.slug || 'xmas' }}
         run: |
           python3 scripts/fetch_playlist_songs.py \
-            --url "${{ github.event.inputs.url }}" \
-            --slug "${{ github.event.inputs.slug }}" \
-            --yt-dlp "$(python3 -c 'import shutil; print(shutil.which(\"yt-dlp\"))')"
+            --url "$PLAYLIST_URL" \
+            --slug "$PLAYLIST_SLUG"
 
       - name: Validate media.json
         run: python3 -m json.tool json/media.json > /dev/null

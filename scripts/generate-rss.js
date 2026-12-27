@@ -17,6 +17,7 @@ const exporter = require('./build-article-index.js');
 
 const SITE_URL = exporter.SITE_URL;
 const FEED_FILE = path.join(__dirname, '../news-feed.xml');
+const FEED_PAGE_FILE = path.join(__dirname, '../news-feed.html');
 const NEWS_SITEMAP_FILE = path.join(__dirname, '../news-sitemap.xml');
 const SITEMAP_FILE = path.join(__dirname, '../sitemap.xml');
 const ROOT = path.join(__dirname, '..');
@@ -53,6 +54,87 @@ function toRFC822(dateInput) {
 // CDATA already shields the payload, so only the closing sequence needs care.
 function cdata(text) {
   return String(text || '').replace(/]]>/g, ']]]]><![CDATA[>');
+}
+
+function escapeHtml(text) {
+  return String(text == null ? '' : text)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+const FEED_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const FEED_DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+function formatFeedDate(iso) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
+  if (!match) return escapeHtml(iso || '');
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  const date = new Date(Date.UTC(year, month - 1, day));
+  if (Number.isNaN(date.getTime())) return escapeHtml(iso);
+  return `${FEED_DAYS[date.getUTCDay()]}, ${day} ${FEED_MONTHS[month - 1]} ${year}`;
+}
+
+function buildFeedPage(records) {
+  const previewCount = 30;
+  const items = records.slice(0, previewCount).map(record => {
+    const url = escapeHtml(record.pageUrl);
+    const title = escapeHtml(record.title);
+    const summary = escapeHtml(record.summary || record.title);
+    const category = escapeHtml(record.category || '');
+    const date = formatFeedDate(record.date);
+    const meta = `<time datetime="${escapeHtml(record.date)}">${date}</time>${category ? `<span aria-hidden="true"> · </span>${category}` : ''}`;
+
+    return `            <article class="feed-item">
+              <p class="feed-meta">${meta}</p>
+              <h2 class="feed-title"><a href="${url}">${title}</a></h2>
+              <p class="feed-summary">${summary}</p>
+              <a class="feed-read" href="${url}">Read full article</a>
+            </article>`;
+  }).join('\n');
+
+  const total = records.length;
+  const note = total > previewCount
+    ? `Showing the latest ${previewCount} of ${total} items. Previews only; <a href="/news-feed.xml">subscribe in an RSS reader</a> for full articles.`
+    : `Showing all ${total} items. Previews only; <a href="/news-feed.xml">subscribe in an RSS reader</a> for full articles.`;
+
+  return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="robots" content="noindex, follow" />
+  <meta name="description" content="Recent articles from Howdy, Stranger." />
+  <title>Howdy, Stranger - News</title>
+  <link rel="canonical" href="https://howdystranger.net/news-feed.html" />
+  <link rel="alternate" type="application/rss+xml" title="Howdy, Stranger - News" href="https://howdystranger.net/news-feed.xml" />
+  <link rel="stylesheet" href="/css/feed.css?v=20261227a" />
+</head>
+<body>
+  <header class="feed-header">
+    <a class="feed-home" href="/">Howdy, Stranger</a>
+    <p class="feed-subtitle">RSS feed</p>
+  </header>
+  <main>
+    <p class="feed-note">${note}</p>
+    <div class="feed-list">
+${items}
+    </div>
+  </main>
+  <footer class="feed-footer">
+    <p>
+      <a href="/">Back to Howdy, Stranger</a>
+      <span> · </span>
+      <a href="/news-feed.xml">Raw XML</a>
+    </p>
+  </footer>
+</body>
+</html>`;
 }
 
 function buildRecords() {
@@ -175,11 +257,13 @@ ${items}
 </rss>`;
 
     fs.writeFileSync(FEED_FILE, rss, 'utf8');
+    fs.writeFileSync(FEED_PAGE_FILE, buildFeedPage(records), 'utf8');
     fs.writeFileSync(NEWS_SITEMAP_FILE, buildNewsSitemap(records), 'utf8');
     fs.writeFileSync(SITEMAP_FILE, buildSitemap(records), 'utf8');
 
     const withPage = records.filter(record => record.hasPage).length;
     console.log(`RSS feed generated: ${path.relative(ROOT, FEED_FILE)} (${records.length} items, ${withPage} with a standalone page)`);
+    console.log(`Feed page generated: ${path.relative(ROOT, FEED_PAGE_FILE)} (${Math.min(records.length, 30)} previews)`);
     console.log(`News sitemap generated: ${path.relative(ROOT, NEWS_SITEMAP_FILE)} (${withPage} urls)`);
     console.log(`Sitemap generated: ${path.relative(ROOT, SITEMAP_FILE)} (${withPage + STATIC_PAGES.length} urls)`);
   } catch (error) {

@@ -277,6 +277,20 @@
         withEmbedClientParams
       } = window.MarkdownUtils;
 
+      function createEntryFooterNumbers() {
+        const wrap = document.createElement('div');
+        wrap.className = 'entry-footer-numbers';
+        wrap.hidden = true;
+        wrap.setAttribute('role', 'group');
+        wrap.setAttribute('aria-label', 'Latest numbers');
+
+        const items = document.createElement('div');
+        items.className = 'numbers-strip-items';
+
+        wrap.append(items);
+        return wrap;
+      }
+
       function appendPermalink(container, href, label) {
         const footer = document.createElement('div');
         footer.className = 'entry-accordion-footer entry-footer';
@@ -287,6 +301,9 @@
         const actions = document.createElement('span');
         actions.className = 'entry-footer-actions';
 
+        const btnGroup = document.createElement('span');
+        btnGroup.className = 'entry-footer-actions-group';
+
         const link = document.createElement('a');
         link.className = 'entry-permalink entry-permalink-bottom';
         link.href = href;
@@ -296,7 +313,7 @@
         );
         link.setAttribute('aria-label', 'Link to this entry');
         link.title = 'Permalink';
-        actions.appendChild(link);
+        btnGroup.appendChild(link);
 
         const copyBtn = document.createElement('button');
         copyBtn.type = 'button';
@@ -305,7 +322,7 @@
         copyBtn.setAttribute('aria-label', 'Copy link');
         copyBtn.title = 'Copy link';
         copyBtn.addEventListener('click', () => copyText(new URL(href, window.location.href).href, copyBtn));
-        actions.appendChild(copyBtn);
+        btnGroup.appendChild(copyBtn);
 
         const coffee = document.createElement('a');
         coffee.className = 'entry-coffee-btn';
@@ -315,7 +332,10 @@
         coffee.title = 'Buy me a coffee';
         coffee.setAttribute('aria-label', 'Buy me a coffee');
         coffee.innerHTML = COFFEE_ICON;
-        actions.appendChild(coffee);
+        btnGroup.appendChild(coffee);
+
+        actions.appendChild(btnGroup);
+        actions.appendChild(createEntryFooterNumbers());
 
         const hrBottom = document.createElement('hr');
         hrBottom.className = 'entry-footer-hr entry-footer-hr-bottom';
@@ -368,10 +388,12 @@
         source.title = 'Source';
         source.setAttribute('aria-label', 'Source: ' + sourceHost);
         const actions = footer.querySelector('.entry-footer-actions');
-        if (actions) {
-          const anchor = actions.querySelector('.entry-permalink');
-          if (anchor) actions.insertBefore(source, anchor);
-          else actions.appendChild(source);
+        const group = footer.querySelector('.entry-footer-actions-group');
+        const container = group || actions;
+        if (container) {
+          const anchor = container.querySelector('.entry-permalink');
+          if (anchor) container.insertBefore(source, anchor);
+          else container.appendChild(source);
         } else {
           footer.appendChild(source);
         }
@@ -553,6 +575,7 @@
             }
             if (!open) {
               accordionEl.removeAttribute('hidden');
+              accordionEl.dispatchEvent(new CustomEvent('numbers:reset', { bubbles: true }));
               loadContent();
             } else {
               accordionEl.setAttribute('hidden', 'until-found');

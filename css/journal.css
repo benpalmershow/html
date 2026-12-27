@@ -926,14 +926,40 @@ main {
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
-  padding: 0.35rem 0.6rem;
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+  height: 2.25rem;
+  padding: 0;
   background: var(--bg-secondary);
+}
+
+.entry-footer-actions-group {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.1rem;
+  align-self: stretch;
+  height: 100%;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0 0.45rem;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  box-sizing: border-box;
 }
 
 .entry-footer-actions .entry-permalink-bottom,
 .entry-footer-actions .entry-source-link,
 .entry-footer-actions .entry-copy-btn,
 .entry-footer-actions .entry-coffee-btn {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -959,7 +985,6 @@ main {
 .entry-coffee-btn:hover,
 .entry-copy-btn.is-copied {
   transform: none;
-  opacity: 0.7;
   color: var(--journal-accent);
 }
 
@@ -1461,9 +1486,105 @@ html {
   .splash-overlay { transition: none; }
 }
 
+/* ── Compact Latest numbers row in entry footers ───── */
+.numbers-strip-item:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.entry-footer-numbers {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.6rem;
+  bottom: 0.35rem;
+  left: 0.6rem;
+  z-index: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+  padding: 0;
+}
+.entry-footer-numbers[hidden] {
+  display: none;
+}
+.entry-footer-numbers .numbers-strip-items {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+  gap: 0.35rem;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%),
+    linear-gradient(to left, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%);
+  mask-image:
+    linear-gradient(to right, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%),
+    linear-gradient(to left, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%);
+}
+.numbers-strip-items.is-start {
+  -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 18px), transparent);
+  mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 18px), transparent);
+}
+.numbers-strip-items.is-end {
+  -webkit-mask-image: linear-gradient(to left, #000 0, #000 calc(100% - 18px), transparent);
+  mask-image: linear-gradient(to left, #000 0, #000 calc(100% - 18px), transparent);
+}
+.numbers-strip-items.is-start.is-end {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.numbers-strip-items:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: -2px;
+}
+.entry-footer-numbers .numbers-strip-items::-webkit-scrollbar {
+  display: none;
+}
+.numbers-strip-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  flex: 0 0 auto;
+  color: var(--text-primary);
+  font-size: 0.68rem;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.numbers-strip-item:hover {
+  color: var(--accent-primary);
+}
+.numbers-strip-item:last-child {
+  margin-right: 2px;
+}
+
+.numbers-strip-separator {
+  flex: 0 0 auto;
+  padding: 0 0.15rem;
+  color: var(--text-muted);
+  user-select: none;
+}
+.numbers-strip-name {
+  color: var(--text-muted);
+}
+.numbers-strip-value {
+  font-weight: 700;
+}
+.numbers-strip-month {
+  color: var(--text-muted);
+  font-size: 0.65rem;
+}
+
 /* ── Print ───────────────────────────────────────────────── */
 @media print {
   .page-header,
+  .entry-footer-numbers,
   .toggle-all-entries,
   .load-more,
   .result-count,

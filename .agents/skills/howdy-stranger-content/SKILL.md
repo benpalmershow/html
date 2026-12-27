@@ -28,7 +28,7 @@ Create a new file in `article/posts/` following the naming convention:
 - Format: `YYYY-MM-DD-slug-title.md`
 - Example: `2026-01-08-jancara-playlist.md`
 
-Structure the markdown with YAML frontmatter. `category` must be canonical: `economy`, `policy`, `trade`, `society`, `dispatches`. Tags are canonical here (max 6), kebab-case; `summary` becomes the feed preview basis:
+Structure the markdown with YAML frontmatter. `category` must be canonical: `economy`, `policy`, `trade`, `society`, `dispatches`. Tags are canonical here (1-5, kebab-case; `publish.js` truncates beyond 5); `summary` becomes the feed preview basis:
 
 ```markdown
 ---
@@ -38,18 +38,21 @@ summary: "One-line summary of the post."
 tags: ["economy", "gdp"]
 ---
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/VIDEO_ID" title="Video title" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-
-### <i data-lucide='trending-down' class='post-icon'></i> **Post Title**
-
 Content paragraph. Keep first paragraph short as it becomes the snippet.
 
 {{chart:Consumer Sentiment}}
 
-[View Consumer Sentiment indicator](financials.html?indicator=Consumer%20Sentiment)
+### Numbers to watch:
+- [Consumer Sentiment](financials.html?indicator=Consumer%20Sentiment)
+
+<a href="https://source.example/article" target="_blank" rel="noopener noreferrer">Source</a>
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/VIDEO_ID" title="Video title" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 ```
 
-End entries with `### Numbers to watch:` (when relevant) and `### Companies to watch:` sections; link tickers to `https://www.perplexity.ai/finance/<TICKER>`. External source links use `<a href="..." target="_blank" rel="noopener noreferrer">Source</a>` (markdown `[Source](url)` also appears in older posts).
+Do not repeat the post title as a heading in the `.md` body: the journal feed and article page already render it from `journal.json` / `article-index.json`. `publish.js` scaffolds a title heading (with `--icon`), a `Content here.` placeholder, and `[View <Name> indicator](...)` lines; delete all of those and write the body with the optional video iframe last and the source link as the last link.
+
+End entries with `### Numbers to watch:` (when relevant) and `### Companies to watch:` sections. `### Numbers to watch:` lists only indicators tracked on `financials.html` (exact `indices[].name` from `json/financials-data.json`, linked to `financials.html?indicator=<URL-encoded name>`), never one-off figures from the source; omit if none match. Each indicator gets one chart embed and one deep link, never both a scaffold `[View ...]` line and a `Numbers to watch` bullet. `### Companies to watch:` is just 2 or more bare tickers linked to `https://www.perplexity.ai/finance/<TICKER>`, with no descriptions; omit if fewer than 2 apply. External source links use `<a href="..." target="_blank" rel="noopener noreferrer">Source</a>` (markdown `[Source](url)` also appears in older posts). Follow the Length target, title guidance, and rubric in `.opencode/command/new-journal.md`.
 
 ### 2. Add Entry to journal.json (via `scripts/publish.js`)
 
@@ -58,7 +61,7 @@ Do not hand-edit `journal.json` for new posts. Scaffold the `.md` and the journa
 ```bash
 node scripts/publish.js "📉 Post Title Here" \
   --category economy --tags economy,gdp \
-  --summary "One-line summary." --icon trending-down \
+  --summary "One-line summary." \
   --link "https://source.example/article" \
   --video "https://www.youtube.com/watch?v=VIDEO_ID" --video-title "Video title" \
   --chart "GDP"
@@ -97,17 +100,19 @@ The entry it writes (inside the `MM/DD/YY` date block for today, newest first):
 
 ### 3. Content Guidelines
 
+**Do not reference ABC, NBC, CBS, or Fox** (including local affiliates such as ABC7) in prose or links; use the source and other primary or independent outlets instead.
+
 **Avoid AI Red Flags** (from AGENTS.md):
 - Avoid em dashes (—) in prose; use a spaced hyphen instead (validator warns on `—`)
   - Don't: "The tariff isn't the objective — it's the deterrent"
   - Do: "The tariff functions as a deterrent"
-- Avoid the "It's not X, it's Y" inversion pattern
+- Avoid contrast-inversion phrasing (denying one thing to assert another)
 
 **Best Practices:**
-- Include lucide icon in first heading or markdown: `<i data-lucide="book-open"></i>`
+- Keep the body in order: short lede, at most two supporting paragraphs with chart embeds, optional watch sections, source link, optional video iframe last
 - First paragraph becomes the entry snippet (keep it short)
 - Include financial data references when relevant (check `financials-data.json` for latest data)
-- Use `{{chart:Indicator Name}}` to embed charts in journal entries
+- Use `{{chart:Indicator Name}}` to embed charts in journal entries; no duplicate indicator links
 
 ### 4. Post Rendering
 
@@ -125,10 +130,10 @@ The entry it writes (inside the `MM/DD/YY` date block for today, newest first):
 
 Before a draft is reported ready — and again before committing on publish approval — score it against the rubric in `.opencode/command/new-journal.md` (step 9), citing evidence per criterion (unsupported scores count as 0):
 
-- **Critical (double-weighted, must be full marks):** source fidelity (every fact traces to the fetched source, nothing invented); numbers/charts (exact indicator names, verified MoM/YoY, resolving deep links); gates & ordering (all validators run, new entry clean, latest at top of its block).
-- **Also scored:** video (primary/official embed, or justified absence for dispatches/roundups); structure/style (short lede, Numbers/Companies sections when relevant, no em dashes, external-link attributes, source last); metadata (unique emoji title, canonical category, 1–6 kebab tags, accurate summary, icon).
+- **Critical (double-weighted, must be full marks):** source fidelity (title, summary, and every fact trace to the fetched source, nothing invented); numbers/charts (exact indicator names, verified MoM/YoY, resolving deep links, no duplicate indicator links, Numbers = financials.html indicators only); brevity (≤200 words of prose, short lede, no padded watch lists, per the Length target in the command); gates & ordering (all validators run, new entry clean, pre-existing failures reported separately, latest at top of its block).
+- **Also scored:** video (primary/official embed in the final position, or justified absence); structure/style (canonical body order, no repeated title heading in `.md`, no ABC/NBC/CBS/Fox references, Numbers = financials.html indicators only, Companies = 2+ bare tickers, no em dashes, external-link attributes, source link last); metadata (unique short punchy title with a non-reused, story-specific emoji prefix, canonical category, 1–5 kebab tags, accurate summary).
 
-Score 0/1/2 per criterion, normalize to /100. Publish-ready = ≥90 with all critical criteria full. Below threshold: fix the lowest-scoring defects, re-run affected gates, re-score — max 3 iterations, then return score + remaining defects instead of claiming ready.
+Score 0/1/2 per criterion (7 criteria, 4 critical double-weighted = 22 max points), normalize `sum / 22 * 100`. Publish-ready = ≥90 with all critical criteria full. Below threshold: fix the lowest-scoring defects, re-run affected gates, re-score — max 3 iterations, then return score + remaining defects instead of claiming ready.
 
 ## Financial Data Management
 

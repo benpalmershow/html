@@ -11765,9 +11765,9 @@ games:
   away_color: '#E02000'
   home_record: 4-9
   home_color: '#4040A0'
-  CLE_win_odds: 0.1¢
+  CLE_win_odds: 0.0¢
   BAL_win_odds: 100.0¢
-  lastUpdated: '2026-12-27T21:52:24.147674Z'
+  lastUpdated: '2026-12-27T21:54:19.45197Z'
   odds_history:
   - timestamp: '2026-12-22T04:06:46.811129Z'
     CLE_win_odds: 42.5¢
@@ -11810,6 +11810,9 @@ games:
     BAL_win_odds: 100.0¢
   - timestamp: '2026-12-27T21:52:24.147674Z'
     CLE_win_odds: 0.1¢
+    BAL_win_odds: 100.0¢
+  - timestamp: '2026-12-27T21:54:19.45197Z'
+    CLE_win_odds: 0.0¢
     BAL_win_odds: 100.0¢
 - id: jax-dal-2026-12-28
   week: 16

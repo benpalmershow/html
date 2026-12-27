@@ -1,5 +1,5 @@
 // Service worker: one cache box.
-// - site-assets-v7: same-origin JS/JSON/markdown (stale-while-revalidate)
+// - site-assets-v8: same-origin JS/JSON/markdown (stale-while-revalidate)
 //   and HTML pages (network-first, cache only as offline fallback).
 // Financial data JSON is never cached here: it changes daily and must
 // never be served stale. CSS/fonts/images from our own origin are also
@@ -12,7 +12,7 @@
 // handles those hosts fine on its own.
 // Bump the cache name whenever the strategy below changes so old
 // entries are discarded on activate.
-const ASSET_CACHE = 'site-assets-v7';
+const ASSET_CACHE = 'site-assets-v8';
 
 self.addEventListener('install', event => {
   self.skipWaiting();

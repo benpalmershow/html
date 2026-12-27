@@ -1,7 +1,7 @@
 ---
 date: 2026-12-20T17:00:00Z
 category: policy
-tags: ["dhs", "contracts", "whistleblower", "oversight"]
+tags: ["dhs", "contracts", "whistleblower", "government"]
 title: $1.4B worldwide solutions
 ---
 

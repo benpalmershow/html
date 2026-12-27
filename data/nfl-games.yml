@@ -11609,8 +11609,8 @@ games:
   home_record: 8-5
   home_color: '#E0A000'
   CAR_win_odds: 100.0¢
-  PIT_win_odds: 0.1¢
-  lastUpdated: '2026-12-27T21:28:20.708663Z'
+  PIT_win_odds: 0.0¢
+  lastUpdated: '2026-12-27T21:33:20.320106Z'
   odds_history:
   - timestamp: '2026-12-22T04:06:46.811129Z'
     CAR_win_odds: 60.5¢
@@ -11663,6 +11663,9 @@ games:
   - timestamp: '2026-12-27T21:28:20.708663Z'
     CAR_win_odds: 100.0¢
     PIT_win_odds: 0.1¢
+  - timestamp: '2026-12-27T21:33:20.320106Z'
+    CAR_win_odds: 100.0¢
+    PIT_win_odds: 0.0¢
 - id: cin-ind-2026-12-27
   week: 16
   away: CIN
@@ -11857,8 +11860,8 @@ games:
   home_record: 1-12
   home_color: '#008080'
   LAC_win_odds: 100.0¢
-  MIA_win_odds: 0.1¢
-  lastUpdated: '2026-12-27T21:28:20.708663Z'
+  MIA_win_odds: 0.0¢
+  lastUpdated: '2026-12-27T21:36:21.530635Z'
   odds_history:
   - timestamp: '2026-12-22T04:06:46.811129Z'
     LAC_win_odds: 66.5¢
@@ -11905,6 +11908,9 @@ games:
   - timestamp: '2026-12-27T21:28:20.708663Z'
     LAC_win_odds: 100.0¢
     MIA_win_odds: 0.1¢
+  - timestamp: '2026-12-27T21:36:21.530635Z'
+    LAC_win_odds: 100.0¢
+    MIA_win_odds: 0.0¢
 - id: ne-nyj-2026-12-27
   week: 16
   away: NE

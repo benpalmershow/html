@@ -12099,7 +12099,7 @@ games:
   away_color: '#C00000'
   home_record: 9-4
   home_color: '#C00000'
-  SF_win_odds: 0.1¢
+  SF_win_odds: 0.0¢
   KC_win_odds: 100.0¢
   lastUpdated: '2026-12-28T00:36:18.616486Z'
   odds_history:
@@ -12156,6 +12156,9 @@ games:
     KC_win_odds: 100.0¢
   - timestamp: '2026-12-28T00:36:18.616486Z'
     SF_win_odds: 0.1¢
+    KC_win_odds: 100.0¢
+  - timestamp: '2026-12-28T00:36:18.616486Z'
+    SF_win_odds: 0.0¢
     KC_win_odds: 100.0¢
 - id: tb-atl-2026-12-27
   week: 16

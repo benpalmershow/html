@@ -19,9 +19,9 @@ I'm sorry, this is not a serious government. The people would be better off unde
 
 - [Dumb Dem: Iran=Cuba.](https://x.com/chrisvanhollen/status/2134684841493102665/video/1?P7=nDMi_80iBk5hze1E_Tk&s=12)
 
-[Nike Inshallah](https://x.com/thestustustudio/status/2137354656657399816/video/1?RO=FAv2_g6tNJlkncwU2wY&s=12)
+- [Nike Inshallah](https://x.com/thestustustudio/status/2137354656657399816/video/1?RO=FAv2_g6tNJlkncwU2wY&s=12)
 
-[Artist Politics](https://x.com/joetalkshow/status/2137234554179981455/video/1?2N=Gje-aCaVNUNqc3sm6r4&s=12)
+- [Artist Politics](https://x.com/joetalkshow/status/2137234554179981455/video/1?2N=Gje-aCaVNUNqc3sm6r4&s=12)
 
 
 

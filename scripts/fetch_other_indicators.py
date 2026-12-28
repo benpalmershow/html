@@ -243,6 +243,86 @@ SOURCE_REGISTRY = {
         ],
         "implemented": True,
     },
+    # Cuba markets (added 2026-12-28): date-ladder events use readable
+    # snapshot labels ("By Dec 31, 2026") that the multi-outcome renderer
+    # prints verbatim; top_level_map mirrors them to snake_case odds fields.
+    # Closed legs (e.g. Diaz-Canel out by Mar/Jun 2026) are intentionally
+    # not mapped.
+    "cuban-regime-falls": {
+        "agency": "Polymarket",
+        "source": "polymarket",
+        "api_id": "cuban-regime-falls-in-2026",
+        "market_configs": [
+            {"question_contains": "falls by December 31, 2026", "outcome_map": {"Yes": "By Dec 31, 2026"}},
+            {"question_contains": "falls by January 31, 2027", "outcome_map": {"Yes": "By Jan 31, 2027"}},
+            {"question_contains": "falls by March 31, 2027", "outcome_map": {"Yes": "By Mar 31, 2027"}},
+            {"question_contains": "falls by June 30, 2027", "outcome_map": {"Yes": "By Jun 30, 2027"}},
+            {"question_contains": "falls by December 31, 2027", "outcome_map": {"Yes": "By Dec 31, 2027"}},
+        ],
+        "top_level_map": {
+            "By Dec 31, 2026": ["regime_falls_by_dec_2026_odds"],
+            "By Jan 31, 2027": ["regime_falls_by_jan_2027_odds"],
+            "By Mar 31, 2027": ["regime_falls_by_mar_2027_odds"],
+            "By Jun 30, 2027": ["regime_falls_by_jun_2027_odds"],
+            "By Dec 31, 2027": ["regime_falls_by_dec_2027_odds"],
+        },
+        "implemented": True,
+    },
+    "diaz-canel-out-as-cuba-leader": {
+        "agency": "Polymarket",
+        "source": "polymarket",
+        "api_id": "miguel-daz-canel-out-as-leader-of-cuba-by-june-30",
+        "market_configs": [
+            {"question_contains": "out as leader of Cuba by December 31?", "outcome_map": {"Yes": "By Dec 31, 2026"}},
+            {"question_contains": "out as leader of Cuba by January 31, 2027", "outcome_map": {"Yes": "By Jan 31, 2027"}},
+            {"question_contains": "out as leader of Cuba by March 31, 2027", "outcome_map": {"Yes": "By Mar 31, 2027"}},
+        ],
+        "top_level_map": {
+            "By Dec 31, 2026": ["diaz_canel_out_by_dec_2026_odds"],
+            "By Jan 31, 2027": ["diaz_canel_out_by_jan_2027_odds"],
+            "By Mar 31, 2027": ["diaz_canel_out_by_mar_2027_odds"],
+        },
+        "implemented": True,
+    },
+    # Replaced us-invade-cuba-2026 (no 2027 invasion market exists on
+    # Polymarket; the 2026 market resolved Dec 31, 2026) with the nearest
+    # live 2027 Cuba market. Closed Jun 30, 2026 leg intentionally not mapped.
+    "diaz-canel-in-us-custody": {
+        "agency": "Polymarket",
+        "source": "polymarket",
+        "api_id": "cuba-leader-miguel-diaz-canel-in-us-custody-by-june-30",
+        "market_configs": [
+            {"question_contains": "in US custody by December 31?", "outcome_map": {"Yes": "By Dec 31, 2026"}},
+            {"question_contains": "in US custody by March 31, 2027", "outcome_map": {"Yes": "By Mar 31, 2027"}},
+            {"question_contains": "in US custody by June 30, 2027", "outcome_map": {"Yes": "By Jun 30, 2027"}},
+            {"question_contains": "in US custody by December 31, 2027", "outcome_map": {"Yes": "By Dec 31, 2027"}},
+        ],
+        "top_level_map": {
+            "By Dec 31, 2026": ["diaz_canel_custody_by_dec_2026_odds"],
+            "By Mar 31, 2027": ["diaz_canel_custody_by_mar_2027_odds"],
+            "By Jun 30, 2027": ["diaz_canel_custody_by_jun_2027_odds"],
+            "By Dec 31, 2027": ["diaz_canel_custody_by_dec_2027_odds"],
+        },
+        "implemented": True,
+    },
+    "us-cuba-economic-deal": {
+        "agency": "Polymarket",
+        "source": "polymarket",
+        "api_id": "us-x-cuba-economic-deal-by",
+        "market_configs": [
+            {"question_contains": "economic deal by December 31, 2026", "outcome_map": {"Yes": "By Dec 31, 2026"}},
+            {"question_contains": "economic deal by March 31, 2027", "outcome_map": {"Yes": "By Mar 31, 2027"}},
+            {"question_contains": "economic deal by June 30, 2027", "outcome_map": {"Yes": "By Jun 30, 2027"}},
+            {"question_contains": "economic deal by December 31, 2027", "outcome_map": {"Yes": "By Dec 31, 2027"}},
+        ],
+        "top_level_map": {
+            "By Dec 31, 2026": ["economic_deal_by_dec_2026_odds"],
+            "By Mar 31, 2027": ["economic_deal_by_mar_2027_odds"],
+            "By Jun 30, 2027": ["economic_deal_by_jun_2027_odds"],
+            "By Dec 31, 2027": ["economic_deal_by_dec_2027_odds"],
+        },
+        "implemented": True,
+    },
     # Trump impeachment: no equivalent Polymarket market found after searching
     # common slugs. Kept unimplemented; verify odds manually from the Kalshi URL
     # per documentation/financial_fetch.md if a Polymarket market is later identified.

@@ -73,6 +73,9 @@ function indicatorVisibleInFilter(indicator, filter) {
         return true;
     }
     if (filter === 'Sports') return isSportsGame;
+    // NFL games render only in Sports, not in the Prediction Markets
+    // category view (see renderCategoryView), so they are not visible here.
+    if (filter === 'Prediction Markets') return indicator.category === filter && !isSportsGame;
     return indicator.category === filter;
 }
 
@@ -118,6 +121,14 @@ const createFilterBtn = (id, icon, text, isLatest = false) => {
       categories.forEach(category => {
         frag.appendChild(createFilterBtn(category, getCategoryIcon(category), category));
       });
+
+      // Prediction markets merge in deferred (loadPredLater, ~2s after
+      // first paint) and the guard above stops the bar rebuilding after
+      // that merge, so its button must exist before the category is
+      // present in the data (same lazy pattern as Earnings below).
+      if (!categories.includes('Prediction Markets')) {
+        frag.appendChild(createFilterBtn('Prediction Markets', getCategoryIcon('Prediction Markets'), 'Prediction Markets'));
+      }
 
       // Earnings data lazy-loads on selection, so its button must exist
       // before the category is present in the data.

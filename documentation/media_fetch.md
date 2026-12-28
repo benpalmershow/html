@@ -144,6 +144,7 @@ The movie template above is the *observed* shape in `media.json`. Other types us
 | ✅ Reliable | Publisher / Amazon / B&N | Books (stable URLs) |
 | ⚠️ Medium | Google Books API | Books (may change) |
 | ⚠️ Medium | TMDB CDN | Movies (browser only, no API key) |
+| ⚠️ Medium | YouTube thumbnail (`i.ytimg.com/vi/[ID]/hqdefault.jpg`) | Podcasts/videos when episode thumbnail is the YouTube upload |
 | ❌ Avoid | Blog WordPress / query-param URLs | Any — temp/cache-busting |
 | ❌ Avoid | `i0.wp.com`, `cdn.*.com/temp/` | Any |
 | ❌ Avoid | Goodreads images | Frequently change |

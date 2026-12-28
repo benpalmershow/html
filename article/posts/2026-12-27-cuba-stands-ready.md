@@ -6,7 +6,7 @@ tags: ["cuba", "foreign-policy", "military", "diplomacy"]
 ---
 I'm sorry, this is not a serious government. The people would be better off under USA control. They would have their culture, prosperity, and dignity. This is not fair to let people live under incompetence. It's no longer about sovereignty when you cannot provide for your people. If you depend on oil, then you need to abide by capitalism. You can't depend on Venezuela, Mexico, Russia for subsistence assistance. You can depend on the USA. Just stop the pretending, stop the imperialism talk; submit to superior power. It's like water. You cannot ignore it. It will make you wet. And your plants will grow. Your children can go to college and have choices. The trash can be taken off the street, your small business can access financial markets, your towns can revive with tourism. Your philosophy can flourish. Your happiness can grow. Your livelihood can thrive. 
 
-
+- [Hauling Water](https://x.com/cubanetnoticias/status/2125310987288936782/video/1?5F=5ZjbsCLuLvvdbRd82dg&s=12)
 - [Burning Trash](https://x.com/mayrado57466678/status/2135738628785467804/video/1?SJ=nuDAdxPVWWaYjqZXYPs&s=12)
 - [Shithole Country](https://x.com/codiguillos/status/2136948220689264856/video/1?Ob=G5KPfMyQLCw_Yc_2DfA&s=12)
 - [Javier - LONG LIVE FREEDOM, DAMN IT!](https://x.com/jmilei/status/2137298313938399595?Dk=e6W01Q4gaFcfl9PPu6Y&s=12)

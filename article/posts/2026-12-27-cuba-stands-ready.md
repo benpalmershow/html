@@ -15,6 +15,6 @@ I'm sorry, this is not a serious government. The people would be better off unde
 
 - [cool guy](https://x.com/jj_talking/status/2136971226417668115/video/1?wN=KUweImAHZcIq2JSitFg&s=12)
 
-[This guy thinks Trump is a 'fucking loser'](https://x.com/rubengallego/status/2136986945653776575/video/1?9W=eFQxvGah-qmoTh-Jwxo&s=12)
+- [This guy thinks Trump is a 'fucking loser'](https://x.com/rubengallego/status/2136986945653776575/video/1?9W=eFQxvGah-qmoTh-Jwxo&s=12)
 
-[this idiot. Iran is not Cuba you dumb fuck.](https://x.com/chrisvanhollen/status/2134684841493102665/video/1?P7=nDMi_80iBk5hze1E_Tk&s=12)
+- [this idiot. Iran is not Cuba you dumb fuck.](https://x.com/chrisvanhollen/status/2134684841493102665/video/1?P7=nDMi_80iBk5hze1E_Tk&s=12)

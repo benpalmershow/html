@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-28T05:03:23.900329Z",
+  "lastUpdated": "2026-12-28T10:29:13Z",
   "indices": [
     {
       "id": "fomc-rate-decision-january-2027",
@@ -7,7 +7,7 @@
       "color": "#e74c3c",
       "agency": "Polymarket",
       "name": "FOMC Rate Decision - January",
-      "lastUpdated": "2026-12-28T02:42:32.340313Z",
+      "lastUpdated": "2026-12-28T10:28:25.322863Z",
       "meeting_date": "Jan 26-27, 2027",
       "announcement_time": "2:00 PM ET",
       "announcement_time_iso": "2027-01-27T14:00:00-05:00",
@@ -16,7 +16,7 @@
       "polymarket_url": "https://polymarket.com/event/fed-decision-in-january-20260729233815502",
       "rate_hold_odds": "10¢",
       "rate_cut_odds": "0¢",
-      "rate_hike_odds": "90¢",
+      "rate_hike_odds": "88¢",
       "change": "",
       "probabilities": {
         "2026-12-10": {
@@ -107,7 +107,7 @@
           "rate_cut_50_bps_odds": "1¢",
           "rate_cut_odds": "0¢",
           "rate_hold_odds": "10¢",
-          "rate_hike_odds": "90¢",
+          "rate_hike_odds": "88¢",
           "rate_hike_50_bps_odds": "1¢"
         }
       },

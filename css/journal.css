@@ -243,10 +243,6 @@ main {
   border-radius: 4px;
   white-space: nowrap;
 }
-.entry-link-badge .badge-label {
-  font-weight: 500;
-  opacity: 0.7;
-}
 
 /* Compact relative time on narrow screens; full wording stays in aria-label. */
 .entry-time-short {

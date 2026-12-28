@@ -11830,9 +11830,9 @@ games:
   away_color: '#00A0C0'
   home_record: 5-8
   home_color: '#004A93'
-  JAX_win_odds: 52.5¢
-  DAL_win_odds: 47.5¢
-  lastUpdated: '2026-12-28T03:22:22.242404Z'
+  JAX_win_odds: 99.5¢
+  DAL_win_odds: 0.5¢
+  lastUpdated: '2026-12-28T04:36:25.004362Z'
   odds_history:
   - timestamp: '2026-12-22T04:10:49.120507Z'
     JAX_win_odds: 65.0¢
@@ -11867,6 +11867,9 @@ games:
   - timestamp: '2026-12-28T03:22:22.242404Z'
     JAX_win_odds: 52.5¢
     DAL_win_odds: 47.5¢
+  - timestamp: '2026-12-28T04:36:25.004362Z'
+    JAX_win_odds: 99.5¢
+    DAL_win_odds: 0.5¢
 - id: lac-mia-2026-12-27
   week: 16
   away: LAC

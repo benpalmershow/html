@@ -12231,7 +12231,7 @@ games:
   home_color: '#989393'
   TEN_win_odds: 0.1¢
   LV_win_odds: 100.0¢
-  lastUpdated: '2026-12-28T00:00:29.368542Z'
+  lastUpdated: '2026-12-28T00:03:19.980278Z'
   odds_history:
   - timestamp: '2026-12-22T04:06:46.811129Z'
     TEN_win_odds: 41.5¢
@@ -12264,6 +12264,9 @@ games:
     TEN_win_odds: 6.4¢
     LV_win_odds: 93.6¢
   - timestamp: '2026-12-28T00:00:29.368542Z'
+    TEN_win_odds: 0.1¢
+    LV_win_odds: 100.0¢
+  - timestamp: '2026-12-28T00:03:19.980278Z'
     TEN_win_odds: 0.1¢
     LV_win_odds: 100.0¢
 - id: was-min-2026-12-27

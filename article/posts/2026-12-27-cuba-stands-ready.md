@@ -24,6 +24,8 @@ I'm sorry, this is not a serious government. The people would be better off unde
 - [Artist Politics](https://x.com/joetalkshow/status/2137234554179981455/video/1?2N=Gje-aCaVNUNqc3sm6r4&s=12)
 
 
+[Javier - LONG LIVE FREEDOM, DAMN IT!](https://x.com/jmilei/status/2137298313938399595?Dk=e6W01Q4gaFcfl9PPu6Y&s=12)
+
 
 
 

@@ -12099,9 +12099,9 @@ games:
   away_color: '#C00000'
   home_record: 9-4
   home_color: '#C00000'
-  SF_win_odds: 30.5¢
-  KC_win_odds: 69.5¢
-  lastUpdated: '2026-12-27T23:40:18.832166Z'
+  SF_win_odds: 0.1¢
+  KC_win_odds: 100.0¢
+  lastUpdated: '2026-12-28T00:20:40.002304Z'
   odds_history:
   - timestamp: '2026-12-22T04:06:46.811129Z'
     SF_win_odds: 61.5¢
@@ -12133,6 +12133,18 @@ games:
   - timestamp: '2026-12-27T23:40:18.832166Z'
     SF_win_odds: 30.5¢
     KC_win_odds: 69.5¢
+  - timestamp: '2026-12-27T23:56:18.055881Z'
+    SF_win_odds: 0.5¢
+    KC_win_odds: 99.5¢
+  - timestamp: '2026-12-28T00:11:03.920614Z'
+    SF_win_odds: 0.4¢
+    KC_win_odds: 99.7¢
+  - timestamp: '2026-12-28T00:18:44.095489Z'
+    SF_win_odds: 0.1¢
+    KC_win_odds: 100.0¢
+  - timestamp: '2026-12-28T00:20:40.002304Z'
+    SF_win_odds: 0.1¢
+    KC_win_odds: 100.0¢
 - id: tb-atl-2026-12-27
   week: 16
   away: TB
@@ -12226,9 +12238,9 @@ games:
   away_color: '#244890'
   home_record: 5-8
   home_color: '#989393'
-  TEN_win_odds: 6.4¢
-  LV_win_odds: 93.6¢
-  lastUpdated: '2026-12-27T23:40:18.832166Z'
+  TEN_win_odds: 0.0¢
+  LV_win_odds: 100.0¢
+  lastUpdated: '2026-12-28T00:20:40.002304Z'
   odds_history:
   - timestamp: '2026-12-22T04:06:46.811129Z'
     TEN_win_odds: 41.5¢
@@ -12260,6 +12272,27 @@ games:
   - timestamp: '2026-12-27T23:40:18.832166Z'
     TEN_win_odds: 6.4¢
     LV_win_odds: 93.6¢
+  - timestamp: '2026-12-28T00:00:29.368542Z'
+    TEN_win_odds: 0.1¢
+    LV_win_odds: 100.0¢
+  - timestamp: '2026-12-28T00:03:19.980278Z'
+    TEN_win_odds: 0.1¢
+    LV_win_odds: 100.0¢
+  - timestamp: '2026-12-28T00:04:22.592105Z'
+    TEN_win_odds: 0.1¢
+    LV_win_odds: 100.0¢
+  - timestamp: '2026-12-28T00:10:19.609386Z'
+    TEN_win_odds: 0.1¢
+    LV_win_odds: 100.0¢
+  - timestamp: '2026-12-28T00:12:22.134052Z'
+    TEN_win_odds: 0.1¢
+    LV_win_odds: 100.0¢
+  - timestamp: '2026-12-28T00:16:32.116743Z'
+    TEN_win_odds: 0.1¢
+    LV_win_odds: 100.0¢
+  - timestamp: '2026-12-28T00:20:40.002304Z'
+    TEN_win_odds: 0.0¢
+    LV_win_odds: 100.0¢
 - id: was-min-2026-12-27
   week: 16
   away: WAS

@@ -846,6 +846,19 @@ async function fetchFinancialData() {
                 setupInfoHandlers(SELECTORS);
                 setupCategorySortHandlers();
                 makeCardsFocusable(document.getElementById('indicator-categories'));
+            } else if (active === 'latest' || active === 'all') {
+                // Latest first-paint renders before prediction markets merge
+                // in; without this re-render, freshly updated PM cards
+                // (FOMC/Cuba/Trump) never enter the Latest grid until a
+                // manual filter click.
+                renderDashboard('all', true);
+                applyInitialSort();
+                setupChartIconHandlers(SELECTORS, DATA_ATTRS);
+                setupCategoryFilterHandlers(SELECTORS);
+                setupExpandHandlers(SELECTORS);
+                setupInfoHandlers(SELECTORS);
+                setupCategorySortHandlers();
+                makeCardsFocusable(document.getElementById('indicator-categories'));
             }
         };
 

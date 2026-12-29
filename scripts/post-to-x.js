@@ -70,7 +70,8 @@ async function refreshAccessToken(credentials, fetchImpl = fetch) {
   return {
     accessToken: data.access_token,
     refreshToken: data.refresh_token || '',
-    expiresIn: data.expires_in || 0
+    expiresIn: data.expires_in || 0,
+    scope: data.scope || ''
   };
 }
 
@@ -161,6 +162,7 @@ async function main() {
   }
 
   const refreshed = await refreshAccessToken(credentials);
+  console.log('Access token scopes: ' + (refreshed.scope || '(none reported)'));
 
   // Persist-before-post: the old refresh token is now invalid whatever
   // happens next, so the new one must survive even if posting fails.

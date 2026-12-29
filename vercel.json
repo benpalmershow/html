@@ -115,7 +115,7 @@
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=300, stale-while-revalidate=600"
+          "value": "public, no-cache, max-age=0, must-revalidate"
         }
       ]
     },
@@ -124,7 +124,7 @@
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=300, stale-while-revalidate=600"
+          "value": "public, no-cache, max-age=0, must-revalidate"
         }
       ]
     },

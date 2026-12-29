@@ -20,6 +20,14 @@
  *      through stdin, never argv or logs). Without it, tokens are written
  *      to gitignored x-oauth-tokens.json (mode 0600) instead.
  *
+ * Preferred (--listen): runs a local callback server on the redirect URI,
+ * prints the authorize URL, and completes the exchange automatically when
+ * the browser lands back - no code copying, no 30s race. The client secret
+ * (and optional GH_PAT) can be supplied via macOS Keychain entries named
+ * by X_CLIENT_SECRET_KEYCHAIN / GH_PAT_KEYCHAIN (service names); entries
+ * are deleted after successful use. With --set-github-secrets it also
+ * stores GH_PAT when present.
+ *
  * Treat the code and the tokens like passwords: run this in your own
  * terminal only - never paste them into chat, code, or commits.
  * State (PKCE verifier) is kept in gitignored x-oauth-state.json.
@@ -27,6 +35,7 @@
 
 const crypto = require('crypto');
 const fs = require('fs');
+const http = require('http');
 const { spawnSync } = require('child_process');
 
 const AUTHORIZE_URL = 'https://x.com/i/oauth2/authorize';
@@ -106,11 +115,108 @@ function setGithubSecret(name, value) {
   console.log('Stored GitHub secret ' + name + '.');
 }
 
+function readKeychainSecret(service) {
+  const result = spawnSync('security', ['find-generic-password', '-ws', service], { encoding: 'utf8' });
+  return result.status === 0 ? String(result.stdout || '').trim() : '';
+}
+
+function deleteKeychainSecret(service, account) {
+  spawnSync('security', ['delete-generic-password', '-s', service, '-a', account], { encoding: 'utf8' });
+}
+
+/**
+ * Local callback server flow: prints the authorize URL, waits for the
+ * browser to land on the redirect URI, exchanges the code immediately,
+ * optionally stores GitHub secrets, clears any keychain sources, then
+ * exits (0 success, 1 failed exchange, 2 timeout/listen error).
+ */
+async function listenFlow(options, exchangeImpl = exchangeCode) {
+  const pkce = generatePkce();
+  const state = base64url(crypto.randomBytes(16));
+  const redirect = new URL(options.redirectUri);
+  const port = Number(redirect.port || 80);
+
+  console.log('Open this URL signed in as the posting account, then Approve:');
+  console.log(buildAuthorizeUrl({ clientId: options.clientId, redirectUri: options.redirectUri, state: state, challenge: pkce.challenge }));
+  console.log('Waiting for the browser to return to ' + options.redirectUri + ' (timeout 5 min, Ctrl-C to cancel)...');
+
+  const finish = (code) => process.exit(code);
+  const server = http.createServer(async (req, res) => {
+    const respond = (status, body, type) => {
+      res.writeHead(status, { 'Content-Type': type || 'text/plain' });
+      res.end(body);
+    };
+    try {
+      const url = new URL(req.url || '/', 'http://127.0.0.1');
+      if (url.pathname !== redirect.pathname) {
+        respond(404, 'Not found');
+        return;
+      }
+      const oauthError = url.searchParams.get('error');
+      if (oauthError) throw new Error('X returned error: ' + oauthError + ' ' + (url.searchParams.get('error_description') || ''));
+      const code = url.searchParams.get('code');
+      if (!code) throw new Error('No code parameter in callback.');
+      if (url.searchParams.get('state') !== state) throw new Error('State mismatch - restart the flow.');
+
+      const tokens = await exchangeImpl({
+        clientId: options.clientId,
+        clientSecret: options.clientSecret,
+        code: code,
+        verifier: pkce.verifier,
+        redirectUri: options.redirectUri
+      });
+      if (!tokens.refresh_token) throw new Error('Exchange returned no refresh_token (offline.access required).');
+
+      if (options.setGithubSecrets) {
+        setGithubSecret('X_CLIENT_ID', options.clientId);
+        setGithubSecret('X_CLIENT_SECRET', options.clientSecret);
+        setGithubSecret('X_REFRESH_TOKEN', tokens.refresh_token);
+        if (options.ghPat) setGithubSecret('GH_PAT', options.ghPat);
+      } else {
+        fs.writeFileSync(TOKENS_FILE, JSON.stringify({
+          client_id: options.clientId,
+          refresh_token: tokens.refresh_token,
+          expires_in: tokens.expires_in,
+          scope: tokens.scope
+        }, null, 2) + '\n', { mode: 0o600 });
+        console.log('Tokens written to gitignored ' + TOKENS_FILE + ' (mode 0600).');
+      }
+
+      for (const entry of options.clearKeychain || []) {
+        deleteKeychainSecret(entry.service, entry.account);
+        console.log('Cleared keychain entry ' + entry.service + '.');
+      }
+
+      console.log('Authorization complete.');
+      respond(200, '<html><body style="font-family:system-ui">Authorization complete. You can close this tab and return to the terminal.</body></html>', 'text/html');
+      server.close(() => finish(0));
+      setTimeout(() => finish(0), 500).unref();
+    } catch (error) {
+      console.error(error.message || error);
+      respond(500, 'Authorization failed: ' + (error.message || error) + ' (see terminal)');
+      server.close(() => finish(1));
+      setTimeout(() => finish(1), 500).unref();
+    }
+  });
+
+  server.on('error', (error) => {
+    console.error('Could not listen on ' + options.redirectUri + ': ' + error.message);
+    console.error('Pick a free port, register it as the Callback URI, and pass --redirect-uri http://127.0.0.1:<port>/callback.');
+    finish(2);
+  });
+  server.listen(port, '127.0.0.1');
+  setTimeout(() => {
+    console.error('Timed out waiting for browser approval.');
+    server.close(() => finish(2));
+  }, 5 * 60 * 1000).unref();
+}
+
 function parseArgs(argv) {
-  const args = { url: false, code: '', clientId: '', redirectUri: '', setGithubSecrets: false };
+  const args = { url: false, listen: false, code: '', clientId: '', redirectUri: '', setGithubSecrets: false };
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
     if (arg === '--url') args.url = true;
+    else if (arg === '--listen') args.listen = true;
     else if (arg === '--code') args.code = argv[++i] || '';
     else if (arg === '--client-id') args.clientId = argv[++i] || '';
     else if (arg === '--redirect-uri') args.redirectUri = argv[++i] || '';
@@ -125,11 +231,46 @@ async function main() {
   const redirectUri = args.redirectUri || process.env.X_REDIRECT_URI || DEFAULT_REDIRECT_URI;
   const clientId = args.clientId || process.env.X_CLIENT_ID || '';
 
-  if (args.help || (!args.url && !args.code)) {
+  if (args.help || (!args.url && !args.code && !args.listen)) {
     console.log('Usage:');
     console.log('  X_CLIENT_ID=<id> node scripts/x-authorize.js --url');
     console.log('  X_CLIENT_ID=<id> X_CLIENT_SECRET=<secret> node scripts/x-authorize.js --code <code-or-url> [--set-github-secrets]');
+    console.log('  X_CLIENT_ID=<id> node scripts/x-authorize.js --listen [--set-github-secrets]');
+    console.log('    (--listen reads X_CLIENT_SECRET / GH_PAT from env or the keychain');
+    console.log('     services named by X_CLIENT_SECRET_KEYCHAIN / GH_PAT_KEYCHAIN)');
     console.log('Redirect URI used: ' + redirectUri + ' (register it first if needed; override with --redirect-uri)');
+    return;
+  }
+
+  if (args.listen) {
+    if (!clientId) {
+      console.error('Set X_CLIENT_ID (console Keys and tokens page) and re-run with --listen.');
+      process.exit(2);
+    }
+    const account = process.env.USER || '';
+    const clearKeychain = [];
+    let clientSecret = process.env.X_CLIENT_SECRET || '';
+    if (!clientSecret && process.env.X_CLIENT_SECRET_KEYCHAIN) {
+      clientSecret = readKeychainSecret(process.env.X_CLIENT_SECRET_KEYCHAIN);
+      if (clientSecret) clearKeychain.push({ service: process.env.X_CLIENT_SECRET_KEYCHAIN, account: account });
+    }
+    let ghPat = '';
+    if (process.env.GH_PAT_KEYCHAIN) {
+      ghPat = readKeychainSecret(process.env.GH_PAT_KEYCHAIN);
+      if (ghPat) clearKeychain.push({ service: process.env.GH_PAT_KEYCHAIN, account: account });
+    }
+    if (!clientSecret) {
+      console.error('No client secret available: set X_CLIENT_SECRET, or stash it in the macOS Keychain and name the service via X_CLIENT_SECRET_KEYCHAIN.');
+      process.exit(2);
+    }
+    await listenFlow({
+      clientId: clientId,
+      clientSecret: clientSecret,
+      ghPat: ghPat,
+      redirectUri: redirectUri,
+      setGithubSecrets: args.setGithubSecrets,
+      clearKeychain: clearKeychain
+    });
     return;
   }
 
@@ -211,7 +352,10 @@ module.exports = {
   generatePkce,
   buildAuthorizeUrl,
   extractCode,
-  exchangeCode
+  exchangeCode,
+  readKeychainSecret,
+  deleteKeychainSecret,
+  listenFlow
 };
 
 if (require.main === module) {

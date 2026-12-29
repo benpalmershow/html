@@ -1,10 +1,16 @@
 name: Marketing distribution
 
-# Manual distribution run. Dispatch AFTER the Vercel deploy for the content
-# is live, so IndexNow submissions and share pages (a/<slug>.html, generated
-# by generate:content) resolve. Read-only: nothing is committed back; the
-# marketing pack lands in the job summary and as a workflow artifact.
+# Automated on content pushes (article/, journal/media indexes): regenerates
+# share pages/sitemaps, builds the marketing pack (job summary + artifact),
+# and submits IndexNow after waiting for the Vercel deploy to serve the new
+# URLs. Also manually dispatchable. Read-only: nothing is committed back.
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'article/**'
+      - 'json/journal.json'
+      - 'json/media.json'
   workflow_dispatch:
     inputs:
       slug:
@@ -62,14 +68,14 @@ jobs:
           path: marketing/
           if-no-files-found: warn
       - name: Submit URLs to IndexNow
-        if: inputs.submit_indexnow
+        if: ${{ github.event_name == 'push' || inputs.submit_indexnow }}
         env:
           SLUG: ${{ inputs.slug }}
         run: |
           if [ -n "$SLUG" ]; then
-            node scripts/submit-indexnow.js --slug "$SLUG"
+            node scripts/submit-indexnow.js --slug "$SLUG" --wait 240
           else
-            node scripts/submit-indexnow.js
+            node scripts/submit-indexnow.js --wait 240
           fi
       - name: Post to X
         if: inputs.post_to_x

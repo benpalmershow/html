@@ -8,11 +8,12 @@
  * the file (it is not a secret).
  *
  * Usage:
- *   node scripts/submit-indexnow.js [--slug <slug>] [--limit 50] [--dry-run]
+ *   node scripts/submit-indexnow.js [--slug <slug>] [--limit 50] [--wait 240] [--dry-run]
  *   node scripts/submit-indexnow.js --generate-key
  *
  * Default submits the latest --limit article canonical URLs plus the main
- * pages. Run after deploying so the URLs resolve.
+ * pages. --wait <seconds> polls the newest URL until the deploy serves it
+ * (200) before submitting, so push-triggered runs don't race Vercel.
  */
 
 const crypto = require('crypto');
@@ -67,6 +68,37 @@ function journalSlugOrder() {
   }
 }
 
+function sleep(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+/** Poll the first (newest) URL until the deploy serves it, up to `seconds`. */
+async function waitForLive(urls, options = {}, fetchImpl = fetch) {
+  const seconds = Math.max(0, Number(options.seconds) || 0);
+  const intervalMs = Math.max(1, Number(options.intervalMs) || 10000);
+  const target = (urls || [])[0];
+  if (!seconds || !target) return;
+  const deadline = Date.now() + seconds * 1000;
+  let attempt = 0;
+  while (Date.now() < deadline) {
+    attempt++;
+    try {
+      const response = await fetchImpl(target, { method: 'GET' });
+      if (response.ok) {
+        console.log(`Live check ok on attempt ${attempt}: ${target} -> ${response.status}`);
+        return;
+      }
+      console.log(`Live check ${attempt}: ${target} -> ${response.status}; waiting for deploy...`);
+    } catch (error) {
+      console.log(`Live check ${attempt}: ${target} unreachable (${error.message}); waiting for deploy...`);
+    }
+    const remaining = deadline - Date.now();
+    if (remaining <= 0) break;
+    await sleep(Math.min(intervalMs, remaining));
+  }
+  console.log(`WARNING: live check timed out after ${seconds}s for ${target}; submitting anyway (engines retry via sitemap).`);
+}
+
 function collectUrls(options) {
   const index = JSON.parse(fs.readFileSync(path.join(ROOT, 'json/article-index.json'), 'utf8'));
   if (options.slug) {
@@ -90,11 +122,12 @@ function collectUrls(options) {
 }
 
 function parseArgs(argv) {
-  const args = { slug: '', limit: 50, dryRun: false, generateKey: false };
+  const args = { slug: '', limit: 50, wait: 0, dryRun: false, generateKey: false };
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
     if (arg === '--slug') args.slug = argv[++i] || '';
     else if (arg === '--limit') args.limit = Math.max(1, parseInt(argv[++i], 10) || 50);
+    else if (arg === '--wait') args.wait = Math.max(0, parseInt(argv[++i], 10) || 0);
     else if (arg === '--dry-run') args.dryRun = true;
     else if (arg === '--generate-key') args.generateKey = true;
     else if (arg === '--help' || arg === '-h') args.help = true;
@@ -105,7 +138,7 @@ function parseArgs(argv) {
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   if (args.help) {
-    console.log('Usage: node scripts/submit-indexnow.js [--slug <slug>] [--limit 50] [--dry-run] | --generate-key');
+    console.log('Usage: node scripts/submit-indexnow.js [--slug <slug>] [--limit 50] [--wait 240] [--dry-run] | --generate-key');
     return;
   }
 
@@ -133,6 +166,8 @@ async function main() {
     return;
   }
 
+  await waitForLive(payload.urlList, { seconds: args.wait });
+
   const response = await fetch(ENDPOINT, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json; charset=utf-8' },
@@ -143,7 +178,7 @@ async function main() {
   if (response.status !== 200 && response.status !== 202) process.exit(1);
 }
 
-module.exports = { findKey, generateKey, collectUrls };
+module.exports = { findKey, generateKey, collectUrls, waitForLive };
 
 if (require.main === module) {
   main().catch(error => {

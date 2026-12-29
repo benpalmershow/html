@@ -69,6 +69,7 @@
   <link rel="stylesheet" href="/css/filter-bar.css?v=20261218">
   <link rel="stylesheet" href="/css/journal.css?v=20261227m">
   <link rel="stylesheet" href="/css/components/footer.css?v=20261218">
+  <link rel="stylesheet" href="/css/components/subscribe-cta.css?v=20261228a">
   <!-- Entry-content stylesheets: only needed once journal.json renders posts, so defer them. -->
   <link rel="preload" href="/css/article.css?v=20261225b" as="style" fetchpriority="low" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="/css/article.css?v=20261225b"></noscript>
@@ -156,6 +157,8 @@
     </div>
   </main>
 
+  <div data-subscribe-cta data-variant="journal"><noscript><p>Get new entries by email via <a href="https://benpalmershow.substack.com/subscribe">Substack</a>.</p></noscript></div>
+
   <dialog id="imageLightbox" class="image-lightbox" aria-label="Image preview">
     <button type="button" class="image-lightbox-close" aria-label="Close image preview">
       <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
@@ -166,6 +169,7 @@
   <script src="/js/chart-renderer.js?v=20261221z" defer></script>
   <script src="/js/journal-page.js?v=20261227i" defer></script>
   <script src="/js/journal-extras.js?v=20261227h" defer></script>
+  <script src="/js/subscribe-cta.js?v=20261228a" defer></script>
    <!-- Inline Footer (available without JavaScript) -->
    <footer id="social-footer">
        <div class="footer-container">

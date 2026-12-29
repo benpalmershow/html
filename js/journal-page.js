@@ -291,6 +291,13 @@
         return wrap;
       }
 
+      // Copied links carry the static share page (correct social previews);
+      // in-page navigation keeps the canonical article URL.
+      function shareHrefFor(href) {
+        const match = String(href || '').match(/^\/article\.html\?slug=([^&#]+)/);
+        return match ? '/a/' + match[1] : href;
+      }
+
       function appendPermalink(container, href, label) {
         const footer = document.createElement('div');
         footer.className = 'entry-accordion-footer entry-footer';
@@ -321,7 +328,7 @@
         copyBtn.innerHTML = COPY_ICON;
         copyBtn.setAttribute('aria-label', 'Copy link');
         copyBtn.title = 'Copy link';
-        copyBtn.addEventListener('click', () => copyText(new URL(href, window.location.href).href, copyBtn));
+        copyBtn.addEventListener('click', () => copyText(new URL(shareHrefFor(href), window.location.href).href, copyBtn));
         btnGroup.appendChild(copyBtn);
 
         const coffee = document.createElement('a');

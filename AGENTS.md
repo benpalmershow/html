@@ -37,6 +37,13 @@ This file is the main guidance for any prompt working with code in this reposito
 - `validate:watch` — `node scripts/validate-site.js --watch`
 - `add-movie` / `add-book` / `add-podcast` — content catalog add scripts
 - `fred-fetch` — `python3 scripts/fetch_fred.py`
+- Marketing automation:
+  - `build:article-pages` — `node scripts/build-article-pages.js`: static share pages `a/<slug>.html` with per-article OG/Twitter/JSON-LD, canonicalizing to `article.html?slug=` and redirecting humans there. Copy-link/permalink share affordances point at `a/<slug>`; in-site navigation keeps the canonical URL. `a/` is gitignored — `generate:content` (and the Vercel buildCommand) regenerates it.
+  - `marketing:pack` — `node scripts/marketing-pack.js [--slug <slug>]`: ready-to-post X/Bluesky/LinkedIn copy + paste-ready Substack draft + UTM links + Numbers deep links for `{{chart:}}` embeds, written to gitignored `marketing/<slug>.md` (+ `latest.md`). Substack has no posting API, so its block is a draft to paste.
+  - `submit:indexnow` — `node scripts/submit-indexnow.js`: IndexNow submission to participating engines. Key lives in committed `<32-hex>.txt` at repo root (public by design; create once with `--generate-key`, commit + deploy before first submit). `--dry-run` previews the payload.
+  - `post:x` — `node scripts/post-to-x.js`: X API v2 posting via OAuth 1.0a user context from a marketing-pack X block (`--file`) or `--text`. Needs `X_API_KEY`/`X_API_SECRET`/`X_ACCESS_TOKEN`/`X_ACCESS_TOKEN_SECRET` env (never committed); `--dry-run` validates length/signing without network.
+  - `.github/workflows/marketing.yml` (manual dispatch — run after deploy): regenerates content, validates, builds the pack (job summary + artifact), submits IndexNow, optionally posts to X when secrets are set.
+  - Subscribe CTA (`js/subscribe-cta.js` + `css/components/subscribe-cta.css`) mounts on article/journal/one-pager via `[data-subscribe-cta]`; clicks carry `data-ga-event` for `js/analytics.js`.
 
 ## Big-picture architecture
 - This is a static site (HTML/CSS/JS + JSON data files) with Vercel routing/caching config in `vercel.json`; there is no build pipeline.

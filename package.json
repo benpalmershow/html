@@ -2,7 +2,11 @@
   "scripts": {
     "build:index": "node scripts/build-article-index.js",
     "generate:rss": "node scripts/generate-rss.js",
-    "generate:content": "node scripts/build-article-index.js && node scripts/build-journal-search-index.js && node scripts/generate-rss.js",
+    "generate:content": "node scripts/build-article-index.js && node scripts/build-article-pages.js && node scripts/build-journal-search-index.js && node scripts/generate-rss.js",
+    "build:article-pages": "node scripts/build-article-pages.js",
+    "marketing:pack": "node scripts/marketing-pack.js",
+    "submit:indexnow": "node scripts/submit-indexnow.js",
+    "post:x": "node scripts/post-to-x.js",
     "watch:content": "node scripts/watch-content.js",
     "check:js": "bash -lc 'set -euo pipefail; shopt -s nullglob; for f in js/*.js scripts/*.js scripts/*.cjs; do node --check \"$f\"; done'",
     "validate": "node scripts/validate-site.js && npm run check:js",

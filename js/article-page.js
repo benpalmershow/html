@@ -175,9 +175,11 @@
 
         if (window.lucide) window.lucide.createIcons();
 
-        const canonical = SITE_URL + '/article.html?slug=' + encodeURIComponent(record.id);
-        permalinkEl.innerHTML = '<a href="/article.html?slug=' + escapeAttr(record.id) + '">' + escapeHtml(canonical) + '</a>'
-          + ' <button type="button" class="copy-link-btn" data-url="' + escapeAttr(canonical) + '">Copy link</button>';
+        // Share/copy affordances point at the static share page (correct
+        // social previews); the canonical article URL above stays primary.
+        const shareUrl = SITE_URL + '/a/' + encodeURIComponent(record.id);
+        permalinkEl.innerHTML = '<a href="/a/' + escapeAttr(encodeURIComponent(record.id)) + '">' + escapeHtml(shareUrl) + '</a>'
+          + ' <button type="button" class="copy-link-btn" data-url="' + escapeAttr(shareUrl) + '">Copy link</button>';
         const copyBtn = permalinkEl.querySelector('.copy-link-btn');
         if (copyBtn) {
           copyBtn.addEventListener('click', function () {

@@ -1,0 +1,86 @@
+name: Marketing distribution
+
+# Manual distribution run. Dispatch AFTER the Vercel deploy for the content
+# is live, so IndexNow submissions and share pages (a/<slug>.html, generated
+# by generate:content) resolve. Read-only: nothing is committed back; the
+# marketing pack lands in the job summary and as a workflow artifact.
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: 'Article slug (blank = latest article)'
+        required: false
+        type: string
+        default: ''
+      submit_indexnow:
+        description: 'Submit URLs to IndexNow (Bing and other participating engines)'
+        required: false
+        type: boolean
+        default: true
+      post_to_x:
+        description: 'Post to X (needs X_* repository secrets; see scripts/post-to-x.js)'
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: marketing-distribution
+  cancel-in-progress: false
+
+jobs:
+  distribute:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: '22'
+      - name: Regenerate indexes, share pages, sitemaps and feed
+        run: npm run generate:content
+      - name: Validate site
+        run: npm run validate
+      - name: Build marketing pack
+        env:
+          SLUG: ${{ inputs.slug }}
+        run: |
+          if [ -n "$SLUG" ]; then
+            node scripts/marketing-pack.js --slug "$SLUG" --out marketing
+          else
+            node scripts/marketing-pack.js --out marketing
+          fi
+          cat marketing/latest.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload marketing pack
+        uses: actions/upload-artifact@v4
+        with:
+          name: marketing-pack
+          path: marketing/
+          if-no-files-found: warn
+      - name: Submit URLs to IndexNow
+        if: inputs.submit_indexnow
+        env:
+          SLUG: ${{ inputs.slug }}
+        run: |
+          if [ -n "$SLUG" ]; then
+            node scripts/submit-indexnow.js --slug "$SLUG"
+          else
+            node scripts/submit-indexnow.js
+          fi
+      - name: Post to X
+        if: inputs.post_to_x
+        env:
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_TOKEN_SECRET: ${{ secrets.X_ACCESS_TOKEN_SECRET }}
+        run: |
+          if [ -z "$X_API_KEY" ] || [ -z "$X_API_SECRET" ] || [ -z "$X_ACCESS_TOKEN" ] || [ -z "$X_ACCESS_TOKEN_SECRET" ]; then
+            echo "::warning::X secrets not fully set - skipping post. Add X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN and X_ACCESS_TOKEN_SECRET as repository secrets."
+            exit 0
+          fi
+          node scripts/post-to-x.js --file marketing/latest.md

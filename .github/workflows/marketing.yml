@@ -18,7 +18,7 @@ on:
         type: boolean
         default: true
       post_to_x:
-        description: 'Post to X (needs X_* repository secrets; see scripts/post-to-x.js)'
+        description: 'Post to X (needs X_CLIENT_ID/X_CLIENT_SECRET/X_REFRESH_TOKEN + GH_PAT secrets; see scripts/post-to-x.js)'
         required: false
         type: boolean
         default: false
@@ -74,13 +74,31 @@ jobs:
       - name: Post to X
         if: inputs.post_to_x
         env:
-          X_API_KEY: ${{ secrets.X_API_KEY }}
-          X_API_SECRET: ${{ secrets.X_API_SECRET }}
-          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
-          X_ACCESS_TOKEN_SECRET: ${{ secrets.X_ACCESS_TOKEN_SECRET }}
+          X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
+          X_CLIENT_SECRET: ${{ secrets.X_CLIENT_SECRET }}
+          X_REFRESH_TOKEN: ${{ secrets.X_REFRESH_TOKEN }}
         run: |
-          if [ -z "$X_API_KEY" ] || [ -z "$X_API_SECRET" ] || [ -z "$X_ACCESS_TOKEN" ] || [ -z "$X_ACCESS_TOKEN_SECRET" ]; then
-            echo "::warning::X secrets not fully set - skipping post. Add X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN and X_ACCESS_TOKEN_SECRET as repository secrets."
+          if [ -z "$X_CLIENT_ID" ] || [ -z "$X_CLIENT_SECRET" ] || [ -z "$X_REFRESH_TOKEN" ]; then
+            echo "::warning::X OAuth2 secrets not set - skipping post. Add X_CLIENT_ID, X_CLIENT_SECRET and X_REFRESH_TOKEN (mint with scripts/x-authorize.js)."
             exit 0
           fi
-          node scripts/post-to-x.js --file marketing/latest.md
+          node scripts/post-to-x.js --file marketing/latest.md --refresh-out x-refresh-token.txt
+      # Refresh tokens rotate on every use, so persist the new one even if
+      # posting failed after a successful refresh. GH_PAT (fine-grained,
+      # Secrets Read and write on this repo) authorizes `gh secret set`.
+      - name: Persist rotated X refresh token
+        if: ${{ inputs.post_to_x && !cancelled() }}
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          if [ ! -s x-refresh-token.txt ]; then
+            echo "No rotated refresh token to persist."
+            exit 0
+          fi
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::error::GH_PAT secret not set - rotated X refresh token was NOT persisted and the chain is broken. Re-authorize with scripts/x-authorize.js."
+            exit 1
+          fi
+          gh secret set X_REFRESH_TOKEN --body "$(cat x-refresh-token.txt)" --repo "$GITHUB_REPOSITORY"
+          rm -f x-refresh-token.txt
+          echo "Persisted rotated X_REFRESH_TOKEN secret."

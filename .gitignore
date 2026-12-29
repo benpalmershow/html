@@ -14,4 +14,8 @@ test-results/
 # marketing:pack; Vercel build regenerates a/ on deploy)
 /a/
 marketing/
+# OAuth2 helper state/tokens (local only, never commit)
+x-oauth-state.json
+x-oauth-tokens.json
+x-refresh-token.txt
 

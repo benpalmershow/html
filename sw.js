@@ -1,6 +1,7 @@
 // Service worker: one cache box.
-// - site-assets-v8: same-origin JS/JSON/markdown (stale-while-revalidate)
-//   and HTML pages (network-first, cache only as offline fallback).
+// - site-assets-v9: same-origin JS/other JSON (stale-while-revalidate),
+//   and HTML pages, journal/article-index JSON, and markdown bodies
+//   (network-first, cache only as offline fallback).
 // Financial data JSON is never cached here: it changes daily and must
 // never be served stale. CSS/fonts/images from our own origin are also
 // left to normal HTTP caching (they are immutable + versioned already).
@@ -12,7 +13,7 @@
 // handles those hosts fine on its own.
 // Bump the cache name whenever the strategy below changes so old
 // entries are discarded on activate.
-const ASSET_CACHE = 'site-assets-v8';
+const ASSET_CACHE = 'site-assets-v9';
 
 self.addEventListener('install', event => {
   self.skipWaiting();
@@ -34,9 +35,9 @@ function isCacheable(response) {
 }
 
 // Serve the cached copy instantly, refresh it in the background for the
-// next visit. Used for JS/JSON/markdown, which change on deploy/publish
-// rather than minute to minute. Versioned (?v=) JS URLs stay correct
-// because each version is its own cache key.
+// next visit. Used for versioned JS and non-journal JSON, which change on
+// deploy rather than minute to minute. Versioned (?v=) JS URLs stay
+// correct because each version is its own cache key.
 function staleWhileRevalidate(event) {
   event.respondWith((async () => {
     const cache = await caches.open(ASSET_CACHE);
@@ -71,6 +72,9 @@ function networkFirst(event) {
     } catch (err) {
       const cached = await cache.match(event.request);
       if (cached) return cached;
+      if (event.request.mode !== 'navigate') {
+        return new Response('Offline', { status: 503, statusText: 'Offline', headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+      }
       const fallback = await cache.match('/index.html') || await cache.match('/');
       if (fallback) return fallback;
       return new Response('Offline', { status: 503, statusText: 'Offline', headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
@@ -94,6 +98,13 @@ if (self.location.hostname === 'localhost' || self.location.hostname === '127.0.
       const path = url.pathname;
       // Daily-changing financial data bypasses the service worker entirely.
       if (/(financials-data|financials-prediction-markets)\.json$/i.test(path)) return;
+      // Feed metadata and article bodies must agree on the same visit:
+      // network-first, or stale-while-revalidate shows the old .md body
+      // under a fresh journal.json title until the following visit.
+      if (/\.md$/i.test(path) || /(journal|article-index)\.json$/i.test(path)) {
+        networkFirst(event);
+        return;
+      }
       if (/\.(js|json|md)$/i.test(path)) {
         staleWhileRevalidate(event);
         return;

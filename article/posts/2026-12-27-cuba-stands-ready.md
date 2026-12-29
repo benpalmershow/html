@@ -8,7 +8,7 @@ tags: ["cuba", "foreign-policy", "military", "diplomacy"]
 
 ### Cuba Updates
 
-- Do Cubans Want new government? I've updated the title to ask instead of implying. I should leave it to them, but the jury seems to be out.<span class="entry-link-badge">Updated 3:03PM</span>
+- Do Cubans want new government? Updated  title asks instead of implying, but the jury seems to be out.<span class="entry-link-badge">Updated 3:03PM</span>
 - [📜 Public Law 87-733 — Cuban Resolution (1962)](https://www.congress.gov/bill/87th-congress/senate-joint-resolution/230)<span class="entry-link-badge">Updated 1:45PM</span>
 >Public Law 87-733 (S.J.Res.230, approved Oct. 3, 1962 — the "Cuban Resolution") declared U.S. determination to "prevent by whatever means may be necessary, including the use of arms" the Cuban regime from extending subversive activity in the hemisphere and to "prevent in Cuba the creation or use of an externally supported military capability endangering the security of the United States."
 - [🔍 Reconnaissance](https://x.com/CryHavoc0711/status/2137514314320040365?LW=JoYahmhu9lsjYszUQzA&s=20) <span class="entry-link-badge">Updated 7:56AM</span>

@@ -44,6 +44,29 @@ function generateKey() {
   return key;
 }
 
+/** Slugs in journal publication order; see marketing-pack.js for why
+ *  date-sorted order is not trusted (mtime fallback in fresh checkouts). */
+function journalSlugOrder() {
+  try {
+    const days = JSON.parse(fs.readFileSync(path.join(ROOT, 'json/journal.json'), 'utf8'));
+    const slugs = [];
+    const seen = new Set();
+    for (const day of days) {
+      for (const entry of day.entries || []) {
+        if (!entry.file) continue;
+        const slug = path.basename(entry.file, '.md');
+        if (!seen.has(slug)) {
+          seen.add(slug);
+          slugs.push(slug);
+        }
+      }
+    }
+    return slugs;
+  } catch {
+    return [];
+  }
+}
+
 function collectUrls(options) {
   const index = JSON.parse(fs.readFileSync(path.join(ROOT, 'json/article-index.json'), 'utf8'));
   if (options.slug) {
@@ -54,7 +77,14 @@ function collectUrls(options) {
     }
     return [SITE_URL + entry.url, pages.shareUrl(entry.id)];
   }
-  const articles = index.slice(0, options.limit).map(entry => SITE_URL + entry.url);
+  const byId = new Map(index.map(entry => [entry.id, entry]));
+  const journalSlugs = journalSlugOrder();
+  const journalSet = new Set(journalSlugs);
+  const ordered = journalSlugs
+    .map(slug => byId.get(slug))
+    .filter(Boolean)
+    .concat(index.filter(entry => !journalSet.has(entry.id)));
+  const articles = ordered.slice(0, options.limit).map(entry => SITE_URL + entry.url);
   const staticPages = [SITE_URL + '/', SITE_URL + '/financials.html', SITE_URL + '/media.html', SITE_URL + '/one-pager.html'];
   return [...new Set([...articles, ...staticPages])];
 }

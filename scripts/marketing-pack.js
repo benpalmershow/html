@@ -157,6 +157,49 @@ ${checklist.join('\n')}
 `;
 }
 
+/**
+ * Slugs in journal publication order (newest day first). Articles without a
+ * frontmatter/journal date get their file mtime as date in buildRecord,
+ * which makes date-sorted "latest" nondeterministic in fresh checkouts
+ * (CI stamps every file "now"). Journal order does not have that problem.
+ */
+function journalSlugOrder() {
+  try {
+    const days = JSON.parse(fs.readFileSync(path.join(ROOT, 'json/journal.json'), 'utf8'));
+    const slugs = [];
+    const seen = new Set();
+    for (const day of days) {
+      for (const entry of day.entries || []) {
+        if (!entry.file) continue;
+        const slug = path.basename(entry.file, '.md');
+        if (!seen.has(slug)) {
+          seen.add(slug);
+          slugs.push(slug);
+        }
+      }
+    }
+    return slugs;
+  } catch {
+    return [];
+  }
+}
+
+function selectRecords(records, args) {
+  if (args.slug) {
+    const record = records.find(entry => entry.slug === args.slug);
+    if (!record) return null;
+    return [record];
+  }
+  const bySlug = new Map(records.map(record => [record.slug, record]));
+  const journalSlugs = journalSlugOrder();
+  const journalSet = new Set(journalSlugs);
+  const ordered = journalSlugs
+    .map(slug => bySlug.get(slug))
+    .filter(Boolean)
+    .concat(records.filter(record => !journalSet.has(record.slug)));
+  return ordered.slice(0, args.count);
+}
+
 function parseArgs(argv) {
   const args = { slug: '', count: 1, out: 'marketing', stdout: false };
   for (let i = 0; i < argv.length; i++) {
@@ -178,16 +221,10 @@ function main() {
   }
 
   const records = pages.buildRecords();
-  let selected;
-  if (args.slug) {
-    const record = records.find(entry => entry.slug === args.slug);
-    if (!record) {
-      console.error(`No article with slug "${args.slug}".`);
-      process.exit(1);
-    }
-    selected = [record];
-  } else {
-    selected = records.slice(0, args.count);
+  const selected = selectRecords(records, args);
+  if (!selected) {
+    console.error(`No article with slug "${args.slug}".`);
+    process.exit(1);
   }
 
   const outDir = path.join(ROOT, args.out);
@@ -207,6 +244,6 @@ function main() {
   console.log(`Marketing pack written for ${selected.map(record => record.slug).join(', ')} in ${args.out}/`);
 }
 
-module.exports = { packFor, buildXPost, weightedLength, utm, hashtags, chartIndicators };
+module.exports = { packFor, buildXPost, weightedLength, utm, hashtags, chartIndicators, journalSlugOrder, selectRecords };
 
 if (require.main === module) main();

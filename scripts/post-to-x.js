@@ -9,6 +9,11 @@
  *   X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_TOKEN_SECRET
  * from an X developer app with Read and Write permissions.
  *
+ * Endpoint per current X API docs: POST https://api.x.com/2/tweets
+ * (OAuth 1.0a user context; JSON body is excluded from the signature).
+ * Self-serve (pay-per-use) API Posts are limited to 1 cashtag ($TICKER);
+ * that limit is guarded before any request is sent.
+ *
  * Usage:
  *   node scripts/post-to-x.js --file marketing/latest.md [--dry-run]
  *   node scripts/post-to-x.js --text "…" [--dry-run]
@@ -20,7 +25,7 @@
 const crypto = require('crypto');
 const fs = require('fs');
 
-const ENDPOINT = 'https://api.twitter.com/2/tweets';
+const ENDPOINT = 'https://api.x.com/2/tweets';
 
 function percentEncode(value) {
   return encodeURIComponent(String(value)).replace(/[!'()*]/g, ch =>
@@ -68,6 +73,11 @@ function weightedLength(text) {
   return [...String(text || '').replace(/https?:\/\/\S+/g, 'x'.repeat(23))].length;
 }
 
+/** Cashtags ($AAPL-style) in text; API-created Posts allow at most 1. */
+function cashtagsIn(text) {
+  return String(text || '').match(/\$[A-Za-z]{1,6}\b/g) || [];
+}
+
 function textFromPack(markdown) {
   const match = String(markdown || '').match(/<!-- x-post-start -->\s*([\s\S]*?)\s*<!-- x-post-end -->/);
   return match ? match[1].trim() : '';
@@ -111,6 +121,12 @@ async function main() {
   const weight = weightedLength(text);
   if (weight > 280) {
     console.error(`Tweet is ${weight} weighted chars (max 280). Shorten it and retry.`);
+    process.exit(1);
+  }
+
+  const cashtags = cashtagsIn(text);
+  if (cashtags.length > 1) {
+    console.error(`Post contains ${cashtags.length} cashtags (${cashtags.join(', ')}); API-created posts are limited to 1 cashtag. Shorten it and retry.`);
     process.exit(1);
   }
 
@@ -163,7 +179,7 @@ async function main() {
   if (!response.ok) process.exit(1);
 }
 
-module.exports = { percentEncode, signatureBaseString, signRequest, buildAuthHeader, weightedLength, textFromPack };
+module.exports = { percentEncode, signatureBaseString, signRequest, buildAuthHeader, weightedLength, cashtagsIn, textFromPack };
 
 if (require.main === module) {
   main().catch(error => {

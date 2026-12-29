@@ -12076,9 +12076,9 @@ games:
   away_color: '#2244AC'
   home_record: 10-3
   home_color: '#0080C0'
-  NYG_win_odds: 0.1¢
+  NYG_win_odds: 0.0¢
   DET_win_odds: 100.0¢
-  lastUpdated: '2026-12-29T04:35:28.840717Z'
+  lastUpdated: '2026-12-29T04:43:24.151786Z'
   odds_history:
   - timestamp: '2026-12-22T04:10:49.120507Z'
     NYG_win_odds: 28.5¢
@@ -12127,6 +12127,9 @@ games:
     DET_win_odds: 100.0¢
   - timestamp: '2026-12-29T04:35:28.840717Z'
     NYG_win_odds: 0.1¢
+    DET_win_odds: 100.0¢
+  - timestamp: '2026-12-29T04:43:24.151786Z'
+    NYG_win_odds: 0.0¢
     DET_win_odds: 100.0¢
 - id: sf-kc-2026-12-27
   week: 16

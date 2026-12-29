@@ -1,15 +1,17 @@
 #!/usr/bin/env node
-// Bakes the latest financial-data timestamp into financials.html at build
-// time so the #lastUpdated LCP element paints real text on first render
+// Bakes the latest Numbers timestamp into financials.html at build time
+// so the #lastUpdated LCP element paints real text on first render
 // instead of "Loading...". Client JS still refreshes it with the precise
-// local-time value once financials-data.json loads, so a stale bake is
-// always corrected within a second. Runs on every Vercel deploy via
-// vercel.json buildCommand; never fails the build.
+// local-time value once financials-data.json (and the prediction-markets
+// file) loads, so a stale bake is always corrected within a second. Runs
+// on every Vercel deploy via vercel.json buildCommand; never fails the
+// build.
 const fs = require('fs');
 const path = require('path');
 
 const root = path.join(__dirname, '..');
 const dataPath = path.join(root, 'json', 'financials-data.json');
+const predPath = path.join(root, 'json', 'financials-prediction-markets.json');
 const htmlPath = path.join(root, 'financials.html');
 
 const LAST_UPDATED_RE = /(<div id="lastUpdated" class="last-updated" role="status">)[\s\S]*?(<\/div>)/;
@@ -18,11 +20,18 @@ try {
     const data = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
 
     // Mirror getLatestFinancialUpdate() in js/financials.js: newest
-    // lastUpdated across the dataset and every indicator.
-    const updates = [
-        data.lastUpdated,
-        ...(Array.isArray(data.indices) ? data.indices.map(ind => ind.lastUpdated) : [])
-    ];
+    // lastUpdated across both Numbers datasets (indicators and prediction
+    // markets, which refresh on their own cadence) and every indicator.
+    const datasets = [data];
+    try {
+        datasets.push(JSON.parse(fs.readFileSync(predPath, 'utf8')));
+    } catch (err) {
+        // Prediction-markets file is optional for the bake.
+    }
+    const updates = datasets.flatMap(dataset => [
+        dataset.lastUpdated,
+        ...(Array.isArray(dataset.indices) ? dataset.indices.map(ind => ind.lastUpdated) : [])
+    ]);
     let latest = null;
     for (const value of updates) {
         if (typeof value !== 'string') continue;

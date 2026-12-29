@@ -1172,11 +1172,29 @@ function getLatestFinancialUpdate(financialData) {
     return latest ? latest.value : financialData.lastUpdated;
 }
 
+function setLastUpdatedBadge(value) {
+    const lastUpdatedEl = document.getElementById('lastUpdated');
+    if (lastUpdatedEl && value) lastUpdatedEl.textContent = `Last Updated: ${HtmlUtils.formatDate(value, 'full')}`;
+}
+
 function initializeDashboard() {
     const financialData = DashboardState.getData();
 
-    const lastUpdatedEl = document.getElementById('lastUpdated');
-    if (lastUpdatedEl) lastUpdatedEl.textContent = `Last Updated: ${HtmlUtils.formatDate(getLatestFinancialUpdate(financialData), 'full')}`;
+    const financialLatest = getLatestFinancialUpdate(financialData);
+    setLastUpdatedBadge(financialLatest);
+    // Prediction markets refresh on their own cadence (often after the
+    // other indicators) and are only merged into the view on demand, so
+    // check their file separately and let a newer timestamp win the badge.
+    if (window.Services && Services.dataService) {
+        Services.dataService.fetchJSON('json/financials-prediction-markets.json')
+            .then(predData => {
+                const predLatest = predData ? getLatestFinancialUpdate(predData) : null;
+                if (predLatest && (!financialLatest || Date.parse(predLatest) > Date.parse(financialLatest))) {
+                    setLastUpdatedBadge(predLatest);
+                }
+            })
+            .catch(() => {});
+    }
     if (typeof setupFilters === 'function') setupFilters(financialData);
 
     const urlParams = new URLSearchParams(window.location.search);

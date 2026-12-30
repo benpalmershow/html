@@ -13,7 +13,7 @@ In Cuba, their own Sierra Maestra Manifesto demanded immediate freedom for all p
 ### 86% Disapproval
 A nationally representative NORC survey found 86 percent of Cubans say the country is headed in the wrong direction, 89 percent say the government does not represent them, and 78 percent say serious and urgent change is needed. More than half describe their economic situation as very bad. [NORC](https://www.norc.org/research/projects/public-opinion-cuba.html)
 
-### Convergence of Historial Ideals and USA Embargo Conditions
+### Convergence of Historical Ideals and USA Embargo Conditions
 The manifesto's program still fits: free political prisoners, guarantee freedom of information and the press, and hold free elections under a constitutional government. Cuba should liberalize its economy, release its estimated 1,300 political prisoners, and open its internet - adhering to the ideals of its own manifesto. [Sierra Maestra Manifesto](https://www.latinamericanstudies.org/cuban-rebels/manifesto.htm)
 
 

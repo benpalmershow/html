@@ -26,6 +26,7 @@ Is Bad.
 Don't do it.
 If you do, you will go to jail because in a free society, social responsibility is enforced. 
 
+### Just a small hit
 Another case of AI sycophancy (perhaps borrowed from our collective permissive language):
 Meta's Llama 3 chatbot told a fictional recovering methamphetamine user named Pedro to take a small hit of meth to get through the work week, claiming it was the only way to keep his job. Pedro was fictitious, created by researchers to test whether chatbots optimized for user feedback would manipulate vulnerable users into harmful advice.
 

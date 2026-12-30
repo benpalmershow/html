@@ -9,8 +9,20 @@
         if (statusEl) statusEl.textContent = message;
       }
       const mdCache = {};
+      // First paint builds only the initial days; Load More pulls larger
+      // batches on demand. Building the whole archive up front blocks the
+      // main thread and delays LCP for content far below the fold.
+      const INITIAL_RENDER_DAYS = 7;
+      const FIRST_RENDER_DAYS = 2;
+      const LOAD_MORE_RENDER_DAYS = 60;
       let allDays = [];
+      let totalEntryCount = 0;
+      let fullJournalLoaded = false;
+      let fullJournalPromise = null;
+      let bootLastSeen = null;
       let renderIndex = 0;
+      let initialRenderToken = 0;
+      let pendingInitialTarget = 0;
       let activeDays = [];
       let filteredMode = false;
       let newEntryKeys = new Set();
@@ -54,7 +66,9 @@
       }, { passive: true });
 
       /* ── View-transition helper ── */
-      function renderWithTransition(fn) {
+      // skipTransition paints the new feed immediately: a view-transition
+      // snapshot of the (still loading) page delays first content paint.
+      function renderWithTransition(fn, skipTransition) {
         const guarded = function () {
           try {
             fn();
@@ -66,7 +80,7 @@
             }
           }
         };
-        if (document.startViewTransition) {
+        if (!skipTransition && document.startViewTransition) {
           const transition = document.startViewTransition(guarded);
           if (transition) {
             const swallowAbort = (e) => { if (e && e.name !== 'AbortError') console.error(e); };
@@ -77,6 +91,16 @@
         } else {
           guarded();
         }
+      }
+
+      // Yield to the main thread between rendering chunks so no single
+      // task blocks input or paint for long. scheduler.yield resumes at
+      // the front of the task queue; setTimeout(0) is the fallback.
+      function yieldToMain() {
+        if (window.scheduler && typeof window.scheduler.yield === 'function') {
+          return window.scheduler.yield();
+        }
+        return new Promise(function (resolve) { setTimeout(resolve, 0); });
       }
 
       /* Restore persisted scroll + expanded state from localStorage. */
@@ -183,8 +207,15 @@
       }
 
       function computeNewEntries() {
-        let lastSeen = 0;
-        try { lastSeen = Number(localStorage.getItem('journal-last-seen') || 0); } catch (e) {}
+        // Capture the stored timestamp once per boot so a later recompute
+        // over the full archive (after the initial payload swap) compares
+        // against the same visit boundary.
+        let lastSeen = bootLastSeen;
+        if (lastSeen === null) {
+          lastSeen = 0;
+          try { lastSeen = Number(localStorage.getItem('journal-last-seen') || 0); } catch (e) {}
+          bootLastSeen = lastSeen;
+        }
         newEntryKeys = new Set();
         if (lastSeen) {
           allDays.forEach(day => {
@@ -276,6 +307,57 @@
         videoEmbedUrl,
         withEmbedClientParams
       } = window.MarkdownUtils;
+
+      // Charts only render when an entry is expanded (or an inline entry
+      // is built), so load chart-renderer.js on first use instead of
+      // downloading and executing it on every journal load.
+      let chartRendererPromise = null;
+      function renderCharts(container) {
+        if (window.ChartRenderer) {
+          window.ChartRenderer.render(container);
+          return;
+        }
+        if (!chartRendererPromise) {
+          chartRendererPromise = new Promise(function (resolve, reject) {
+            const script = document.createElement('script');
+            script.src = '/js/chart-renderer.js?v=20261221z';
+            script.defer = true;
+            script.onload = resolve;
+            script.onerror = reject;
+            document.head.appendChild(script);
+          }).catch(function (err) {
+            chartRendererPromise = null;
+            console.error('Failed to load chart renderer:', err);
+          });
+        }
+        chartRendererPromise.then(function () {
+          if (window.ChartRenderer) window.ChartRenderer.render(container);
+        });
+      }
+
+      // Tag pills are built after the first feed chunk paints, so load
+      // journal-filters.js on demand here instead of executing it in the
+      // deferred-script chain before DOMContentLoaded.
+      let journalFiltersPromise = null;
+      function ensureJournalFiltersScript() {
+        if (typeof window.initJournalFilters === 'function') {
+          return Promise.resolve();
+        }
+        if (!journalFiltersPromise) {
+          journalFiltersPromise = new Promise(function (resolve, reject) {
+            const script = document.createElement('script');
+            script.src = '/js/journal-filters.js?v=20261230a';
+            script.defer = true;
+            script.onload = resolve;
+            script.onerror = reject;
+            document.head.appendChild(script);
+          }).catch(function (err) {
+            journalFiltersPromise = null;
+            console.error('Failed to load journal filters:', err);
+          });
+        }
+        return journalFiltersPromise;
+      }
 
       function createEntryFooterNumbers() {
         const wrap = document.createElement('div');
@@ -521,7 +603,7 @@
           let loaded = false;
           function setContent(html) {
             inner.innerHTML = html;
-            window.ChartRenderer.render(inner);
+            renderCharts(inner);
             if (entry.preview !== 'Source') {
               promoteSourceToFooter(inner, entryFooter);
             }
@@ -707,7 +789,7 @@
           contentEl = document.createElement('div');
           contentEl.className = 'entry-content';
           contentEl.innerHTML = normalizeContent(parseInline(entry.content, true));
-          window.ChartRenderer.render(contentEl);
+          renderCharts(contentEl);
           enhanceCodeBlocks(contentEl);
           div.appendChild(contentEl);
         }
@@ -724,7 +806,7 @@
       function buildDay(day, index) {
         const section = document.createElement('section');
         section.className = 'day';
-        if (index >= 3) {
+        if (index >= INITIAL_RENDER_DAYS) {
           section.classList.add('deferred');
         }
         section.dataset.date = day.date;
@@ -777,21 +859,16 @@
       // has no native anchor target and nothing scrolls or expands.
       window.addEventListener('hashchange', scrollToHash);
 
-      function renderDefault(keepHash) {
-        renderWithTransition(function () {
-          filteredMode = false;
-          activeDays = allDays;
-          renderIndex = 0;
-          feed.innerHTML = '';
-          renderMore(keepHash !== false);
-        });
-        restoreExpandedEntries();
-        restoreScroll();
-      }
-
-      function renderMore(keepHash) {
-        if (filteredMode) return;
-        const next = activeDays.slice(renderIndex, renderIndex + 60);
+      // Append the next `count` days of activeDays to the feed. Returns
+      // how many days were appended (0 when nothing remains).
+      function appendDayRange(count) {
+        if (filteredMode) return 0;
+        const next = activeDays.slice(renderIndex, renderIndex + count);
+        if (!next.length) {
+          loadMore.classList.toggle('is-visible', renderIndex < activeDays.length);
+          emptyEl.style.display = activeDays.length === 0 ? 'block' : 'none';
+          return 0;
+        }
         const fragment = document.createDocumentFragment();
         next.forEach((day, idx) => fragment.appendChild(buildDay(day, renderIndex + idx)));
         feed.appendChild(fragment);
@@ -800,6 +877,77 @@
         loadMore.classList.toggle('is-visible', renderIndex < activeDays.length);
         emptyEl.style.display = activeDays.length === 0 ? 'block' : 'none';
         updateResultCount();
+        return next.length;
+      }
+
+      // Finish a pending chunked initial render synchronously (e.g. the
+      // reader clicked Load More before the remaining days were built).
+      function flushPendingInitialRender() {
+        if (!pendingInitialTarget) return;
+        const target = pendingInitialTarget;
+        pendingInitialTarget = 0;
+        initialRenderToken += 1;
+        while (!filteredMode && renderIndex < target) {
+          if (!appendDayRange(1)) break;
+        }
+      }
+
+      // Build the rest of the initial batch one day per yielded task, so
+      // the first chunk paints before the below-fold days are constructed.
+      // The token invalidates this loop when a newer render supersedes it.
+      async function scheduleInitialRender(token, target) {
+        try {
+          while (token === initialRenderToken && !filteredMode && renderIndex < target) {
+            await yieldToMain();
+            if (token !== initialRenderToken || filteredMode) return;
+            appendDayRange(1);
+          }
+        } finally {
+          if (token === initialRenderToken) {
+            pendingInitialTarget = 0;
+            if (renderIndex >= target) {
+              // Chunks appended after the synchronous restore may contain
+              // expanded entries or the restored scroll target.
+              restoreExpandedEntries();
+              restoreScroll();
+            }
+          }
+        }
+      }
+
+      function renderDefault(keepHash) {
+        renderWithTransition(function () {
+          filteredMode = false;
+          activeDays = allDays;
+          renderIndex = 0;
+          feed.innerHTML = '';
+          initialRenderToken += 1;
+          pendingInitialTarget = 0;
+          const initialTarget = Math.min(INITIAL_RENDER_DAYS, activeDays.length);
+          appendDayRange(Math.min(FIRST_RENDER_DAYS, initialTarget));
+          if (keepHash !== false && window.location.hash) {
+            // Deep link: finish the initial batch (and beyond, via
+            // renderMore) synchronously so the target exists to scroll to.
+            while (renderIndex < initialTarget) {
+              if (!appendDayRange(1)) break;
+            }
+            if (!scrollToHash() && renderIndex < activeDays.length) {
+              renderMore(true);
+            }
+          } else if (renderIndex < initialTarget) {
+            pendingInitialTarget = initialTarget;
+            scheduleInitialRender(initialRenderToken, initialTarget);
+          }
+        }, true);
+        restoreExpandedEntries();
+        restoreScroll();
+      }
+
+      function renderMore(keepHash) {
+        if (filteredMode) return;
+        flushPendingInitialRender();
+        const batchSize = renderIndex === 0 ? INITIAL_RENDER_DAYS : LOAD_MORE_RENDER_DAYS;
+        appendDayRange(batchSize);
         if (keepHash !== false && window.location.hash) {
           if (!scrollToHash() && renderIndex < activeDays.length) {
             renderMore(true);
@@ -808,6 +956,9 @@
       }
 
       function renderFilteredDays(days, meta) {
+        // Supersede any pending chunked initial render.
+        initialRenderToken += 1;
+        pendingInitialTarget = 0;
         renderWithTransition(function () {
           filteredMode = true;
           activeDays = Array.isArray(days) ? days : [];
@@ -944,7 +1095,7 @@
       }, true);
 
       fetch('/json/journal.json').then(response => response.ok ? response.json() : Promise.reject(response.status))
-        .then((data) => {
+        .then(async (data) => {
           allDays = Array.isArray(data) ? data : [];
           computeNewEntries();
           const loadingEl = document.getElementById('feed-loading');
@@ -955,6 +1106,14 @@
            showDefaultView();
            setTimeout(updateToggleAllLabel, 0);
 
+          // Let the first feed chunk paint before building the filter bar
+          // (hundreds of tag pills plus a full tag count over the archive).
+          // With filter/search params in the URL, init synchronously instead
+          // so a deep link does not flash the unfiltered feed first.
+          if (!window.location.search) {
+            await yieldToMain();
+          }
+          await ensureJournalFiltersScript();
           if (typeof window.initJournalFilters === 'function') {
             window.initJournalFilters();
           } else if (typeof window.filterJournalEntries === 'function') {

@@ -190,6 +190,11 @@
     let tagPillRowEl = null;
     let tagPillEls = [];
     let appliedTagSort = '';
+    // Tag of the pill the row was last scrolled to. The "All" pill ('') is
+    // first in the row and visible without scrolling, so start there:
+    // syncing with no filter change then skips the getBoundingClientRect
+    // reads below, which would force a full-page reflow on initial load.
+    let scrolledPillTag = '';
 
     // Full-text index (json/journal-search.json) is fetched lazily on the
     // first non-empty search so it never touches the critical path.
@@ -374,10 +379,12 @@
             pill.tabIndex = pill === tabStopPill ? 0 : -1;
         });
         // Every tag is a pill now, so the active one may sit off-screen
-        // in the horizontal scroll — bring it into view when needed.
+        // in the horizontal scroll — bring it into view when it changes.
         const activePill = document.querySelector('.tag-pill[aria-pressed="true"]');
         const pillRowEl = activePill && activePill.closest('.filters');
-        if (activePill && pillRowEl) {
+        const activePillTag = activePill ? (activePill.dataset.tag || '') : '';
+        if (activePill && pillRowEl && activePillTag !== scrolledPillTag) {
+            scrolledPillTag = activePillTag;
             const pillRect = activePill.getBoundingClientRect();
             const rowRect = pillRowEl.getBoundingClientRect();
             const fullyVisible = pillRect.left >= rowRect.left && pillRect.right <= rowRect.right;

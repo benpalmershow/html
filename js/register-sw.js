@@ -8,7 +8,9 @@
     || window.location.hostname === '127.0.0.1'
     || window.location.protocol === 'file:';
 
-  window.addEventListener('load', function () {
+  // index.html loads this script after window load (idle loader), so run
+  // immediately when the document is already complete.
+  function register() {
     if (isLocalPreview) {
       navigator.serviceWorker.getRegistrations()
         .then(function (regs) { return Promise.all(regs.map(function (r) { return r.unregister(); })); })
@@ -23,5 +25,11 @@
     navigator.serviceWorker.register('/sw.js').catch(function (error) {
       console.error('Service worker registration failed:', error);
     });
-  });
+  }
+
+  if (document.readyState === 'complete') {
+    register();
+  } else {
+    window.addEventListener('load', register, { once: true });
+  }
 })();

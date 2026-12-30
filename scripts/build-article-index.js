@@ -18,6 +18,11 @@ const ROOT = path.join(__dirname, '..');
 const SITE_URL = 'https://howdystranger.net';
 const INDEX_FILE = path.join(ROOT, 'json/article-index.json');
 const JOURNAL_FILE = path.join(ROOT, 'json/journal.json');
+const JOURNAL_INITIAL_FILE = path.join(ROOT, 'json/journal-initial.json');
+// Days included in journal-initial.json: the journal page renders these
+// from the initial payload and loads the full archive lazily (filters,
+// Load More, deep links), so first paint does not wait on the whole archive.
+const JOURNAL_INITIAL_DAYS = 7;
 
 // article/draft is intentionally excluded: drafts are not published.
 const SOURCE_DIRS = ['article', 'article/posts', 'article/docs', 'article/archive/posts'];
@@ -326,6 +331,25 @@ function syncJournalPreviews() {
   return { updated, files: cache.size };
 }
 
+/** Write json/journal-initial.json: the first JOURNAL_INITIAL_DAYS days of
+ *  the (tag/preview-synced) journal plus archive totals, so the journal
+ *  page can paint the newest entries from a ~13KB payload instead of
+ *  downloading and parsing the full archive on the critical path. */
+function writeJournalInitial() {
+  if (!fs.existsSync(JOURNAL_FILE)) return { days: 0, entries: 0 };
+
+  const journal = JSON.parse(fs.readFileSync(JOURNAL_FILE, 'utf8'));
+  const days = journal.slice(0, JOURNAL_INITIAL_DAYS);
+  const totalEntries = journal.reduce((sum, day) => sum + ((day.entries || []).length), 0);
+  const payload = { days, totalEntries, totalDays: journal.length };
+  fs.writeFileSync(JOURNAL_INITIAL_FILE, JSON.stringify(payload) + '\n', 'utf8');
+
+  return {
+    days: days.length,
+    entries: days.reduce((sum, day) => sum + ((day.entries || []).length), 0),
+  };
+}
+
 function buildRecord(relativePath, journalEntry) {
   const absolute = path.join(ROOT, relativePath);
   const raw = fs.readFileSync(absolute, 'utf8');
@@ -383,6 +407,8 @@ function main() {
   if (previewed.updated) {
     console.log(`Embedded previews into ${previewed.updated} journal entries.`);
   }
+  const initial = writeJournalInitial();
+  console.log(`Wrote journal-initial.json (${initial.days} days, ${initial.entries} entries)`);
 
   const journalLookup = buildJournalLookup();
   const sources = collectSources();
@@ -428,6 +454,9 @@ module.exports = {
   SITE_URL,
   INDEX_FILE,
   JOURNAL_FILE,
+  JOURNAL_INITIAL_FILE,
+  JOURNAL_INITIAL_DAYS,
+  writeJournalInitial,
   buildJournalLookup,
   collectSources,
   buildRecord,

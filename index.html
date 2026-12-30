@@ -58,18 +58,24 @@
       } catch (e) {}
     })();
   </script>
-  <!-- Typography System Fonts (self-hosted) -->
+  <!-- Crimson Pro only sets the splash wordmark (body text is system
+       Georgia), so preload it at low priority instead of competing with
+       journal.json on the LCP critical path. -->
+  <link rel="preload" href="/fonts/crimson-pro.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low">
+  <link rel="preload" href="/json/journal.json" as="fetch" crossorigin="anonymous" fetchpriority="high">
   <link href="/css/fonts.css?v=20261013" rel="stylesheet">
-  <link rel="preload" href="/fonts/crimson-pro.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/json/journal.json" as="fetch" crossorigin="anonymous" fetchpriority="low">
   <link rel="stylesheet" href="/css/theme.css?v=20261221z">
   <link rel="stylesheet" href="/css/body.css?v=20261221aa">
   <link rel="stylesheet" href="/css/nav.css?v=20261218">
-  <script src="/js/nav-scroll.js?v=20261204a" defer></script>
   <link rel="stylesheet" href="/css/filter-bar.css?v=20261218">
   <link rel="stylesheet" href="/css/journal.css?v=20261229a">
-  <link rel="stylesheet" href="/css/components/footer.css?v=20261218">
-  <link rel="stylesheet" href="/css/components/subscribe-cta.css?v=20261228a">
+  <script src="/js/nav-scroll.js?v=20261204a" defer></script>
+  <!-- Footer and subscribe CTA render below the feed, so their styles are
+       deferred like the entry-content stylesheets below. -->
+  <link rel="preload" href="/css/components/footer.css?v=20261218" as="style" fetchpriority="low" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/components/footer.css?v=20261218"></noscript>
+  <link rel="preload" href="/css/components/subscribe-cta.css?v=20261228a" as="style" fetchpriority="low" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/components/subscribe-cta.css?v=20261228a"></noscript>
   <!-- Entry-content stylesheets: only needed once journal.json renders posts, so defer them. -->
   <link rel="preload" href="/css/article.css?v=20261225b" as="style" fetchpriority="low" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="/css/article.css?v=20261225b"></noscript>
@@ -127,7 +133,7 @@
     <p id="journal-status" class="sr-only" role="status" aria-live="polite"></p>
       <div class="filter-bar journal-filter-bar" role="group" aria-label="Filter journal">
         <div class="filters" id="journalFilterButtons" role="toolbar" aria-label="Journal tag filters"></div>
-        <button id="tagSortToggle" class="tag-sort-toggle" type="button" aria-pressed="false" aria-label="Sort tags alphabetically" title="Sort tags alphabetically">Freq</button>
+        <button id="tagSortToggle" class="tag-sort-toggle" type="button" aria-pressed="false">Freq</button>
       </div>
       <div id="filter-banner" class="filter-banner" hidden>
         <span id="filter-banner-text"></span>
@@ -166,10 +172,10 @@
   </dialog>
 
   <script src="/js/markdown.js?v=20261221aa" defer></script>
-  <script src="/js/chart-renderer.js?v=20261221z" defer></script>
-  <script src="/js/journal-page.js?v=20261227i" defer></script>
-  <script src="/js/journal-extras.js?v=20261227h" defer></script>
-  <script src="/js/subscribe-cta.js?v=20261228a" defer></script>
+  <!-- chart-renderer.js and journal-filters.js are loaded lazily by
+       journal-page.js; journal-extras.js and subscribe-cta.js load after
+       window load via the idle loader at the end of <body>. -->
+  <script src="/js/journal-page.js?v=20261230b" defer></script>
    <!-- Inline Footer (available without JavaScript) -->
    <footer id="social-footer">
        <div class="footer-container">
@@ -199,10 +205,46 @@
             <div class="divider"></div>
        </div>
    </footer>
-  <script src="/js/back-to-top.js?v=20261218" defer></script>
-   <script src="/js/journal-filters.js?v=20261222a" defer></script>
-  <script src="/js/footer-reveal.js?v=20261218b" defer></script>
-  <script src="/js/register-sw.js?v=20261218" defer></script>
+  <!-- back-to-top, journal-filters, footer-reveal, and register-sw load after
+       first paint: journal-filters via journal-page.js, the rest via the
+       idle loader below. -->
+   
+  
+  
+  <script>
+    // Below-fold / post-load enhancements: keep their downloads and
+    // execution out of the deferred chain that gates DOMContentLoaded and
+    // first feed paint. They activate after window load, when idle.
+    (function() {
+      var idleScripts = [
+        '/js/journal-extras.js?v=20261230a',
+        '/js/subscribe-cta.js?v=20261228a',
+        '/js/back-to-top.js?v=20261218',
+        '/js/footer-reveal.js?v=20261218b',
+        '/js/register-sw.js?v=20261230a'
+      ];
+      function loadIdleScripts() {
+        idleScripts.forEach(function(src) {
+          var s = document.createElement('script');
+          s.src = src;
+          s.defer = true;
+          document.head.appendChild(s);
+        });
+      }
+      function schedule() {
+        if ('requestIdleCallback' in window) {
+          requestIdleCallback(loadIdleScripts, { timeout: 3000 });
+        } else {
+          setTimeout(loadIdleScripts, 1500);
+        }
+      }
+      if (document.readyState === 'complete') {
+        schedule();
+      } else {
+        window.addEventListener('load', schedule, { once: true });
+      }
+    })();
+  </script>
   <script src="/js/splash.js?v=20261229a" defer></script>
   <script>
     (function() {

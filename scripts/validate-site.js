@@ -217,6 +217,31 @@ function validateContentIndexes() {
           }
         });
       });
+
+      // journal-initial.json is the journal page's first-paint payload: it
+      // must be a prefix of journal.json (run: npm run generate:content).
+      const initialPath = path.join(ROOT, 'json/journal-initial.json');
+      if (!fs.existsSync(initialPath)) {
+        fail('json/journal-initial.json is missing; run: npm run generate:content');
+      } else {
+        try {
+          const initial = JSON.parse(read(initialPath));
+          const initialDays = Array.isArray(initial) ? initial : initial.days;
+          if (!Array.isArray(initialDays) || initialDays.length === 0) {
+            fail('json/journal-initial.json must contain a non-empty days array');
+          } else {
+            if (JSON.stringify(initialDays) !== JSON.stringify(journal.slice(0, initialDays.length))) {
+              fail('json/journal-initial.json days do not match the first days of json/journal.json; run: npm run generate:content');
+            }
+            const totalEntries = journal.reduce((sum, day) => sum + ((day.entries || []).length), 0);
+            if (!Array.isArray(initial) && initial.totalEntries !== totalEntries) {
+              fail('json/journal-initial.json totalEntries does not match json/journal.json; run: npm run generate:content');
+            }
+          }
+        } catch (error) {
+          fail(`json/journal-initial.json is invalid JSON: ${error.message}`);
+        }
+      }
     }
   }
 

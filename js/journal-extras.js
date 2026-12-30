@@ -128,7 +128,10 @@
   let latestIndices = null;
 
   function renderItems(itemsEl) {
-    if (!itemsEl || !latestIndices) return;
+    if (!itemsEl) return;
+    // Fetch numbers data only when a strip actually exists; getData()
+    // applies to every strip once the fetch resolves.
+    if (!latestIndices) { getData(); return; }
     prepareStrip(itemsEl);
     if (itemsEl.dataset.loaded === 'true') return;
 
@@ -193,8 +196,6 @@
         });
       });
     }).observe(feed, { childList: true, subtree: true });
-
-    getData();
   }
 
   if (document.readyState === 'loading') {

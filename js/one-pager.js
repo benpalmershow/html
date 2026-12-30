@@ -45,32 +45,6 @@ function formatTimeAgo(dateString) {
   return postDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
 }
 
-// Format time ago for journal entries (date is "M/D/YY", optional time "HH:MM")
-function formatJournalTimeAgo(date, time) {
-  if (window.HtmlUtils && typeof window.HtmlUtils.formatJournalTimeAgo === 'function') {
-    return window.HtmlUtils.formatJournalTimeAgo(date, time);
-  }
-  const now = new Date();
-  let entryDateTime;
-
-  if (date) {
-    entryDateTime = parseJournalDate(date);
-    if (time) {
-      const [hours, minutes] = time.split(':').map(Number);
-      entryDateTime = new Date(entryDateTime.getFullYear(), entryDateTime.getMonth(), entryDateTime.getDate(), hours, minutes);
-    }
-  }
-
-  if (!entryDateTime || entryDateTime.getTime() <= 0) return '';
-
-  const diffMins = Math.floor((now - entryDateTime) / 60000);
-  if (diffMins < 1) return 'now';
-  if (diffMins < 60) return `${diffMins}m`;
-  if (diffMins < 1440) return `${Math.floor(diffMins / 60)}h`;
-  if (diffMins < 10080) return `${Math.floor(diffMins / 1440)}d`;
-  return entryDateTime.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-}
-
 const FINANCIAL_CATEGORY_ICONS = {
   'Employment Indicators': 'users',
   'Housing Market': 'home',
@@ -202,7 +176,7 @@ async function loadLatestJournal(limit = LIMITS.journal) {
 
     // Add entries for this date without date header
     entries.forEach(entry => {
-      const timeAgo = formatJournalTimeAgo(entry.date, entry.time);
+      const timeAgo = formatTimeAgo(entry.time ? `${entry.date} ${entry.time}` : entry.date);
       const entryId = createEntryId(entry.title);
       const linkUrl = escapeHtml(window.HtmlUtils.safeUrl(entry.url || entry.sourcePath));
       lines.push(`<li class="compact-entry"><span class="time-ago">${timeAgo}</span> <a href="${linkUrl}" target="_blank" rel="noopener noreferrer"><strong>${escapeHtml(entry.title)}</strong></a> ${escapeHtml(entry.content)}</li>`);

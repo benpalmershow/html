@@ -67,7 +67,7 @@
   <link rel="stylesheet" href="/css/nav.css?v=20261218">
   <script src="/js/nav-scroll.js?v=20261204a" defer></script>
   <link rel="stylesheet" href="/css/filter-bar.css?v=20261218">
-  <link rel="stylesheet" href="/css/journal.css?v=20261227m">
+  <link rel="stylesheet" href="/css/journal.css?v=20261229a">
   <link rel="stylesheet" href="/css/components/footer.css?v=20261218">
   <link rel="stylesheet" href="/css/components/subscribe-cta.css?v=20261228a">
   <!-- Entry-content stylesheets: only needed once journal.json renders posts, so defer them. -->
@@ -94,7 +94,7 @@
   <a href="#main-content" class="skip-to-content">Skip to content</a>
   <div class="splash-overlay" id="splashOverlay" aria-hidden="true">
     <p class="hero-wordmark">
-      <span class="hero-letter" aria-hidden="true">H</span><span class="hero-letter" aria-hidden="true">o</span><span class="hero-letter" aria-hidden="true">w</span><span class="hero-letter" aria-hidden="true">d</span><span class="hero-letter" aria-hidden="true">y</span>
+      <span class="hero-letter" aria-hidden="true">H</span><span class="hero-letter" aria-hidden="true">o</span><span class="hero-letter" aria-hidden="true">w</span><span class="hero-letter" aria-hidden="true">d</span><span class="hero-letter" aria-hidden="true">y</span><span class="hero-variant" id="splashVariant" aria-hidden="true"></span>
     </p>
   </div>
   <noscript><style>.splash-overlay{display:none}</style></noscript>
@@ -206,6 +206,8 @@
   <script>
     // Splash overlay: show the "Howdy" wordmark once per 24h over the
     // journal, then fade it once the feed has rendered (or after a cap).
+    // A random variant (", Numbers", ", FOMC", ", Cuba", ...) sometimes
+    // tags along after "Howdy" to nod at a site section or running topic.
     // Any interaction dismisses it immediately.
     (function () {
       var overlay = document.getElementById('splashOverlay');
@@ -227,6 +229,27 @@
       try { lastSeen = parseInt(localStorage.getItem(STORAGE_KEY), 10) || 0; } catch (e) {}
       if (Date.now() - lastSeen < SPLASH_INTERVAL_MS) { overlay.remove(); return; }
       try { localStorage.setItem(STORAGE_KEY, String(Date.now())); } catch (e) {}
+
+      // Pick this visit's greeting variant, avoiding a repeat of the last
+      // one shown. '' is the plain "Howdy" with no tagalong word.
+      var VARIANTS = ['', 'Stranger', 'Numbers', 'Media', 'Journal', 'FOMC', 'Cuba', 'Earnings'];
+      var VARIANT_KEY = 'hs-splash-variant';
+      var minMs = MIN_MS;
+      var variantEl = document.getElementById('splashVariant');
+      if (variantEl) {
+        var lastVariant = '';
+        try { lastVariant = localStorage.getItem(VARIANT_KEY) || ''; } catch (e) {}
+        var pool = VARIANTS.filter(function (v) { return v !== lastVariant; });
+        var pick = pool[Math.floor(Math.random() * pool.length)];
+        try { localStorage.setItem(VARIANT_KEY, pick); } catch (e) {}
+        if (pick) {
+          variantEl.textContent = ', ' + pick;
+          overlay.classList.add('is-variant');
+          // Hold a beat longer so the variant can animate in before the
+          // auto-fade; tapping/keying still dismisses immediately.
+          minMs = 1400;
+        }
+      }
 
       var start = Date.now();
       var done = false;
@@ -252,7 +275,7 @@
       var feed = document.getElementById('feed');
       function scheduleDismiss() {
         if (done) return;
-        var wait = Math.max(0, MIN_MS - (Date.now() - start));
+        var wait = Math.max(0, minMs - (Date.now() - start));
         setTimeout(function () { dismiss(); }, wait);
       }
       if (feed && feed.getAttribute('aria-busy') === 'false') {

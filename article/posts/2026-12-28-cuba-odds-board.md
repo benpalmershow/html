@@ -14,16 +14,15 @@ Each market resolves on a publicly defined event, from the Communist Party ceasi
 ### Numbers to watch:
 
 - [Cuban Regime Falls](financials.html?indicator=Cuban%20Regime%20Falls)
-- [Miguel Diaz-Canel Out as Cuba Leader](financials.html?indicator=Miguel%20Diaz-Canel%20Out%20as%20Cuba%20Leader)
-- [Miguel Diaz-Canel in U.S. Custody](financials.html?indicator=Miguel%20Diaz-Canel%20in%20U.S.%20Custody)
-- [U.S.-Cuba Economic Deal](financials.html?indicator=U.S.-Cuba%20Economic%20Deal)
-
 {{chart:Cuban Regime Falls}}
 
+- [Miguel Diaz-Canel Out as Cuba Leader](financials.html?indicator=Miguel%20Diaz-Canel%20Out%20as%20Cuba%20Leader)
 {{chart:Miguel Diaz-Canel Out as Cuba Leader}}
 
+- [Miguel Diaz-Canel in U.S. Custody](financials.html?indicator=Miguel%20Diaz-Canel%20in%20U.S.%20Custody)
 {{chart:Miguel Diaz-Canel in U.S. Custody}}
 
+- [U.S.-Cuba Economic Deal](financials.html?indicator=U.S.-Cuba%20Economic%20Deal)
 {{chart:U.S.-Cuba Economic Deal}}
 
 [Source](https://www.howdystranger.net/financials?filter=Prediction+Markets)

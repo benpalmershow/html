@@ -1450,7 +1450,7 @@ html {
 }
 
 /* ── Splash overlay ── */
-/* "Howdy" wordmark shown once per 24h over the journal feed. */
+/* "Howdy" wordmark (plus a random greeting variant) shown once per 24h over the journal feed. */
 .splash-overlay {
   position: fixed;
   inset: 0;
@@ -1476,13 +1476,27 @@ html {
   color: var(--text-primary);
   margin: 0;
   display: flex;
+  align-items: baseline;
   justify-content: center;
   gap: 0.08em;
+}
+/* A picked variant (", Numbers", ", FOMC", ...) rides along at a smaller
+   size, so shrink the wordmark a notch to keep the whole greeting on screen. */
+.splash-overlay.is-variant .hero-wordmark {
+  font-size: clamp(2.75rem, 10vw, 7.5rem);
 }
 .hero-letter {
   display: inline-block;
   opacity: 0;
   transform: translateY(0.35em);
+}
+.hero-variant {
+  font-size: 0.48em;
+  letter-spacing: 0.01em;
+  color: var(--accent-primary);
+  opacity: 0;
+  transform: translateY(0.3em);
+  white-space: nowrap;
 }
 @media (prefers-reduced-motion: no-preference) {
   .splash-overlay .hero-letter {
@@ -1496,9 +1510,16 @@ html {
   @keyframes splash-letter {
     to { opacity: 1; transform: translateY(0); }
   }
+  .splash-overlay .hero-variant {
+    animation: splash-variant 0.5s cubic-bezier(0.2, 0, 0, 1) 0.55s forwards;
+  }
+  @keyframes splash-variant {
+    to { opacity: 1; transform: translateY(0); }
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-letter { opacity: 1; transform: none; }
+  .hero-variant { opacity: 1; transform: none; }
   .splash-overlay { transition: none; }
 }
 

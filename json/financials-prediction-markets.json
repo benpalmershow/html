@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-30T15:01:48Z",
+  "lastUpdated": "2026-12-30T21:09:25Z",
   "indices": [
     {
       "id": "fomc-rate-decision-january-2027",
@@ -178,13 +178,13 @@
       "color": "#e74c3c",
       "agency": "Polymarket",
       "name": "Cuban Regime Falls",
-      "lastUpdated": "2026-12-30T14:57:50.857767Z",
+      "lastUpdated": "2026-12-30T21:06:48.812233Z",
       "url": "https://polymarket.com/event/cuban-regime-falls-in-2026",
       "polymarket_url": "https://polymarket.com/event/cuban-regime-falls-in-2026",
       "regime_falls_by_jun_2027_odds": "22¢",
       "regime_falls_by_dec_2027_odds": "32¢",
-      "regime_falls_by_jan_2027_odds": "4¢",
-      "regime_falls_by_mar_2027_odds": "12¢",
+      "regime_falls_by_jan_2027_odds": "3¢",
+      "regime_falls_by_mar_2027_odds": "13¢",
       "regime_falls_by_dec_2026_odds": "1¢",
       "change": "",
       "probabilities": {
@@ -205,8 +205,8 @@
         "2026-12-30": {
           "By Jun 30, 2027": "22¢",
           "By Dec 31, 2027": "32¢",
-          "By Jan 31, 2027": "4¢",
-          "By Mar 31, 2027": "12¢",
+          "By Jan 31, 2027": "3¢",
+          "By Mar 31, 2027": "13¢",
           "By Dec 31, 2026": "1¢"
         }
       },
@@ -221,12 +221,12 @@
       "color": "#e74c3c",
       "agency": "Polymarket",
       "name": "Miguel Diaz-Canel Out as Cuba Leader",
-      "lastUpdated": "2026-12-30T14:59:49.97881Z",
+      "lastUpdated": "2026-12-30T21:06:48.812233Z",
       "url": "https://polymarket.com/event/miguel-daz-canel-out-as-leader-of-cuba-by-june-30",
       "polymarket_url": "https://polymarket.com/event/miguel-daz-canel-out-as-leader-of-cuba-by-june-30",
-      "diaz_canel_out_by_dec_2026_odds": "2¢",
-      "diaz_canel_out_by_jan_2027_odds": "12¢",
-      "diaz_canel_out_by_mar_2027_odds": "26¢",
+      "diaz_canel_out_by_dec_2026_odds": "1¢",
+      "diaz_canel_out_by_jan_2027_odds": "18¢",
+      "diaz_canel_out_by_mar_2027_odds": "32¢",
       "change": "",
       "probabilities": {
         "2026-12-28": {
@@ -240,9 +240,9 @@
           "By Mar 31, 2027": "40¢"
         },
         "2026-12-30": {
-          "By Dec 31, 2026": "2¢",
-          "By Jan 31, 2027": "12¢",
-          "By Mar 31, 2027": "26¢"
+          "By Dec 31, 2026": "1¢",
+          "By Jan 31, 2027": "18¢",
+          "By Mar 31, 2027": "32¢"
         }
       },
       "explanation": "Polymarket prediction on whether Miguel Diaz-Canel is removed from power as Cuba's leader for any length of time by each listed date. Current odds: Dec 31, 2026 3¢, Jan 31, 2027 22¢, Mar 31, 2027 38¢. Volume: $3.4M.",
@@ -287,7 +287,7 @@
       "explanation": "Polymarket prediction on whether Miguel Diaz-Canel is taken into U.S. government custody by each listed date. Current odds: Dec 31, 2026 4¢, Mar 31, 2027 14¢, Jun 30, 2027 20¢, Dec 31, 2027 25¢. Volume: $1.1M.",
       "releaseTimeISO": "2028-01-01T04:59:00Z",
       "releaseTimeZone": "America/New_York",
-      "newMonth": true
+      "newMonth": false
     },
     {
       "id": "us-cuba-economic-deal",
@@ -295,11 +295,11 @@
       "color": "#e74c3c",
       "agency": "Polymarket",
       "name": "U.S.-Cuba Economic Deal",
-      "lastUpdated": "2026-12-30T14:59:49.97881Z",
+      "lastUpdated": "2026-12-30T21:08:43.961805Z",
       "url": "https://polymarket.com/event/us-x-cuba-economic-deal-by",
       "polymarket_url": "https://polymarket.com/event/us-x-cuba-economic-deal-by",
       "economic_deal_by_dec_2026_odds": "1¢",
-      "economic_deal_by_mar_2027_odds": "31¢",
+      "economic_deal_by_mar_2027_odds": "30¢",
       "economic_deal_by_dec_2027_odds": "56¢",
       "economic_deal_by_jun_2027_odds": "38¢",
       "change": "",
@@ -318,7 +318,7 @@
         },
         "2026-12-30": {
           "By Dec 31, 2026": "1¢",
-          "By Mar 31, 2027": "31¢",
+          "By Mar 31, 2027": "30¢",
           "By Dec 31, 2027": "56¢",
           "By Jun 30, 2027": "38¢"
         }

@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-29T19:03:17Z",
+  "lastUpdated": "2026-12-30T21:09:25Z",
   "indices": [
     {
       "id": "consumer-sentiment",
@@ -512,7 +512,7 @@
         "september": "97.18",
         "october": "107.56",
         "november": "83",
-        "december": "87"
+        "december": "81"
       },
       "2025": {
         "january": "75.74",
@@ -532,7 +532,7 @@
       "color": "#f39c12",
       "agency": "FRED",
       "name": "Oil (WTI)",
-      "lastUpdated": "2026-12-23T21:57:44Z",
+      "lastUpdated": "2026-12-30T21:04:24Z",
       "releaseDay": 0,
       "url": "https://fred.stlouisfed.org/series/DCOILWTICO",
       "source_url": "https://www.eia.gov/dnav/pet/pet_pri_spt_s1_m.htm",
@@ -556,13 +556,13 @@
         "september": "115.91",
         "october": "120.15",
         "november": "99",
-        "december": "93"
+        "december": "88"
       },
       "category": "Commodities",
       "color": "#f39c12",
       "agency": "FRED",
       "name": "Oil (Brent)",
-      "lastUpdated": "2026-12-23T21:57:44Z",
+      "lastUpdated": "2026-12-30T21:04:24Z",
       "releaseDay": 0,
       "url": "https://fred.stlouisfed.org/series/DCOILBRENTEU",
       "source_url": "https://www.eia.gov/dnav/pet/pet_pri_spt_s1_m.htm",
@@ -695,7 +695,8 @@
         "july": "6.06",
         "august": "6.23",
         "september": "6.30",
-        "october": "6.04"
+        "october": "6.04",
+        "november": "5.98"
       },
       "2025": {
         "january": "5.52",
@@ -715,7 +716,7 @@
       "color": "#f39c12",
       "agency": "USDA NASS",
       "name": "Wheat",
-      "lastUpdated": "2026-12-01T01:24:57Z",
+      "lastUpdated": "2026-12-30T21:09:23Z",
       "releaseDay": 0,
       "url": "https://quickstats.nass.usda.gov/",
       "change": "",
@@ -736,7 +737,8 @@
         "july": "11.60",
         "august": "12.10",
         "september": "12.20",
-        "october": "11.80"
+        "october": "11.80",
+        "november": "11.80"
       },
       "2025": {
         "january": "10.00",
@@ -756,7 +758,7 @@
       "color": "#f39c12",
       "agency": "USDA NASS",
       "name": "Soybeans",
-      "lastUpdated": "2026-12-01T01:24:56Z",
+      "lastUpdated": "2026-12-30T21:09:21Z",
       "releaseDay": 0,
       "url": "https://quickstats.nass.usda.gov/",
       "change": "",
@@ -777,7 +779,8 @@
         "july": "246.00",
         "august": "231.00",
         "september": "223.00",
-        "october": "224.00"
+        "october": "224.00",
+        "november": "219.00"
       },
       "2025": {
         "january": "199.00",
@@ -797,7 +800,7 @@
       "color": "#f39c12",
       "agency": "USDA NASS",
       "name": "Beef",
-      "lastUpdated": "2026-12-01T01:24:58Z",
+      "lastUpdated": "2026-12-30T21:09:25Z",
       "releaseDay": 0,
       "url": "https://quickstats.nass.usda.gov/",
       "change": "",
@@ -4737,13 +4740,13 @@
         "september": "3.02",
         "october": "2.42",
         "november": "3.1",
-        "december": "2.7"
+        "december": "2.6"
       },
       "category": "Commodities",
       "color": "#f39c12",
       "agency": "FRED",
       "name": "Natural Gas",
-      "lastUpdated": "2026-12-16T22:19:36Z",
+      "lastUpdated": "2026-12-30T21:04:24Z",
       "releaseDay": 0,
       "url": "https://fred.stlouisfed.org/series/DHHNGSP",
       "change": "",

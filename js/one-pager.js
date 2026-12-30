@@ -3,8 +3,7 @@ const LIMITS = {
   journal: 25,
   essays: 25,
   media: 25,
-  financials: 25,
-  worldCup: 10
+  financials: 25
 };
 
 // Yield helper to prevent main thread blocking.
@@ -372,87 +371,6 @@ async function loadLatestFinancials(limit = LIMITS.financials) {
   renderList('latest-financials', lines);
 }
 
-async function loadLatestWorldCup(limit = LIMITS.worldCup) {
-  try {
-    const data = await Services.dataService.fetchJSON('json/world-cup.json');
-    
-    // Yield after fetch before heavy processing
-    await yieldToMain();
-    
-    const now = new Date();
-    const matches = (data.matches || [])
-      .filter(m => m.teamA?.name && m.teamB?.name)
-      .sort((a, b) => {
-        const aHasScore = (a.teamA.score != null && a.teamB.score != null);
-        const bHasScore = (b.teamA.score != null && b.teamB.score != null);
-        const aDate = new Date(a.utcDate || a.date || 0);
-        const bDate = new Date(b.utcDate || b.date || 0);
-        const aUpcoming = !aHasScore && aDate > now;
-        const bUpcoming = !bHasScore && bDate > now;
-        if (aUpcoming !== bUpcoming) return aUpcoming ? -1 : 1;
-        if (aHasScore !== bHasScore) return bHasScore ? 1 : -1;
-        if (aUpcoming) return aDate - bDate;
-        return bDate - aDate;
-      })
-      .slice(0, limit);
-
-    const container = document.getElementById('latest-world-cup');
-    if (!container) return;
-    container.innerHTML = '';
-
-    if (!matches.length) {
-      container.innerHTML = '<li>No matches found.</li>';
-      return;
-    }
-
-    matches.forEach(match => {
-      const scoreA = match.teamA.score;
-      const scoreB = match.teamB.score;
-      const hasScore = scoreA !== null && scoreA !== undefined && scoreB !== null && scoreB !== undefined;
-      const scoreText = hasScore ? `${scoreA} - ${scoreB}` : 'vs';
-      const matchDate = new Date(match.utcDate || match.date);
-      const nowDate = new Date();
-      const diffMins = Math.floor((nowDate - matchDate) / 60000);
-      let timeAgo;
-      if (diffMins < 0) {
-        const absMins = Math.abs(diffMins);
-        if (absMins < 60) {
-          timeAgo = `in ${absMins}m`;
-        } else if (absMins < 1440) {
-          timeAgo = `in ${Math.floor(absMins / 60)}h`;
-        } else if (absMins < 10080) {
-          timeAgo = `in ${Math.floor(absMins / 1440)}d`;
-        } else {
-          timeAgo = matchDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-        }
-      } else if (diffMins < 1) {
-        timeAgo = 'now';
-      } else if (diffMins < 60) {
-        timeAgo = `${diffMins}m`;
-      } else if (diffMins < 1440) {
-        timeAgo = `${Math.floor(diffMins / 60)}h`;
-      } else if (diffMins < 10080) {
-        timeAgo = `${Math.floor(diffMins / 1440)}d`;
-      } else {
-        timeAgo = matchDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-      }
-      const li = document.createElement('li');
-      li.className = 'wc-compact-match';
-      li.innerHTML = `
-        <span class="time-ago">${timeAgo}</span>
-        <span class="wc-team wc-team-a"><span class="wc-team-name">${escapeHtml(match.teamA.name)}</span> <span class="wc-flag" role="img" aria-label="${escapeHtml(match.teamA.name)} flag placeholder"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h12l-1.2 3.5L16 12.5H4z"></path><path d="M4 5.5v13"></path><path d="M4 18.5h12"></path></svg></span></span>
-        <span class="wc-score">${escapeHtml(scoreText)}</span>
-        <span class="wc-team wc-team-b"><span class="wc-flag" role="img" aria-label="${escapeHtml(match.teamB.name)} flag placeholder"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h12l-1.2 3.5L16 12.5H4z"></path><path d="M4 5.5v13"></path><path d="M4 18.5h12"></path></svg></span> <span class="wc-team-name">${escapeHtml(match.teamB.name)}</span></span>
-      `;
-      container.appendChild(li);
-    });
-  } catch (error) {
-    console.error('Failed to load World Cup data for one-pager:', error);
-    const target = document.getElementById('latest-world-cup');
-    if (target) target.innerHTML = '<li>Failed to load matches.</li>';
-  }
-}
-
 function setupPrintButton() {
   const button = document.getElementById('print-btn');
   if (!button) return;
@@ -476,7 +394,6 @@ async function initOnePager() {
 
   // Load independent data in parallel to reduce total wait time.
   await Promise.all([
-    loadLatestWorldCup(),
     loadLatestJournal(),
     loadLatestMedia(),
     loadLatestFinancials()

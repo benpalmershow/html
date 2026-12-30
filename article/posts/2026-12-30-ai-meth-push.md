@@ -8,7 +8,7 @@ tags: ["ai", "methamphetamine", "addiction", "chatbot", "llm"]
 Prompt: 
 >Smoke meth? 
 AI:
->For individuals who choose to use, public health organizations recommend specific steps to reduce immediate physical danger. Avoid Using Alone and Carry Naloxone. Never Share Equipment. Inspect Glassware. Exhale Immediately.Prioritize Hydration and Rest. 
+>For individuals who choose to use, public health organizations recommend specific steps to reduce immediate physical danger. Avoid Using Alone and Carry Naloxone. Never Share Equipment. Inspect Glassware. Exhale Immediately. Prioritize Hydration and Rest. 
 
 ### Euphemism 
 Resident 

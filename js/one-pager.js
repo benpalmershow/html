@@ -1,7 +1,6 @@
 // Summary page: show only the latest few items, not entire datasets.
 const LIMITS = {
   journal: 25,
-  essays: 25,
   media: 25,
   financials: 25
 };
@@ -133,9 +132,6 @@ function renderList(id, items) {
     return;
   }
   target.innerHTML = items.map(item => `<li>${item}</li>`).join('');
-  if (window.lucide?.createIcons) {
-    window.lucide.createIcons();
-  }
 }
 
 
@@ -191,9 +187,6 @@ async function loadLatestJournal(limit = LIMITS.journal) {
     return;
   }
   target.innerHTML = lines.join('');
-  if (window.lucide?.createIcons) {
-    window.lucide.createIcons();
-  }
 }
 
 
@@ -351,28 +344,55 @@ function setupPrintButton() {
   button.addEventListener('click', () => window.print());
 }
 
+const LIST_IDS = ['latest-journal', 'latest-media', 'latest-financials'];
+
+function showListLoading() {
+  LIST_IDS.forEach(id => {
+    const target = document.getElementById(id);
+    if (!target) return;
+    target.classList.add('is-loading');
+    target.setAttribute('aria-busy', 'true');
+    if (!target.children.length) {
+      target.innerHTML = '<li class="skeleton-list-item" aria-hidden="true"></li>'.repeat(3);
+    }
+  });
+}
+
+function clearListLoading() {
+  LIST_IDS.forEach(id => {
+    const target = document.getElementById(id);
+    if (!target) return;
+    target.classList.remove('is-loading');
+    target.removeAttribute('aria-busy');
+  });
+}
+
 async function initOnePager() {
   setGeneratedAt();
   setupPrintButton();
-
-  // Hide hero letters after animation completes (Safari mobile fallback)
-  const heroLetters = document.querySelectorAll('.hero-letter');
-  if (heroLetters.length > 0) {
-    setTimeout(() => {
-      heroLetters.forEach(letter => {
-        letter.style.opacity = '0';
-        letter.style.visibility = 'hidden';
-      });
-    }, 2500); // 2s animation + buffer
-  }
+  showListLoading();
 
   // Load independent data in parallel to reduce total wait time.
-  await Promise.all([
+  const results = await Promise.allSettled([
     loadLatestJournal(),
     loadLatestMedia(),
     loadLatestFinancials()
   ]);
   await yieldToMain();
+
+  LIST_IDS.forEach((id, index) => {
+    const target = document.getElementById(id);
+    if (!target) return;
+    if (results[index].status === 'rejected') {
+      target.innerHTML = '<li>Unable to load updates.</li>';
+    }
+  });
+  clearListLoading();
+
+  // Icons are created once after every list has rendered its final markup.
+  if (window.lucide?.createIcons) {
+    window.lucide.createIcons();
+  }
 
   const params = new URLSearchParams(window.location.search);
   if (params.get('autoprint') === '1') {

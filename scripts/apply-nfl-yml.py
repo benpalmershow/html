@@ -103,7 +103,7 @@ def last_live_price(odds_history, key):
     return None
 
 
-def build_indicator(game):
+def build_indicator(game, existing_probabilities=None):
     """Convert one YAML game dict into a financials-data.json indicator object."""
     away = game["away"]
     home = game["home"]
@@ -171,8 +171,9 @@ def build_indicator(game):
     if result:
         indicator["result"] = result
 
-    # Build probabilities time-series for chart rendering
-    # Use odds_history from YAML, and synthesize additional dates if sparse
+    # Build probabilities time-series for chart rendering.
+    # Prefer the richer existing history when the YAML odds_history is a
+    # subset, so re-applying never discards previously captured daily odds.
     odds_history = game.get("odds_history", [])
     game_dt = parse_iso(game.get("game_time_iso"))
     win_odds_keys = [k for k in odds_fields.keys()]
@@ -180,9 +181,7 @@ def build_indicator(game):
     away_key = win_odds_keys[0] if has_odds_keys else None
     home_key = win_odds_keys[1] if has_odds_keys else None
 
-    probabilities = {}
-
-    # Build from actual historical data
+    yaml_probs = {}
     if odds_history and has_odds_keys:
         for entry in odds_history:
             ts = entry.get("timestamp")
@@ -198,16 +197,27 @@ def build_indicator(game):
                 if k != "timestamp":
                     probs[k] = odds_to_int(v)
             if probs:
-                probabilities[date_key] = probs
+                yaml_probs[date_key] = probs
 
-    # If we have fewer than 5 unique dates, synthesize additional pre-game dates
-    # This ensures charts have enough data points for all games
-    if has_odds_keys and game_dt:
-        now = datetime.now(timezone.utc)
-        is_completed = game_dt < now and winner and result
-        unique_dates = len(probabilities)
+    now = datetime.now(timezone.utc)
+    is_completed = game_dt is not None and game_dt < now and winner and result
+    existing_probs = existing_probabilities or {}
 
-        if unique_dates < 5:
+    if existing_probs and len(yaml_probs) < len(existing_probs):
+        # YAML history is sparser than what we already captured: preserve the
+        # existing daily series and overlay the current YAML snapshots.
+        probabilities = dict(existing_probs)
+        probabilities.update(yaml_probs)
+        if is_completed:
+            post_game_date = (game_dt + timedelta(days=1)).strftime("%Y-%m-%d")
+            post_odds = {k: ("100" if k.replace("_win_odds", "") == winner else "0") for k in win_odds_keys}
+            probabilities[post_game_date] = post_odds
+    else:
+        probabilities = dict(yaml_probs)
+
+        # If we have fewer than 5 unique dates, synthesize additional pre-game dates
+        # This ensures charts have enough data points for all games
+        if has_odds_keys and game_dt and len(probabilities) < 5:
             # Use current odds as baseline for synthesis
             away_prob_current = float(str(odds_fields[away_key]).replace('¢', ''))
             if is_completed:
@@ -289,6 +299,7 @@ def main():
     new_indicators = []
     completed_ids = []
     selected_games = 0
+    existing_by_id = {ind.get("id"): ind for ind in indices}
 
     for game in games:
         game_id = game.get("id")
@@ -307,7 +318,9 @@ def main():
         if not away_odds or not home_odds:
             print(f"  Game {game_id} has incomplete live odds; adding without odds fields (upcoming).")
 
-        new_indicators.append(build_indicator(game))
+        existing_ind = existing_by_id.get(game_id)
+        existing_probs = existing_ind.get("probabilities") if existing_ind else None
+        new_indicators.append(build_indicator(game, existing_probs))
 
     if args.week is not None and selected_games == 0:
         print(f"No games found for week {args.week}.")

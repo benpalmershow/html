@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-31T01:40:19Z",
+  "lastUpdated": "2026-12-31T16:44:05Z",
   "indices": [
     {
       "id": "consumer-sentiment",
@@ -3294,7 +3294,7 @@
         "september": "200,500",
         "october": "195,800",
         "november": "194,000",
-        "december": "185,667"
+        "december": "186,250"
       },
       "2025": {
         "march": "223,000",
@@ -3314,7 +3314,7 @@
       "color": "#34495e",
       "agency": "FRED",
       "name": "Jobless Claims",
-      "lastUpdated": "2026-12-24T16:19:53Z",
+      "lastUpdated": "2026-12-31T16:44:05Z",
       "releaseDay": 0,
       "url": "https://fred.stlouisfed.org/series/ICSA",
       "change": "",

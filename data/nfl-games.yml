@@ -12437,6 +12437,13 @@ games:
   away_color: '#4040A0'
   home_record: 9-5
   home_color: '#E04000'
+  BAL_win_odds: 16.5¢
+  CIN_win_odds: 83.5¢
+  lastUpdated: '2026-12-31T00:08:51.985027Z'
+  odds_history:
+  - timestamp: '2026-12-31T00:08:51.985027Z'
+    BAL_win_odds: 16.5¢
+    CIN_win_odds: 83.5¢
 - id: buf-mia-2027-01-03
   week: 17
   away: BUF
@@ -12453,6 +12460,13 @@ games:
   away_color: '#0040C0'
   home_record: 1-13
   home_color: '#008080'
+  BUF_win_odds: 91.5¢
+  MIA_win_odds: 8.5¢
+  lastUpdated: '2026-12-31T00:08:51.985027Z'
+  odds_history:
+  - timestamp: '2026-12-31T00:08:51.985027Z'
+    BUF_win_odds: 91.5¢
+    MIA_win_odds: 8.5¢
 - id: den-ne-2027-01-03
   week: 17
   away: DEN
@@ -12469,6 +12483,13 @@ games:
   away_color: '#E04000'
   home_record: 7-6
   home_color: '#1A4B98'
+  DEN_win_odds: 57.5¢
+  NE_win_odds: 42.5¢
+  lastUpdated: '2026-12-31T00:06:45.814072Z'
+  odds_history:
+  - timestamp: '2026-12-31T00:06:45.814072Z'
+    DEN_win_odds: 57.5¢
+    NE_win_odds: 42.5¢
 - id: det-chi-2027-01-03
   week: 17
   away: DET
@@ -12485,6 +12506,13 @@ games:
   away_color: '#0080C0'
   home_record: 11-3
   home_color: '#2144A3'
+  DET_win_odds: 31.5¢
+  CHI_win_odds: 68.5¢
+  lastUpdated: '2026-12-31T00:11:02.513662Z'
+  odds_history:
+  - timestamp: '2026-12-31T00:11:02.513662Z'
+    DET_win_odds: 31.5¢
+    CHI_win_odds: 68.5¢
 - id: hou-gb-2027-01-05
   week: 17
   away: HOU
@@ -12501,6 +12529,13 @@ games:
   away_color: '#2144A2'
   home_record: 8-6
   home_color: '#206040'
+  HOU_win_odds: 37.0¢
+  GB_win_odds: 63.0¢
+  lastUpdated: '2026-12-31T00:06:45.814072Z'
+  odds_history:
+  - timestamp: '2026-12-31T00:06:45.814072Z'
+    HOU_win_odds: 37.0¢
+    GB_win_odds: 63.0¢
 - id: ind-cle-2027-01-03
   week: 17
   away: IND
@@ -12517,6 +12552,13 @@ games:
   away_color: '#0044AA'
   home_record: 8-6
   home_color: '#E02000'
+  IND_win_odds: 29.5¢
+  CLE_win_odds: 70.5¢
+  lastUpdated: '2026-12-31T00:08:51.985027Z'
+  odds_history:
+  - timestamp: '2026-12-31T00:08:51.985027Z'
+    IND_win_odds: 29.5¢
+    CLE_win_odds: 70.5¢
 - id: kc-lac-2027-01-03
   week: 17
   away: KC
@@ -12533,6 +12575,13 @@ games:
   away_color: '#C00000'
   home_record: 2-12
   home_color: '#0060C0'
+  KC_win_odds: 77.5¢
+  LAC_win_odds: 22.5¢
+  lastUpdated: '2026-12-31T00:06:45.814072Z'
+  odds_history:
+  - timestamp: '2026-12-31T00:06:45.814072Z'
+    KC_win_odds: 77.5¢
+    LAC_win_odds: 22.5¢
 - id: la-tb-2027-01-03
   week: 17
   away: LAR
@@ -12549,6 +12598,13 @@ games:
   away_color: '#0060A0'
   home_record: 5-9
   home_color: '#C02020'
+  LAR_win_odds: 65.5¢
+  TB_win_odds: 34.5¢
+  lastUpdated: '2026-12-31T00:08:51.985027Z'
+  odds_history:
+  - timestamp: '2026-12-31T00:08:51.985027Z'
+    LAR_win_odds: 65.5¢
+    TB_win_odds: 34.5¢
 - id: lv-ari-2027-01-03
   week: 17
   away: LV
@@ -12565,6 +12621,13 @@ games:
   away_color: '#989393'
   home_record: 4-10
   home_color: '#A02040'
+  LV_win_odds: 70.5¢
+  ARI_win_odds: 29.5¢
+  lastUpdated: '2026-12-31T00:06:45.814072Z'
+  odds_history:
+  - timestamp: '2026-12-31T00:06:45.814072Z'
+    LV_win_odds: 70.5¢
+    ARI_win_odds: 29.5¢
 - id: min-nyj-2027-01-03
   week: 17
   away: MIN
@@ -12581,6 +12644,13 @@ games:
   away_color: '#623599'
   home_record: 5-9
   home_color: '#008257'
+  MIN_win_odds: 66.5¢
+  NYJ_win_odds: 33.5¢
+  lastUpdated: '2026-12-31T00:08:51.985027Z'
+  odds_history:
+  - timestamp: '2026-12-31T00:08:51.985027Z'
+    MIN_win_odds: 66.5¢
+    NYJ_win_odds: 33.5¢
 - id: no-atl-2027-01-03
   week: 17
   away: 'NO'
@@ -12597,6 +12667,13 @@ games:
   away_color: '#C0A080'
   home_record: 4-10
   home_color: '#A00020'
+  NO_win_odds: 55.5¢
+  ATL_win_odds: 44.5¢
+  lastUpdated: '2026-12-31T00:06:45.814072Z'
+  odds_history:
+  - timestamp: '2026-12-31T00:06:45.814072Z'
+    NO_win_odds: 55.5¢
+    ATL_win_odds: 44.5¢
 - id: nyg-dal-2027-01-03
   week: 17
   away: NYG
@@ -12613,6 +12690,13 @@ games:
   away_color: '#2244AC'
   home_record: 5-9
   home_color: '#004A93'
+  NYG_win_odds: 40.5¢
+  DAL_win_odds: 59.5¢
+  lastUpdated: '2026-12-31T00:06:45.814072Z'
+  odds_history:
+  - timestamp: '2026-12-31T00:06:45.814072Z'
+    NYG_win_odds: 40.5¢
+    DAL_win_odds: 59.5¢
 - id: phi-sf-2027-01-04
   week: 17
   away: PHI
@@ -12629,6 +12713,13 @@ games:
   away_color: '#008282'
   home_record: 13-1
   home_color: '#C00000'
+  PHI_win_odds: 7.5¢
+  SF_win_odds: 92.5¢
+  lastUpdated: '2026-12-31T00:06:45.814072Z'
+  odds_history:
+  - timestamp: '2026-12-31T00:06:45.814072Z'
+    PHI_win_odds: 7.5¢
+    SF_win_odds: 92.5¢
 - id: pit-ten-2027-01-03
   week: 17
   away: PIT
@@ -12645,6 +12736,13 @@ games:
   away_color: '#E0A000'
   home_record: 3-11
   home_color: '#244890'
+  PIT_win_odds: 56.5¢
+  TEN_win_odds: 43.5¢
+  lastUpdated: '2026-12-31T00:06:45.814072Z'
+  odds_history:
+  - timestamp: '2026-12-31T00:06:45.814072Z'
+    PIT_win_odds: 56.5¢
+    TEN_win_odds: 43.5¢
 - id: sea-car-2027-01-03
   week: 17
   away: SEA
@@ -12661,6 +12759,13 @@ games:
   away_color: '#69be28'
   home_record: 8-6
   home_color: '#0080C0'
+  SEA_win_odds: 64.5¢
+  CAR_win_odds: 35.5¢
+  lastUpdated: '2026-12-31T00:08:51.985027Z'
+  odds_history:
+  - timestamp: '2026-12-31T00:08:51.985027Z'
+    SEA_win_odds: 64.5¢
+    CAR_win_odds: 35.5¢
 - id: was-jax-2027-01-03
   week: 17
   away: WAS
@@ -12677,3 +12782,10 @@ games:
   away_color: '#9C0000'
   home_record: 10-4
   home_color: '#00A0C0'
+  WAS_win_odds: 26.5¢
+  JAX_win_odds: 73.5¢
+  lastUpdated: '2026-12-31T00:08:51.985027Z'
+  odds_history:
+  - timestamp: '2026-12-31T00:08:51.985027Z'
+    WAS_win_odds: 26.5¢
+    JAX_win_odds: 73.5¢

@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-30T21:09:25Z",
+  "lastUpdated": "2026-12-31T01:40:19Z",
   "indices": [
     {
       "id": "consumer-sentiment",
@@ -57,7 +57,7 @@
         "september": "5.29",
         "october": "4.94",
         "november": "4.9",
-        "december": "5.0"
+        "december": "5.1"
       },
       "2025": {
         "march": "4.28",
@@ -75,7 +75,7 @@
       "color": "#2ecc71",
       "agency": "FRED",
       "name": "10-yr Treasury Yield",
-      "lastUpdated": "2026-12-18T23:12:09Z",
+      "lastUpdated": "2026-12-31T01:40:19Z",
       "releaseDay": 0,
       "url": "https://fred.stlouisfed.org/series/DGS10",
       "change": "",

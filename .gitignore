@@ -1,3 +1,5 @@
+# Local MCP config (may contain credentials/inputs)
+.vscode/mcp.json
 .env
 .DS_Store
 logs/

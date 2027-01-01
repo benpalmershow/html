@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2027-01-01T13:10:34.238837Z",
+  "lastUpdated": "2027-01-01T16:29:37.836641Z",
   "tickers": [
     "ABNB",
     "NVDA",
@@ -2402,7 +2402,7 @@
     },
     {
       "ticker": "TSLA",
-      "fetchedAt": "2027-01-01T13:10:36.374298Z",
+      "fetchedAt": "2027-01-01T16:29:39.611120Z",
       "source": "Yahoo Finance",
       "company": "Tesla, Inc.",
       "sector": "Consumer Cyclical",
@@ -2410,7 +2410,7 @@
       "enterpriseValue": 1513134096384.0,
       "trailingPE": 428.56,
       "forwardPE": 180.53,
-      "pegRatio": 38.2,
+      "pegRatio": 38.44,
       "priceToSalesTrailing12Months": 14.88,
       "priceToBook": 17.27,
       "grossMargins": 0.19,
@@ -3703,7 +3703,7 @@
     },
     {
       "ticker": "NYT",
-      "fetchedAt": "2027-01-01T13:10:37.190840Z",
+      "fetchedAt": "2027-01-01T16:29:40.312866Z",
       "source": "Yahoo Finance",
       "company": "The New York Times Company",
       "sector": "Communication Services",
@@ -4780,7 +4780,7 @@
         }
       ],
       "nextEarningsDate": "2027-02-03",
-      "estimatedEPS": 0.96,
+      "estimatedEPS": 0.97,
       "recentEarnings": [
         {
           "reportedDate": "2026-11-04",
@@ -12997,7 +12997,7 @@
     },
     {
       "ticker": "RIVN",
-      "fetchedAt": "2027-01-01T13:10:44.641865Z",
+      "fetchedAt": "2027-01-01T16:29:47.204760Z",
       "source": "Yahoo Finance",
       "company": "Rivian Automotive, Inc.",
       "sector": "Consumer Cyclical",
@@ -13038,7 +13038,7 @@
       "targetLowPrice": 10.0,
       "targetMeanPrice": 17.79,
       "targetMedianPrice": 17.5,
-      "recommendationMean": null,
+      "recommendationMean": 2.23,
       "numberOfAnalystOpinions": 26.0,
       "beta": 1.61,
       "fiftyTwoWeekHigh": 20.95,
@@ -13063,7 +13063,7 @@
       "fullTimeEmployees": 15232.0,
       "industry": "Auto Manufacturers",
       "currency": "USD",
-      "recommendationKey": "none",
+      "recommendationKey": "buy",
       "latestPrice": 12.71,
       "priceHistory": [
         {

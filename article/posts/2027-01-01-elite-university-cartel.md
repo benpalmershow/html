@@ -3,6 +3,8 @@ date: 2027-01-01T12:00:00Z
 category: policy
 summary: "House Judiciary Republicans released an interim report finding Ivy League universities exchanged admissions and financial aid data through third-party groups, potentially reducing competition."
 tags: ["antitrust", "higher-education", "college-admissions", "financial-aid", "ivy-league"]
+note_numbers: "no numbers - no exact financials indicator match"
+note_companies: "no companies - fewer than 2 verified public tickers"
 ---
 
 House Judiciary Committee Republicans released an interim staff report on December 31 alleging that elite universities have engaged in anticompetitive conduct through coordinated financial aid practices and Early Decision admissions. The committee reviewed more than 86,000 documents, about 390,000 pages, provided by Ivy League schools.

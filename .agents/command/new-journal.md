@@ -108,7 +108,7 @@ Content here.
 [Source](<source url>)
 ```
 
-Omit sections that don't apply (no video → no iframe; no genuine chart → no Numbers section, noted in the report; fewer than 2 tickers → no Companies section).
+Omit sections that don't apply (no video → no iframe; no genuine chart → no Numbers section; fewer than 2 tickers → no Companies section). Every omission must carry a frontmatter note: `note_video`, `note_numbers`, or `note_companies`, and a reader-link omission must carry `note_links`. Each note must state the reason; a missing note, or a note without the required phrase, is an error.
 
 Then add each new `journal.json` entry by editing the file directly: find today's `MM/DD/YY` block (or create `{date, entries: []}` as the first block), and add `{title, file, collapsed: true, category, subcategory, time, tags}` where `time` is the current local time (`h:mm AM/PM`), `file` is the `.md` path, and `tags` match the frontmatter. Preserve every existing entry and block; never reorder historical entries. Place new entries so they appear first in the same order as their URLs in the brief.
 
@@ -116,18 +116,41 @@ Then add each new `journal.json` entry by editing the file directly: find today'
 
 For each entry, replace `Content here.` with its own short lede and at most two brief supporting paragraphs, per the Length and Body order rules. No title heading, no `Content here.` remnant.
 
+### Completeness loop
+
+Treat this as one stop with a loop, not a one-shot check. Do not generate until the loop exits PASS.
+
+1. Run `npm run check:journal-entry -- <new .md paths>`.
+2. If every file passes, continue to step 7. If any fail, handle every failure by searching for and including the real content in the `.md` (or, only when no genuine match exists, adding the matching `note_*` reason):
+   - **No video:** search for a relevant full video (not a Short) from the primary/official channel or the best available full upload; verify the embed ID/title/date with the YouTube page/oEmbed; add the exact iframe after the prose. If no genuine full video exists, add `note_video: "<reason>"`.
+   - **No Numbers section or bad chart:** grep both financials JSONs for genuine indicators; add 1–3 bullets, each with one `financials.html?indicator=...` deep link and one `{{chart:<Exact Name>}}` embed in the same order. If no genuine match exists, add `note_numbers: "<reason>"`.
+   - **No Companies section or <2 tickers:** run the Companies scout or web/exchange search; verify each ticker is the listed symbol; add 2–3 bare Perplexity ticker links. If fewer than 2 verified public companies exist, add `note_companies: "<reason>"`.
+   - **No reader link:** add 1–3 primary/related Markdown links to the source, report, statute, docket, or data page. If there is genuinely nothing to add, add `note_links: "<reason>"`.
+   - **Structural failures** (summary length, tags, category, filename/date, duplicate title, unexpected headings, body order, content after source, raw HTML/anchors/target/rel, em dash, prose >200, journal.json tags/category mismatch): fix the `.md`/journal.json directly.
+3. Re-run `npm run generate:content` if any `.md` changed, then re-run the checker.
+4. Repeat steps 2–3 until every file passes or each remaining gap has a factual `note_*` omission. Cap remediation at three passes; if still failing, stop and report the blocker/known defect. Do not claim the entry is clean.
+
+A pass with documented omission notes is a pass; a failing checker is a blocker. The loop is the single stop: it must not reach step 7's generate/validate/report until the checker exits 0.
+
 ### 7. Generate and validate
 
 If any entry meets the fact-check scout's conditions (computed changes or direct quotes), launch a fact-check covering those drafts so it runs concurrently with the steps below; collect its return before the step 8 report. Fix every discrepancy it returns: edit the prose, re-run `generate:content` if any `.md` changed, and verify the fixed claim against that entry's source. A discrepancy you cannot resolve is reported as a known defect - do not present that entry as clean.
 
-1. Run `npm run generate:content`.
-2. Run `npm run validate` and `npm run validate:journal`. Fix failures caused by the new entry (bad chart name, missing/overlong summary, em dash, link format, word cap over 200) and re-run. Failures you noted as pre-existing in step 1 are reported separately - never claimed as passed, and never "fixed" by editing historical entries. If you edited frontmatter, re-run generate first.
-3. Confirm ordering: all new entries are first in today's date block in the same order as their URLs in the brief, and date blocks remain descending (today's block is first overall when created today). Fix only their placement if needed.
-4. Run `git status --porcelain` and `git diff --stat`: expected changes are the new `.md` files, `journal.json`, and generated outputs, plus any generate-induced tag/preview sync hunks in `journal.json` (list them). Anything else → stop with a partial report so the parent can resume this session.
+1. Enter the completeness loop above and do not continue until it exits 0. A passing check with `note_*` omissions is acceptable; a failing check is a blocker.
+2. Run `npm run generate:content`.
+3. Run `npm run validate` and `npm run validate:journal`. Fix failures caused by the new entry (bad chart name, missing/overlong summary, em dash, link format, word cap over 200) and re-run. Failures you noted as pre-existing in step 1 are reported separately - never claimed as passed, and never "fixed" by editing historical entries. If you edited frontmatter, re-run generate first.
+4. Confirm ordering: all new entries are first in today's date block in the same order as their URLs in the brief, and date blocks remain descending (today's block is first overall when created today). Fix only their placement if needed.
+5. Run `git status --porcelain` and `git diff --stat`: expected changes are the new `.md` files, `journal.json`, and generated outputs, plus any generate-induced tag/preview sync hunks in `journal.json` (list them). Anything else → stop with a partial report so the parent can resume this session.
 
 ### 8. Report and stop
 
-Return a short structured report for each URL processed: `.md` path; journal entry (date block, time, title/emoji, category/subcategory, tags); prose word count vs the 200 cap; video (title + URL, or why none); charts embedded (exact names) or why none. Also report validation results vs the step 1 baseline (pre-existing failures called out separately, never claimed as passed); ordering/diff-scope check; which subagents ran (research scouts and/or fact-check scout, or none and why not); skipped/unreachable entries; and every judgment call you made instead of asking (video/chart/category picks, emoji reuse). Do not commit, push, or deploy.
+Return a short structured report for each URL processed, including a per-entry table:
+
+| Entry | Words | Video | Charts | Companies | Links | Checker |
+|---|---|---|---|---|---|---|
+| path | n | title + URL, or "none - reason" | exact names, or "none - reason" | tickers, or "none - reason" | labels/URLs, or "none - reason" | PASS/FAIL |
+
+Also report: `.md` path; journal entry (date block, time, title/emoji, category/subcategory, tags); prose word count vs the 200 cap; every omission and its `note_*` reason; validation results vs the step 1 baseline (pre-existing failures called out separately, never claimed as passed); ordering/diff-scope check; which subagents ran (research scouts and/or fact-check scout, or none and why not); skipped/unreachable entries; and every judgment call you made instead of asking (video/chart/category picks, emoji reuse). A failing checker is reported as a blocker, not a pass. Do not commit, push, or deploy.
 
 On "publish approved" (or corrections): apply corrections if any, fix each `.md` to ≤200 prose words if needed, then re-run step 7. Commit only these drafts' paths from `git status` - the new `.md` files, `journal.json`, and generated outputs - staged by explicit path; never gitignored `a/` pages or pre-existing dirty files, and if `journal.json` contains unrelated pre-existing hunks beyond generate's sync, stop and report instead of committing. Still no push/deploy unless asked.
 

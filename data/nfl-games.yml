@@ -12439,7 +12439,7 @@ games:
   home_color: '#E04000'
   BAL_win_odds: 0.1¢
   CIN_win_odds: 100.0¢
-  lastUpdated: '2027-01-01T04:50:43.53548Z'
+  lastUpdated: '2027-01-01T04:56:40.696587Z'
   odds_history:
   - timestamp: '2026-12-31T00:08:51.985027Z'
     BAL_win_odds: 16.5¢
@@ -12454,6 +12454,9 @@ games:
     BAL_win_odds: 0.1¢
     CIN_win_odds: 100.0¢
   - timestamp: '2027-01-01T04:50:43.53548Z'
+    BAL_win_odds: 0.1¢
+    CIN_win_odds: 100.0¢
+  - timestamp: '2027-01-01T04:56:40.696587Z'
     BAL_win_odds: 0.1¢
     CIN_win_odds: 100.0¢
 - id: buf-mia-2027-01-03

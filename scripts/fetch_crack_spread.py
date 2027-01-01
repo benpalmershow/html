@@ -5,7 +5,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-from fetch_utils import atomic_write_json, find_indicator, http_get, load_json, set_monthly_value
+from fetch_utils import ALT_USER_AGENT, atomic_write_json, find_indicator, http_get, load_json, set_monthly_value
 
 ROOT = Path(__file__).resolve().parent.parent
 FIN = ROOT / "json" / "financials-data.json"
@@ -33,7 +33,7 @@ def main() -> int:
         except ValueError:
             pass
 
-    resp = http_get(PRICES_URL, timeout=30)
+    resp = http_get(PRICES_URL, headers={"User-Agent": ALT_USER_AGENT}, timeout=30)
     resp.raise_for_status()
     match = re.search(r"3:2:1 Crack Spread.*?Gulf Coast \(LLS\).*?d1\">([\d.]+)", resp.text, re.S)
     if not match:

@@ -1,5 +1,5 @@
 {
-  "generated": "2027-01-01T03:00:06Z",
+  "generated": "2027-01-01T04:21:07Z",
   "note": "Fetch-health registry. Each scheduled fetch workflow records its last run via scripts/update_fetch_status.py so fetches remain observable (timely) and only commit when data changed (relevant). Update this file when adding/removing workflows.",
   "workflows": {
     "fetch-13f": {
@@ -9,8 +9,8 @@
       "notes": "13F holdings from SEC EDGAR"
     },
     "fetch-adp": {
-      "lastRun": "2027-01-01T02:57:09Z",
-      "status": "failed",
+      "lastRun": "2027-01-01T04:17:16Z",
+      "status": "ok",
       "changes": 0,
       "notes": "fetch-adp"
     },
@@ -117,8 +117,8 @@
       "notes": "fetch-cbp-encounters"
     },
     "fetch-crack-spread": {
-      "lastRun": "2027-01-01T02:58:41Z",
-      "status": "failed",
+      "lastRun": "2027-01-01T04:17:17Z",
+      "status": "ok",
       "changes": 0,
       "notes": "fetch-crack-spread"
     },
@@ -135,8 +135,8 @@
       "notes": "fetch-sce"
     },
     "fetch-petroleum-exports": {
-      "lastRun": "2027-01-01T02:58:55Z",
-      "status": "failed",
+      "lastRun": "2027-01-01T04:17:17Z",
+      "status": "ok",
       "changes": 0,
       "notes": "fetch-petroleum-exports"
     },
@@ -159,8 +159,8 @@
       "notes": "fetch-transunion-ciir"
     },
     "fetch-gas-prices": {
-      "lastRun": "2027-01-01T02:59:07Z",
-      "status": "failed",
+      "lastRun": "2027-01-01T04:17:16Z",
+      "status": "ok",
       "changes": 0,
       "notes": "fetch-gas-prices"
     },
@@ -224,11 +224,29 @@
       "changes": 0,
       "notes": "fetch-ism-services-pmi"
     },
-    "fetch-cpi": {
-      "lastRun": "2026-12-21T23:55:19Z",
-      "status": "skipped",
+    "fetch-median-home-price": {
+      "lastRun": "2027-01-01T04:02:48Z",
+      "status": "ok",
       "changes": 0,
-      "notes": "status recording begins; awaiting first scheduled run"
+      "notes": "fetch-median-home-price"
+    },
+    "fetch-realtime-unemployment": {
+      "lastRun": "2027-01-01T04:05:19Z",
+      "status": "ok",
+      "changes": 0,
+      "notes": "fetch-realtime-unemployment"
+    },
+    "fetch-urea-price": {
+      "lastRun": "2027-01-01T04:05:20Z",
+      "status": "ok",
+      "changes": 0,
+      "notes": "fetch-urea-price"
+    },
+    "fetch-copper-futures": {
+      "lastRun": "2027-01-01T04:21:07Z",
+      "status": "ok",
+      "changes": 0,
+      "notes": "fetch-copper-futures"
     }
   }
 }

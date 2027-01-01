@@ -29,7 +29,7 @@ for i in 1 2 3 4 5 6 7 8; do
       fi
     done
     if ! git rebase --continue; then
-      echo "Rebase conflict could not be auto-resolved; aborting. Two financials-data writers may have overlapped - check the 'financials-data' concurrency group." >&2
+      echo "Rebase conflict could not be auto-resolved; aborting. Two data writers may have overlapped - check the per-workflow concurrency groups." >&2
       git rebase --abort || true
       exit 1
     fi

@@ -1,8 +1,8 @@
 name: NFL Odds Refresh
 
 # NFL-only updater. Runs the NFL odds pipeline and commits NFL data files.
-# Shares concurrency.group=financials-data with fetch-all.yml (no cancel-in-progress)
-# so the two workflows never write/commit shared files at once.
+# Per-workflow concurrency groups (no cancel-in-progress); cross-workflow
+# commit races are handled by git_push_retry.sh (see fetch-all.yml header).
 # The watch job (formerly nfl-completion-watch.yml) detects games Polymarket
 # has settled at 100/0 and dispatches targeted refreshes (nfl-game-complete);
 # each tick chains the next (nfl-watch-tick) while a game is in its completion
@@ -52,7 +52,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     concurrency:
-      group: financials-data
+      group: nfl-odds
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5

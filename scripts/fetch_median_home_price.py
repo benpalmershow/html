@@ -4,7 +4,7 @@
 Source: NAR existing-home-sales news release (latest), which reports
 "Median Sales Price in <Month>: $X". No API key required.
 """
-from fetch_utils import MONTH_MAP_ABBR, atomic_write_json, find_indicator, http_get, load_json, set_monthly_value
+from fetch_utils import MONTH_MAP, MONTH_MAP_ABBR, atomic_write_json, find_indicator, http_get, load_json, set_monthly_value
 import argparse
 import json
 import logging
@@ -38,18 +38,28 @@ def fetch_latest_price():
     return month, "$" + mm.group(2)
 
 
+def reference_year(month, now):
+    """Calendar year for a reference month named in a release dated `now`.
+
+    Releases report the prior month's data, so a January release naming
+    November/December belongs to the previous year.
+    """
+    month_num = {name: int(num) for num, name in MONTH_MAP.items()}[month]
+    return now.year - 1 if month_num > now.month else now.year
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
 
     now = datetime.now(timezone.utc)
-    year_key = str(now.year)
 
     month, value = fetch_latest_price()
     if not month:
         logger.error("Could not parse median home price")
         sys.exit(1)
+    year_key = str(reference_year(month, now))
     logger.info("Parsed %s %s = %s", year_key, month, value)
 
     data = load_json(FINANCIALS_PATH)

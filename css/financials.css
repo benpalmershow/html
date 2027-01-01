@@ -306,6 +306,8 @@
 
 .indicator-agency a { color: var(--text-muted); text-decoration: underline; }
 
+.indicator-manual { display: inline-block; margin-left: 6px; padding: 0 5px; border: 1px solid var(--text-muted); border-radius: 999px; font-size: 0.62rem; font-weight: 600; letter-spacing: 0.02em; vertical-align: middle; }
+
 .indicator-date { color: var(--category-accent); font-weight: 600; display: inline-flex; align-items: baseline; gap: 0.35em; flex-wrap: wrap; }
 
 .indicator.expanded .data-rows-container { max-height: 1200px; height: auto; margin-top: 0; }

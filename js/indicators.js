@@ -862,6 +862,17 @@ function buildChangeMetricButton(label, changeInfo, title) {
 
 const NEW_BADGE_WINDOW_MS = 5 * 24 * 60 * 60 * 1000;
 
+/* Indicators with no automated fetcher (paywalled/blocked sources): label
+   them on the card so an old Updated date reads as expected, not broken. */
+const MANUAL_UPDATE_LABELS = {
+    'leading-economic-indicator': 'Manual',
+    'lagging-economic-index': 'Manual',
+    'employment-trends-index': 'Manual',
+    'waymo-trips-per-week': 'Manual',
+    'strait-of-hormuz-daily-transits': 'Manual',
+    'us-autonomous-rides': 'One-time forecast',
+};
+
 /* Single source of truth for the "New" badge so other views (Latest Updates)
    can pin badge cards to the top of their lists. */
 function isIndicatorNew(indicator) {
@@ -1124,9 +1135,11 @@ function buildIndicatorCardHTML({ indicator, DATA_ATTRS, url, explanation, chang
 
     const explanationHtml = `<div class="indicator-explanation">${whyHtml}${sourceSection}</div>`;
 
-    const updatedHtml = indicator.lastUpdated
+    const manualLabel = MANUAL_UPDATE_LABELS[indicator.id];
+    const manualBadgeHtml = manualLabel ? ` <span class="indicator-manual">${manualLabel}</span>` : '';
+    const updatedHtml = (indicator.lastUpdated
         ? `Updated <span class="indicator-date">${formatUpdatedDate(indicator.lastUpdated)}</span>`
-        : '';
+        : '') + manualBadgeHtml;
 
     /* Rows whose label + value run long (money supply, market caps, transits)
        keep the compact headline size so they never ellipsize. */

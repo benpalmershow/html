@@ -4,7 +4,9 @@ Fetch economic indicators from FRED API and update financials-data.json.
 Requires FRED_API_KEY environment variable.
 Get your free key at: https://fred.stlouisfed.org/docs/api/api_key.html
 
-Updates only indicators where agency == "FRED" in the JSON data.
+Updates indicators where agency == "FRED" in the JSON data, plus mapped
+series stored under their source agency (e.g. GDP under "BEA") via a
+name-only fallback; series owned by fetch_bls.py stay excluded.
 For monthly-frequency series, uses the latest monthly observation.
 For daily/weekly series, uses the latest observation and updates the
 corresponding month/year in the data file.
@@ -19,13 +21,13 @@ import argparse
 import csv
 import io
 import json
-from fetch_utils import MONTH_MAP, atomic_write_json, find_indicator, http_get, load_env, load_json
+from fetch_utils import ALT_USER_AGENT, MONTH_MAP, atomic_write_json, find_indicator, http_get, load_env, load_json
 
 def fetch_fred_csv_observations(series_id, limit=100):
     """Fallback: fetch observations from FRED's CSV endpoint."""
     url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}"
     try:
-        resp = http_get(url, timeout=30)
+        resp = http_get(url, headers={"User-Agent": ALT_USER_AGENT}, timeout=30)
         resp.raise_for_status()
     except Exception as e:
         print(f"  CSV fallback error for {series_id}: {e}")
@@ -107,6 +109,9 @@ INDICATOR_MAP = {
 # at the source's request and lags the actual release date.
 UMICH_SENTIMENT_URL = "https://www.sca.isr.umich.edu/files/tbcics.csv"
 
+# Series in INDICATOR_MAP that fetch_bls.py owns (agency == "BLS" in JSON);
+# the FRED entries are fallbacks only and must not overwrite the BLS fetcher.
+BLS_COVERED_SERIES = {"Unemployment Rate", "Jobs", "Average Hourly Earnings"}
 # Indicators whose values are in thousands on FRED and need *1000
 PAYROLLS_INDICATORS = {"Jobs"}
 # Weekly series where the JSON stores monthly averages
@@ -523,6 +528,11 @@ def update_financials(indicator_names=None):
             continue
 
         idx = find_indicator(data, agency="FRED", name=indicator_name)
+        if idx is None and indicator_name not in BLS_COVERED_SERIES:
+            # Mapped series stored under their source agency in JSON (e.g.
+            # GDP under "BEA", Chicago Fed Survey under "Chicago Fed" before
+            # its agency was aligned) still update via FRED series data.
+            idx = find_indicator(data, name=indicator_name)
         if idx is None:
             print(f"  Indicator '{indicator_name}' not found or not FRED-sourced in JSON")
         else:

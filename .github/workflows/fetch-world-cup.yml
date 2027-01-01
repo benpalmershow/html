@@ -12,7 +12,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: financials-data
+  group: fetch-world-cup
   cancel-in-progress: false
 
 jobs:

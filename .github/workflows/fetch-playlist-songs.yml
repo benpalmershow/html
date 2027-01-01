@@ -27,7 +27,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: financials-data
+  group: fetch-playlist-songs
   cancel-in-progress: false
 
 jobs:

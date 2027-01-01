@@ -5,7 +5,7 @@ from __future__ import annotations
 import os
 from typing import Any
 
-from fetch_utils import MONTH_NAMES, http_get
+from fetch_utils import ALT_USER_AGENT, MONTH_NAMES, http_get
 
 EIA_API_BASE = "https://api.eia.gov/v2"
 
@@ -44,7 +44,8 @@ def fetch_eia_series(route: str, series_id: str, api_key: str | None = None, *,
     if api_key:
         params["api_key"] = api_key
 
-    resp = http_get(f"{EIA_API_BASE}/{route}/data", params=params, timeout=timeout)
+    resp = http_get(f"{EIA_API_BASE}/{route}/data", params=params,
+                    headers={"User-Agent": ALT_USER_AGENT}, timeout=timeout)
     resp.raise_for_status()
     return resp.json().get("response", {}).get("data", [])
 

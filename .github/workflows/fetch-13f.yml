@@ -14,7 +14,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: financials-data
+  group: fetch-13f
   cancel-in-progress: false
 
 jobs:

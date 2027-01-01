@@ -17,6 +17,9 @@ except ImportError:  # pragma: no cover
     requests = None  # type: ignore
 
 DEFAULT_USER_AGENT = "howdy-stranger/1.0"
+# Some hosts (EIA, fredgraph) hang or 403 on DEFAULT_USER_AGENT but accept the
+# stock python-requests UA; fetchers hitting those hosts pass this override.
+ALT_USER_AGENT = f"python-requests/{requests.__version__}" if requests is not None else "python-requests"
 
 MONTH_NAMES = (
     "january", "february", "march", "april", "may", "june",

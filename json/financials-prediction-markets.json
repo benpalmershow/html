@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2027-01-01T02:58:26Z",
+  "lastUpdated": "2027-01-01T04:21:07Z",
   "indices": [
     {
       "id": "fomc-rate-decision-january-2027",
@@ -150,11 +150,11 @@
       "id": "trump-impeachment",
       "category": "Prediction Markets",
       "color": "#e74c3c",
-      "agency": "Kalshi",
+      "agency": "Polymarket",
       "name": "Will Trump be impeached?",
-      "lastUpdated": "2026-12-28T21:43:48Z",
+      "lastUpdated": "2027-01-01T04:18:42.283014Z",
       "releaseDay": 0,
-      "url": "https://kalshi.com/markets/kximpeach/president-impeached/kximpeach",
+      "url": "https://polymarket.com/event/who-will-be-impeached-by-june-30-2027",
       "probabilities": {
         "2026-12-28": {
           "Before Jan 1, 2027": "0.3¢",
@@ -179,12 +179,17 @@
         "2026-04-19": {
           "Before Jan 1, 2027": "13¢",
           "Before Jan 1, 2028": "65¢"
+        },
+        "2027-01-01": {
+          "By Jun 30, 2027": "46¢"
         }
       },
       "change": "",
-      "explanation": "Kalshi prediction market on whether President Trump will be impeached before the specified dates. Market shows 64% probability of impeachment before Jan 1, 2028, 16% before Mar 1, 2027, and 0.3% before Jan 1, 2027. Volume: $8.7M. Resolution verified from Library of Congress records.",
+      "explanation": "Polymarket prediction market on whether the House will impeach Donald Trump by June 30, 2027. Impeachment requires a House majority vote; conviction and removal are separate Senate processes. (Switched from Kalshi Jan 2027/2028 tranches to the Polymarket Jun 2027 tranche on Jan 1, 2027; earlier snapshots retain Kalshi labels.)",
       "releaseTimeISO": "2026-10-15T15:00:00Z",
-      "releaseTimeZone": "America/New_York"
+      "releaseTimeZone": "America/New_York",
+      "newMonth": true,
+      "impeached_by_jun_2027_odds": "46¢"
     },
     {
       "id": "cuban-regime-falls",

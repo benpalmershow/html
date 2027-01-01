@@ -157,13 +157,15 @@ def fetch_kalshi(ticker, max_retries=3):
     return {"outcomes": outcomes, "updatedAt": updated_at}
 
 
-def fetch_tradingeconomics(url):
-    """Fetch Existing Home Sales from Trading Economics calendar table.
+def fetch_tradingeconomics(url, event_name="Existing Home Sales"):
+    """Fetch a Trading Economics calendar-table release (e.g. Existing Home Sales).
 
     Parses the latest released calendar row (release date, reference month,
-    actual value) from the page's HTML table.
+    actual value) from the page's HTML table. The reference column is either
+    a month abbreviation ("Nov") or, for weekly series like Redbook, a
+    reference week ("Dec/19").
 
-    Returns (release_date_str, month_name, actual_value_str) or None.
+    Returns (release_date_str, month_name, actual_value_str, month_num) or None.
     """
     resp = http_get(url)
     html = resp.text
@@ -172,9 +174,9 @@ def fetch_tradingeconomics(url):
         r"<tr[^>]*>\s*"
         r"<td[^>]*>(\d{4}-\d{2}-\d{2})</td>\s*"
         r"<td[^>]*>\s*\d{2}:\d{2}\s*(?:AM|PM)</td>\s*"
-        r"<td>\s*<div class='d-none'>\s*Existing Home Sales\s*</div>\s*</td>\s*"
-        r"<td id=\"reference\"[^>]*>\s*([A-Za-z]{3})\s*</span>\s*</td>\s*"
-        r"<td id=\"actual\"[^>]*>\s*([\d.]+M?)\s*</td>",
+        rf"<td>\s*<div class='d-none'>\s*{re.escape(event_name)}\s*</div>\s*</td>\s*"
+        r"<td id=\"reference\"[^>]*>\s*([A-Za-z]{3}(?:/\d{1,2})?)\s*</span>\s*</td>\s*"
+        r"<td id=\"actual\"[^>]*>\s*([\d.\-+]+(?:M|%)?)\s*</td>",
         re.DOTALL,
     )
 
@@ -191,15 +193,16 @@ def fetch_tradingeconomics(url):
 
     # Return the newest row by release date (rows not guaranteed newest-first)
     newest = None
-    for release_date, month_abbr, actual in matches:
+    for release_date, reference, actual in matches:
         actual = actual.strip()
         if not actual:
             continue
-        month = month_map.get(month_abbr)
+        month = month_map.get(reference[:3])
         if not month:
             continue
+        month_num = list(month_map.values()).index(month) + 1
         if newest is None or release_date > newest[0]:
-            newest = (release_date, month, actual)
+            newest = (release_date, month, actual, month_num)
 
     return newest
 
@@ -323,16 +326,21 @@ SOURCE_REGISTRY = {
         },
         "implemented": True,
     },
-    # Trump impeachment: no equivalent Polymarket market found after searching
-    # common slugs. Kept unimplemented; verify odds manually from the Kalshi URL
-    # per documentation/financial_fetch.md if a Polymarket market is later identified.
+    # Trump impeachment: switched from Kalshi kximpeach (Cloudflare-blocked
+    # API, hand-verified odds) to the Polymarket Jun 30, 2027 House-impeach
+    # tranche on 2027-01-01; Kalshi snapshot history is retained under its
+    # original labels.
     "trump-impeachment": {
-        "agency": "Kalshi",
-        "source": "kalshi",
-        "api_id": "kximpeach",
-        "outcome_map": {"Before Jan 1, 2027": "impeached_before_2027_odds", "Before Jan 1, 2028": "impeached_before_2028_odds"},
-        "implemented": False,
-        "note": "Kalshi public API requires Cloudflare challenge; cannot poll from GitHub Actions. No equivalent Polymarket market found after searching common slugs. Verify odds manually from the Kalshi URL per documentation/financial_fetch.md.",
+        "agency": "Polymarket",
+        "source": "polymarket",
+        "api_id": "who-will-be-impeached-by-june-30-2027",
+        "market_configs": [
+            {"question_contains": "Will the House impeach Donald Trump by June 30, 2027", "outcome_map": {"Yes": "By Jun 30, 2027"}},
+        ],
+        "top_level_map": {
+            "By Jun 30, 2027": ["impeached_by_jun_2027_odds"],
+        },
+        "implemented": True,
     },
     # --- Not yet implemented: no verified public API / source URL ---
     "existing-home-sales": {
@@ -341,6 +349,14 @@ SOURCE_REGISTRY = {
         "api_id": "https://tradingeconomics.com/united-states/existing-home-sales",
         "implemented": True,
         "note": "Fetched from Trading Economics calendar table (same-day release; webhook: release-published -> fetch-all).",
+    },
+    "redbook-retail-sales": {
+        "agency": "Redbook Research",
+        "source": "tradingeconomics",
+        "api_id": "https://tradingeconomics.com/united-states/redbook-index",
+        "event_name": "Redbook YoY",
+        "implemented": True,
+        "note": "Fetched from Trading Economics calendar table (weekly Tuesday release; stored by reference-week month, latest release in the month wins).",
     },
     "shipping-container-rate": {
         "agency": "Freightos",
@@ -361,14 +377,14 @@ SOURCE_REGISTRY = {
         "source": "chicago_fed",
         "api_id": None,
         "implemented": False,
-        "note": "Chicago Fed real-time unemployment forecast is rendered client-side on its latest-release page with no public data endpoint/API identified; not automatable without a static data source.",
+        "note": "Now covered by scripts/fetch_realtime_unemployment_forecast.py — Chicago Fed CFLMI public table.csv (Advance real-time unemployment forecast, Latest Release + Previous Month rows).",
     },
     "copper-futures": {
-        "agency": "CME",
-        "source": "cme",
+        "agency": "Yahoo Finance",
+        "source": "yahoo_finance",
         "api_id": None,
         "implemented": False,
-        "note": "CME copper futures data needs CME market data endpoint; no public endpoint identified.",
+        "note": "Now covered by scripts/fetch_copper_futures.py — Yahoo Finance HG=F daily closes via yfinance, last trading day of month (replaces CME settlement sourcing, no public CME endpoint).",
     },
     "tps-applications-approved": {
         "agency": "USCIS",
@@ -452,7 +468,7 @@ SOURCE_REGISTRY = {
         "source": "usda",
         "api_id": None,
         "implemented": False,
-        "note": "USDA Urea source is an AMS PDF (ams_3621.pdf). Endpoint currently unreachable (connection reset); manual entry remains. Revisit when endpoint is accessible.",
+        "note": "Now covered by scripts/fetch_urea_price.py — USDA AMS Oklahoma Production Cost Report (ams_3621.pdf) bi-weekly urea average via pdfplumber.",
     },
 }
 
@@ -549,12 +565,17 @@ def main(dry_run=False):
                 result = fetch_kalshi(api_id)
                 fetch_outcome_map = outcome_map
             elif source == "tradingeconomics":
-                parsed = fetch_tradingeconomics(api_id)
+                parsed = fetch_tradingeconomics(api_id, event_name=cfg.get("event_name", "Existing Home Sales"))
                 if not parsed:
                     print(f"  No data returned for {indicator_id}")
                     continue
-                release_date, month, actual = parsed
+                release_date, month, actual, month_num = parsed
+                # Reference month may fall in the prior calendar year when a
+                # December value releases in January (or a late-Dec reference
+                # week releases in early January).
                 year = int(release_date.split("-")[0])
+                if month_num > int(release_date.split("-")[1]):
+                    year -= 1
                 year_key = str(year)
                 bucket = indicator.setdefault(year_key, {})
                 if bucket.get(month) == actual:

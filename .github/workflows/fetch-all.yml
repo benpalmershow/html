@@ -2,8 +2,10 @@ name: Fetch All Financial Indicators
 
 # Serialized updater for all non-NFL financial sources that write
 # json/financials-data.json. NFL odds are handled by fetch-nfl.yml.
-# Both workflows share concurrency.group=financials-data (no cancel-in-progress)
-# so they never write/commit shared files at once.
+# Per-workflow concurrency groups (no cancel-in-progress): a formerly shared
+# group starved this */5 cron via pending-run replacement when earnings/NFL
+# triggers overlapped. Cross-workflow commit races are handled by
+# git_push_retry.sh (fetch-status deep-merge driver; freshest data file wins).
 on:
   schedule:
     # Run every 5 minutes (GitHub Actions minimum) so every fetcher picks up a
@@ -19,9 +21,9 @@ permissions:
   contents: write
 
 concurrency:
-  # Serialize with the NFL odds workflow so the two fetchers don't commit to
-  # the same shared files at once. Do not cancel in-progress runs.
-  group: financials-data
+  # Own group (see header): serialize only against itself. Do not cancel
+  # in-progress runs.
+  group: fetch-all
 
 jobs:
   fetch-all:
@@ -62,7 +64,7 @@ jobs:
 
           run fetch-fred-daily python3 scripts/fetch_fred.py --indicators "10-yr Treasury Yield,Oil (WTI),Oil (Brent),Dollar Value Index,Natural Gas,Lumber (PPI)"
           run fetch-fred-weekly python3 scripts/fetch_fred.py --indicators "Jobless Claims,30-yr Mortgage Rate"
-          run fetch-fred-monthly python3 scripts/fetch_fred.py --indicators "Unemployment Rate,Jobs,Average Hourly Earnings,GDP,CPI,PPI,Monthly Retail Sales,Housing Starts,Building Permits,Industrial Production Index,Capacity Utilization,Small Business Optimism Index,Affordability Index,JOLTS Quits Rate,Personal Consumption Expenditures (PCE),Case-Shiller National Home Price Index,New Home Sales,Consumer Sentiment,FHFA House Price Index"
+          run fetch-fred-monthly python3 scripts/fetch_fred.py --indicators "Unemployment Rate,Jobs,Average Hourly Earnings,GDP,CPI,PPI,Monthly Retail Sales,Housing Starts,Building Permits,Industrial Production Index,Capacity Utilization,Small Business Optimism Index,Affordability Index,JOLTS Quits Rate,Personal Consumption Expenditures (PCE),Case-Shiller National Home Price Index,New Home Sales,Consumer Sentiment,FHFA House Price Index,Chicago Fed Survey of Economic Conditions"
           run fetch-workers-pay python3 scripts/fetch_workers_pay.py
           run fetch-adp python3 scripts/fetch_adp.py
           # Quarterly scraper that historically got skipped when the job
@@ -83,6 +85,10 @@ jobs:
           run fetch-cbp-encounters python3 scripts/fetch_cbp_encounters.py
           run fetch-manheim python3 scripts/fetch_manheim.py
           run fetch-housing-sentiment python3 scripts/fetch_housing_sentiment.py
+          run fetch-median-home-price python3 scripts/fetch_median_home_price.py
+          run fetch-realtime-unemployment python3 scripts/fetch_realtime_unemployment_forecast.py
+          run fetch-urea-price python3 scripts/fetch_urea_price.py
+          run fetch-copper-futures python3 scripts/fetch_copper_futures.py
           run fetch-zillow-days-on-market python3 scripts/fetch_zillow_days_on_market.py
           run fetch-sp500-pe python3 scripts/fetch_sp500_pe.py
           run fetch-sce python3 scripts/fetch_sce.py

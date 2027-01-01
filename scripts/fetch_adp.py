@@ -14,7 +14,7 @@ Usage:
   python3 scripts/fetch_adp.py            # fetch and update the JSON
   python3 scripts/fetch_adp.py --dry-run  # preview changes without writing
 """
-from fetch_utils import MONTH_MAP, atomic_write_json, find_indicator, http_get, load_json, set_monthly_value
+from fetch_utils import ALT_USER_AGENT, MONTH_MAP, atomic_write_json, find_indicator, http_get, load_json, set_monthly_value
 import argparse
 import csv
 import io
@@ -34,7 +34,7 @@ logger = logging.getLogger(__name__)
 
 
 def fetch_csv():
-    resp = http_get(CSV_URL, timeout=30)
+    resp = http_get(CSV_URL, headers={"User-Agent": ALT_USER_AGENT}, timeout=30)
     resp.raise_for_status()
     return resp.text
 

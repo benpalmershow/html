@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-31T16:44:05Z",
+  "lastUpdated": "2027-01-01T02:58:17Z",
   "indices": [
     {
       "id": "consumer-sentiment",
@@ -1291,7 +1291,8 @@
       "explanation": "The monthly interest expense on the U.S. national debt, as reported by the Treasury Department. This represents the cost of servicing the federal government's outstanding debt obligations, including Treasury bills, notes, and bonds. The amount varies based on the total debt level and prevailing interest rates. Rising interest rates or increasing debt levels can significantly impact this expense. Interest payments are a mandatory part of the federal budget and compete with other government spending priorities. The Congressional Budget Office (CBO) projects these costs will continue to grow as both debt levels and interest rates remain elevated. This metric is a key indicator of fiscal sustainability and the government's debt burden over time. This figure is gross interest: the total cash paid out to holders of Treasury securities (the public, trust funds, and other government accounts) during the month. It is not net of interest income the Treasury receives from other sources, such as interest on federal credit programs or loans. Gross interest is the relevant measure of the government's cash outflow for debt service; net interest would subtract those offsetting receipts and understates the actual cost of servicing the debt.",
       "newMonth": false,
       "releaseTimeISO": "2026-10-15T16:00:00Z",
-      "releaseTimeZone": "America/New_York"
+      "releaseTimeZone": "America/New_York",
+      "2027": {}
     },
     {
       "id": "monthly-budget-deficit",
@@ -1355,7 +1356,8 @@
         "october": "404,371",
         "november": "336,002",
         "december": "484,384",
-        "2025": {}
+        "2025": {},
+        "2027": {}
       },
       "outlays": {
         "2026": {
@@ -1383,13 +1385,15 @@
         "october": "688,704",
         "november": "509,279",
         "december": "629,136",
-        "2025": {}
+        "2025": {},
+        "2027": {}
       },
       "change": "",
       "explanation": "Monthly federal government receipts (revenue) and outlays (spending), with the deficit calculated as outlays minus receipts. A negative value means spending exceeded revenue (deficit), while a positive value indicates a surplus. Data is organized by fiscal year (FY2025 runs October 2024 - September 2025, FY2026 runs October 2025 - September 2026). The Monthly Treasury Statement provides this data from the Treasury Department.",
       "newMonth": false,
       "releaseTimeISO": "2026-10-15T16:00:00Z",
-      "releaseTimeZone": "America/New_York"
+      "releaseTimeZone": "America/New_York",
+      "2027": {}
     },
     {
       "id": "treasury-debt-level",
@@ -1404,7 +1408,8 @@
         "august": "$40,175,641,071,634.14",
         "september": "$40,171,825,101,340.31",
         "october": "$40,524,510,013,062.41",
-        "november": "$40,906,043,927,527.08"
+        "november": "$40,906,043,927,527.08",
+        "december": "$40,902,130,961,921.10"
       },
       "2025": {
         "march": "$36,214,310,420,174.13",
@@ -1424,14 +1429,15 @@
       "color": "#3498db",
       "agency": "Treasury",
       "name": "Treasury Debt Level",
-      "lastUpdated": "2026-12-11T19:17:38Z",
+      "lastUpdated": "2027-01-01T02:58:17Z",
       "releaseDay": 0,
       "url": "https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/debt-to-the-penny",
       "change": "",
       "explanation": "The total outstanding debt of the U.S. government, representing the cumulative amount of money borrowed by the federal government to finance budget deficits over time. This includes debt held by the public (Treasury securities owned by individuals, corporations, and foreign governments) and intragovernmental holdings (debt held by government trust funds like Social Security). The debt level is influenced by annual budget deficits, economic conditions, and interest rates. A growing debt can lead to higher interest payments and potentially crowd out other government spending. The debt-to-GDP ratio is a key metric for assessing the sustainability of government finances.",
       "newMonth": false,
       "releaseTimeISO": "2026-10-15T16:00:00Z",
-      "releaseTimeZone": "America/New_York"
+      "releaseTimeZone": "America/New_York",
+      "2027": {}
     },
     {
       "id": "tps-applications-approved",
@@ -1675,7 +1681,8 @@
       "explanation": "Monthly customs duties collected by the U.S. government on imported goods. Tariffs are taxes imposed on specific categories of imports, often used as a tool of trade policy. Revenue from tariffs goes directly to the U.S. Treasury and can be used to fund government operations. Changes in tariff revenue can reflect shifts in trade volumes, tariff rates, or the composition of imports. Tariff revenue typically increases with new or increased tariffs but may decrease if the tariffs reduce overall trade volumes. This metric is closely watched in trade policy discussions and budget analysis.",
       "newMonth": false,
       "releaseTimeISO": "2026-10-15T16:00:00Z",
-      "releaseTimeZone": "America/New_York"
+      "releaseTimeZone": "America/New_York",
+      "2027": {}
     },
     {
       "id": "new-orders",
@@ -4555,13 +4562,13 @@
       "color": "#9b59b6",
       "agency": "S&P / Multpl",
       "name": "S&P 500 P/E Ratio",
-      "lastUpdated": "2026-12-24T02:23:01Z",
+      "lastUpdated": "2027-01-01T02:59:12Z",
       "releaseDay": 0,
       "url": "https://historyofmarket.com/sp500/pe-by-year",
       "change": "",
       "explanation": "The S&P 500 Price-to-Earnings (P/E) ratio measures the index price divided by the aggregate earnings of its constituent companies. It is a key valuation metric for U.S. equities. Historical extremes: 1973 peak of 18.0x before the bear market, 1975 trough of 8.0x during the recession. The long-term average is approximately 16x. Current level of 24x suggests elevated valuations relative to history.",
-      "newMonth": false,
-      "releaseTimeISO": "2026-12-24T02:23:01Z",
+      "newMonth": true,
+      "releaseTimeISO": "2027-01-01T02:59:12Z",
       "releaseTimeZone": "America/New_York",
       "2026": {
         "january": "29.65",
@@ -4574,7 +4581,7 @@
         "september": "27.76",
         "october": "24.90",
         "november": "24.13",
-        "december": "23.70"
+        "december": "23.66"
       },
       "2025": {
         "january": "28.16",

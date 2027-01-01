@@ -12437,13 +12437,16 @@ games:
   away_color: '#4040A0'
   home_record: 9-5
   home_color: '#E04000'
-  BAL_win_odds: 16.5¢
-  CIN_win_odds: 83.5¢
-  lastUpdated: '2026-12-31T00:08:51.985027Z'
+  BAL_win_odds: 15.5¢
+  CIN_win_odds: 84.5¢
+  lastUpdated: '2027-01-01T04:40:45.995324Z'
   odds_history:
   - timestamp: '2026-12-31T00:08:51.985027Z'
     BAL_win_odds: 16.5¢
     CIN_win_odds: 83.5¢
+  - timestamp: '2027-01-01T04:40:45.995324Z'
+    BAL_win_odds: 15.5¢
+    CIN_win_odds: 84.5¢
 - id: buf-mia-2027-01-03
   week: 17
   away: BUF

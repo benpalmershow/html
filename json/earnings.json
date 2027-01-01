@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-28T14:54:12.695016Z",
+  "lastUpdated": "2027-01-01T04:38:55.073146Z",
   "tickers": [
     "ABNB",
     "NVDA",
@@ -19,17 +19,17 @@
   "earnings": [
     {
       "ticker": "ABNB",
-      "fetchedAt": "2026-12-28T14:54:12.695262Z",
+      "fetchedAt": "2027-01-01T04:38:55.073376Z",
       "source": "Yahoo Finance",
       "company": "Airbnb, Inc.",
       "sector": "Consumer Cyclical",
-      "marketCap": 108523298816.0,
-      "enterpriseValue": 98397036544.0,
-      "trailingPE": 34.12,
-      "forwardPE": 28.69,
-      "pegRatio": 3.99,
-      "priceToSalesTrailing12Months": 7.79,
-      "priceToBook": 11.5,
+      "marketCap": 106279788544.0,
+      "enterpriseValue": 94566268928.0,
+      "trailingPE": 33.41,
+      "forwardPE": 28.09,
+      "pegRatio": 3.93,
+      "priceToSalesTrailing12Months": 7.63,
+      "priceToBook": 11.27,
       "grossMargins": 0.83,
       "operatingMargins": 0.22,
       "profitMargins": 0.23,
@@ -65,19 +65,19 @@
       "beta": 1.23,
       "fiftyTwoWeekHigh": 197.87,
       "fiftyTwoWeekLow": 115.53,
-      "fiftyDayAverage": 178.89,
-      "twoHundredDayAverage": 156.65,
-      "averageVolume": 4425966.0,
-      "averageDailyVolume10Day": 4393550.0,
-      "previousClose": 184.62,
-      "open": 184.0,
-      "regularMarketOpen": 184.0,
-      "dayHigh": 184.04,
-      "dayLow": 180.33,
-      "regularMarketDayHigh": 184.04,
-      "regularMarketDayLow": 180.33,
-      "regularMarketVolume": 148332.0,
-      "averageVolume10days": 4393550.0,
+      "fiftyDayAverage": 179.34,
+      "twoHundredDayAverage": 157.47,
+      "averageVolume": 4298896.0,
+      "averageDailyVolume10Day": 3412280.0,
+      "previousClose": 181.71,
+      "open": 180.46,
+      "regularMarketOpen": 180.46,
+      "dayHigh": 180.78,
+      "dayLow": 176.65,
+      "regularMarketDayHigh": 180.78,
+      "regularMarketDayLow": 176.65,
+      "regularMarketVolume": 2024284.0,
+      "averageVolume10days": 3412280.0,
       "sharesShort": 13418981.0,
       "sharesShortPreviousMonthDate": 1794528000.0,
       "sharesShortPriorMonth": 13513951.0,
@@ -86,20 +86,8 @@
       "industry": "Travel Services",
       "currency": "USD",
       "recommendationKey": "buy",
-      "latestPrice": 181.86,
+      "latestPrice": 178.1,
       "priceHistory": [
-        {
-          "date": "2025-12-29",
-          "close": 136.62
-        },
-        {
-          "date": "2025-12-30",
-          "close": 136.91
-        },
-        {
-          "date": "2025-12-31",
-          "close": 135.72
-        },
         {
           "date": "2026-01-02",
           "close": 133.01
@@ -1090,7 +1078,19 @@
         },
         {
           "date": "2026-12-28",
-          "close": 181.86
+          "close": 182.44
+        },
+        {
+          "date": "2026-12-29",
+          "close": 182.12
+        },
+        {
+          "date": "2026-12-30",
+          "close": 181.71
+        },
+        {
+          "date": "2026-12-31",
+          "close": 178.1
         }
       ],
       "nextEarningsDate": "2027-02-11",
@@ -1192,17 +1192,17 @@
     },
     {
       "ticker": "NVDA",
-      "fetchedAt": "2026-12-28T14:54:14.472543Z",
+      "fetchedAt": "2027-01-01T04:38:55.776854Z",
       "source": "Yahoo Finance",
       "company": "NVIDIA Corporation",
       "sector": "Technology",
-      "marketCap": 3341760069632.0,
-      "enterpriseValue": 3365901959168.0,
-      "trailingPE": 14.96,
-      "forwardPE": 8.37,
-      "pegRatio": 0.16,
-      "priceToSalesTrailing12Months": 9.24,
-      "priceToBook": 12.56,
+      "marketCap": 3236400201728.0,
+      "enterpriseValue": 3198381981696.0,
+      "trailingPE": 14.48,
+      "forwardPE": 8.1,
+      "pegRatio": 0.15,
+      "priceToSalesTrailing12Months": 8.95,
+      "priceToBook": 12.17,
       "grossMargins": 0.75,
       "operatingMargins": 0.66,
       "profitMargins": 0.63,
@@ -1226,31 +1226,31 @@
       "floatShares": 23084640000.0,
       "impliedSharesOutstanding": 24000000000.0,
       "dividendRate": 1.0,
-      "dividendYield": 0.71,
+      "dividendYield": 0.74,
       "payoutRatio": 0.06,
       "fiveYearAvgDividendYield": 0.03,
       "targetHighPrice": 360.0,
       "targetLowPrice": 135.0,
-      "targetMeanPrice": 233.39,
+      "targetMeanPrice": 231.9,
       "targetMedianPrice": 230.0,
       "recommendationMean": 1.66,
       "numberOfAnalystOpinions": 59.0,
       "beta": 2.32,
       "fiftyTwoWeekHigh": 243.37,
       "fiftyTwoWeekLow": 118.25,
-      "fiftyDayAverage": 167.21,
-      "twoHundredDayAverage": 198.07,
-      "averageVolume": 234132043.0,
-      "averageDailyVolume10Day": 263900880.0,
-      "previousClose": 141.83,
-      "open": 138.66,
-      "regularMarketOpen": 138.66,
-      "dayHigh": 139.46,
-      "dayLow": 137.71,
-      "regularMarketDayHigh": 139.46,
-      "regularMarketDayLow": 137.71,
-      "regularMarketVolume": 28233973.0,
-      "averageVolume10days": 263900880.0,
+      "fiftyDayAverage": 162.61,
+      "twoHundredDayAverage": 197.43,
+      "averageVolume": 233791695.0,
+      "averageDailyVolume10Day": 228408230.0,
+      "previousClose": 136.67,
+      "open": 135.46,
+      "regularMarketOpen": 135.46,
+      "dayHigh": 136.64,
+      "dayLow": 133.91,
+      "regularMarketDayHigh": 136.64,
+      "regularMarketDayLow": 133.91,
+      "regularMarketVolume": 139787428.0,
+      "averageVolume10days": 228408230.0,
       "sharesShort": 368321563.0,
       "sharesShortPreviousMonthDate": 1794528000.0,
       "sharesShortPriorMonth": 305326286.0,
@@ -1261,20 +1261,8 @@
       "recommendationKey": "buy",
       "exDividendDate": "2026-12-02",
       "lastDividendDate": "2026-12-02",
-      "latestPrice": 139.24,
+      "latestPrice": 134.85,
       "priceHistory": [
-        {
-          "date": "2025-12-29",
-          "close": 187.48
-        },
-        {
-          "date": "2025-12-30",
-          "close": 186.8
-        },
-        {
-          "date": "2025-12-31",
-          "close": 185.77
-        },
         {
           "date": "2026-01-02",
           "close": 188.11
@@ -2265,7 +2253,19 @@
         },
         {
           "date": "2026-12-28",
-          "close": 139.24
+          "close": 141.85
+        },
+        {
+          "date": "2026-12-29",
+          "close": 140.11
+        },
+        {
+          "date": "2026-12-30",
+          "close": 136.67
+        },
+        {
+          "date": "2026-12-31",
+          "close": 134.85
         }
       ],
       "nextEarningsDate": "2027-02-24",
@@ -2402,17 +2402,17 @@
     },
     {
       "ticker": "TSLA",
-      "fetchedAt": "2026-12-28T14:54:15.502647Z",
+      "fetchedAt": "2027-01-01T04:38:56.413823Z",
       "source": "Yahoo Finance",
       "company": "Tesla, Inc.",
       "sector": "Consumer Cyclical",
-      "marketCap": 1509083971584.0,
-      "enterpriseValue": 1527087366144.0,
-      "trailingPE": 419.54,
-      "forwardPE": 176.72,
-      "pegRatio": 38.79,
-      "priceToSalesTrailing12Months": 14.57,
-      "priceToBook": 16.9,
+      "marketCap": 1541536088064.0,
+      "enterpriseValue": 1513134096384.0,
+      "trailingPE": 433.32,
+      "forwardPE": 180.13,
+      "pegRatio": 38.2,
+      "priceToSalesTrailing12Months": 14.88,
+      "priceToBook": 17.27,
       "grossMargins": 0.19,
       "operatingMargins": 0.03,
       "profitMargins": 0.03,
@@ -2446,21 +2446,21 @@
       "recommendationMean": 2.32,
       "numberOfAnalystOpinions": 43.0,
       "beta": 1.71,
-      "fiftyTwoWeekHigh": 469.4,
+      "fiftyTwoWeekHigh": 458.34,
       "fiftyTwoWeekLow": 297.38,
-      "fiftyDayAverage": 382.97,
-      "twoHundredDayAverage": 378.92,
-      "averageVolume": 35588051.0,
-      "averageDailyVolume10Day": 29814970.0,
-      "previousClose": 393.52,
-      "open": 388.91,
-      "regularMarketOpen": 388.91,
-      "dayHigh": 391.25,
-      "dayLow": 380.13,
-      "regularMarketDayHigh": 391.25,
-      "regularMarketDayLow": 380.13,
-      "regularMarketVolume": 5047216.0,
-      "averageVolume10days": 29814970.0,
+      "fiftyDayAverage": 384.42,
+      "twoHundredDayAverage": 378.8,
+      "averageVolume": 34795479.0,
+      "averageDailyVolume10Day": 24893920.0,
+      "previousClose": 387.54,
+      "open": 387.36,
+      "regularMarketOpen": 387.36,
+      "dayHigh": 393.19,
+      "dayLow": 383.6,
+      "regularMarketDayHigh": 393.19,
+      "regularMarketDayLow": 383.6,
+      "regularMarketVolume": 24078697.0,
+      "averageVolume10days": 24893920.0,
       "sharesShort": 57382164.0,
       "sharesShortPreviousMonthDate": 1794528000.0,
       "sharesShortPriorMonth": 63648572.0,
@@ -2469,20 +2469,8 @@
       "industry": "Auto Manufacturers",
       "currency": "USD",
       "recommendationKey": "buy",
-      "latestPrice": 381.78,
+      "latestPrice": 389.99,
       "priceHistory": [
-        {
-          "date": "2025-12-29",
-          "close": 459.64
-        },
-        {
-          "date": "2025-12-30",
-          "close": 454.43
-        },
-        {
-          "date": "2025-12-31",
-          "close": 449.72
-        },
         {
           "date": "2026-01-02",
           "close": 438.07
@@ -3473,7 +3461,19 @@
         },
         {
           "date": "2026-12-28",
-          "close": 381.78
+          "close": 385.83
+        },
+        {
+          "date": "2026-12-29",
+          "close": 384.24
+        },
+        {
+          "date": "2026-12-30",
+          "close": 387.54
+        },
+        {
+          "date": "2026-12-31",
+          "close": 389.99
         }
       ],
       "nextEarningsDate": "2027-01-27",
@@ -3703,17 +3703,17 @@
     },
     {
       "ticker": "NYT",
-      "fetchedAt": "2026-12-28T14:54:16.487856Z",
+      "fetchedAt": "2027-01-01T04:38:56.986952Z",
       "source": "Yahoo Finance",
       "company": "The New York Times Company",
       "sector": "Communication Services",
-      "marketCap": 12628524032.0,
-      "enterpriseValue": 11978844160.0,
-      "trailingPE": 31.59,
-      "forwardPE": 24.94,
-      "pegRatio": 1.48,
-      "priceToSalesTrailing12Months": 4.18,
-      "priceToBook": 6.19,
+      "marketCap": 12514192384.0,
+      "enterpriseValue": 11841325056.0,
+      "trailingPE": 31.3,
+      "forwardPE": 24.5,
+      "pegRatio": 1.47,
+      "priceToSalesTrailing12Months": 4.15,
+      "priceToBook": 6.14,
       "grossMargins": 0.51,
       "operatingMargins": 0.17,
       "profitMargins": 0.14,
@@ -3737,7 +3737,7 @@
       "floatShares": 131969882.0,
       "impliedSharesOutstanding": 159905346.0,
       "dividendRate": 0.92,
-      "dividendYield": 1.16,
+      "dividendYield": 1.18,
       "payoutRatio": 0.33,
       "fiveYearAvgDividendYield": 0.97,
       "targetHighPrice": 86.0,
@@ -3749,19 +3749,19 @@
       "beta": 0.85,
       "fiftyTwoWeekHigh": 87.1,
       "fiftyTwoWeekLow": 58.87,
-      "fiftyDayAverage": 71.49,
+      "fiftyDayAverage": 72.14,
       "twoHundredDayAverage": 72.96,
-      "averageVolume": 2201037.0,
-      "averageDailyVolume10Day": 2030440.0,
-      "previousClose": 79.12,
-      "open": 79.14,
-      "regularMarketOpen": 79.14,
-      "dayHigh": 79.5,
-      "dayLow": 78.8,
-      "regularMarketDayHigh": 79.5,
-      "regularMarketDayLow": 78.8,
-      "regularMarketVolume": 12907.0,
-      "averageVolume10days": 2030440.0,
+      "averageVolume": 2138544.0,
+      "averageDailyVolume10Day": 1812150.0,
+      "previousClose": 78.73,
+      "open": 78.56,
+      "regularMarketOpen": 78.56,
+      "dayHigh": 78.72,
+      "dayLow": 77.91,
+      "regularMarketDayHigh": 78.72,
+      "regularMarketDayLow": 77.91,
+      "regularMarketVolume": 1105150.0,
+      "averageVolume10days": 1812150.0,
       "sharesShort": 17250223.0,
       "sharesShortPreviousMonthDate": 1794528000.0,
       "sharesShortPriorMonth": 18419054.0,
@@ -3772,20 +3772,8 @@
       "recommendationKey": "buy",
       "exDividendDate": "2026-10-07",
       "lastDividendDate": "2026-10-07",
-      "latestPrice": 78.97,
+      "latestPrice": 78.26,
       "priceHistory": [
-        {
-          "date": "2025-12-29",
-          "close": 68.7
-        },
-        {
-          "date": "2025-12-30",
-          "close": 68.92
-        },
-        {
-          "date": "2025-12-31",
-          "close": 68.59
-        },
         {
           "date": "2026-01-02",
           "close": 68.98
@@ -4776,7 +4764,19 @@
         },
         {
           "date": "2026-12-28",
-          "close": 78.97
+          "close": 79.7
+        },
+        {
+          "date": "2026-12-29",
+          "close": 78.98
+        },
+        {
+          "date": "2026-12-30",
+          "close": 78.73
+        },
+        {
+          "date": "2026-12-31",
+          "close": 78.26
         }
       ],
       "nextEarningsDate": "2027-02-03",
@@ -4890,17 +4890,17 @@
     },
     {
       "ticker": "SPCX",
-      "fetchedAt": "2026-12-28T14:54:17.443063Z",
+      "fetchedAt": "2027-01-01T04:38:57.771923Z",
       "source": "Yahoo Finance",
       "company": "Space Exploration Technologies Corp.",
       "sector": "Industrials",
-      "marketCap": 2083197943808.0,
-      "enterpriseValue": 2056465022976.0,
-      "trailingPE": 666.91,
-      "forwardPE": 46.08,
+      "marketCap": 2068939276288.0,
+      "enterpriseValue": 2018302230528.0,
+      "trailingPE": 634.75,
+      "forwardPE": 55.55,
       "pegRatio": null,
-      "priceToSalesTrailing12Months": 65.01,
-      "priceToBook": 11.78,
+      "priceToSalesTrailing12Months": 64.57,
+      "priceToBook": 11.7,
       "grossMargins": 0.57,
       "operatingMargins": 0.02,
       "profitMargins": -0.09,
@@ -4929,26 +4929,26 @@
       "fiveYearAvgDividendYield": null,
       "targetHighPrice": 800.0,
       "targetLowPrice": 70.0,
-      "targetMeanPrice": 254.1,
-      "targetMedianPrice": 242.5,
+      "targetMeanPrice": 251.71,
+      "targetMedianPrice": 235.0,
       "recommendationMean": 1.72,
       "numberOfAnalystOpinions": 40.0,
       "beta": null,
       "fiftyTwoWeekHigh": 225.64,
       "fiftyTwoWeekLow": 104.83,
-      "fiftyDayAverage": 141.58,
-      "twoHundredDayAverage": 144.11,
-      "averageVolume": 106056148.0,
-      "averageDailyVolume10Day": 139812100.0,
-      "previousClose": 155.15,
-      "open": 155.3,
-      "regularMarketOpen": 155.3,
-      "dayHigh": 156.75,
-      "dayLow": 152.5,
-      "regularMarketDayHigh": 156.75,
-      "regularMarketDayLow": 152.5,
-      "regularMarketVolume": 14910901.0,
-      "averageVolume10days": 139812100.0,
+      "fiftyDayAverage": 141.93,
+      "twoHundredDayAverage": 144.31,
+      "averageVolume": 105685131.0,
+      "averageDailyVolume10Day": 120430250.0,
+      "previousClose": 151.0,
+      "open": 151.79,
+      "regularMarketOpen": 151.79,
+      "dayHigh": 153.04,
+      "dayLow": 148.59,
+      "regularMarketDayHigh": 153.04,
+      "regularMarketDayLow": 148.59,
+      "regularMarketVolume": 55290149.0,
+      "averageVolume10days": 120430250.0,
       "sharesShort": 168357444.0,
       "sharesShortPreviousMonthDate": 1794528000.0,
       "sharesShortPriorMonth": 137068748.0,
@@ -4957,7 +4957,7 @@
       "industry": "Aerospace & Defense",
       "currency": "USD",
       "recommendationKey": "buy",
-      "latestPrice": 153.39,
+      "latestPrice": 152.34,
       "priceHistory": [
         {
           "date": "2026-06-12",
@@ -5505,7 +5505,19 @@
         },
         {
           "date": "2026-12-28",
-          "close": 153.39
+          "close": 154.47
+        },
+        {
+          "date": "2026-12-29",
+          "close": 154.5
+        },
+        {
+          "date": "2026-12-30",
+          "close": 151.0
+        },
+        {
+          "date": "2026-12-31",
+          "close": 152.34
         }
       ],
       "nextEarningsDate": "2027-02-09",
@@ -5561,17 +5573,17 @@
     },
     {
       "ticker": "CRWD",
-      "fetchedAt": "2026-12-28T14:54:18.445165Z",
+      "fetchedAt": "2027-01-01T04:38:58.261951Z",
       "source": "Yahoo Finance",
       "company": "CrowdStrike Holdings, Inc.",
       "sector": "Technology",
-      "marketCap": 263636893696.0,
-      "enterpriseValue": 263081869312.0,
-      "trailingPE": 2131.75,
-      "forwardPE": 154.13,
+      "marketCap": 277817917440.0,
+      "enterpriseValue": 273315692544.0,
+      "trailingPE": 2246.42,
+      "forwardPE": 162.42,
       "pegRatio": null,
-      "priceToSalesTrailing12Months": 45.89,
-      "priceToBook": 44.59,
+      "priceToSalesTrailing12Months": 48.36,
+      "priceToBook": 46.99,
       "grossMargins": 0.75,
       "operatingMargins": -0.01,
       "profitMargins": 0.02,
@@ -5607,19 +5619,19 @@
       "beta": 1.17,
       "fiftyTwoWeekHigh": 286.99,
       "fiftyTwoWeekLow": 85.68,
-      "fiftyDayAverage": 238.98,
-      "twoHundredDayAverage": 192.21,
-      "averageVolume": 10433046.0,
-      "averageDailyVolume10Day": 9614930.0,
-      "previousClose": 259.64,
-      "open": 257.0,
-      "regularMarketOpen": 257.0,
-      "dayHigh": 258.85,
-      "dayLow": 252.73,
-      "regularMarketDayHigh": 258.85,
-      "regularMarketDayLow": 252.73,
-      "regularMarketVolume": 773026.0,
-      "averageVolume10days": 9614930.0,
+      "fiftyDayAverage": 240.87,
+      "twoHundredDayAverage": 194.55,
+      "averageVolume": 10364714.0,
+      "averageDailyVolume10Day": 9182920.0,
+      "previousClose": 272.1,
+      "open": 274.42,
+      "regularMarketOpen": 274.42,
+      "dayHigh": 278.1,
+      "dayLow": 265.3,
+      "regularMarketDayHigh": 278.1,
+      "regularMarketDayLow": 265.3,
+      "regularMarketVolume": 8273613.0,
+      "averageVolume10days": 9182920.0,
       "sharesShort": 31829823.0,
       "sharesShortPreviousMonthDate": 1794528000.0,
       "sharesShortPriorMonth": 22629556.0,
@@ -5628,20 +5640,8 @@
       "industry": "Software - Infrastructure",
       "currency": "USD",
       "recommendationKey": "buy",
-      "latestPrice": 255.81,
+      "latestPrice": 269.57,
       "priceHistory": [
-        {
-          "date": "2025-12-29",
-          "close": 118.98
-        },
-        {
-          "date": "2025-12-30",
-          "close": 118.91
-        },
-        {
-          "date": "2025-12-31",
-          "close": 117.19
-        },
         {
           "date": "2026-01-02",
           "close": 113.39
@@ -6632,7 +6632,19 @@
         },
         {
           "date": "2026-12-28",
-          "close": 255.81
+          "close": 259.28
+        },
+        {
+          "date": "2026-12-29",
+          "close": 263.13
+        },
+        {
+          "date": "2026-12-30",
+          "close": 272.1
+        },
+        {
+          "date": "2026-12-31",
+          "close": 269.57
         }
       ],
       "nextEarningsDate": "2027-03-02",
@@ -6768,17 +6780,17 @@
     },
     {
       "ticker": "OKTA",
-      "fetchedAt": "2026-12-28T14:54:19.525939Z",
+      "fetchedAt": "2027-01-01T04:38:58.837772Z",
       "source": "Yahoo Finance",
       "company": "Okta, Inc.",
       "sector": "Technology",
-      "marketCap": 40107163648.0,
-      "enterpriseValue": 38124122112.0,
-      "trailingPE": 124.58,
-      "forwardPE": 51.46,
-      "pegRatio": 1.23,
-      "priceToSalesTrailing12Months": 12.67,
-      "priceToBook": 5.68,
+      "marketCap": 43560972288.0,
+      "enterpriseValue": 41360969728.0,
+      "trailingPE": 111.15,
+      "forwardPE": 56.83,
+      "pegRatio": 1.35,
+      "priceToSalesTrailing12Months": 13.76,
+      "priceToBook": 6.24,
       "grossMargins": 0.79,
       "operatingMargins": 0.1,
       "profitMargins": 0.12,
@@ -6797,7 +6809,7 @@
       "debtToEquity": 0.72,
       "currentRatio": 1.49,
       "quickRatio": 1.35,
-      "bookValue": 40.35,
+      "bookValue": 39.89,
       "sharesOutstanding": 167333173.0,
       "floatShares": 166981093.0,
       "impliedSharesOutstanding": 174964734.0,
@@ -6812,21 +6824,21 @@
       "recommendationMean": 1.63,
       "numberOfAnalystOpinions": 42.0,
       "beta": 0.7,
-      "fiftyTwoWeekHigh": 244.99,
+      "fiftyTwoWeekHigh": 264.0,
       "fiftyTwoWeekLow": 62.66,
-      "fiftyDayAverage": 203.15,
-      "twoHundredDayAverage": 147.06,
-      "averageVolume": 4005195.0,
-      "averageDailyVolume10Day": 2756210.0,
-      "previousClose": 230.47,
-      "open": 230.14,
-      "regularMarketOpen": 230.14,
-      "dayHigh": 231.5,
-      "dayLow": 225.45,
-      "regularMarketDayHigh": 231.5,
-      "regularMarketDayLow": 225.45,
-      "regularMarketVolume": 160554.0,
-      "averageVolume10days": 2756210.0,
+      "fiftyDayAverage": 205.99,
+      "twoHundredDayAverage": 149.52,
+      "averageVolume": 3997976.0,
+      "averageDailyVolume10Day": 2857780.0,
+      "previousClose": 254.05,
+      "open": 253.54,
+      "regularMarketOpen": 253.54,
+      "dayHigh": 257.85,
+      "dayLow": 244.16,
+      "regularMarketDayHigh": 257.85,
+      "regularMarketDayLow": 244.16,
+      "regularMarketVolume": 3146744.0,
+      "averageVolume10days": 2857780.0,
       "sharesShort": 7386144.0,
       "sharesShortPreviousMonthDate": 1794528000.0,
       "sharesShortPriorMonth": 6752829.0,
@@ -6835,20 +6847,8 @@
       "industry": "Software - Infrastructure",
       "currency": "USD",
       "recommendationKey": "buy",
-      "latestPrice": 229.23,
+      "latestPrice": 248.97,
       "priceHistory": [
-        {
-          "date": "2025-12-29",
-          "close": 88.08
-        },
-        {
-          "date": "2025-12-30",
-          "close": 87.43
-        },
-        {
-          "date": "2025-12-31",
-          "close": 86.47
-        },
         {
           "date": "2026-01-02",
           "close": 83.64
@@ -7839,7 +7839,19 @@
         },
         {
           "date": "2026-12-28",
-          "close": 229.23
+          "close": 230.97
+        },
+        {
+          "date": "2026-12-29",
+          "close": 242.5
+        },
+        {
+          "date": "2026-12-30",
+          "close": 254.05
+        },
+        {
+          "date": "2026-12-31",
+          "close": 248.97
         }
       ],
       "nextEarningsDate": "2027-03-03",
@@ -7978,17 +7990,17 @@
     },
     {
       "ticker": "FOUR",
-      "fetchedAt": "2026-12-28T14:54:20.408289Z",
+      "fetchedAt": "2027-01-01T04:38:59.391981Z",
       "source": "Yahoo Finance",
       "company": "Shift4 Payments, Inc.",
       "sector": "Technology",
-      "marketCap": 3193361408.0,
-      "enterpriseValue": 8635589632.0,
-      "trailingPE": 51.34,
-      "forwardPE": 7.57,
-      "pegRatio": 0.83,
-      "priceToSalesTrailing12Months": 0.65,
-      "priceToBook": 6.86,
+      "marketCap": 3052466688.0,
+      "enterpriseValue": 8465466880.0,
+      "trailingPE": 49.67,
+      "forwardPE": 7.22,
+      "pegRatio": 0.79,
+      "priceToSalesTrailing12Months": 0.62,
+      "priceToBook": 6.56,
       "grossMargins": 0.35,
       "operatingMargins": 0.08,
       "profitMargins": 0.02,
@@ -8024,19 +8036,19 @@
       "beta": 1.42,
       "fiftyTwoWeekHigh": 68.57,
       "fiftyTwoWeekLow": 34.56,
-      "fiftyDayAverage": 41.27,
-      "twoHundredDayAverage": 43.53,
-      "averageVolume": 2034172.0,
-      "averageDailyVolume10Day": 1426020.0,
-      "previousClose": 43.14,
-      "open": 42.84,
-      "regularMarketOpen": 42.84,
-      "dayHigh": 42.84,
-      "dayLow": 42.18,
-      "regularMarketDayHigh": 42.84,
-      "regularMarketDayLow": 42.18,
-      "regularMarketVolume": 59300.0,
-      "averageVolume10days": 1426020.0,
+      "fiftyDayAverage": 41.39,
+      "twoHundredDayAverage": 43.5,
+      "averageVolume": 1986633.0,
+      "averageDailyVolume10Day": 1287240.0,
+      "previousClose": 40.54,
+      "open": 40.53,
+      "regularMarketOpen": 40.53,
+      "dayHigh": 40.78,
+      "dayLow": 39.46,
+      "regularMarketDayHigh": 40.78,
+      "regularMarketDayLow": 39.46,
+      "regularMarketVolume": 1041901.0,
+      "averageVolume10days": 1287240.0,
       "sharesShort": 17195056.0,
       "sharesShortPreviousMonthDate": 1794528000.0,
       "sharesShortPriorMonth": 15910698.0,
@@ -8046,20 +8058,8 @@
       "currency": "USD",
       "recommendationKey": "buy",
       "exDividendDate": "2026-10-15",
-      "latestPrice": 42.61,
+      "latestPrice": 40.73,
       "priceHistory": [
-        {
-          "date": "2025-12-29",
-          "close": 65.55
-        },
-        {
-          "date": "2025-12-30",
-          "close": 64.43
-        },
-        {
-          "date": "2025-12-31",
-          "close": 62.97
-        },
         {
           "date": "2026-01-02",
           "close": 62.68
@@ -9050,7 +9050,19 @@
         },
         {
           "date": "2026-12-28",
-          "close": 42.61
+          "close": 42.28
+        },
+        {
+          "date": "2026-12-29",
+          "close": 41.79
+        },
+        {
+          "date": "2026-12-30",
+          "close": 40.54
+        },
+        {
+          "date": "2026-12-31",
+          "close": 40.73
         }
       ],
       "nextEarningsDate": "2027-02-25",
@@ -9160,17 +9172,17 @@
     },
     {
       "ticker": "DAL",
-      "fetchedAt": "2026-12-28T14:54:21.357040Z",
+      "fetchedAt": "2027-01-01T04:38:59.964889Z",
       "source": "Yahoo Finance",
       "company": "Delta Air Lines, Inc.",
       "sector": "Industrials",
-      "marketCap": 54909366272.0,
-      "enterpriseValue": 71277756416.0,
-      "trailingPE": 16.66,
-      "forwardPE": 11.17,
-      "pegRatio": 1.87,
-      "priceToSalesTrailing12Months": 0.76,
-      "priceToBook": 2.43,
+      "marketCap": 53758021632.0,
+      "enterpriseValue": 69615681536.0,
+      "trailingPE": 16.31,
+      "forwardPE": 10.97,
+      "pegRatio": 1.88,
+      "priceToSalesTrailing12Months": 0.75,
+      "priceToBook": 2.37,
       "grossMargins": 0.18,
       "operatingMargins": 0.07,
       "profitMargins": 0.05,
@@ -9194,7 +9206,7 @@
       "floatShares": 650236655.0,
       "impliedSharesOutstanding": 657912380.0,
       "dividendRate": 0.86,
-      "dividendYield": 1.02,
+      "dividendYield": 1.05,
       "payoutRatio": 0.16,
       "fiveYearAvgDividendYield": 2.12,
       "targetHighPrice": 125.0,
@@ -9206,19 +9218,19 @@
       "beta": 1.39,
       "fiftyTwoWeekHigh": 95.68,
       "fiftyTwoWeekLow": 55.28,
-      "fiftyDayAverage": 82.68,
-      "twoHundredDayAverage": 79.79,
-      "averageVolume": 6232093.0,
-      "averageDailyVolume10Day": 6462720.0,
-      "previousClose": 84.33,
-      "open": 82.88,
-      "regularMarketOpen": 82.88,
-      "dayHigh": 83.69,
-      "dayLow": 82.73,
-      "regularMarketDayHigh": 83.69,
-      "regularMarketDayLow": 82.73,
-      "regularMarketVolume": 379394.0,
-      "averageVolume10days": 6462720.0,
+      "fiftyDayAverage": 83.14,
+      "twoHundredDayAverage": 80.16,
+      "averageVolume": 6135638.0,
+      "averageDailyVolume10Day": 5509460.0,
+      "previousClose": 84.47,
+      "open": 82.6,
+      "regularMarketOpen": 82.6,
+      "dayHigh": 82.68,
+      "dayLow": 81.0,
+      "regularMarketDayHigh": 82.68,
+      "regularMarketDayLow": 81.0,
+      "regularMarketVolume": 6614564.0,
+      "averageVolume10days": 5509460.0,
       "sharesShort": 18370593.0,
       "sharesShortPreviousMonthDate": 1794528000.0,
       "sharesShortPriorMonth": 15421452.0,
@@ -9229,20 +9241,8 @@
       "recommendationKey": "strong_buy",
       "exDividendDate": "2026-10-15",
       "lastDividendDate": "2026-10-15",
-      "latestPrice": 83.46,
+      "latestPrice": 81.71,
       "priceHistory": [
-        {
-          "date": "2025-12-29",
-          "close": 68.79
-        },
-        {
-          "date": "2025-12-30",
-          "close": 68.61
-        },
-        {
-          "date": "2025-12-31",
-          "close": 68.67
-        },
         {
           "date": "2026-01-02",
           "close": 68.33
@@ -10233,11 +10233,23 @@
         },
         {
           "date": "2026-12-28",
-          "close": 83.46
+          "close": 83.58
+        },
+        {
+          "date": "2026-12-29",
+          "close": 83.14
+        },
+        {
+          "date": "2026-12-30",
+          "close": 84.47
+        },
+        {
+          "date": "2026-12-31",
+          "close": 81.71
         }
       ],
       "nextEarningsDate": "2027-01-12",
-      "estimatedEPS": 1.39,
+      "estimatedEPS": 1.37,
       "recentEarnings": [
         {
           "reportedDate": "2026-10-09",
@@ -10335,17 +10347,17 @@
     },
     {
       "ticker": "ANT",
-      "fetchedAt": "2026-12-28T14:54:22.428728Z",
+      "fetchedAt": "2027-01-01T04:39:00.623706Z",
       "source": "Yahoo Finance",
-      "company": "Anthropic, PBC",
+      "company": "Anthropic, PBC Class A Common Stock",
       "sector": "Technology",
-      "marketCap": 2079047548928.0,
-      "enterpriseValue": 506071646208.0,
+      "marketCap": 1934153220096.0,
+      "enterpriseValue": 478908678144.0,
       "trailingPE": null,
-      "forwardPE": -373.04,
+      "forwardPE": -347.04,
       "pegRatio": null,
-      "priceToSalesTrailing12Months": 58.93,
-      "priceToBook": -2.28,
+      "priceToSalesTrailing12Months": 54.82,
+      "priceToBook": -2.12,
       "grossMargins": 0.22,
       "operatingMargins": -0.12,
       "profitMargins": 0.0,
@@ -10374,26 +10386,26 @@
       "fiveYearAvgDividendYield": null,
       "targetHighPrice": 300.0,
       "targetLowPrice": 90.0,
-      "targetMeanPrice": 149.08,
+      "targetMeanPrice": 149.52,
       "targetMedianPrice": 150.0,
       "recommendationMean": 1.47,
       "numberOfAnalystOpinions": 45.0,
       "beta": null,
       "fiftyTwoWeekHigh": 161.87,
       "fiftyTwoWeekLow": 73.85,
-      "fiftyDayAverage": 118.71,
-      "twoHundredDayAverage": 118.71,
-      "averageVolume": 226377024.0,
-      "averageDailyVolume10Day": 196935800.0,
-      "previousClose": 157.05,
-      "open": 157.69,
-      "regularMarketOpen": 157.69,
-      "dayHigh": 157.69,
-      "dayLow": 152.41,
-      "regularMarketDayHigh": 157.69,
-      "regularMarketDayLow": 152.41,
-      "regularMarketVolume": 22042983.0,
-      "averageVolume10days": 196935800.0,
+      "fiftyDayAverage": 122.35,
+      "twoHundredDayAverage": 122.35,
+      "averageVolume": 213621614.0,
+      "averageDailyVolume10Day": 182596730.0,
+      "previousClose": 153.37,
+      "open": 152.84,
+      "regularMarketOpen": 152.84,
+      "dayHigh": 152.84,
+      "dayLow": 141.97,
+      "regularMarketDayHigh": 152.84,
+      "regularMarketDayLow": 141.97,
+      "regularMarketVolume": 107293657.0,
+      "averageVolume10days": 182596730.0,
       "sharesShort": 196307913.0,
       "sharesShortPreviousMonthDate": null,
       "sharesShortPriorMonth": null,
@@ -10402,7 +10414,7 @@
       "industry": "Software - Application",
       "currency": "USD",
       "recommendationKey": "strong_buy",
-      "latestPrice": 155.57,
+      "latestPrice": 144.7,
       "priceHistory": [
         {
           "date": "2026-11-19",
@@ -10506,7 +10518,19 @@
         },
         {
           "date": "2026-12-28",
-          "close": 155.57
+          "close": 154.16
+        },
+        {
+          "date": "2026-12-29",
+          "close": 150.34
+        },
+        {
+          "date": "2026-12-30",
+          "close": 153.37
+        },
+        {
+          "date": "2026-12-31",
+          "close": 144.7
         }
       ],
       "recentEarnings": [
@@ -10629,17 +10653,17 @@
     },
     {
       "ticker": "NYC",
-      "fetchedAt": "2026-12-28T14:54:23.298466Z",
+      "fetchedAt": "2027-01-01T04:39:01.162754Z",
       "source": "Yahoo Finance",
       "company": "American Strategic Investment Co.",
       "sector": "Real Estate",
-      "marketCap": 15737746.0,
-      "enterpriseValue": 264556496.0,
+      "marketCap": 14131854.0,
+      "enterpriseValue": 262807856.0,
       "trailingPE": null,
-      "forwardPE": 3.15,
+      "forwardPE": 2.83,
       "pegRatio": null,
-      "priceToSalesTrailing12Months": 0.56,
-      "priceToBook": 0.31,
+      "priceToSalesTrailing12Months": 0.5,
+      "priceToBook": 0.28,
       "grossMargins": 0.15,
       "operatingMargins": -0.51,
       "profitMargins": -1.04,
@@ -10674,20 +10698,20 @@
       "numberOfAnalystOpinions": null,
       "beta": 0.19,
       "fiftyTwoWeekHigh": 13.97,
-      "fiftyTwoWeekLow": 4.41,
-      "fiftyDayAverage": 5.32,
-      "twoHundredDayAverage": 7.24,
-      "averageVolume": 6153.0,
-      "averageDailyVolume10Day": 11300.0,
-      "previousClose": 4.45,
-      "open": 4.41,
-      "regularMarketOpen": 4.41,
-      "dayHigh": 4.59,
-      "dayLow": 4.45,
-      "regularMarketDayHigh": 4.59,
-      "regularMarketDayLow": 4.45,
-      "regularMarketVolume": 271.0,
-      "averageVolume10days": 11300.0,
+      "fiftyTwoWeekLow": 3.83,
+      "fiftyDayAverage": 5.23,
+      "twoHundredDayAverage": 7.18,
+      "averageVolume": 6331.0,
+      "averageDailyVolume10Day": 4850.0,
+      "previousClose": 4.33,
+      "open": 4.25,
+      "regularMarketOpen": 4.25,
+      "dayHigh": 4.13,
+      "dayLow": 3.83,
+      "regularMarketDayHigh": 4.13,
+      "regularMarketDayLow": 3.83,
+      "regularMarketVolume": 22022.0,
+      "averageVolume10days": 4850.0,
       "sharesShort": 6865.0,
       "sharesShortPreviousMonthDate": 1794528000.0,
       "sharesShortPriorMonth": 8366.0,
@@ -10697,20 +10721,8 @@
       "recommendationKey": "none",
       "exDividendDate": "2022-04-08",
       "lastDividendDate": "2022-04-08",
-      "latestPrice": 4.41,
+      "latestPrice": 3.96,
       "priceHistory": [
-        {
-          "date": "2025-12-29",
-          "close": 8.14
-        },
-        {
-          "date": "2025-12-30",
-          "close": 8.31
-        },
-        {
-          "date": "2025-12-31",
-          "close": 8.29
-        },
         {
           "date": "2026-01-02",
           "close": 8.6
@@ -11701,7 +11713,19 @@
         },
         {
           "date": "2026-12-28",
-          "close": 4.41
+          "close": 4.08
+        },
+        {
+          "date": "2026-12-29",
+          "close": 4.3
+        },
+        {
+          "date": "2026-12-30",
+          "close": 4.33
+        },
+        {
+          "date": "2026-12-31",
+          "close": 3.96
         }
       ],
       "nextEarningsDate": "2027-03-17",
@@ -11790,17 +11814,17 @@
     },
     {
       "ticker": "IREN",
-      "fetchedAt": "2026-12-28T14:54:24.123006Z",
+      "fetchedAt": "2027-01-01T04:39:01.720200Z",
       "source": "Yahoo Finance",
       "company": "IREN Limited",
       "sector": "Financial Services",
-      "marketCap": 5766083072.0,
-      "enterpriseValue": 12523670528.0,
+      "marketCap": 5359633920.0,
+      "enterpriseValue": 12052633600.0,
       "trailingPE": null,
-      "forwardPE": 30.2,
+      "forwardPE": 46.78,
       "pegRatio": null,
-      "priceToSalesTrailing12Months": 8.3,
-      "priceToBook": 1.08,
+      "priceToSalesTrailing12Months": 7.71,
+      "priceToBook": 1.0,
       "grossMargins": 0.73,
       "operatingMargins": -0.73,
       "profitMargins": -1.94,
@@ -11829,26 +11853,26 @@
       "fiveYearAvgDividendYield": null,
       "targetHighPrice": 80.0,
       "targetLowPrice": 20.0,
-      "targetMeanPrice": 48.15,
-      "targetMedianPrice": 55.0,
+      "targetMeanPrice": 47.67,
+      "targetMedianPrice": 50.0,
       "recommendationMean": 1.55,
       "numberOfAnalystOpinions": 21.0,
       "beta": 4.43,
       "fiftyTwoWeekHigh": 70.71,
       "fiftyTwoWeekLow": 11.07,
-      "fiftyDayAverage": 18.34,
-      "twoHundredDayAverage": 38.5,
-      "averageVolume": 70299083.0,
-      "averageDailyVolume10Day": 77244420.0,
-      "previousClose": 13.74,
-      "open": 13.04,
-      "regularMarketOpen": 13.04,
-      "dayHigh": 13.74,
-      "dayLow": 13.01,
-      "regularMarketDayHigh": 13.74,
-      "regularMarketDayLow": 13.01,
-      "regularMarketVolume": 15953303.0,
-      "averageVolume10days": 77244420.0,
+      "fiftyDayAverage": 17.46,
+      "twoHundredDayAverage": 38.07,
+      "averageVolume": 71524349.0,
+      "averageDailyVolume10Day": 73871200.0,
+      "previousClose": 13.04,
+      "open": 12.96,
+      "regularMarketOpen": 12.96,
+      "dayHigh": 13.32,
+      "dayLow": 12.37,
+      "regularMarketDayHigh": 13.32,
+      "regularMarketDayLow": 12.37,
+      "regularMarketVolume": 57321122.0,
+      "averageVolume10days": 73871200.0,
       "sharesShort": 131980810.0,
       "sharesShortPreviousMonthDate": 1794528000.0,
       "sharesShortPriorMonth": 115188207.0,
@@ -11857,20 +11881,8 @@
       "industry": "Capital Markets",
       "currency": "USD",
       "recommendationKey": "buy",
-      "latestPrice": 13.59,
+      "latestPrice": 12.63,
       "priceHistory": [
-        {
-          "date": "2025-12-29",
-          "close": 39.41
-        },
-        {
-          "date": "2025-12-30",
-          "close": 38.3
-        },
-        {
-          "date": "2025-12-31",
-          "close": 37.77
-        },
         {
           "date": "2026-01-02",
           "close": 42.7
@@ -12861,7 +12873,19 @@
         },
         {
           "date": "2026-12-28",
-          "close": 13.59
+          "close": 13.97
+        },
+        {
+          "date": "2026-12-29",
+          "close": 14.12
+        },
+        {
+          "date": "2026-12-30",
+          "close": 13.04
+        },
+        {
+          "date": "2026-12-31",
+          "close": 12.63
         }
       ],
       "nextEarningsDate": "2027-02-04",
@@ -12973,17 +12997,17 @@
     },
     {
       "ticker": "RIVN",
-      "fetchedAt": "2026-12-28T14:54:24.988470Z",
+      "fetchedAt": "2027-01-01T04:39:02.274471Z",
       "source": "Yahoo Finance",
       "company": "Rivian Automotive, Inc.",
       "sector": "Consumer Cyclical",
-      "marketCap": 18476449792.0,
-      "enterpriseValue": 19149852672.0,
+      "marketCap": 18809425920.0,
+      "enterpriseValue": 18507626496.0,
       "trailingPE": null,
-      "forwardPE": -7.15,
+      "forwardPE": -7.27,
       "pegRatio": null,
-      "priceToSalesTrailing12Months": 2.85,
-      "priceToBook": 3.2,
+      "priceToSalesTrailing12Months": 2.9,
+      "priceToBook": 3.26,
       "grossMargins": 0.09,
       "operatingMargins": -0.53,
       "profitMargins": -0.46,
@@ -13014,24 +13038,24 @@
       "targetLowPrice": 10.0,
       "targetMeanPrice": 17.79,
       "targetMedianPrice": 17.5,
-      "recommendationMean": 2.23,
+      "recommendationMean": null,
       "numberOfAnalystOpinions": 26.0,
       "beta": 1.61,
-      "fiftyTwoWeekHigh": 21.04,
+      "fiftyTwoWeekHigh": 20.95,
       "fiftyTwoWeekLow": 10.28,
-      "fiftyDayAverage": 12.29,
-      "twoHundredDayAverage": 14.87,
-      "averageVolume": 30452983.0,
-      "averageDailyVolume10Day": 33169060.0,
-      "previousClose": 13.15,
-      "open": 12.9,
-      "regularMarketOpen": 12.9,
-      "dayHigh": 13.05,
-      "dayLow": 12.42,
-      "regularMarketDayHigh": 13.05,
-      "regularMarketDayLow": 12.42,
-      "regularMarketVolume": 4341958.0,
-      "averageVolume10days": 33169060.0,
+      "fiftyDayAverage": 12.3,
+      "twoHundredDayAverage": 14.84,
+      "averageVolume": 30404388.0,
+      "averageDailyVolume10Day": 29344310.0,
+      "previousClose": 12.73,
+      "open": 12.69,
+      "regularMarketOpen": 12.69,
+      "dayHigh": 12.96,
+      "dayLow": 12.45,
+      "regularMarketDayHigh": 12.96,
+      "regularMarketDayLow": 12.45,
+      "regularMarketVolume": 29493192.0,
+      "averageVolume10days": 29344310.0,
       "sharesShort": 147008766.0,
       "sharesShortPreviousMonthDate": 1794528000.0,
       "sharesShortPriorMonth": 178005114.0,
@@ -13039,21 +13063,9 @@
       "fullTimeEmployees": 15232.0,
       "industry": "Auto Manufacturers",
       "currency": "USD",
-      "recommendationKey": "buy",
-      "latestPrice": 12.48,
+      "recommendationKey": "none",
+      "latestPrice": 12.71,
       "priceHistory": [
-        {
-          "date": "2025-12-29",
-          "close": 20.67
-        },
-        {
-          "date": "2025-12-30",
-          "close": 19.59
-        },
-        {
-          "date": "2025-12-31",
-          "close": 19.71
-        },
         {
           "date": "2026-01-02",
           "close": 19.41
@@ -14044,7 +14056,19 @@
         },
         {
           "date": "2026-12-28",
-          "close": 12.48
+          "close": 12.71
+        },
+        {
+          "date": "2026-12-29",
+          "close": 12.8
+        },
+        {
+          "date": "2026-12-30",
+          "close": 12.73
+        },
+        {
+          "date": "2026-12-31",
+          "close": 12.71
         }
       ],
       "nextEarningsDate": "2027-02-11",
@@ -14066,9 +14090,9 @@
         },
         {
           "reportedDate": "2026-04-30",
-          "actualEPS": -0.55,
-          "estimatedEPS": -0.6,
-          "surprisePercent": 8.7,
+          "actualEPS": -0.33,
+          "estimatedEPS": -0.72,
+          "surprisePercent": 53.92,
           "source": "Yahoo Finance"
         },
         {
@@ -14250,16 +14274,16 @@
     },
     {
       "ticker": "ELVA",
-      "fetchedAt": "2026-12-28T14:54:26.031435Z",
+      "fetchedAt": "2027-01-01T04:39:02.809824Z",
       "source": "Yahoo Finance",
       "company": "Electrovaya Inc.",
       "sector": "Industrials",
-      "marketCap": 180246016.0,
-      "enterpriseValue": 210527632.0,
-      "trailingPE": 13.87,
-      "forwardPE": 11.94,
-      "pegRatio": 0.79,
-      "priceToSalesTrailing12Months": 2.56,
+      "marketCap": 179496032.0,
+      "enterpriseValue": 215048864.0,
+      "trailingPE": 14.36,
+      "forwardPE": 11.89,
+      "pegRatio": 0.83,
+      "priceToSalesTrailing12Months": 2.55,
       "priceToBook": 1.68,
       "grossMargins": 0.33,
       "operatingMargins": 0.03,
@@ -14291,24 +14315,24 @@
       "targetLowPrice": 6.0,
       "targetMeanPrice": 11.67,
       "targetMedianPrice": 12.5,
-      "recommendationMean": 1.0,
+      "recommendationMean": null,
       "numberOfAnalystOpinions": 6.0,
       "beta": 0.86,
       "fiftyTwoWeekHigh": 12.78,
       "fiftyTwoWeekLow": 2.56,
-      "fiftyDayAverage": 4.32,
-      "twoHundredDayAverage": 7.48,
-      "averageVolume": 493177.0,
-      "averageDailyVolume10Day": 756620.0,
-      "previousClose": 3.5,
-      "open": 3.46,
-      "regularMarketOpen": 3.46,
-      "dayHigh": 3.68,
-      "dayLow": 3.46,
-      "regularMarketDayHigh": 3.68,
-      "regularMarketDayLow": 3.46,
-      "regularMarketVolume": 96522.0,
-      "averageVolume10days": 756620.0,
+      "fiftyDayAverage": 4.23,
+      "twoHundredDayAverage": 7.41,
+      "averageVolume": 505617.0,
+      "averageDailyVolume10Day": 600890.0,
+      "previousClose": 3.7,
+      "open": 3.64,
+      "regularMarketOpen": 3.64,
+      "dayHigh": 3.72,
+      "dayLow": 3.54,
+      "regularMarketDayHigh": 3.72,
+      "regularMarketDayLow": 3.54,
+      "regularMarketVolume": 286490.0,
+      "averageVolume10days": 600890.0,
       "sharesShort": 5044822.0,
       "sharesShortPreviousMonthDate": 1794528000.0,
       "sharesShortPriorMonth": 4840035.0,
@@ -14316,21 +14340,9 @@
       "fullTimeEmployees": 161.0,
       "industry": "Electrical Equipment & Parts",
       "currency": "USD",
-      "recommendationKey": "strong_buy",
-      "latestPrice": 3.61,
+      "recommendationKey": "none",
+      "latestPrice": 3.59,
       "priceHistory": [
-        {
-          "date": "2025-12-29",
-          "close": 7.84
-        },
-        {
-          "date": "2025-12-30",
-          "close": 7.74
-        },
-        {
-          "date": "2025-12-31",
-          "close": 7.9
-        },
         {
           "date": "2026-01-02",
           "close": 7.92
@@ -15321,7 +15333,19 @@
         },
         {
           "date": "2026-12-28",
-          "close": 3.61
+          "close": 3.76
+        },
+        {
+          "date": "2026-12-29",
+          "close": 3.65
+        },
+        {
+          "date": "2026-12-30",
+          "close": 3.7
+        },
+        {
+          "date": "2026-12-31",
+          "close": 3.59
         }
       ],
       "nextEarningsDate": "2027-02-11",

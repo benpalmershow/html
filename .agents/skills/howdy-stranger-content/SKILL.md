@@ -20,7 +20,7 @@ Skill for managing all content updates and data maintenance on the static HTML s
 
 Posts are stored as markdown files in `article/posts/` and rendered on `index.html` (which IS the journal feed; `journal.html` 301-redirects to `/`) via entries in `json/journal.json`. `json/journal.json` is a generated feed index: tags and `preview` are synced from the markdown frontmatter/body by `npm run generate:content`. The `json/posts.json` file and `js/posts-loader.js` are legacy and not wired to any active page - do not add entries there unless specifically requested.
 
-**Fast path — “new journal <link>”:** when the user types `new journal` plus a link (or runs the `/new-journal` command), follow `.agents/command/new-journal.md` end to end and stop in draft for the user’s “publish”.
+**Fast path — “new journal <url> [<url> ...]”:** when the user types `new journal` plus one or more URLs (or runs the `/new-journal` command), follow `.agents/command/new-journal.md` end to end and stop in draft for the user’s “publish”.
 
 That command is canonical for everything about creating a post: fetch rules, concurrent research, title/emoji/slugs, metadata limits, scaffold and journal insertion, body order, watch lists and chart embeds, link encoding, length, gate checks, reporting, and publish-on-approval commit scope. Do not maintain a second copy of those rules here - if this skill and the command ever disagree, the command wins and this section should be treated as stale.
 

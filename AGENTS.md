@@ -12,9 +12,10 @@ This file is the main guidance for any prompt working with code in this reposito
 - Primary validation gate:
   - `npm run validate`
   - (runs `node scripts/validate-site.js` plus `check:js`: JSON validity, content index references, local asset references, sitemap/feed presence)
-- Journal validation (tags, videos, duplicate titles):
+- Journal validation (tags, videos, duplicate titles, per-entry frontmatter/watch-list/body-order rules):
   - `npm run validate:journal`
   - (runs `python3 scripts/validate_journal.py`)
+  - Focused per-entry check: `npm run check:journal-entry -- <path...>` (same script, `--entry` mode)
 - Regenerate the article index, feed, and sitemaps after any content change:
   - `npm run generate:content`
   - (see the `generate:content` definition in `package.json`)
@@ -81,7 +82,7 @@ This file is the main guidance for any prompt working with code in this reposito
 ### Content and automation flows
 - Journal entries live as `.md` files in `article/posts/`; `json/journal.json` is the generated feed index.
 - Journal entries should include a YouTube video embed (`<iframe ... src="https://www.youtube.com/embed/...">`) when a relevant video exists — prefer the primary/official upload, recent and informative. Short dispatches and link roundups are exempt; a forced embed is worse than none.
-- “new journal <link>” (or the `/new-journal` command in `.agents/command/new-journal.md`) drafts a post from a link as a background subagent and stops in draft. That command is canonical for fetch, concurrent research, metadata, video/charts, scaffold, length, gates, reporting, and publish-on-approval commit scope - follow it rather than restating it here. Do not commit/push/deploy unprompted.
+- “new journal <url> [<url> ...]” (or the `/new-journal` command in `.agents/command/new-journal.md`) drafts one post per source link as a background subagent and stops in draft. That command is canonical for fetch, concurrent research, metadata, video/charts, scaffold, length, gates, reporting, and publish-on-approval commit scope - follow it rather than restating it here. Do not commit/push/deploy unprompted.
 - For bulk tag renames/merges use `python3 scripts/retag.py --dry-run` to preview, then `python3 scripts/retag.py` to apply (covers all `SOURCE_DIRS`), then `npm run generate:content`. `TAG_ALIASES` in `js/journal-filters.js` canonicalizes variants for filtering and `?tag=` deep links.
 
 - Earnings automation:

@@ -1,5 +1,5 @@
 ---
-description: Draft separate journal posts for each link — fetch sources, embed video, add Numbers charts, validate, stop for your publish; also triggered by typing ‘new journal <link>’
+description: Draft separate journal posts for each link — fetch sources, embed video, add Numbers charts, validate, stop for your publish; also triggered by typing ‘new journal <url> [<url> ...]’
 agent: build
 subagent: true
 ---
@@ -108,7 +108,7 @@ Content here.
 [Source](<source url>)
 ```
 
-Omit sections that don't apply (no video → no iframe; no genuine chart → no Numbers section; fewer than 2 tickers → no Companies section). Every omission must carry a frontmatter note: `note_video`, `note_numbers`, or `note_companies`, and a reader-link omission must carry `note_links`. Each note must state the reason; a missing note, or a note without the required phrase, is an error.
+Omit sections that don't apply (no video → no iframe; no genuine chart → no Numbers section; fewer than 2 tickers → no Companies section). Every omission must carry a frontmatter note: `note_video`, `note_numbers`, or `note_companies`, and a reader-link omission must carry `note_links`. The note's text must contain the required phrase (checked by `scripts/validate_journal.py`): `note_video` must contain `no video`; `note_numbers` must contain `no numbers`, `no exact`, or `no indicator`; `note_companies` must contain `no companies`, `fewer than 2`, or `less than 2`; `note_links` must contain `no links`. A missing note, or a note without the required phrase, is an error.
 
 Then add each new `journal.json` entry by editing the file directly: find today's `MM/DD/YY` block (or create `{date, entries: []}` as the first block), and add `{title, file, collapsed: true, category, subcategory, time, tags}` where `time` is the current local time (`h:mm AM/PM`), `file` is the `.md` path, and `tags` match the frontmatter. Preserve every existing entry and block; never reorder historical entries. Place new entries so they appear first in the same order as their URLs in the brief.
 

@@ -22,7 +22,7 @@ Posts are stored as markdown files in `article/posts/` and rendered on `index.ht
 
 **Fast path — “new journal <url> [<url> ...]”:** when the user types `new journal` plus one or more URLs (or runs the `/new-journal` command), follow `.agents/command/new-journal.md` end to end and stop in draft for the user’s “publish”.
 
-That command is canonical for everything about creating a post: fetch rules, concurrent research, title/emoji/slugs, metadata limits, scaffold and journal insertion, body order, watch lists and chart embeds, link encoding, length, gate checks, reporting, and publish-on-approval commit scope. Do not maintain a second copy of those rules here - if this skill and the command ever disagree, the command wins and this section should be treated as stale.
+That command is canonical for everything about creating a post: fetch rules, title/emoji/slugs, metadata limits, scaffold and journal insertion, body order, watch lists and chart embeds, link encoding, length, gate checks, reporting, and publish-on-approval commit scope. Do not maintain a second copy of those rules here - if this skill and the command ever disagree, the command wins and this section should be treated as stale.
 
 Rendering notes (context only): `index.html` fetches each entry's `file` markdown and renders it with the shared renderer in `js/markdown.js` (also used by `article.html?slug=<slug>` and `scripts/build-article-index.js`, so feed and article pages match), sanitized via DOMPurify. Entries render as collapsible items grouped by date, newest first; inline entries use `content` instead of `file`.
 

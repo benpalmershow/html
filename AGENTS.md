@@ -82,7 +82,7 @@ This file is the main guidance for any prompt working with code in this reposito
 ### Content and automation flows
 - Journal entries live as `.md` files in `article/posts/`; `json/journal.json` is the generated feed index.
 - Journal entries should include a YouTube video embed (`<iframe ... src="https://www.youtube.com/embed/...">`) when a relevant video exists — prefer the primary/official upload, recent and informative. Short dispatches and link roundups are exempt; a forced embed is worse than none.
-- “new journal <url> [<url> ...]” (or the `/new-journal` command in `.agents/command/new-journal.md`) drafts one post per source link as a background subagent and stops in draft. That command is canonical for fetch, concurrent research, metadata, video/charts, scaffold, length, gates, reporting, and publish-on-approval commit scope - follow it rather than restating it here. Do not commit/push/deploy unprompted.
+- “new journal <url> [<url> ...]” (or the `/new-journal` command in `.agents/command/new-journal.md`) drafts one post per source link as a background subagent and stops in draft. That command is canonical for fetch, metadata, video/charts, scaffold, length, gates, reporting, and publish-on-approval commit scope - follow it rather than restating it here. Do not commit/push/deploy unprompted.
 - For bulk tag renames/merges use `python3 scripts/retag.py --dry-run` to preview, then `python3 scripts/retag.py` to apply (covers all `SOURCE_DIRS`), then `npm run generate:content`. `TAG_ALIASES` in `js/journal-filters.js` canonicalizes variants for filtering and `?tag=` deep links.
 
 - Earnings automation:

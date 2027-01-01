@@ -1286,27 +1286,66 @@
   },
   {
     "title": "JanCara",
+    "slug": "jancara",
     "author": "Doc Riter",
     "mediaType": "playlist",
     "description": "",
-    "date": "January 2026",
+    "date": "January 2027",
     "icon": "mic",
     "links": [
       {
         "label": "YouTube Music",
         "icon": "youtube",
-        "url": "https://music.youtube.com/playlist?list=PLJzHo08oXQBfGQuH_muZLo2w1cWzY1Ay6"
+        "url": "https://music.youtube.com/playlist?list=PLJzHo08oXQBfGQuH_muZLo2w1cWzY1Ay6&si=bAPhT1-T1QQudkIY&drli=1"
       },
       {
         "label": "Spotify",
         "icon": "music-2",
-        "url": "https://open.spotify.com/playlist/7zgp5j45q5BTikviSLR56y?si=Q4MG5HGnQK2m-qU-KoZUbg"
+        "url": "https://open.spotify.com/playlist/0Z3MJ6elO74r0NTdgTbyDF?si=6ZTwoVJXS_uFk5bi6SKqUQ"
       }
     ],
     "cover": "images/listen.webp",
-    "dateAdded": "2026-01-08",
+    "dateAdded": "2027-01-01",
     "coverSrcset": "images/listen-240.webp 240w, images/listen-360.webp 360w, images/listen-480.webp 480w",
-    "coverSizes": "240px"
+    "coverSizes": "240px",
+    "songs": [
+      "No Rest for the Wicked - Lykke Li",
+      "Shaking Heads - Foxes",
+      "Adventure of a Lifetime - Coldplay",
+      "2: 20 - Colony House",
+      "Like the Wind - NONONO",
+      "Salt - Bad Suns",
+      "Children Go Where I Send Thee - Nick Lowe",
+      "Ya Kelbi (Album Version) - Souad Massi",
+      "Amsterdam - Gregory Alan Isakov",
+      "Little Record Girl - Bahamas",
+      "For No One - Houndmouth",
+      "Hide Your Love - The Brinks",
+      "Start A Riot - BANNERS",
+      "Treasure - LÉON",
+      "In The Yard - Mahogany Sessions - Del Water Gap",
+      "Traveller - Chris Stapleton",
+      "Under Control - The Internet",
+      "Thursday's Child - David Bowie",
+      "Right Here - Bob Vylan",
+      "Si tu vois ma mère (Slow) - Sidney Bechet",
+      "Hang on Little Tomato - Pink Martini",
+      "Chan Chan - Buena Vista Social Club",
+      "The Water - Wild Cub",
+      "Colour - Wild Cub",
+      "Found You Out - Sir Sly",
+      "Hit the Ground - Texture",
+      "Intermission - Alewya",
+      "Fool - Bay Ledges",
+      "Dangerous Love - Adelle",
+      "Can't Help But Worry (Every Night Every Day) - Soluna",
+      "I Let It Grow My Energy - KIRA WEST",
+      "REVIVAL - Reaper",
+      "Then Ride - small things",
+      "More Than Enough - Rivaro",
+      "Verano! - Ivana June",
+      "No Plans - Mareo"
+    ]
   },
   {
     "title": "Sátántangó",

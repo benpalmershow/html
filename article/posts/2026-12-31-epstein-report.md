@@ -1,8 +1,8 @@
 ---
 date: 2026-12-31T12:00:00Z
 category: policy
-summary: "New Mexico's HR 1 investigative committee released a 332-page final report on Jeffrey Epstein's ties to the state, recommending 16 law changes to prevent sex trafficking and hold perpetrators accountable."
-tags: ["crime"]
+summary: "New Mexico's HR 1 investigative committee released a 332-page report on Epstein's ties to the state, recommending 16 law changes to prevent sex trafficking."
+tags: ["crime", "epstein", "new-mexico", "legislature", "trafficking"]
 ---
 
 New Mexico's HR 1 investigative committee released its final report on Jeffrey Epstein's ties to the state, recommending 16 changes to law.

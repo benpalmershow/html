@@ -9,7 +9,7 @@
     "post:x": "node scripts/post-to-x.js",
     "x:authorize": "node scripts/x-authorize.js",
     "watch:content": "node scripts/watch-content.js",
-    "check:js": "bash -lc 'set -euo pipefail; shopt -s nullglob; for f in js/*.js scripts/*.js scripts/*.cjs; do node --check \"$f\"; done'",
+    "check:js": "bash -lc 'set -euo pipefail; shopt -s nullglob; printf \"%s\\n\" js/*.js scripts/*.js scripts/*.cjs | xargs -P 4 -I{} node --check {}'",
     "validate": "node scripts/validate-site.js && npm run check:js",
     "validate:journal": "python3 scripts/validate_journal.py",
     "validate:watch": "node scripts/validate-site.js --watch",

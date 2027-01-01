@@ -11,13 +11,13 @@ This file is the main guidance for any prompt working with code in this reposito
   - or `npx serve .`
 - Primary validation gate:
   - `npm run validate`
-  - (runs `node scripts/validate-site.js`: JSON validity, content index references, local asset references, sitemap/feed presence)
+  - (runs `node scripts/validate-site.js` plus `check:js`: JSON validity, content index references, local asset references, sitemap/feed presence)
 - Journal validation (tags, videos, duplicate titles):
   - `npm run validate:journal`
   - (runs `python3 scripts/validate_journal.py`)
 - Regenerate the article index, feed, and sitemaps after any content change:
   - `npm run generate:content`
-  - (runs `node scripts/build-article-index.js` then `node scripts/generate-rss.js`)
+  - (see the `generate:content` definition in `package.json`)
 - All published entries are kept in the same index regardless of length:
 - Update World Cup data locally:
   - `FOOTBALL_DATA_API_KEY={{FOOTBALL_DATA_API_KEY}} python3 scripts/fetch_world_cup.py`
@@ -81,9 +81,7 @@ This file is the main guidance for any prompt working with code in this reposito
 ### Content and automation flows
 - Journal entries live as `.md` files in `article/posts/`; `json/journal.json` is the generated feed index.
 - Journal entries should include a YouTube video embed (`<iframe ... src="https://www.youtube.com/embed/...">`) when a relevant video exists — prefer the primary/official upload, recent and informative. Short dispatches and link roundups are exempt; a forced embed is worse than none.
-- “new journal <link>” (or the `/new-journal` command in `.agents/command/new-journal.md`) drafts a post from a link: fetch the source, derive title/category/tags/summary, embed the linked or primary-official video, match `{{chart:<Exact Name>}}` embeds + `financials.html?indicator=` deep links against `indices[].name` in `json/financials-data.json`, scaffold per step 6 of that command (it creates the `.md` and inserts the `journal.json` entry), fill in the prose, then run `npm run generate:content`, `npm run validate`, `npm run validate:journal`, and `npm run test:deep-links`. It runs as a background subagent that stops in draft; the parent session relays its structured report and resumes the same persisted session on the user’s “publish” approval or corrections — do not commit/push/deploy unprompted. Before reporting ready (and again before committing on approval) it runs an evaluation loop against the command’s rubric — evidence-cited scores, fix-and-rescore up to 3 iterations, publish-ready at ≥90/100 with all critical criteria full; below threshold it returns score + defects instead of claiming ready. If video/chart/category is ambiguous, propose picks and wait before writing files. Ordering: entries are latest at top — newest date block first and, within a day, newest time first (the scaffold unshifts new entries into today’s block and prepends today’s block when missing). Verify the new entry’s placement after generation and fix only its placement if needed; do not reorder historical entries (most older entries have no recorded time).
-- Journal sections run iframe, `### Numbers to watch:`, chart embeds, `### Companies to watch:`, then the `[Source]` link last.
-- Tags are canonical in the markdown frontmatter. `npm run generate:content` embeds them in `json/journal.json` for file-backed entries.
+- “new journal <link>” (or the `/new-journal` command in `.agents/command/new-journal.md`) drafts a post from a link as a background subagent and stops in draft. That command is canonical for fetch, concurrent research, metadata, video/charts, scaffold, length, gates, reporting, and publish-on-approval commit scope - follow it rather than restating it here. Do not commit/push/deploy unprompted.
 - For bulk tag renames/merges use `python3 scripts/retag.py --dry-run` to preview, then `python3 scripts/retag.py` to apply (covers all `SOURCE_DIRS`), then `npm run generate:content`. `TAG_ALIASES` in `js/journal-filters.js` canonicalizes variants for filtering and `?tag=` deep links.
 
 - Earnings automation:

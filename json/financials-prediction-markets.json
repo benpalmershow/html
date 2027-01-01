@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2027-01-01T04:46:09.443762Z",
+  "lastUpdated": "2027-01-01T04:49:08.615288Z",
   "indices": [
     {
       "id": "fomc-rate-decision-january-2027",
@@ -8468,10 +8468,12 @@
       "url": "https://polymarket.com/sports/nfl/nfl-bal-cin-2027-01-01",
       "away": "BAL",
       "home": "CIN",
-      "lastUpdated": "2027-01-01T04:40:45.995324Z",
+      "lastUpdated": "2027-01-01T04:46:52.285954Z",
       "away_record": "4-9-1",
       "home_record": "9-5",
       "week": 17,
+      "winner": "CIN",
+      "result": "Final",
       "probabilities": {
         "2026-12-31": {
           "BAL_win_odds": "16",
@@ -8494,12 +8496,16 @@
           "CIN_win_odds": "85"
         },
         "2027-01-01": {
-          "BAL_win_odds": "16",
-          "CIN_win_odds": "84"
+          "BAL_win_odds": "0",
+          "CIN_win_odds": "100"
+        },
+        "2027-01-02": {
+          "BAL_win_odds": "0",
+          "CIN_win_odds": "100"
         }
       },
-      "BAL_win_odds": "16",
-      "CIN_win_odds": "84",
+      "BAL_win_odds": "0",
+      "CIN_win_odds": "100",
       "away_color": "#4040A0",
       "home_color": "#E04000"
     },

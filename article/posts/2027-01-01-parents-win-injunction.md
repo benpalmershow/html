@@ -4,7 +4,7 @@ category: policy
 summary: "The Ninth Circuit reversed dismissal for seven parents, found AB 1955 not narrowly tailored, and ordered a preliminary injunction against enforcement as to them."
 tags: ["parental-rights", "education", "transgender", "ab-1955", "injunction"]
 note_numbers: "no numbers - no exact financials indicator match"
-note_companies: "no companies - fewer than 2 verified public tickers"
+note_companies: "no companies - school districts and state agencies are not public companies"
 ---
 
 On December 31, the Ninth Circuit revived a challenge by seven pseudonymous parents to California's [AB 1955](https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240AB1955), which bars school districts from adopting policies that require employees to disclose information about a student's gender identity or expression without the student's consent. The panel reversed the dismissal as to Parents 2A, 3A, 4A, 5A, 6A, 7A, and 10A, affirmed dismissal for the City of Huntington Beach, and remanded for Parent 8A.

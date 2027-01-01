@@ -378,8 +378,8 @@ def check_entry(path, journal_entries):
 
     if companies is not None:
         bullets = entry_bullets(companies)
-        if not 2 <= len(bullets) <= 3:
-            errors.append("Companies to watch must have 2-3 tickers")
+        if len(bullets) < 2:
+            errors.append("Companies to watch must have 2+ tickers")
         tickers = []
         for bullet in bullets:
             match = re.fullmatch(

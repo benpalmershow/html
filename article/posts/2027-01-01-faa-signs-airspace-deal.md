@@ -17,7 +17,12 @@ The [Modern Skies program page](https://www.faa.gov/newsroom/modern-skies-trumps
 
 ### Companies to watch:
 
+- [LDOS](https://www.perplexity.ai/finance/LDOS)
+- [RTX](https://www.perplexity.ai/finance/RTX)
+- [LHH](https://www.perplexity.ai/finance/LHH)
+- [SPCX](https://www.perplexity.ai/finance/SPCX)
 - [UAL](https://www.perplexity.ai/finance/UAL)
 - [AAL](https://www.perplexity.ai/finance/AAL)
+- [DAL](https://www.perplexity.ai/finance/DAL)
 
 [Source](https://www.faa.gov/newsroom/trumps-transportation-department-signs-groundbreaking-deal-air-space-intelligence-smart)

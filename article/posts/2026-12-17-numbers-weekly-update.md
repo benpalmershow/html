@@ -20,13 +20,13 @@ tags: ["economy", "markets", "sports", "earnings", "financials"]
 
 ### 🏈 NFL Week 15 odds
 
-<p>The <a href="financials.html?filter=Sports">Sports markets</a> refreshed overnight with Week 15 lines. Tonight's 49ers at Chargers is the heaviest favorite on the board at 82/18 for San Francisco. Sunday features a packed slate: Bengals at Panthers (64/36), Jaguars at Texans (42/58), Ravens at Steelers (42/58), Cowboys at Rams (36/64), and Dolphins at Packers (88/12 for Green Bay). Monday night closes with Lions at Vikings (66/34 Minnesota) and Patriots at Chiefs (84/16 Kansas City). The Colts-Titans game is the closest call of the week at 52/48.</p>
+<p>The <a href="financials.html?filter=Sports" target=_blank rel=noopener noreferrer>Sports markets</a> refreshed overnight with Week 15 lines. Tonight's 49ers at Chargers is the heaviest favorite on the board at 82/18 for San Francisco. Sunday features a packed slate: Bengals at Panthers (64/36), Jaguars at Texans (42/58), Ravens at Steelers (42/58), Cowboys at Rams (36/64), and Dolphins at Packers (88/12 for Green Bay). Monday night closes with Lions at Vikings (66/34 Minnesota) and Patriots at Chiefs (84/16 Kansas City). The Colts-Titans game is the closest call of the week at 52/48.</p>
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/Htsu_C3QtnY" title="YouTube video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ### 💼 Earnings
 
-<p>The <a href="financials.html?filter=Earnings">Earnings cards</a> carry the latest reported quarters. Okta beat in early December at $1.04 EPS versus $0.93 estimated, and Electrovaya posted $0.21 versus $0.02 on December 13. Earlier in the month, CrowdStrike ($0.34 vs $0.31), Airbnb ($3.16 vs $2.85), and NVIDIA ($2.68 vs $2.48, on 103% revenue growth) all cleared estimates, while Rivian's $0.63 loss narrowed from the expected $0.73. On the larger stage, Oracle's fiscal Q2 beat sent shares up 10% despite a $24 billion free cash flow burn.</p>
+<p>The <a href="financials.html?filter=Earnings" target=_blank rel=noopener noreferrer>Earnings cards</a> carry the latest reported quarters. Okta beat in early December at $1.04 EPS versus $0.93 estimated, and Electrovaya posted $0.21 versus $0.02 on December 13. Earlier in the month, CrowdStrike ($0.34 vs $0.31), Airbnb ($3.16 vs $2.85), and NVIDIA ($2.68 vs $2.48, on 103% revenue growth) all cleared estimates, while Rivian's $0.63 loss narrowed from the expected $0.73. On the larger stage, Oracle's fiscal Q2 beat sent shares up 10% despite a $24 billion free cash flow burn.</p>
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/7IW06Wh1E8c" title="YouTube video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 

@@ -52,10 +52,10 @@ Importers who paid IEEPA tariffs may be entitled to refunds of billions of dolla
 
 ## Related Howdy Stranger Coverage
 
-- <a href="news.html?article=scotus-nov-2025">SCOTUS November 2025 Docket</a>
-- <a href="news.html?article=trump-v-vos-sauer">Tariffs as Regulatory Leverage</a>
-- <a href="news.html?article=trump-v-vos-update">Trump v. Vos: Update</a>
-- <a href="news.html?article=trump-v-vos-selections">Trump v. Vos</a>
+- <a href="news.html?article=scotus-nov-2025" target=_blank rel=noopener noreferrer>SCOTUS November 2025 Docket</a>
+- <a href="news.html?article=trump-v-vos-sauer" target=_blank rel=noopener noreferrer>Tariffs as Regulatory Leverage</a>
+- <a href="news.html?article=trump-v-vos-update" target=_blank rel=noopener noreferrer>Trump v. Vos: Update</a>
+- <a href="news.html?article=trump-v-vos-selections" target=_blank rel=noopener noreferrer>Trump v. Vos</a>
 
 ---
 

@@ -13,7 +13,7 @@ California's structural budget deficit has reached an unsustainable inflection p
 
 ### **Sunset Song**
 
-<a href="media.html#sunset-song"><img src="https://media.themoviedb.org/t/p/w500/loBR4Qm16d0gtaCJ7T1gknMtK4f.jpg" alt="Sunset Song" style="width: 60px; height: auto; float: left; margin-right: 10px;"></a>
+<a href="media.html#sunset-song" target=_blank rel=noopener noreferrer><img src="https://media.themoviedb.org/t/p/w500/loBR4Qm16d0gtaCJ7T1gknMtK4f.jpg" alt="Sunset Song" style="width: 60px; height: auto; float: left; margin-right: 10px;"></a>
 
 A Scottish farmer's daughter comes of age in rural Scotland during WWI, navigating love, hardship, and the grinding social pressures of class and tradition. Terence Davies adapts Lewis Grassic Gibbon's novel into a haunting meditation on personal sacrifice and historical upheaval.
 

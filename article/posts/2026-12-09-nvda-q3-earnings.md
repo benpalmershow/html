@@ -5,7 +5,7 @@ tags: ["nvidia", "earnings", "sec", "ai"]
 ---
 
 
-<a href="financials.html?filter=Earnings&indicator=NVDA"><img src="images/2026-12-nvda-earnings-card.webp" alt="NVIDIA Q3 FY2027 earnings card"></a>
+<a href="financials.html?filter=Earnings&indicator=NVDA" target=_blank rel=noopener noreferrer><img src="images/2026-12-nvda-earnings-card.webp" alt="NVIDIA Q3 FY2027 earnings card"></a>
 
 NVIDIA filed its long-delayed Form 10-Q for the third quarter of fiscal 2027 on December 9, putting official SEC numbers behind the November 17 earnings report - and disclosing federal investigations, export-control exposure, and material weaknesses in internal controls.
 

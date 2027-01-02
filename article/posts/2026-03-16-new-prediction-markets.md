@@ -12,4 +12,4 @@ The **March FOMC meeting** (Mar 18-19) shows a 99% chance the Fed holds rates st
 
 The **2026 midterms** Senate race is a coin flip at 51/50, and the **Venezuela** leadership market has shifted dramatically since January, with Delcy Rodríguez surging from 42% to 59%.
 
-<a href="financials.html?filter=Prediction%20Markets"><b>View all prediction markets</b></a>
+<a href="financials.html?filter=Prediction%20Markets" target=_blank rel=noopener noreferrer><b>View all prediction markets</b></a>

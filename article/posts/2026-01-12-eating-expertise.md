@@ -7,7 +7,7 @@ tags: ["food", "culture"]
 
 Mechanic shortage. A transmission replacement takes 10 hours of professional labor. The cost-of-living squeeze leaves you with three plays: buy a car without that system, get chauffeured by autonomous vehicles, or buy productivity. That means AI stock.
 
-When wages can't match expenses, leverage becomes survival strategy. Buy more productive capacity, or monetize your expertise through platforms like <a href='https://www.mercor.com/' target='_blank'>Mercor</a> that harvest skills at scale.
+When wages can't match expenses, leverage becomes survival strategy. Buy more productive capacity, or monetize your expertise through platforms like <a href='https://www.mercor.com/' target='_blank' rel=noopener noreferrer>Mercor</a> that harvest skills at scale.
 
 **Positioning:**
 

@@ -20,4 +20,4 @@ The **FOMC meets tomorrow**. 99% chance they hold. Nobody expects a cut. Nobody 
 
 **Senate midterms** are a coin flip. Democrats 51¢, Republicans 50¢. The referendum on Trump's second term starts now.
 
-<a href="financials.html"><b>View all indicators</b></a>
+<a href="financials.html" target=_blank rel=noopener noreferrer><b>View all indicators</b></a>

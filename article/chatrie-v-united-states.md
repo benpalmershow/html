@@ -200,31 +200,31 @@ If the Court rules for the United States:
 
 <div class="resource-card">
 <i data-lucide="file-text" class="resource-icon"></i>
-<a href="https://www.supremecourt.gov/docket/docketfiles/html/public/25-112.html"><strong>Supreme Court Docket 25-112</strong></a>
+<a href="https://www.supremecourt.gov/docket/docketfiles/html/public/25-112.html" target='_blank' rel='noopener noreferrer'noopener noreferrer">''<strong>Supreme Court Docket 25-112</strong></a>
 <p>Complete case docket with all filings, briefs, and procedural history</p>
 </div>
 
 <div class="resource-card">
 <i data-lucide="scroll" class="resource-icon"></i>
-<a href="https://www.supremecourt.gov/oral_arguments/argument_transcripts/2026/25-112.pdf"><strong>Oral Argument Transcript (PDF)</strong></a>
+<a href="https://www.supremecourt.gov/oral_arguments/argument_transcripts/2026/25-112.pdf" target='_blank' rel='noopener noreferrer'noopener noreferrer">''<strong>Oral Argument Transcript (PDF)</strong></a>
 <p>Complete word-for-word transcript of oral arguments</p>
 </div>
 
 <div class="resource-card">
 <i data-lucide="music" class="resource-icon"></i>
-<a href="https://www.supremecourt.gov/media/audio/mp3files/25-112.mp3"><strong>Oral Argument Audio (MP3)</strong></a>
+<a href="https://www.supremecourt.gov/media/audio/mp3files/25-112.mp3" target='_blank' rel='noopener noreferrer'noopener noreferrer">''<strong>Oral Argument Audio (MP3)</strong></a>
 <p>Full audio recording from the Supreme Court</p>
 </div>
 
 <div class="resource-card">
 <i data-lucide="headphones" class="resource-icon"></i>
-<a href="https://podcasts.apple.com/us/podcast/chatrie-v-united-states/id1187748137?i=1000763921440"><strong>Oral Argument Podcast</strong></a>
+<a href="https://podcasts.apple.com/us/podcast/chatrie-v-united-states/id1187748137?i=1000763921440" target='_blank' rel='noopener noreferrer'noopener noreferrer">''<strong>Oral Argument Podcast</strong></a>
 <p>Apple Podcasts feed of Supreme Court oral arguments</p>
 </div>
 
 <div class="resource-card">
 <i data-lucide="bookmark" class="resource-icon"></i>
-<a href="https://www.scotusblog.com/case-files/cases/chatrie-v-united-states/"><strong>SCOTUSblog Case Coverage</strong></a>
+<a href="https://www.scotusblog.com/case-files/cases/chatrie-v-united-states/" target='_blank' rel='noopener noreferrer'noopener noreferrer">''<strong>SCOTUSblog Case Coverage</strong></a>
 <p>Expert legal analysis, justice voting patterns, and predicted outcomes</p>
 </div>
 
@@ -236,25 +236,25 @@ If the Court rules for the United States:
 
 <div class="resource-card">
 <i data-lucide="link" class="resource-icon"></i>
-<a href="https://supreme.justia.com/cases/federal/us/584/333/"><strong>Carpenter v. United States (2018)</strong></a>
+<a href="https://supreme.justia.com/cases/federal/us/584/333/" target='_blank' rel='noopener noreferrer'noopener noreferrer">''<strong>Carpenter v. United States (2018)</strong></a>
 <p>Cell-site location information requires a warrant under the Fourth Amendment</p>
 </div>
 
 <div class="resource-card">
 <i data-lucide="link" class="resource-icon"></i>
-<a href="https://supreme.justia.com/cases/federal/us/573/390/"><strong>Riley v. California (2014)</strong></a>
+<a href="https://supreme.justia.com/cases/federal/us/573/390/" target='_blank' rel='noopener noreferrer'noopener noreferrer">''<strong>Riley v. California (2014)</strong></a>
 <p>Search of cell phone during arrest requires a warrant</p>
 </div>
 
 <div class="resource-card">
 <i data-lucide="link" class="resource-icon"></i>
-<a href="https://supreme.justia.com/cases/federal/us/389/347/"><strong>Katz v. United States (1967)</strong></a>
+<a href="https://supreme.justia.com/cases/federal/us/389/347/" target='_blank' rel='noopener noreferrer'noopener noreferrer">''<strong>Katz v. United States (1967)</strong></a>
 <p>Established the reasonable expectation of privacy test</p>
 </div>
 
 <div class="resource-card">
 <i data-lucide="link" class="resource-icon"></i>
-<a href="https://supreme.justia.com/cases/federal/us/565/400/"><strong>United States v. Jones (2012)</strong></a>
+<a href="https://supreme.justia.com/cases/federal/us/565/400/" target='_blank' rel='noopener noreferrer'noopener noreferrer">''<strong>United States v. Jones (2012)</strong></a>
 <p>GPS tracking of a vehicle constitutes a Fourth Amendment search</p>
 </div>
 

@@ -34,4 +34,4 @@ The Committee is requesting documents and communications regarding California's 
 
 [Read the letter to Governor Newsom](https://oversight.house.gov/wp-content/uploads/2026/03/Ltr-to-Newsom-re-hospice-fraud.pdf).
 
-<a href="news.html?article=oversight-hospice-fraud">View in News</a>
+<a href="news.html?article=oversight-hospice-fraud" target=_blank rel=noopener noreferrer>View in News</a>

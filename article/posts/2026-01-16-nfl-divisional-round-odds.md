@@ -13,7 +13,7 @@ The 10-year Treasury yield continues to hover near 4.14%, unchanged from Decembe
 
 {{chart:10-yr Treasury Yield}}
 
-<a href="financials.html?filter=Government" target="_blank">View Treasury data</a>
+<a href="financials.html?filter=Government" target="_blank" rel=noopener noreferrer>View Treasury data</a>
 
 ---
 
@@ -27,7 +27,7 @@ Existing Home Sales held steady at 4.35M in December, reflecting modest but stab
 
 {{chart:Existing Home Sales}}
 
-<a href="financials.html?filter=Housing%20Market" target="_blank">View housing indicators</a>
+<a href="financials.html?filter=Housing%20Market" target="_blank" rel=noopener noreferrer>View housing indicators</a>
 
 ---
 
@@ -43,7 +43,7 @@ Existing Home Sales held steady at 4.35M in December, reflecting modest but stab
 
 **Lumber Futures:** $609 per 1,000 board feet in January 2026, stabilizing after December's $544 reading. The rebound suggests some recovery in construction expectations as the year begins.
 
-<a href="financials.html?filter=Commodities" target="_blank">View commodity prices</a>
+<a href="financials.html?filter=Commodities" target="_blank" rel=noopener noreferrer>View commodity prices</a>
 
 ---
 
@@ -53,7 +53,7 @@ The Chicago Fed's Real-Time Unemployment Rate Forecast shows 4.56% for December,
 
 {{chart:Real-Time Unemployment Rate Forecast}}
 
-<a href="financials.html?filter=Employment%20Indicators" target="_blank">View employment indicators</a>
+<a href="financials.html?filter=Employment%20Indicators" target="_blank" rel=noopener noreferrer>View employment indicators</a>
 
 ---
 
@@ -63,7 +63,7 @@ Port of LA/Long Beach container volumes (TEUs) reflect ongoing trade patterns, w
 
 {{chart:20ft Equivalents (TEUs)}}
 
-<a href="financials.html?filter=Trade%20%26%20Tariffs" target="_blank">View trade indicators</a>
+<a href="financials.html?filter=Trade%20%26%20Tariffs" target="_blank" rel=noopener noreferrer>View trade indicators</a>
 
 ---
 
@@ -81,7 +81,7 @@ Port of LA/Long Beach container volumes (TEUs) reflect ongoing trade patterns, w
 
 {{chart:Monthly Budget Deficit/Surplus}}
 
-<a href="financials.html?filter=Government" target="_blank">View fiscal data</a>
+<a href="financials.html?filter=Government" target="_blank" rel=noopener noreferrer>View fiscal data</a>
 
 ---
 
@@ -91,7 +91,7 @@ December 2025 saw 10,000 encounters along the Southwest border, continuing the p
 
 {{chart:Southern Border Encounters}}
 
-<a href="financials.html?filter=Government" target="_blank">View border data</a>
+<a href="financials.html?filter=Government" target="_blank" rel=noopener noreferrer>View border data</a>
 
 ---
 
@@ -159,6 +159,6 @@ New England's home playoff advantage favors the Patriots despite Houston's offen
 
 Matthew Stafford's league-leading arm talent and the Rams' high-octane offense command 63¢ odds against Caleb Williams' Bears at Soldier Field. Los Angeles travels to Chicago as road favorites with defensive vulnerabilities that Chicago's league-leading turnover generation may exploit.
 
-<a href="financials.html?filter=Prediction%20Markets" target="_blank">View prediction markets</a>
+<a href="financials.html?filter=Prediction%20Markets" target="_blank" rel=noopener noreferrer>View prediction markets</a>
 
 [Previous: NFL Playoff Odds](article.html?slug=2026-01-05-prediction-markets-fomc-nfl)

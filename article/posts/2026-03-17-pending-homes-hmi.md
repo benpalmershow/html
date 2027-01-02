@@ -16,4 +16,4 @@ The **NAHB Housing Market Index** came in at 38 for March, up from 37 in Februar
 
 Rates, inventory, and affordability remain the three walls closing in. Nothing in either report suggests a breakout.
 
-<a href="financials.html"><b>View all indicators</b></a>
+<a href="financials.html" target=_blank rel=noopener noreferrer><b>View all indicators</b></a>

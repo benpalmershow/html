@@ -5,7 +5,7 @@ tags: ["philosophy", "religion"]
 ---
 ### **The Sacred and the Profane**
 
-From: <a href="media.html#against-the-machine">Against the Machine</a> by Paul Kingsnorth
+From: <a href="media.html#against-the-machine" target=_blank rel=noopener noreferrer>Against the Machine</a> by Paul Kingsnorth
 
 >"The will to power, to wellbeing, to wealth, triumphs over the will to holiness and to genius. ... Spirituality is on the wane, [in] a time of bourgeois ascendancy. The knight and the monk, the philosopher and the poet, have been superseded by a new type the greedy bourgeois conqueror, organizer, and trader ... In the new machine-made industrial-capitalist civilization of Europe and America, the spiritual culture ... based on a sacred symbolism and sacred tradition, is being irrevocably annihilated." - **Nikolai Berdyaev**, *The Bourgeois Mind and Other Essays* (The Stanhope Press, 1934)
 

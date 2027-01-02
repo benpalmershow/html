@@ -8,7 +8,7 @@ tags: ["prediction-markets", "sports", "markets"]
 Prediction markets for the 2026 NFL Conference Championships are now live on Kalshi and Polymarket. The Sunday schedule features the Patriots visiting the top-seeded Broncos, followed by the Rams traveling to Seattle for the NFC title. 
 
 <div class="odds-grid">
-  <a href="financials.html?filter=Prediction%20Markets" target="_blank" class="odds-matchup-link">
+  <a href="financials.html?filter=Prediction%20Markets" target="_blank" class="odds-matchup-link" rel=noopener noreferrer>
     <div class="odds-matchup">
       <div class="matchup-time">Sunday, Jan 25 - 3:00 PM ET</div>
       <div class="team-odds">
@@ -22,7 +22,7 @@ Prediction markets for the 2026 NFL Conference Championships are now live on Kal
     </div>
   </a>
 
-  <a href="financials.html?filter=Prediction%20Markets" target="_blank" class="odds-matchup-link">
+  <a href="financials.html?filter=Prediction%20Markets" target="_blank" class="odds-matchup-link" rel=noopener noreferrer>
     <div class="odds-matchup">
       <div class="matchup-time">Sunday, Jan 25 - 6:30 PM ET</div>
       <div class="team-odds">
@@ -45,4 +45,4 @@ The New England Patriots travel to Denver as significant road favorites. Despite
 
 In the NFC, the top-seeded Seattle Seahawks (58¢) host the Los Angeles Rams in a clash between division rivals. Seattle's "12th Man" home-field advantage at Lumen Field is reflected in their favorite status, though the Rams (42¢) enter the game with momentum following their overtime victory in Chicago. This matchup pits Seattle's top-ranked pass defense against Matthew Stafford's high-volume air attack.
 
-<a href="financials.html?filter=Prediction%20Markets" target="_blank">View prediction markets</a>
+<a href="financials.html?filter=Prediction%20Markets" target="_blank" rel=noopener noreferrer>View prediction markets</a>

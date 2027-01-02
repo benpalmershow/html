@@ -15,7 +15,7 @@ December consumer sentiment climbed to 53.3, recovering from November's 51 after
 [View all consumer indicators](financials.html?filter=Consumer%20Indicators)
 {{chart:Personal Consumption Expenditures (PCE)}}
 ## **DecCara Playlist**
-<a href="media.html#deccara"><img src="images/listen.webp" alt="DecCara" style="width: 60px; height: 60px; border-radius: 50%; object-fit: cover; float: left; margin-right: 10px; animation: spin 3s linear infinite;"></a>
+<a href="media.html#deccara" target=_blank rel=noopener noreferrer><img src="images/listen.webp" alt="DecCara" style="width: 60px; height: 60px; border-radius: 50%; object-fit: cover; float: left; margin-right: 10px; animation: spin 3s linear infinite;"></a>
 
 December's curated playlist featuring Sam Sparro, Nathaniel Rateliff, Julia Stone, Gregory Alan Isakov, Foals, Coldplay, Ben Howard, Marvin Gaye, and more.
 [Listen Now](media.html#deccara)

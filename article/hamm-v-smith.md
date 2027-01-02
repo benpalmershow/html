@@ -110,25 +110,25 @@ The court appeared divided. A potential narrow holding might allow states modest
 
 <div class="resource-card">
 <i data-lucide="file-text" class="resource-icon"></i>
-<a href="https://www.supremecourt.gov/docket/docketfiles/html/public/24-872.html"><strong>Supreme Court Docket 24-872</strong></a>
+<a href="https://www.supremecourt.gov/docket/docketfiles/html/public/24-872.html" target='_blank' rel='noopener noreferrer'>''<strong>Supreme Court Docket 24-872</strong></a>
 <p>Complete case docket with all filings, briefs, and procedural history</p>
 </div>
 
 <div class="resource-card">
 <i data-lucide="scroll" class="resource-icon"></i>
-<a href="https://www.supremecourt.gov/oral_arguments/argument_transcripts/2025/24-872_b07d.pdf"><strong>Oral Argument Transcript (PDF)</strong></a>
+<a href="https://www.supremecourt.gov/oral_arguments/argument_transcripts/2025/24-872_b07d.pdf" target='_blank' rel='noopener noreferrer'>''<strong>Oral Argument Transcript (PDF)</strong></a>
 <p>Complete word-for-word transcript of December 10, 2025 oral arguments</p>
 </div>
 
 <div class="resource-card">
 <i data-lucide="music" class="resource-icon"></i>
-<a href="https://www.supremecourt.gov/media/audio/mp3files/24-872.mp3"><strong>Oral Argument Audio (MP3)</strong></a>
+<a href="https://www.supremecourt.gov/media/audio/mp3files/24-872.mp3" target='_blank' rel='noopener noreferrer'>''<strong>Oral Argument Audio (MP3)</strong></a>
 <p>Full audio recording from the Supreme Court</p>
 </div>
 
 <div class="resource-card">
 <i data-lucide="headphones" class="resource-icon"></i>
-<a href="https://podcasts.apple.com/us/podcast/oral-arguments-for-the-supreme-court-of-the-united-states/id1187748137?i=1000740787238"><strong>Oral Argument Podcast</strong></a>
+<a href="https://podcasts.apple.com/us/podcast/oral-arguments-for-the-supreme-court-of-the-united-states/id1187748137?i=1000740787238" target='_blank' rel='noopener noreferrer'>''<strong>Oral Argument Podcast</strong></a>
 <p>Apple Podcasts feed of Supreme Court oral arguments</p>
 </div>
 
@@ -140,7 +140,7 @@ The court appeared divided. A potential narrow holding might allow states modest
 
 <div class="resource-card">
 <i data-lucide="bookmark" class="resource-icon"></i>
-<a href="https://www.scotusblog.com/cases/case-files/hamm-v-smith-4/"><strong>SCOTUS Blog Case Coverage</strong></a>
+<a href="https://www.scotusblog.com/cases/case-files/hamm-v-smith-4/" target='_blank' rel='noopener noreferrer'>''<strong>SCOTUS Blog Case Coverage</strong></a>
 <p>Expert legal analysis, justice voting patterns, and predicted outcomes</p>
 </div>
 
@@ -152,13 +152,13 @@ The court appeared divided. A potential narrow holding might allow states modest
 
 <div class="resource-card">
 <i data-lucide="link" class="resource-icon"></i>
-<a href="https://supreme.justia.com/cases/federal/us/536/304/"><strong>Atkins v. Virginia (2002)</strong></a>
+<a href="https://supreme.justia.com/cases/federal/us/536/304/" target='_blank' rel='noopener noreferrer'>''<strong>Atkins v. Virginia (2002)</strong></a>
 <p>Foundational case establishing Eighth Amendment protection for intellectually disabled defendants in capital cases</p>
 </div>
 
 <div class="resource-card">
 <i data-lucide="link" class="resource-icon"></i>
-<a href="https://supreme.justia.com/cases/federal/us/572/701/"><strong>Hall v. Florida (2014)</strong></a>
+<a href="https://supreme.justia.com/cases/federal/us/572/701/" target='_blank' rel='noopener noreferrer'>''<strong>Hall v. Florida (2014)</strong></a>
 <p>Prohibits rigid IQ cutoffs; requires holistic assessment of intellectual disability including adaptive functioning</p>
 </div>
 

@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2027-01-01T18:33:10Z",
+  "lastUpdated": "2027-01-01T23:58:16Z",
   "indices": [
     {
       "id": "fomc-rate-decision-january-2027",
@@ -152,7 +152,7 @@
       "color": "#e74c3c",
       "agency": "Polymarket",
       "name": "Will Trump be impeached?",
-      "lastUpdated": "2027-01-01T18:32:39.883484Z",
+      "lastUpdated": "2027-01-01T23:56:54.236137Z",
       "releaseDay": 0,
       "url": "https://polymarket.com/event/who-will-be-impeached-by-june-30-2027",
       "probabilities": {
@@ -181,7 +181,7 @@
           "Before Jan 1, 2028": "65¢"
         },
         "2027-01-01": {
-          "By Jun 30, 2027": "44¢"
+          "By Jun 30, 2027": "46¢"
         }
       },
       "change": "",
@@ -189,7 +189,7 @@
       "releaseTimeISO": "2026-10-15T15:00:00Z",
       "releaseTimeZone": "America/New_York",
       "newMonth": true,
-      "impeached_by_jun_2027_odds": "44¢"
+      "impeached_by_jun_2027_odds": "46¢"
     },
     {
       "id": "cuban-regime-falls",
@@ -197,13 +197,13 @@
       "color": "#e74c3c",
       "agency": "Polymarket",
       "name": "Cuban Regime Falls",
-      "lastUpdated": "2027-01-01T18:30:39.858456Z",
+      "lastUpdated": "2027-01-01T23:56:54.236137Z",
       "url": "https://polymarket.com/event/cuban-regime-falls-in-2026",
       "polymarket_url": "https://polymarket.com/event/cuban-regime-falls-in-2026",
-      "regime_falls_by_jun_2027_odds": "18¢",
-      "regime_falls_by_dec_2027_odds": "32¢",
+      "regime_falls_by_jun_2027_odds": "22¢",
+      "regime_falls_by_dec_2027_odds": "34¢",
       "regime_falls_by_jan_2027_odds": "2¢",
-      "regime_falls_by_mar_2027_odds": "8¢",
+      "regime_falls_by_mar_2027_odds": "9¢",
       "regime_falls_by_dec_2026_odds": "0¢",
       "change": "",
       "probabilities": {
@@ -236,10 +236,10 @@
           "By Dec 31, 2026": "0¢"
         },
         "2027-01-01": {
-          "By Jun 30, 2027": "18¢",
-          "By Dec 31, 2027": "32¢",
+          "By Jun 30, 2027": "22¢",
+          "By Dec 31, 2027": "34¢",
           "By Jan 31, 2027": "2¢",
-          "By Mar 31, 2027": "8¢",
+          "By Mar 31, 2027": "9¢",
           "By Dec 31, 2026": "0¢"
         }
       },
@@ -254,12 +254,12 @@
       "color": "#e74c3c",
       "agency": "Polymarket",
       "name": "Miguel Diaz-Canel Out as Cuba Leader",
-      "lastUpdated": "2027-01-01T18:32:39.883484Z",
+      "lastUpdated": "2027-01-01T23:56:54.236137Z",
       "url": "https://polymarket.com/event/miguel-daz-canel-out-as-leader-of-cuba-by-june-30",
       "polymarket_url": "https://polymarket.com/event/miguel-daz-canel-out-as-leader-of-cuba-by-june-30",
       "diaz_canel_out_by_dec_2026_odds": "0¢",
       "diaz_canel_out_by_jan_2027_odds": "10¢",
-      "diaz_canel_out_by_mar_2027_odds": "18¢",
+      "diaz_canel_out_by_mar_2027_odds": "22¢",
       "change": "",
       "probabilities": {
         "2026-12-28": {
@@ -285,7 +285,7 @@
         "2027-01-01": {
           "By Dec 31, 2026": "0¢",
           "By Jan 31, 2027": "10¢",
-          "By Mar 31, 2027": "18¢"
+          "By Mar 31, 2027": "22¢"
         }
       },
       "explanation": "Polymarket prediction on whether Miguel Diaz-Canel is removed from power as Cuba's leader for any length of time by each listed date. Current odds: Dec 31, 2026 3¢, Jan 31, 2027 22¢, Mar 31, 2027 38¢. Volume: $3.4M.",
@@ -299,13 +299,13 @@
       "color": "#e74c3c",
       "agency": "Polymarket",
       "name": "Miguel Diaz-Canel in U.S. Custody",
-      "lastUpdated": "2027-01-01T18:28:37.841606Z",
+      "lastUpdated": "2027-01-01T23:52:38.895928Z",
       "url": "https://polymarket.com/event/cuba-leader-miguel-diaz-canel-in-us-custody-by-june-30",
       "polymarket_url": "https://polymarket.com/event/cuba-leader-miguel-diaz-canel-in-us-custody-by-june-30",
       "diaz_canel_custody_by_dec_2026_odds": "0¢",
-      "diaz_canel_custody_by_jun_2027_odds": "16¢",
-      "diaz_canel_custody_by_dec_2027_odds": "21¢",
-      "diaz_canel_custody_by_mar_2027_odds": "6¢",
+      "diaz_canel_custody_by_jun_2027_odds": "20¢",
+      "diaz_canel_custody_by_dec_2027_odds": "22¢",
+      "diaz_canel_custody_by_mar_2027_odds": "10¢",
       "change": "",
       "probabilities": {
         "2026-12-28": {
@@ -334,9 +334,9 @@
         },
         "2027-01-01": {
           "By Dec 31, 2026": "0¢",
-          "By Jun 30, 2027": "16¢",
-          "By Dec 31, 2027": "21¢",
-          "By Mar 31, 2027": "6¢"
+          "By Jun 30, 2027": "20¢",
+          "By Dec 31, 2027": "22¢",
+          "By Mar 31, 2027": "10¢"
         }
       },
       "explanation": "Polymarket prediction on whether Miguel Diaz-Canel is taken into U.S. government custody by each listed date. Current odds: Dec 31, 2026 4¢, Mar 31, 2027 14¢, Jun 30, 2027 20¢, Dec 31, 2027 25¢. Volume: $1.1M.",
@@ -350,13 +350,13 @@
       "color": "#e74c3c",
       "agency": "Polymarket",
       "name": "U.S.-Cuba Economic Deal",
-      "lastUpdated": "2027-01-01T18:32:39.883484Z",
+      "lastUpdated": "2027-01-01T23:56:54.236137Z",
       "url": "https://polymarket.com/event/us-x-cuba-economic-deal-by",
       "polymarket_url": "https://polymarket.com/event/us-x-cuba-economic-deal-by",
       "economic_deal_by_dec_2026_odds": "0¢",
-      "economic_deal_by_mar_2027_odds": "21¢",
-      "economic_deal_by_dec_2027_odds": "54¢",
-      "economic_deal_by_jun_2027_odds": "36¢",
+      "economic_deal_by_mar_2027_odds": "26¢",
+      "economic_deal_by_dec_2027_odds": "52¢",
+      "economic_deal_by_jun_2027_odds": "39¢",
       "change": "",
       "probabilities": {
         "2026-12-28": {
@@ -385,9 +385,9 @@
         },
         "2027-01-01": {
           "By Dec 31, 2026": "0¢",
-          "By Mar 31, 2027": "21¢",
-          "By Dec 31, 2027": "54¢",
-          "By Jun 30, 2027": "36¢"
+          "By Mar 31, 2027": "26¢",
+          "By Dec 31, 2027": "52¢",
+          "By Jun 30, 2027": "39¢"
         }
       },
       "explanation": "Polymarket prediction on whether a publicly announced mutual agreement between the United States and Cuba over trade, tariffs, sanctions, or the U.S. embargo on Cuba is reached by each listed date. Current odds: Dec 31, 2026 1¢, Mar 31, 2027 36¢, Jun 30, 2027 44¢, Dec 31, 2027 63¢. Volume: $495k.",

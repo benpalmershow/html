@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2027-01-01T04:21:06Z",
+  "lastUpdated": "2027-01-02T00:01:18Z",
   "indices": [
     {
       "id": "consumer-sentiment",
@@ -828,7 +828,7 @@
         "september": "6.7110",
         "october": "6.48",
         "november": "5.4620",
-        "december": "6.0260"
+        "december": "5.9815"
       },
       "2025": {
         "march": "4.56",
@@ -846,14 +846,14 @@
       "color": "#f39c12",
       "agency": "Yahoo Finance",
       "name": "Copper Futures",
-      "lastUpdated": "2027-01-01T04:21:06Z",
+      "lastUpdated": "2027-01-02T00:01:18Z",
       "releaseDay": 0,
       "url": "https://finance.yahoo.com/quote/HG%3DF/",
       "change": "",
       "explanation": "The month-end closing price of the front-month COMEX high-grade copper futures contract (continuous series HG=F via Yahoo Finance). Copper is often called 'Dr. Copper' for its ability to predict economic trends due to its widespread use in construction, electronics, and manufacturing. Prices are quoted in US dollars per pound. Copper demand is closely tied to global industrial activity, particularly in emerging markets like China. The metal is also seen as a barometer of global economic health, with rising prices often indicating strong manufacturing activity and economic growth. Copper is highly sensitive to changes in global supply (from mining) and demand (from industrial usage), as well as inventory levels at major exchanges like the London Metal Exchange (LME).",
       "releaseTimeISO": "2026-11-30T15:00:00Z",
       "releaseTimeZone": "America/New_York",
-      "newMonth": true
+      "newMonth": false
     },
     {
       "id": "urea-price",

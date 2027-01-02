@@ -36,7 +36,9 @@ Each URL is an independent entry, not supplementary reading for one combined pos
 5. `### Companies to watch:` section (optional; if omitted, `note_companies` must contain `no companies`, `fewer than 2`, or `less than 2`)
 6. `[Source](url)` link last
 
-No other headings or HTML are allowed in the `.md` body. The only permitted headings are `### Numbers to watch:` and `### Companies to watch:`.
+Image markdown: `![alt text](URL)` — one or more images may be placed here, before the Numbers section. Use relative paths or absolute URLs. Markdown image syntax `![alt text](URL)` is the only permitted image format; raw `<img>` tags are not allowed.
+
+No other headings or HTML are allowed in the `.md` body. The only permitted headings are `### Numbers to watch:` and `### Companies to watch:`. The video iframe (if present) and Markdown image syntax `![alt text](URL)` are the only permitted HTML/markup.
 
 **Watch lists and charts.** `### Numbers to watch:` contains 1-3 bullets, each with exactly one `financials.html?indicator=<URL-encoded exact name>` deep link and one grouped `{{chart:<Exact Name>}}` embed, in the same order. Every post should carry at least one chart - the strongest genuine match(es) for the story, including every prediction-market game named in the prose. Indicator names must exist verbatim in `json/financials-data.json` or `json/financials-prediction-markets.json` (check with `grep -F '"name": "<Exact Name>"'` on both files); earnings-only names don't resolve as journal charts. If at least one genuine match exists, add 1-3 bullets with deep links and chart embeds. If no genuine match exists after checking all prose references and financials JSONs, add `note_numbers: "no numbers - no exact financials indicator match found in data files"`. `### Companies to watch:` is 2+ bare tickers (named, central, or concrete implicit adjacent) as `[TICKER](https://www.perplexity.ai/finance/<TICKER>)`, no descriptions; omit below 2. If at least 2 verified public companies exist, add bare Perplexity ticker links. If fewer than 2 verified, add `note_companies: "no companies - fewer than 2 public companies with verified tickers found"`. If at least 2 verified, omit the section and `note_companies`; if fewer than 2 verified, the note is required.
 
@@ -63,6 +65,7 @@ The goal is entries without `note_*` flags. Research each of the three sections 
 3. Normalize the embed URL: `youtube.com/watch?v=ID`, `/shorts/ID`, `/live/ID`, and `youtu.be/ID` → `https://www.youtube.com/embed/ID`; `vimeo.com/ID` → `https://player.vimeo.com/video/ID`; strip extra params.
 4. Verify the pick: check the YouTube page or use oEmbed to confirm the channel is the publisher's/speaker's own channel, the video date is recent relative to the source, and the video is informative (not a Short) unless the source IS a Short.
 5. If a genuine full video is found, embed the iframe after the prose. If no genuine full video exists after searching, add `note_video: "no video - could not locate primary/official full upload after web search"`.
+6. **For game launches**: Search YouTube with `"{game name} launch trailer"` or `"{game name} announcement"` queries. Prefer the publisher's official channel upload over fan videos or let's plays. A gameplay reveal or press conference embed is ideal.
 
 ### 2. Numbers
 
@@ -71,6 +74,12 @@ The goal is entries without `note_*` flags. Research each of the three sections 
 3. For each indicator name referenced in the prose, check if it exists verbatim in either financials JSON. Record current and previous values if available; calculate `((current - previous) / previous) × 100` one decimal if a change is stated.
 4. If at least one genuine match exists: add `### Numbers to watch:` with 1-3 bullets, each with exactly one `financials.html?indicator=<URL-encoded exact name>` deep link and one `{{chart:<Exact Name>}}` embed, in the same order as the prose references. Include any stated MoM/YoY figures verified against the JSON values.
 5. If no genuine match exists after checking all prose references and the financials JSONs: add `note_numbers: "no numbers - no exact financials indicator match found in data files"` and omit the Numbers section.
+6. **Farming indicator quick-check**: The following USDA NASS indicators exist verbatim in `json/financials-data.json` and resolve as charts:
+   - `wheat-price` — avg price received by farmers ($/bu)
+   - `soybeans-price` — avg price received by farmers ($/bu)
+   - `beef-price` — avg price received by farmers ($/cwt)
+   - `urea-price` — avg retail price of granular urea ($/ton)
+   Use `grep -F '"name": "wheat-price"'` etc. to verify and grab the exact `<Exact Name>` string for the deep link/chart embed.
 
 ### 3. Companies
 
@@ -79,6 +88,10 @@ The goal is entries without `note_*` flags. Research each of the three sections 
 3. Collect 2+ verified tickers with bare Perplexity links: `[TICKER](https://www.perplexity.ai/finance/<TICKER>)`.
 4. If at least 2 verified tickers are found: add `### Companies to watch:` with the bare Perplexity links. No descriptions needed.
 5. If fewer than 2 verified tickers exist after searching: add `note_companies: "no companies - fewer than 2 public companies with verified tickers found"` and omit the Companies section.
+6. **Agricultural equipment tickers**: The following publicly traded agricultural equipment companies have verified tickers and Perplexity finance links:
+   - `CNHI` — CNH Industrial (Case IH, New Holland, Massey Ferguson)
+   - `AGCO` — AGCO (Fendt, Challenger, Valtra)
+   Search `perplexity.ai/finance/CNHI` and `perplexity.ai/finance/AGCO` to verify the ticker and link before adding to `### Companies to watch:`. If fewer than 2 of these are verifiable from the source, the `note_companies` omission is required.
 
 ## Quick start: minimal flow
 

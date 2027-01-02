@@ -26,4 +26,4 @@ tags: ["economy", "keynes"]
 
 <p>For the record: the 19th edition (2010, Samuelson and Nordhaus) is the most recent. Paul Samuelson died in 2009 at age 94. William Nordhaus, who joined as co-author and contributed the environmental economics sections, died in 2023.</p>
 
-<p><a href="https://en.wikipedia.org/wiki/Economics_(textbook)"><b>Source: Wikipedia</b></a></p>
+<p><a href="https://en.wikipedia.org/wiki/Economics_(textbook)" target="_blank" rel="noopener noreferrer"><b>Source: Wikipedia</b></a></p>

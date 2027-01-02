@@ -18,7 +18,7 @@ Tesla Roadster with small rockets that release gas to propel the vehicle to do b
 - Motor smaller than Plaid ([Tesla Roadster](https://www.tesla.com/roadster))
 
 
-<blockquote class="twitter-tweet"><a href="https://x.com/i/broadcasts/1yKAPwNggRaxb">Tesla Roadster reveal broadcast</a></blockquote>
+<blockquote class="twitter-tweet"><a href="https://x.com/i/broadcasts/1yKAPwNggRaxb" target="_blank" rel="noopener noreferrer">Tesla Roadster reveal broadcast</a></blockquote>
 <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
 
 ### Companies to watch:

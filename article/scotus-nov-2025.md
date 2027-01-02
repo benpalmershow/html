@@ -1,5 +1,5 @@
 ---
-title: Supreme Court Oral Arguments Schedule
+title: Supreme Court Oral Arguments (November 2025)
 date: 2025-11-11
 category: legal
 icon: gavel

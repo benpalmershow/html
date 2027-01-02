@@ -1,4 +1,15 @@
 // Shared HTML, Markdown, and text helpers used by content renderers.
+// Provides window.HtmlUtils and window.DataUtils globals for site-wide use.
+// Module boundaries:
+//   - HtmlUtils: HTML sanitization, URL safety, markdown parsing, date formatting
+//   - DataUtils: Financial/indicator math, MoM/YoY calculations, data point lookup
+//
+// Loading order note: date-utils.js should be loaded before html-utils.js
+// for shared DATE_UTILS module, but html-utils.js is self-contained if loaded alone.
+//
+// Canonical namespace: window.HtmlUtils (HTML/sanitization module)
+// Globals are kept for backward compatibility with existing callers.
+// For module system modernization - see js/date-utils.js for shared alternatives.
 (function () {
   'use strict';
 
@@ -186,7 +197,11 @@
           year: 'numeric', month: 'long', day: 'numeric',
           hour: '2-digit', minute: '2-digit'
         });
-    if (formatDateCache.size >= FORMAT_DATE_CACHE_MAX) formatDateCache.clear();
+    if (formatDateCache.size >= FORMAT_DATE_CACHE_MAX) {
+    // Optional: log cache clearing for debugging (remove in production)
+    // console.log('Date format cache cleared, size:', formatDateCache.size);
+    formatDateCache.clear();
+};
     formatDateCache.set(cacheKey, result);
     return result;
   }
@@ -204,7 +219,11 @@
     const result = parsedDate.toDateString() === now.toDateString()
       ? parsedDate.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'UTC' }) + ' UTC'
       : parsedDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
-    if (formatDateCache.size >= FORMAT_DATE_CACHE_MAX) formatDateCache.clear();
+    if (formatDateCache.size >= FORMAT_DATE_CACHE_MAX) {
+    // Optional: log cache clearing for debugging (remove in production)
+    // console.log('Date format cache cleared, size:', formatDateCache.size);
+    formatDateCache.clear();
+};
     formatDateCache.set('short|' + cacheKey, result);
     return result;
   }
@@ -741,3 +760,27 @@ window.DataUtils = Object.assign(window.DataUtils || {}, {
         'SF': '#AA0000', 'TB': '#D50A0A', 'TEN': '#4B925E', 'WAS': '#5A1414'
     }
 });
+//
+// Module system modernization: window.DataUtils namespace
+// Provides financial/indicator math functions for dashboard rendering.
+//
+// Canonical namespace: window.DataUtils
+// Functions:
+//   isValidData(value) - validates data presence
+//   formatYAxisTick(value) - formats axis label
+//   formatChangeIndicator(percentChange) - returns formatted change with CSS class
+//   extractNumericValue(value) - strips currency/units from strings
+//   formatCompactNumber(num) - human-readable number formatting
+//   getYearKeys(indicator) - extracts year keys from data object
+//   calcDaysOld(year, monthIndex, releaseDay) - calculates days since release
+//   getLatestDataPoint(indicator, MONTHS) - finds most recent data point
+//   calculatePercentChange(current, previous) - computes percent difference
+//   calculateMoMChange(indicator, MONTHS) - month-over-month change
+//   calculateYoYChange(indicator, MONTHS) - year-over-year change
+//   calculateAllMonthlyChanges(indicator, MONTHS) - all monthly changes array
+//   DEFAULT_MONTHS - default month name array
+//   TEAM_COLORS - team color mapping dictionary
+//
+// Dependency: DATE_UTILS object with formatRelativeDate, formatDate, formatDateShort,
+//   formatTimeAgoCompact functions (from js/date-utils.js if loaded)
+//

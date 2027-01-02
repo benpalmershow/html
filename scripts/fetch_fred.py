@@ -84,7 +84,7 @@ INDICATOR_MAP = {
     "New Home Sales": "HSN1F",  # SA
     "Building Permits": "PERMIT",  # SA
     "Case-Shiller National Home Price Index": "CSUSHPINSA",  # SA
-    "FHFA House Price Index": "USSTHPI",  # SA
+    "FHFA House Price Index": "HPIPONM226S",  # SA monthly purchase-only index
     "30-yr Mortgage Rate": "MORTGAGE30US",  # NSA weekly avg
     "Affordability Index": "FIXHAI",  # NSA
     "Oil (WTI)": "DCOILWTICO",  # spot; not SA
@@ -144,7 +144,11 @@ DEFAULT_DECIMALS = {
 FORCE_DECIMALS = {
     "Affordability Index": 1,
     "Case-Shiller National Home Price Index": 1,
+    "FHFA House Price Index": 1,
 }
+# Indicators whose full history should be fetched instead of the latest 100
+# observations, so a series migration can backfill the long monthly history.
+FULL_HISTORY_INDICATORS = {"FHFA House Price Index"}
 # Indicators that are inherently volatile; raise threshold for warnings
 VOLATILE_INDICATORS = {
     "Oil (WTI)",
@@ -482,7 +486,10 @@ def update_financials(indicator_names=None):
             continue
         print(f"Fetching {indicator_name} ({series_id})...")
 
-        observations = fetch_fred_observations(series_id, limit=100)
+        observations = fetch_fred_observations(
+            series_id,
+            limit=1000 if indicator_name in FULL_HISTORY_INDICATORS else 100,
+        )
         if not observations:
             print(f"  No data for {indicator_name}")
             continue
